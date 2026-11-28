@@ -1255,6 +1255,16 @@ export const DASHBOARD_CLIENT_SCRIPT = `
       var elCost = document.getElementById('card-cost');
       if (elCost) elCost.textContent = '$' + Number(data.estimatedCostUsd).toFixed(2);
 
+      var escWrap = document.getElementById('card-escalations-wrap');
+      if (escWrap) {
+        var esc = data.escalationSummary || { total: 0, architecture: 0, product: 0 };
+        escWrap.style.display = esc.total > 0 ? '' : 'none';
+        var elEsc = document.getElementById('card-escalations');
+        if (elEsc) elEsc.textContent = esc.total;
+        var elEscDetail = document.getElementById('card-escalations-detail');
+        if (elEscDetail) elEscDetail.textContent = 'Arch: ' + esc.architecture + ' | Prod: ' + esc.product;
+      }
+
       var tbody = document.getElementById('telemetry-table-tbody');
       if (tbody) {
         var html = '';

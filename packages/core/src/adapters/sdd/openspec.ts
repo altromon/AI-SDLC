@@ -163,6 +163,10 @@ export class OpenSpecAdapter implements SddAdapter {
     }
 
     const handoff = normalizeHandoffPayload(options.handoff, options.changeId);
+    const existing = this.loadSidecar(changeDir);
+    if (!handoff.escalations?.length && existing?.escalations?.length) {
+      handoff.escalations = existing.escalations;
+    }
     const filename = options.format === 'json' ? 'handoff.json' : 'handoff.yaml';
     const filePath = path.join(changeDir, filename);
 

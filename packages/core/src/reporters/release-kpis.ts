@@ -7,7 +7,7 @@ import * as path from 'path';
 import { execFileSync } from 'child_process';
 import { CommitKpiRecord, extractCommitKpisFromRange, resolveGitRef } from '../git/trailers.js';
 import { TaskKpiSummary } from '../types/index.js';
-import { accumulateTaskSummaries } from './pr-kpis.js';
+import { accumulateEscalationSummary, accumulateTaskSummaries, EscalationKpiSummary } from './pr-kpis.js';
 
 export interface ModelDefectStats {
   authorOrModel: string;
@@ -54,6 +54,7 @@ export interface ReleaseKpiReport {
   authorStats: ModelDefectStats[];
   bugList: BugRecordSummary[];
   taskReworkStats?: TaskKpiSummary[];
+  escalationSummary?: EscalationKpiSummary;
 }
 
 function calculateCost(prompt: number, completion: number): number {
@@ -219,7 +220,7 @@ function assembleReleaseReport(
   refs: { release: string; base: string; commitCount: number },
   totals: CommitTotals,
   costs: { totalCost: number; reworkCost: number; ratios: ReturnType<typeof computeReworkRatios> },
-  stats: { authorStats: ModelDefectStats[]; bugList: BugRecordSummary[]; taskMap: Record<string, TaskKpiSummary>; totalKloc: number; globalDefectDensity: number }
+  stats: { authorStats: ModelDefectStats[]; bugList: BugRecordSummary[]; taskMap: Record<string, TaskKpiSummary>; totalKloc: number; globalDefectDensity: number; escalationSummary?: EscalationKpiSummary }
 ): ReleaseKpiReport {
   return {
     releaseBranch: refs.release,
@@ -243,6 +244,7 @@ function assembleReleaseReport(
     authorStats: stats.authorStats,
     bugList: stats.bugList,
     taskReworkStats: Object.values(stats.taskMap),
+    escalationSummary: stats.escalationSummary,
   };
 }
 
@@ -274,12 +276,13 @@ export function aggregateReleaseKpis(
   const reworkCost = calculateCost(totals.reworkTokens * 0.8, totals.reworkTokens * 0.2);
   const ratios = computeReworkRatios(totals.time, totals.tokens, totalCost, totals.reworkTime, totals.reworkTokens, reworkCost);
   const taskMap = accumulateTaskSummaries(records);
+  const escalationSummary = accumulateEscalationSummary(records);
 
   return assembleReleaseReport(
     { release: resolvedRelease, base: resolvedBase, commitCount: records.length },
     totals,
     { totalCost, reworkCost, ratios },
-    { authorStats, bugList, taskMap, totalKloc, globalDefectDensity }
+    { authorStats, bugList, taskMap, totalKloc, globalDefectDensity, escalationSummary }
   );
 }
 
@@ -311,6 +314,14 @@ function buildTaskReworkSection(taskReworkStats?: TaskKpiSummary[]): string[] {
 }
 
 function buildReworkMetricsSection(report: ReleaseKpiReport): string[] {
+  const esc = report.escalationSummary;
+  const escRatio = esc && report.totalTokens > 0 ? `${Math.round((esc.reworkTokens / report.totalTokens) * 10000) / 100}%` : '0%';
+  const escalationRow =
+    esc && esc.total > 0
+      ? [
+          `| **Upstream Escalations** | ${esc.total} (Arch: ${esc.architecture}, Prod: ${esc.product}) — ${esc.reworkTokens.toLocaleString('en-US')} tokens / ${formatHours(esc.reworkTimeSeconds)} | ${report.totalTokens.toLocaleString('en-US')} tokens | **${escRatio}** |`,
+        ]
+      : [];
   return [
     '## 3. Rework Metrics & Cost of Defect Remediation',
     '',
@@ -319,6 +330,7 @@ function buildReworkMetricsSection(report: ReleaseKpiReport): string[] {
     `| **Rework Engineering Time** | ${formatHours(report.reworkTimeSeconds)} | ${formatHours(report.totalTimeSeconds)} | **${report.reworkTimePercent}%** |`,
     `| **Rework Token Consumption** | ${report.reworkTokens.toLocaleString('en-US')} tokens | ${report.totalTokens.toLocaleString('en-US')} tokens | **${report.reworkTokensPercent}%** |`,
     `| **Estimated Rework Cost (USD)** | $${report.reworkCostUsd.toFixed(2)} | $${report.totalCostUsd.toFixed(2)} | **${report.reworkCostPercent}%** |`,
+    ...escalationRow,
   ];
 }
 

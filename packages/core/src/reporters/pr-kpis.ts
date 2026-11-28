@@ -16,6 +16,14 @@ export interface AuthorKpiSummary {
   byEffort?: Record<string, AuthorKpiSummary>;
 }
 
+export interface EscalationKpiSummary {
+  architecture: number;
+  product: number;
+  total: number;
+  reworkTokens: number;
+  reworkTimeSeconds: number;
+}
+
 export interface PrKpiAggregation {
   baseRef: string;
   headRef: string;
@@ -32,6 +40,7 @@ export interface PrKpiAggregation {
   isBugPr: boolean;
   commitRecords: CommitKpiRecord[];
   byTask: Record<string, TaskKpiSummary>;
+  escalationSummary?: EscalationKpiSummary;
 }
 
 export const KPI_SUMMARY_START_TAG = '<!-- AI-SDLC-KPI-SUMMARY-START -->';
@@ -160,20 +169,39 @@ export function accumulateTaskSummaries(records: CommitKpiRecord[]): Record<stri
   return byTask;
 }
 
-function assemblePrKpiAggregation(
-  baseRef: string,
-  headRef: string,
-  records: CommitKpiRecord[],
-  totals: { linesAdded: number; linesDeleted: number; activeTime: number; prompt: number; completion: number; isBugPr: boolean },
-  humanSummary: AuthorKpiSummary,
-  byModel: Record<string, AuthorKpiSummary>,
-  byTask: Record<string, TaskKpiSummary>
-): PrKpiAggregation {
+export function accumulateEscalationSummary(records: CommitKpiRecord[]): EscalationKpiSummary {
+  const summary: EscalationKpiSummary = { architecture: 0, product: 0, total: 0, reworkTokens: 0, reworkTimeSeconds: 0 };
+  for (const record of records) {
+    const raw = record.trailers.escalationTarget;
+    const target = typeof raw === 'string' ? raw.trim().toUpperCase() : '';
+    if (target !== 'ARCHITECTURE' && target !== 'PRODUCT') continue;
+    summary.total += 1;
+    if (target === 'ARCHITECTURE') summary.architecture += 1;
+    else summary.product += 1;
+    summary.reworkTokens += (Number(record.trailers.promptTokens) || 0) + (Number(record.trailers.completionTokens) || 0);
+    summary.reworkTimeSeconds += Number(record.trailers.activeTimeSeconds) || 0;
+  }
+  return summary;
+}
+
+interface AggregationContext {
+  baseRef: string;
+  headRef: string;
+  records: CommitKpiRecord[];
+  totals: { linesAdded: number; linesDeleted: number; activeTime: number; prompt: number; completion: number; isBugPr: boolean };
+  humanSummary: AuthorKpiSummary;
+  byModel: Record<string, AuthorKpiSummary>;
+  byTask: Record<string, TaskKpiSummary>;
+  escalationSummary: EscalationKpiSummary;
+}
+
+function assemblePrKpiAggregation(ctx: AggregationContext): PrKpiAggregation {
+  const { totals } = ctx;
   const totalTokens = totals.prompt + totals.completion;
   return {
-    baseRef,
-    headRef,
-    totalCommits: records.length,
+    baseRef: ctx.baseRef,
+    headRef: ctx.headRef,
+    totalCommits: ctx.records.length,
     linesAdded: totals.linesAdded,
     linesDeleted: totals.linesDeleted,
     totalActiveTimeSeconds: totals.activeTime,
@@ -181,11 +209,12 @@ function assemblePrKpiAggregation(
     totalCompletionTokens: totals.completion,
     totalTokens,
     estimatedCostUsd: calculateEstimatedCost(totals.prompt, totals.completion),
-    humanSummary,
-    byModel,
+    humanSummary: ctx.humanSummary,
+    byModel: ctx.byModel,
     isBugPr: totals.isBugPr,
-    commitRecords: records,
-    byTask,
+    commitRecords: ctx.records,
+    byTask: ctx.byTask,
+    escalationSummary: ctx.escalationSummary,
   };
 }
 
@@ -198,7 +227,8 @@ export function aggregateCommitKpiRecords(
   const byModel: Record<string, AuthorKpiSummary> = {};
   const totals = accumulateAuthorSummaries(records, humanSummary, byModel);
   const byTask = accumulateTaskSummaries(records);
-  return assemblePrKpiAggregation(baseRef, headRef, records, totals, humanSummary, byModel, byTask);
+  const escalationSummary = accumulateEscalationSummary(records);
+  return assemblePrKpiAggregation({ baseRef, headRef, records, totals, humanSummary, byModel, byTask, escalationSummary });
 }
 
 export function aggregatePrKpis(
@@ -262,6 +292,13 @@ export function formatTaskKpiRows(byTask?: Record<string, TaskKpiSummary>): stri
   return rows;
 }
 
+export function formatEscalationLines(esc?: EscalationKpiSummary): string[] {
+  if (!esc || esc.total <= 0) return [];
+  return [
+    `> **Upstream Escalations:** ${esc.total} (Architecture: ${esc.architecture}, Product: ${esc.product}, Rework Tokens: ${esc.reworkTokens.toLocaleString('en-US')}, Rework Time: ${formatMinutes(esc.reworkTimeSeconds)})`,
+  ];
+}
+
 export function formatPrKpiMarkdown(kpi: PrKpiAggregation): string {
   const models = Object.keys(kpi.byModel);
   const modelHeaders = models.map((m) => `Agent (${m})`).join(' | ');
@@ -282,6 +319,7 @@ export function formatPrKpiMarkdown(kpi: PrKpiAggregation): string {
     ...rows,
     ...taskRowsList,
     '',
+    ...formatEscalationLines(kpi.escalationSummary),
     `> **Branch Attribution:** ${kpi.isBugPr ? '🚨 *Defect Fix / Bugfix*' : '✨ *New Feature*'} (Range: \`${kpi.baseRef}..${kpi.headRef}\`)`,
     KPI_SUMMARY_END_TAG,
   ].join('\n');

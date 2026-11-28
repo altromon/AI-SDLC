@@ -515,12 +515,18 @@ function renderTelemetryFilterBarHtml(branches: string[], activeBranch: string):
 }
 
 function renderTelemetryCardsHtml(kpi: PrKpiAggregation, displayLabel: string = 'Totalizador'): string {
+  const esc = kpi.escalationSummary;
+  const escTotal = esc?.total ?? 0;
+  const escArch = esc?.architecture ?? 0;
+  const escProd = esc?.product ?? 0;
+  const escStyle = escTotal > 0 ? '' : ' style="display:none;"';
   return [
     `<div class="grid-cards">`,
     `  <div class="metric-card"><span class="title">Commits (<span id="card-branch-label">${escapeHtml(displayLabel)}</span>)</span><span class="value" id="card-commits">${kpi.totalCommits}</span><span class="subtitle" id="card-lines">+${kpi.linesAdded} / -${kpi.linesDeleted} lines</span></div>`,
     `  <div class="metric-card"><span class="title">Active Development Time</span><span class="value" id="card-time">${Math.round(kpi.totalActiveTimeSeconds / 60)}m</span><span class="subtitle" id="card-time-seconds">${kpi.totalActiveTimeSeconds}s accumulated</span></div>`,
     `  <div class="metric-card"><span class="title">Consumed Tokens</span><span class="value" id="card-tokens">${kpi.totalTokens.toLocaleString('en-US')}</span><span class="subtitle" id="card-tokens-detail">In: ${kpi.totalPromptTokens.toLocaleString()} | Out: ${kpi.totalCompletionTokens.toLocaleString()}</span></div>`,
     `  <div class="metric-card"><span class="title">Estimated Compute Cost</span><span class="value" id="card-cost">$${kpi.estimatedCostUsd.toFixed(2)}</span><span class="subtitle">Weighted USD</span></div>`,
+    `  <div class="metric-card" id="card-escalations-wrap"${escStyle}><span class="title">Upstream Escalations</span><span class="value" id="card-escalations">${escTotal}</span><span class="subtitle" id="card-escalations-detail">Arch: ${escArch} | Prod: ${escProd}</span></div>`,
     `</div>`,
   ].join('\n');
 }

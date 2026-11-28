@@ -3,7 +3,7 @@
 > **Canonical reference:** [`process/09_agent_protocols.md`](../../process/09_agent_protocols.md) and [`process/01_governance_and_roles.md`](../../process/01_governance_and_roles.md).
 >
 > **Activation Criterion by Autonomy Mode:**
-> - 🟢 **`AUTONOMOUS` (or exclusive supervision at the end in PR/CI):** OMITTED. The agent executes and delivers without interrupting the user with this handoff block.
+> - 🟢 **`AUTONOMOUS` (or exclusive supervision at the end in PR/CI):** OMITTED on normal forward transitions. Exception: `[BLOCKING_ESCALATION: ARCHITECTURE | PRODUCT]` MUST always be emitted to route upstream.
 > - 🟡 **`HUMAN_REVIEW_PLAN` | 🟠 `AMBIGUOUS` | 🔴 `HIGH_RISK_MANUAL`:** MANDATORY. Upon completing the phase or proposal, the agent emits this block and **halts**, granting visibility to the user and relinquishing control.
 
 ---

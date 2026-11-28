@@ -13,6 +13,7 @@ import { createMcpServer } from '../src/server.js';
 import {
   buildDepositHandoff,
   executeSecurityVerification,
+  mergeDepositSubgraph,
   readActiveHandoffFiles,
   resolveAutoIntegrateChangeId,
   resolveTargetChangeDir,
@@ -63,6 +64,45 @@ describe('MCP Tools Direct Helpers & End-to-End Bug Regressions', () => {
       const custom = buildDepositHandoff('chg-011-x', 'Custom Title', ['FR-99'], ['UC-99'], tmpDir);
       expect(custom.title).toBe('Custom Title');
       expect(custom.subgraph).toEqual({ requirements: ['FR-99'], useCases: ['UC-99'] });
+    });
+
+    it('buildDepositHandoff preserves existing security/privacy subgraph, citations, and escalations on re-deposit', () => {
+      const changeDir = path.join(tmpDir, 'specs', 'changes', 'active', 'chg-011-preserve');
+      fs.mkdirSync(changeDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(changeDir, 'handoff.yaml'),
+        `id: HOF-CHG-011-PRESERVE
+type: handoff
+changeId: chg-011-preserve
+subgraph:
+  requirements: [FR-011]
+  useCases: [UC-011]
+  securityRequirements: [SEC-REQ-011]
+  privacyRequirements: [PRIV-REQ-011]
+  dataAssets: [DATA-ASSET-011]
+  abuseCases: [ABUSE-011]
+citations:
+  - id: FR-011
+    digest: sha256:abc
+escalations:
+  - target: PRODUCT
+    round: 1
+    reportedBy: agent-developer
+    reason: Clarify BR
+    status: resolved
+`,
+        'utf-8'
+      );
+      const updated = buildDepositHandoff('chg-011-preserve', undefined, ['FR-011', 'FR-012'], undefined, tmpDir);
+      expect(updated.subgraph.requirements).toEqual(['FR-011', 'FR-012']);
+      expect(updated.subgraph.useCases).toEqual(['UC-011']);
+      expect(updated.subgraph.securityRequirements).toEqual(['SEC-REQ-011']);
+      expect(updated.subgraph.privacyRequirements).toEqual(['PRIV-REQ-011']);
+      expect(updated.subgraph.dataAssets).toEqual(['DATA-ASSET-011']);
+      expect(updated.subgraph.abuseCases).toEqual(['ABUSE-011']);
+      expect(updated.citations).toEqual([{ id: 'FR-011', digest: 'sha256:abc' }]);
+      expect(updated.escalations).toHaveLength(1);
+      expect(mergeDepositSubgraph(null, ['FR-1'], ['UC-1'])).toEqual({ requirements: ['FR-1'], useCases: ['UC-1'] });
     });
 
     it('readActiveHandoffFiles reads only existing canonical SDD files', () => {

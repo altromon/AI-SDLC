@@ -192,6 +192,17 @@ const EXCLUDED_SCHEMA_DIRS = new Set([
   '.github', '.vscode', '.vs', '.idea',
 ]);
 
+const HANDOFF_SIDECAR_FILES = new Set([
+  'handoff.yaml',
+  'handoff.yml',
+  'product-handoff.yaml',
+  'product-handoff.yml',
+  '.handoff.yaml',
+  'handoff.json',
+  'product-handoff.json',
+  'handoff.template.yaml',
+]);
+
 function walkHandoffSidecars(dir: string, fileList: string[] = []): string[] {
   try {
     if (!fs.existsSync(dir)) return fileList;
@@ -201,7 +212,7 @@ function walkHandoffSidecars(dir: string, fileList: string[] = []): string[] {
         if (!EXCLUDED_SCHEMA_DIRS.has(file) && !file.startsWith('temp-') && !file.startsWith('.temp-')) {
           walkHandoffSidecars(fullPath, fileList);
         }
-      } else if (file === 'handoff.yaml' || file === 'handoff.template.yaml') {
+      } else if (HANDOFF_SIDECAR_FILES.has(file)) {
         fileList.push(fullPath);
       }
     }
@@ -211,16 +222,23 @@ function walkHandoffSidecars(dir: string, fileList: string[] = []): string[] {
   return fileList;
 }
 
+export function parseStructuredObject(raw: string, isJson: boolean): Record<string, unknown> | null {
+  try {
+    const parsed = isJson ? JSON.parse(raw.replace(/^\uFEFF/, '')) : yaml.load(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 function extractArtifactData(filePath: string, content: string): Record<string, unknown> | null {
+  if (filePath.endsWith('.json')) {
+    return parseStructuredObject(content, true);
+  }
   if (filePath.endsWith('.yaml') || filePath.endsWith('.yml')) {
-    try {
-      const parsed = yaml.load(content);
-      return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-        ? (parsed as Record<string, unknown>)
-        : null;
-    } catch {
-      return null;
-    }
+    return parseStructuredObject(content, false);
   }
   return extractFrontmatter(content);
 }

@@ -58,6 +58,8 @@
         "agent-qa-engineer",
         "agent-developer",
         "agent-expert-user",
+        "agent-auditor",
+        "agent-adversary",
         "agent-security-auditor",
         "agent-compliance-checker",
         "agent-code-reviewer",
