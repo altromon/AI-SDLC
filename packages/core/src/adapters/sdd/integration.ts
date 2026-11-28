@@ -19,6 +19,7 @@ import {
 } from '../../types/index.js';
 import { canonicalSort, walkMdFiles } from '../../utils/fs.js';
 import { extractGherkinBlock } from '../../verifiers/gherkin.js';
+import { auditHandoffEscalations } from '../../verifiers/governance.js';
 import { syncPdacDigests } from '../../verifiers/pdac-graph.js';
 import { parseFrontmatter } from '../../verifiers/traceability.js';
 import { loadProductHandoffSidecar } from './index.js';
@@ -818,6 +819,16 @@ function buildEmptyIntegrationResult(changeId: string, error: string, pendingTas
   };
 }
 
+export function validateWorkspaceEscalations(changeDir: string, completedTasks: string[]): string | null {
+  const violations: string[] = [];
+  auditHandoffEscalations(
+    changeDir,
+    completedTasks.map((id) => ({ id, status: 'COMPLETED' }) as never),
+    violations
+  );
+  return violations.length > 0 ? violations.join(' ') : null;
+}
+
 function validateChangeWorkspace(rootDir: string, changeId: string) {
   const changeDir = findChangeWorkspaceDir(rootDir, changeId);
   if (!changeDir) {
@@ -830,6 +841,10 @@ function validateChangeWorkspace(rootDir: string, changeId: string) {
   const handoff = resolveChangeHandoff(changeDir, changeId);
   if (!handoff || !handoff.subgraph) {
     return { error: `El cambio '${changeId}' no posee un sidecar 'handoff.yaml' ni citaciones válidas en proposal.md.` };
+  }
+  const escalationError = validateWorkspaceEscalations(changeDir, tasksRes.completedTasks);
+  if (escalationError) {
+    return { error: escalationError };
   }
   return { changeDir, tasksRes, handoff };
 }

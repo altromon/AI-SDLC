@@ -14,8 +14,8 @@ Use this skill when starting a **brand-new software project from scratch (Greenf
 Across Phase 0 and Inception, quality auditing and adversarial stress-testing are concentrated at the completion of Inception design (or after product shaping):
 - **Concurrent Inspection**: Concurrently invoke [`agent-auditor`](../../agents/agent-auditor.md) (evaluating YAGNI, structural debt, and simplification) and [`agent-adversary`](../../agents/agent-adversary.md) (stress-testing logic traps, SPOFs, attack vectors, or broken invariants) in clean, isolated context windows.
 - **Non-Invasive Review**: Neither auditor nor adversary modifies deliverables directly; both deliver structured reports citing canonical IDs and SHA-256 digests.
-- **Consolidated Remediation**: Consolidate findings and emit the Workflow Handoff back to authoring agents to resolve blocking defects and apply simplifications (max 2 correction rounds).
-- **Anti-Ping-Pong Guardrail**: Bounded strictly to maximum **1 correction round**. If non-blocking advisories remain, proceed to the downstream phase; if blocking defects persist, escalate immediately to the Human Tech Lead.
+- **Consolidated Remediation**: Consolidate findings and emit the Workflow Handoff back to authoring agents to resolve blocking defects and apply simplifications (max 2 correction rounds per checkpoint).
+- **Anti-Ping-Pong Guardrail**: Bounded strictly to maximum **2 correction rounds per checkpoint**. If non-blocking advisories remain, proceed to the downstream phase; if blocking defects persist after 2 rounds, halt and escalate immediately to the Human Tech Lead.
 
 ## End-to-End Execution Playbook
 
@@ -42,7 +42,7 @@ Across Phase 0 and Inception, quality auditing and adversarial stress-testing ar
    - Actors (`ACT-*`), User Journeys (`JRN-*`), Use Cases (`UC-*`), Business Rules (`BR-*`), Functional Requirements (`FR-*` with mandatory `@nominal`, `@boundary`, `@invalid` Gherkin blocks), and Quality Requirements (`QR-*`).
    - **Vertical Slice Completeness Rule**: Every human-triggered `UC-*` in the MVP must specify observable user interaction through the agreed presentation modality and state persistence.
 5. **Mandatory Pre-Architecture Validation**: Run MCP tool `verify_duplicates` (`npx aisdlc verify duplicates`) AND `sdd_check_fix` (`npx aisdlc check --fix`) to block collisions, sync Gherkin `.feature` files, and validate schemas before Step 3/4.
-6. **Mandatory Upstream UX & MVP Boundary Gate (`agent-expert-user`)**: Invoke [`agent-expert-user`](../../agents/agent-expert-user.md) in **Design Mode** to stress-test the proposed workflows, enforce strict MVP boundaries, reject any headless/library-only MVP when human actors exist, verify master-data CRUD prerequisites, and separate core MVP `UC-*` from future roadmap backlog.
+6. **Mandatory Upstream UX & MVP Boundary Gate (`agent-expert-user`)**: Invoke [`agent-expert-user`](../../agents/agent-expert-user.md) in **Design Mode** to stress-test the proposed workflows, enforce strict MVP boundaries, reject any headless/library-only MVP when human actors exist, verify master-data CRUD prerequisites, and separate core MVP `UC-*` from future roadmap backlog (**max 2 design review return rounds**; escalate to Human PO if unresolved).
 
 ### Step 3: Shift-Left Cybersecurity & Privacy-by-Design (`agent-threat-modeler` ➔ `agent-privacy-officer`)
 1. Delegate to or adopt [`agent-threat-modeler`](../../agents/agent-threat-modeler.md).
@@ -72,6 +72,7 @@ Across Phase 0 and Inception, quality auditing and adversarial stress-testing ar
 3. **Release Consolidation (`agent-devops`)**: Once all MVP increments are integrated (`sdd_integrate`), run `verify` (`npx aisdlc verify all`), generate SBOM, compute release KPIs (`kpi_release`), regenerate canonical reports and dashboard (`report_quality`, `report_dashboard`), verify release/publishing workflows via `agent-devops`, and open the Release PR for final human approval and SemVer tagging (`v1.0.0`). Individual `feat/CHG-*` PRs must compute reports locally without committing global `reports/` files to avoid merge conflicts.
 
 ## Non-Negotiable Guardrails
+- **Dynamic Upstream Escalation Loop (Living Specification Protocol)**: During Wave execution (`aisdlc-increment`), if `agent-qa-engineer` or `agent-developer` hits a blocking design/technical ambiguity (`[BLOCKING_ESCALATION: ARCHITECTURE]`), automatically return to `agent-system-architect` (Step 4) and restart the increment loop; if a blocking product-definition contradiction/ambiguity is found (`[BLOCKING_ESCALATION: PRODUCT]`), restart at `agent-product-analyst` (`/grill-me` interview, Step 2) to fix `ARCH-INTRO-*`/`UC-*`/`FR-*`/`BR-*` and cascade forward (max 2 escalation rounds).
 - **Clean Context Window Isolation per Specialist Agent (Cross-IDE)**: Never execute two distinct specialist roles in the same conversation context window. Always spawn each specialist in a fresh isolated subagent context that reads state strictly from disk.
 - **2-Checkpoint Quality & Adversarial Protocol**: Quality auditing and adversarial testing are concentrated at the completion of Inception design and Pre-PR implementation, avoiding micro-step overhead.
 - **FORBIDDEN Library-Only MVP for Human-Facing Products**: Whenever a product defines human actors (`ACT-*`), no agent may scope the MVP as headless class libraries without an executable presentation host.

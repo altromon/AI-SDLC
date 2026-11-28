@@ -20,6 +20,7 @@ export interface CommitTrailers {
   authorType: 'human' | 'agent';
   aiModel?: string;
   reasoningEffort?: ReasoningEffort;
+  escalationTarget?: 'ARCHITECTURE' | 'PRODUCT';
   promptTokens: number;
   completionTokens: number;
   activeTimeSeconds: number;
@@ -45,6 +46,7 @@ const TRAILER_REGEXES = {
   authorType: /^[ \t]*Author-Type:[ \t]*(human|agent)[ \t]*$/im,
   aiModel: /^[ \t]*AI-Model:[ \t]*([^\s\r\n][^\r\n]*)$/im,
   reasoningEffort: /^[ \t]*AI-Reasoning-Effort:[ \t]*([^\s\r\n][^\r\n]*)$/im,
+  escalationTarget: /^[ \t]*Escalation-Target:[ \t]*(ARCHITECTURE|PRODUCT)[ \t]*$/im,
   promptTokens: /^[ \t]*Prompt-Tokens:[ \t]*([0-9]+)[ \t]*$/im,
   completionTokens: /^[ \t]*Completion-Tokens:[ \t]*([0-9]+)[ \t]*$/im,
   activeTimeSeconds: /^[ \t]*Active-Time-Seconds:[ \t]*([0-9]+)[ \t]*$/im,
@@ -94,6 +96,8 @@ export function parseCommitTrailers(rawMessage: string): CommitTrailers {
   const aiModel = rawModel && rawModel.toLowerCase() !== 'n/a' ? rawModel : undefined;
   const effortMatch = text.match(TRAILER_REGEXES.reasoningEffort);
   const reasoningEffort = normalizeReasoningEffort(effortMatch ? effortMatch[1] : undefined);
+  const escMatch = text.match(TRAILER_REGEXES.escalationTarget);
+  const escalationTarget = escMatch ? (escMatch[1].toUpperCase() as 'ARCHITECTURE' | 'PRODUCT') : undefined;
 
   return {
     taskId: resolveTrailerOrScope(text.match(TRAILER_REGEXES.taskId), text, /\b(TSK-[0-9A-Za-z_-]+)\b/i),
@@ -101,6 +105,7 @@ export function parseCommitTrailers(rawMessage: string): CommitTrailers {
     authorType,
     aiModel,
     reasoningEffort,
+    escalationTarget,
     promptTokens: parseTrailerInt(text.match(TRAILER_REGEXES.promptTokens)),
     completionTokens: parseTrailerInt(text.match(TRAILER_REGEXES.completionTokens)),
     activeTimeSeconds: parseTrailerInt(text.match(TRAILER_REGEXES.activeTimeSeconds)),
@@ -118,6 +123,7 @@ export function formatCommitTrailers(trailers: Partial<CommitTrailers>): string 
   lines.push(`AI-Model: ${trailers.aiModel || 'n/a'}`);
   const normalizedEffort = normalizeReasoningEffort(trailers.reasoningEffort);
   if (normalizedEffort) lines.push(`AI-Reasoning-Effort: ${normalizedEffort}`);
+  if (trailers.escalationTarget) lines.push(`Escalation-Target: ${String(trailers.escalationTarget).trim().toUpperCase()}`);
   lines.push(`Prompt-Tokens: ${trailers.promptTokens ?? 0}`);
   lines.push(`Completion-Tokens: ${trailers.completionTokens ?? 0}`);
   lines.push(`Active-Time-Seconds: ${trailers.activeTimeSeconds ?? 0}`);

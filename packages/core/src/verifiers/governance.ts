@@ -306,6 +306,48 @@ function hasExplicitScopeBindings(tasks: TaskItem[]): boolean {
   );
 }
 
+export function validateEscalationRounds(
+  changeLabel: string,
+  escalations: NonNullable<ReturnType<typeof loadProductHandoffSidecar>>['escalations'],
+  violationsList: string[]
+): void {
+  if (!escalations || escalations.length === 0) return;
+  let maxRound = 0;
+  for (const item of escalations) {
+    if (typeof item.round !== 'number' || !Number.isInteger(item.round) || item.round < 1) {
+      violationsList.push(`[${changeLabel}] Invalid upstream escalation round (${String(item.round)}): must be integer >= 1.`);
+      continue;
+    }
+    if (item.round > maxRound) maxRound = item.round;
+  }
+  const effectiveRounds = Math.max(maxRound, escalations.length);
+  if (effectiveRounds > 2) {
+    violationsList.push(
+      `[${changeLabel}] Anti-Ping-Pong Escalation Cap exceeded: ${effectiveRounds} upstream escalation rounds (max 2). Escalate to Human Tech Lead / PO.`
+    );
+  }
+}
+
+export function auditHandoffEscalations(changeDir: string, tasks: TaskItem[], violationsList: string[]): void {
+  const handoff = loadProductHandoffSidecar(changeDir);
+  const escalations = handoff?.escalations;
+  if (!Array.isArray(escalations) || escalations.length === 0) return;
+
+  const changeLabel = handoff!.changeId || path.basename(changeDir);
+  validateEscalationRounds(changeLabel, escalations, violationsList);
+
+  const allCompleted = tasks.length > 0 && tasks.every((t) => String(t.status || '').toUpperCase() === 'COMPLETED');
+  if (!allCompleted) return;
+
+  for (const esc of escalations) {
+    if (String(esc.status || '').toLowerCase() === 'open') {
+      violationsList.push(
+        `[${changeLabel}] Unresolved upstream escalation (${esc.target} round ${esc.round}) in handoff.yaml while all tasks are marked COMPLETED.`
+      );
+    }
+  }
+}
+
 function auditDesignScopeForFile(
   file: string,
   tasks: TaskItem[],
@@ -314,6 +356,7 @@ function auditDesignScopeForFile(
   violationsList: string[]
 ): void {
   const changeDir = path.dirname(file);
+  auditHandoffEscalations(changeDir, tasks, violationsList);
   const expectedItems = [
     ...extractDesignExpectedScope(changeDir),
     ...extractHandoffExpectedScope(changeDir, options.maxUseCasesPerChange, violationsList),
@@ -395,6 +438,26 @@ interface GovernanceAccumulator {
   riskCounts: Record<string, number>;
 }
 
+export function auditActiveHandoffsWithoutTasks(
+  searchDir: string,
+  auditedChangeDirs: Set<string>,
+  violationsList: string[]
+): void {
+  const activeChangesDir = path.join(searchDir, 'specs', 'changes', 'active');
+  if (!fs.existsSync(activeChangesDir)) return;
+  try {
+    for (const entry of fs.readdirSync(activeChangesDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const changeDir = path.join(activeChangesDir, entry.name);
+      if (!auditedChangeDirs.has(changeDir)) {
+        auditHandoffEscalations(changeDir, [], violationsList);
+      }
+    }
+  } catch {
+    // Ignore unreadable directories
+  }
+}
+
 function collectAllTasksData(taskFiles: string[], rootDir: string, options: GovernanceOptions): GovernanceAccumulator {
   const acc: GovernanceAccumulator = {
     totalTasks: 0,
@@ -405,11 +468,14 @@ function collectAllTasksData(taskFiles: string[], rootDir: string, options: Gove
     modeCounts: createInitialModeCounts(),
     riskCounts: createInitialRiskCounts(),
   };
+  const auditedChangeDirs = new Set<string>();
   for (const file of taskFiles) {
+    auditedChangeDirs.add(path.dirname(file));
     const delta = processTasksFile(file, rootDir, options, acc);
     acc.totalTasks += delta.tasksCount;
     acc.unverifiedCount += delta.unverifiedDelta;
   }
+  auditActiveHandoffsWithoutTasks(options.specsDir || rootDir, auditedChangeDirs, acc.violationsList);
   return acc;
 }
 

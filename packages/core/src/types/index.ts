@@ -209,6 +209,18 @@ export interface ProductHandoffSubgraph {
   [key: string]: unknown;
 }
 
+export type EscalationTarget = 'ARCHITECTURE' | 'PRODUCT';
+
+export interface HandoffEscalation {
+  target: EscalationTarget;
+  round: number;
+  reportedBy: string;
+  reason: string;
+  impactedIds?: string[];
+  status: 'open' | 'resolved';
+  resolvedAt?: string;
+}
+
 export interface ProductHandoff {
   id: string; // e.g. HOF-001-TELEMETRY-INGESTION
   type: 'handoff' | 'product-handoff' | string;
@@ -223,6 +235,7 @@ export interface ProductHandoff {
     anchor?: string;
     comment?: string;
   }[];
+  escalations?: HandoffEscalation[];
   createdAt?: string;
   [key: string]: unknown;
 }

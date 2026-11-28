@@ -14,8 +14,8 @@ Use this skill when onboarding an **existing codebase (Brownfield / Legacy)** th
 Across Brownfield retro-inception, quality auditing and adversarial stress-testing are concentrated at the completion of retro-inception mapping:
 - **Concurrent Inspection**: Concurrently invoke [`agent-auditor`](../../agents/agent-auditor.md) (evaluating YAGNI, over-modeling, and debt priorities) and [`agent-adversary`](../../agents/agent-adversary.md) (uncovering undocumented invariants, hidden failure modes, and security gaps) in clean, isolated context windows.
 - **Non-Invasive Review**: Neither auditor nor adversary modifies deliverables directly; both deliver structured reports citing canonical IDs and SHA-256 digests.
-- **Consolidated Remediation**: Consolidate findings and emit the Workflow Handoff back to authoring agents to resolve blocking defects and apply simplifications (max 2 correction rounds).
-- **Anti-Ping-Pong Guardrail**: Bounded strictly to maximum **1 correction round**. If non-blocking advisories remain, proceed to characterization; if blocking defects persist, escalate to the Human Tech Lead.
+- **Consolidated Remediation**: Consolidate findings and emit the Workflow Handoff back to authoring agents to resolve blocking defects and apply simplifications (max 2 correction rounds per checkpoint).
+- **Anti-Ping-Pong Guardrail**: Bounded strictly to maximum **2 correction rounds per checkpoint**. If non-blocking advisories remain, proceed to characterization; if blocking defects persist, escalate to the Human Tech Lead.
 
 ## End-to-End Execution Playbook
 
@@ -50,6 +50,7 @@ Instead of attempting to document 100% of a legacy monolith upfront, apply **bou
 Once the target domain's baseline artifacts (`ARCH-INTRO-*`, `UC-*`, `FR-*`, `CMP-*`) are in place, execute all new features, refactorings, or bugfixes via [`aisdlc-increment`](../aisdlc-increment/SKILL.md).
 
 ## Non-Negotiable Guardrails
+- **Dynamic Upstream Escalation Loop (Living Specification Protocol)**: During Wave execution (`aisdlc-increment`), if `agent-qa-engineer` or `agent-developer` hits a blocking design/technical ambiguity (`[BLOCKING_ESCALATION: ARCHITECTURE]`), automatically return to `agent-system-architect` (Step 2 in `aisdlc-increment`) and restart the increment loop; if a blocking product-definition contradiction/ambiguity is found (`[BLOCKING_ESCALATION: PRODUCT]`), restart at `agent-product-analyst` (`/grill-me` interview, Step 1 in `aisdlc-increment`) to fix `ARCH-INTRO-*`/`UC-*`/`FR-*`/`BR-*` and cascade forward (max 2 escalation rounds).
 - **Clean Context Window Isolation per Specialist Agent (Cross-IDE)**: Never execute two distinct specialist roles in the same conversation context window. Always spawn each specialist in a fresh isolated subagent context that reads state strictly from disk.
 - **2-Checkpoint Quality & Adversarial Protocol**: Concentrated review at the retro-inception boundary and before PR delivery prevents process friction while maintaining rigorous defect interception.
 - **Zero Drive-By Rewrites**: Never mass-refactor untouched legacy modules during onboarding. Apply the Strangler / Boy Scout rule: bring touched functions into compliance with `quality-policy.yaml` incrementally via governed SDD tasks (`TSK-*`).

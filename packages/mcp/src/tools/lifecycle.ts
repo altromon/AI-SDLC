@@ -18,6 +18,7 @@ import {
   initProject,
   integrateAllSddChanges,
   integrateSddChange,
+  loadProductHandoffSidecar,
   MigrationOptions,
   MigrationService,
   ProductHandoff,
@@ -216,18 +217,27 @@ const SDD_DEPOSIT_SCHEMA = {
   role: z.string().optional(),
 };
 
+export function mergeDepositSubgraph(existing: ProductHandoff | null, reqs?: string[], ucs?: string[]): ProductHandoff['subgraph'] {
+  const base = existing?.subgraph;
+  return {
+    ...(base || {}),
+    requirements: reqs || base?.requirements || ['FR-001'],
+    useCases: ucs || base?.useCases || ['UC-001'],
+  };
+}
+
 export function buildDepositHandoff(change: string, title?: string, reqs?: string[], ucs?: string[], rootDir?: string): ProductHandoff {
+  const existing = rootDir ? loadProductHandoffSidecar(path.join(rootDir, 'specs', 'changes', 'active', change)) : null;
   return {
     id: `HOF-${change.toUpperCase()}`,
     type: 'handoff',
-    title: title || `PDaC Handoff for ${change}`,
+    title: title || existing?.title || `PDaC Handoff for ${change}`,
     changeId: change,
-    version: '1.0.0',
-    createdAt: resolveDeterministicDate(rootDir).toISOString(),
-    subgraph: {
-      requirements: reqs || ['FR-001'],
-      useCases: ucs || ['UC-001'],
-    },
+    version: existing?.version || '1.0.0',
+    createdAt: existing?.createdAt || resolveDeterministicDate(rootDir).toISOString(),
+    subgraph: mergeDepositSubgraph(existing, reqs, ucs),
+    ...(existing?.citations ? { citations: existing.citations } : {}),
+    ...(existing?.escalations ? { escalations: existing.escalations } : {}),
   };
 }
 

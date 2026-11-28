@@ -144,6 +144,18 @@ export class SpecKitAdapter implements SddAdapter {
     return standardDir;
   }
 
+  prepareDepositPayload(changeDir: string, options: { changeId: string; handoff: ProductHandoff }): ProductHandoff {
+    const handoff = { ...options.handoff };
+    if (!handoff.id.startsWith('HOF-')) handoff.id = `HOF-${handoff.id}`;
+    if (!handoff.changeId) handoff.changeId = options.changeId;
+    if (!handoff.createdAt) handoff.createdAt = new Date().toISOString();
+    const existing = this.loadSidecar(changeDir);
+    if ((!handoff.escalations || handoff.escalations.length === 0) && existing?.escalations?.length) {
+      handoff.escalations = existing.escalations;
+    }
+    return handoff;
+  }
+
   depositSidecar(options: {
     rootDir: string;
     changeId: string;
@@ -155,16 +167,7 @@ export class SpecKitAdapter implements SddAdapter {
       fs.mkdirSync(changeDir, { recursive: true });
     }
 
-    const handoff = { ...options.handoff };
-    if (!handoff.id.startsWith('HOF-')) {
-      handoff.id = `HOF-${handoff.id}`;
-    }
-    if (!handoff.changeId) {
-      handoff.changeId = options.changeId;
-    }
-    if (!handoff.createdAt) {
-      handoff.createdAt = new Date().toISOString();
-    }
+    const handoff = this.prepareDepositPayload(changeDir, options);
 
     const filename = options.format === 'json' ? 'handoff.json' : 'handoff.yaml';
     const filePath = path.join(changeDir, filename);
