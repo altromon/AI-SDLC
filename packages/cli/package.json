@@ -2,7 +2,8 @@
   "name": "@aisdlc/cli",
   "version": "5.0.0",
   "description": "Command line interface for AI-SDLC quality gates, governance, and scaffolding",
-  "license": "MIT",
+  "license": "Apache-2.0",
+  "author": "Alfonso Troyano Montes",
   "type": "module",
   "bin": {
     "aisdlc": "./bin/aisdlc.js"

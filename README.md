@@ -87,7 +87,7 @@ AI-SDLC/
 │   └── cli/                                  # @aisdlc/cli: Binary CLI executable (npx aisdlc)
 │
 ├── process/                                  # Normative Process Specification
-│   ├── README.md                             # Process index, 13 agents workflow, and 13 Quality Gates
+│   ├── README.md                             # Process index, 10 agents workflow, and 13 Quality Gates
 │   ├── 00_principles_and_manifesto.md        # Manifesto and core principles
 │   ├── 01_governance_and_roles.md            # Human-Agent RACI matrix and authorization levels
 │   ├── 02_product_definition.md              # ProductShape guide (Actors, Use Cases, Requirements)
@@ -98,7 +98,7 @@ AI-SDLC/
 │   ├── 06_spec_driven_development.md         # SDD delivery lifecycle citing Product and Architecture
 │   ├── 07_security_and_license_validation.md # CI/CD Gates (13 Gates): SAST, Secrets, Privacy PII-SAST, SBOM, Licenses & Linters
 │   ├── 08_citation_contract_and_drift.md     # Anti-drift cryptographic citation protocol
-│   ├── 09_agent_protocols.md                 # Prompts, skill contracts, and guardrails for LLMs (13 Agents)
+│   ├── 09_agent_protocols.md                 # Prompts, skill contracts, and guardrails for LLMs (10 Agents)
 │   ├── 10_quality_management_and_release_gates.md # Coding rules, Cyclomatic Complexity, and Release Gates
 │   └── 11_git_branching_and_lifecycle.md     # Streamlined 2-tier Git branching model (main ➔ feat/bug), task tracking via trailers, and optional 4-tier release extension
 │
@@ -111,7 +111,7 @@ AI-SDLC/
 │   ├── sdd/                                  # Schemas: tasks, handoff
 │   └── manuals/                              # Schemas: user-manual, production-manual
 │
-├── templates/                                # Standard Markdown templates with YAML frontmatter (38 Templates)
+├── templates/                                # Standard Markdown templates with YAML frontmatter (40 Templates)
 │   ├── product/                              # ACT, JRN, UC, BR, FR, QR, CON, BC templates
 │   ├── security/                             # THREAT, ABUSE, SEC-REQ, SEC-POL templates
 │   ├── privacy/                              # DATA-ASSET, PRIV-ROPA, PRIV-REQ, DPIA-REQUEST templates
@@ -161,7 +161,7 @@ This accelerated flow demonstrates how to create, implement, verify, and integra
 ### 2. Fast 7-Step Workflow with Simplified Commands
 
 ```bash
-# 0. Turnkey Bootstrapping: initialize 34 schemas, 38 starter templates, universal MCP, and CI/CD:
+# 0. Turnkey Bootstrapping: initialize 34 schemas, 40 starter templates, universal MCP, and CI/CD:
 npx @aisdlc/cli init
 
 # 1. Define canonical product (ProductShape / PDaC) upstream in specs/product/
@@ -202,12 +202,15 @@ npx aisdlc sdd integrate --auto
 
 | CLI Tool / Command | Equivalent pnpm Command | Lifecycle Phase | Output / Action Performed |
 |---|---|---|---|
-| `npx aisdlc init [dir] [options]` | - | **Repository Initialization** | Bootstraps repository with all 34 JSON schemas (Draft 2020-12), 38 canonical starter templates, Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent rules (13 specialized agents). Unconditionally generates universal MCP configs (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Injects standard npm scripts into consumer `package.json`. Interactive TTY wizard prompts for CI/CD provider, Architecture granularity, and AI Agents. Supports `--dry-run`, `--json`, and `-F, --format <format>` |
+| `npx aisdlc init [dir] [options]` | - | **Repository Initialization** | Bootstraps repository with all 34 JSON schemas (Draft 2020-12), 40 canonical starter templates, Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent rules (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configs (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Injects standard npm scripts into consumer `package.json`. Interactive TTY wizard prompts for CI/CD provider, Architecture granularity, and AI Agents. Supports `--dry-run`, `--json`, and `-F, --format <format>` |
+| `npx aisdlc migrate [options]` | - | **Safe Framework Upgrade** | Upgrades schemas, templates, policies, and skills with automatic backups and policy-ratchet protection |
 | `npx aisdlc git hook install` | `pnpm run git:hook:install` | **Git Telemetry Setup** | Installs `prepare-commit-msg` hook for zero-friction commit trailer injection |
 | `npx aisdlc doctor` | - | **Environment & Hooks Check** | Verifies Git hooks, toolchain, and security/analysis binaries at session or increment start |
+| `npx aisdlc inspect <id>` | - | **Element & Graph Inspector** | Inspects any canonical artifact (`UC-*`, `FR-*`, `CMP-*`, `TSK-*`, `src/...`) with upstream/downstream traceability |
+| `npx aisdlc search <query>` | - | **Spec & Symbol Search** | Searches across product, security, privacy, architecture, and SDD specifications |
 | `npx aisdlc graph query <target>` | - | **Code Graph (k-hop)** | Queries bounded k-hop import/symbol subgraph (`query_code_graph` MCP tool) for Read-First architecture & impact analysis |
 | `npx aisdlc context pack <TSK-ID>` | - | **Task Context Packer** | Packs minimal cited spec summaries and k-hop code subgraph (`get_task_context` MCP tool) for QA/Dev Read-First execution |
-| `npx aisdlc mcp` / `npx @aisdlc/mcp` | `pnpm run mcp` | **Native MCP Server** | Launches Model Context Protocol server over `stdio` with 24 typed tools (including `new`, `verify`, `verify_privacy`, `report`) and 6 canonical resources |
+| `npx aisdlc mcp` / `npx @aisdlc/mcp` | `pnpm run mcp` | **Native MCP Server** | Launches Model Context Protocol server over `stdio` with 33 typed tools (including `new`, `migrate`, `verify`, `verify_privacy`, `report`) and 6 canonical resources |
 | `npx aisdlc change new <name>` | `pnpm run change:new -- <name>` | **SDD Scaffolding** | Generates `proposal.md`, `spec.md`, `design.md`, `tasks.md`, and `handoff.yaml` sidecar (`HOF-*`) with SHA-256 digests |
 | `npx aisdlc verify duplicates [--json]` | - | **Anti-Redundancy** | Audits lexical collisions and requirement overlaps before coding (`--json`) |
 | `npx aisdlc verify friction [change]` | - | **Progressive Friction** | Validates Anti-Bypass rules and thresholds according to risk profile (`patch`/`standard`/`critical`, `--json`) |
@@ -611,13 +614,13 @@ AI-SDLC includes a static analysis engine based on **Real Abstract Syntax Trees 
 
 ### 2. Practical Reference Examples
 
-The [`examples/ast-analysis/`](examples/ast-analysis/) directory contains representative samples:
-- [`examples/ast-analysis/component.tsx`](examples/ast-analysis/component.tsx): TSX component with hooks and closures.
-- [`examples/ast-analysis/gateway.go`](examples/ast-analysis/gateway.go): Go module with embedded JSON.
-- [`examples/ast-analysis/pipeline.rs`](examples/ast-analysis/pipeline.rs): Rust module with raw string JSON and pattern matching.
-- [`examples/ast-analysis/analytics.py`](examples/ast-analysis/analytics.py): Python module with multiline docstrings containing braces.
-- [`examples/ast-analysis/OrderService.cs`](examples/ast-analysis/OrderService.cs): C# service with string interpolation.
-- [`examples/ast-analysis/TelemetryHandler.java`](examples/ast-analysis/TelemetryHandler.java): Java class with try-with-resources.
+The [`examples/sentinel-core/ast-analysis/`](examples/sentinel-core/ast-analysis/) directory contains representative samples:
+- [`examples/sentinel-core/ast-analysis/component.tsx`](examples/sentinel-core/ast-analysis/component.tsx): TSX component with hooks and closures.
+- [`examples/sentinel-core/ast-analysis/gateway.go`](examples/sentinel-core/ast-analysis/gateway.go): Go module with embedded JSON.
+- [`examples/sentinel-core/ast-analysis/pipeline.rs`](examples/sentinel-core/ast-analysis/pipeline.rs): Rust module with raw string JSON and pattern matching.
+- [`examples/sentinel-core/ast-analysis/analytics.py`](examples/sentinel-core/ast-analysis/analytics.py): Python module with multiline docstrings containing braces.
+- [`examples/sentinel-core/ast-analysis/OrderService.cs`](examples/sentinel-core/ast-analysis/OrderService.cs): C# service with string interpolation.
+- [`examples/sentinel-core/ast-analysis/TelemetryHandler.java`](examples/sentinel-core/ast-analysis/TelemetryHandler.java): Java class with try-with-resources.
 
 ### 3. Quality Verification Commands
 
@@ -789,10 +792,11 @@ AI-SDLC bundles an official **Model Context Protocol (MCP)** server in `@aisdlc/
 - **`verify`**: Runs all 13 deterministic Quality Gates simultaneously (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `linters`).
 - **`report`**: Concurrently generates interactive HTML dashboard (`reports/dashboard.html`) and Markdown quality report (`reports/QUALITY_REPORT.md`).
 
-### 2. Complete Tools (24 Tools) and Resources (6 Resources)
-- **SDD Lifecycle**: `sdd_init`, `sdd_new`, `sdd_deposit`, `sdd_integrate`, `get_active_handoff`.
-- **Individual Quality Gates**: `verify_quality`, `verify_traceability`, `verify_governance`, `verify_licenses`, `verify_schemas`, `verify_duplicates`, `verify_friction`, `verify_security`, `verify_privacy`, `verify_testing`, `verify_pdac`.
-- **Reports & KPIs**: `report_markdown`, `report_dashboard`, `kpi_pr`, `kpi_release`, `git_detect_author`.
+### 2. Complete Tools (33 Tools) and Resources (6 Resources)
+- **Lifecycle & SDD**: `new`, `migrate`, `verify`, `report`, `sdd_change_new`, `sdd_check_fix`, `sdd_deposit`, `sdd_integrate`, `get_active_handoff`, `review_submit`.
+- **Inspection & Context**: `inspect_element`, `search_specs`, `query_code_graph`, `get_task_context`, `doctor`.
+- **Individual Quality Gates**: `verify_quality`, `verify_traceability`, `verify_governance`, `verify_skills`, `verify_licenses`, `verify_schemas`, `verify_duplicates`, `verify_friction`, `verify_security`, `verify_privacy`, `verify_testing`, `verify_gherkin`, `verify_pdac`.
+- **Reports & KPIs**: `report_quality`, `report_dashboard`, `kpi_pr`, `kpi_release`, `git_detect_author`.
 - **Canonical Resources (`aisdlc://`)**: `aisdlc://policies/quality`, `aisdlc://policies/licenses`, `aisdlc://policies/privacy`, `aisdlc://changes/active`, `aisdlc://changes/completed`, `aisdlc://status/summary`.
 
 ### 3. IDE and MCP Client Configuration
@@ -869,46 +873,59 @@ AI-SDLC bundles an official **Model Context Protocol (MCP)** server in `@aisdlc/
 4. **Architectural Instantiation**: Copy templates from `templates/architecture/` to `docs/architecture/` (or design in `specs/changes/active/.../design.md`). Fill YAML frontmatter and validate via `npx aisdlc verify schemas` and `npx aisdlc verify traceability`.
 5. **Deterministic Validation & Zero Auto-Approval**: Run pre-flight commands (`pnpm run check:fix` and `pnpm run verify:all`). Never attempt to auto-approve or merge a PR: merging is strictly a human prerogative.
 
-### 2. Canonical Specialized Agents (13 Roles)
+### 2. Canonical Specialized Agents (10 Roles)
 
-AI-SDLC defines 13 specialized roles with bounded responsibilities and deterministic gates (see details in [process/09_agent_protocols.md](process/09_agent_protocols.md) and [process/01_governance_and_roles.md](process/01_governance_and_roles.md)):
+AI-SDLC defines 10 specialized roles with bounded responsibilities and deterministic gates (see details in [`.agent/agents/`](.agent/agents/), [process/09_agent_protocols.md](process/09_agent_protocols.md), and [process/01_governance_and_roles.md](process/01_governance_and_roles.md)):
 
 | Agent Role | Specialty / Mission | Core Deliverables | Critical Guardrails |
 | :--- | :--- | :--- | :--- |
-| **`agent-product-analyst`** | Product Analyst & PDaC Scribe | `ARCH-INTRO-*` (Phase 0 Vision), `ACT-*`, `UC-*`, `FR-*`, `QR-*`, `BR-*` | `status: draft`, 3–5 question inception interview, mandatory Gherkin, zero assumptions. |
+| **`agent-product-analyst`** | Product Analyst & PDaC Scribe | `ARCH-INTRO-*` (Phase 0 Vision), `ACT-*`, `JRN-*`, `UC-*`, `FR-*`, `QR-*`, `BR-*` | `status: draft`, `/grill-me` Socratic interview, mandatory Gherkin, zero assumptions. |
 | **`agent-threat-modeler`** | Threat Modeling & Shift-Left Security | `ACT-THREAT-*`, `ABUSE-*`, `SEC-REQ-*`, `SEC-ENC-*` | STRIDE / ASVS, negative tests, hands off to `agent-privacy-officer`. |
 | **`agent-privacy-officer`** | Data Protection & Privacy Officer (Shift-Left & Pre-Merge) | `DATA-ASSET-*`, `PRIV-ROPA-*`, `PRIV-REQ-*`, `DPIA-*` | Receives handoff from `agent-threat-modeler`; LINDDUN + GDPR Art. 30 + PII-SAST (`PRIV-001`–`PRIV-008`). |
 | **`agent-system-architect`** | arc42 / NAF v4 Systems Architect | `CMP-*`, Mermaid diagrams, `ADR-*` records | Cites `implements-use-cases` and `satisfies-requirements`; returns to threat modeler & privacy officer. |
 | **`agent-qa-engineer`** | QA Engineer & SDET | FAILING BDD suites (nominal, boundary, out of range) | **Zero production code**; blocked if boundary scenarios missing. |
 | **`agent-developer`** | Software Developer | Green code (`src/`), unit tests, TDD | Thresholds in `quality-policy.yaml` (CC $\le 10$, MI $\ge 50$); post-dev handoff. |
 | **`agent-expert-user`** | Expert User & Domain Evaluator | MVP feedback (design) / Functional attestation (post-dev) | Bimodal: strict upstream MVP vs downstream UI/CLI functional validation. |
-| **`agent-security-auditor`** | Adversarial Code Auditor (Pre-Merge) | CVSS v3.1 report, SAST / secret audit | Attacker mindset; blocks PRs on critical/high findings. |
-| **`agent-compliance-checker`** | License & IP Compliance Auditor | Legal dependency compatibility verdict | SPDX audit against `license-policy.yaml`; blocks viral/commercial. |
-| **`agent-code-reviewer`** | Technical & Architecture Reviewer (Pre-Merge) | Clean Code, SOLID, DRY, YAGNI, AST audit | CC $\le 10$, MI $\ge 50$; categorizes `[BLOCKING]` vs `[SUGGESTION]`. |
 | **`agent-devops`** | Automation & Infrastructure Engineer | `.github/workflows/`, Dockerfiles, IaC, scripts | **NON-INVASION**: Strictly forbidden from touching application code in `src/`. |
-| **`agent-auditor`** | Transversal Quality & Improvement Auditor | Structured audit reports, YAGNI simplifications, defect classification (`[BLOCKING]`, `[SIMPLIFICATION]`, `[ADVISORY]`) | Polymorphic on demand; non-invasive; returns handoff to audited agent (max 1 return round). |
-| **`agent-adversary`** | Transversal Red Team & Chaos Adversary | Proof-of-break reports, reproducible PoCs, mutation tests, break vectors | Mandatory PoC evidence; non-invasive; returns handoff to audited agent (max 1 return round). |
+| **`agent-auditor`** | Transversal Quality, Clean Code & Compliance Auditor | Structured audit reports, YAGNI simplifications, AST/UI/SPDX license audits (`[BLOCKING]`, `[SIMPLIFICATION]`, `[ADVISORY]`) | Polymorphic on demand & pre-merge; non-invasive; returns handoff to audited agent (max 1 return round). |
+| **`agent-adversary`** | Transversal Red Team, Security (CVSS v3.1) & Chaos Adversary | Proof-of-break reports, reproducible PoCs, SAST/secret & mutation tests, break vectors | Mandatory PoC evidence; non-invasive; returns handoff to audited agent (max 1 return round). |
 
-### 3. Pre-Merge Audit Triad (and Privacy Audit)
+### 3. Playbook Skills (9 Orchestration Workflows)
+
+AI-SDLC ships 9 executable playbook skills in [`.agent/skills/`](.agent/skills/) for end-to-end orchestration:
+
+| Skill | Purpose |
+| :--- | :--- |
+| **`aisdlc-greenfield`** | End-to-end Phase 0 Inception for new projects (`aisdlc init`, NAF v4 Vision, ProductShape, STRIDE, Privacy, arc42, Checkpoints, SDD waves). |
+| **`aisdlc-legacy-onboarding`** | Progressive Brownfield retro-inception on existing repositories without breaking production code. |
+| **`aisdlc-increment`** | Full SDD lifecycle for bounded feature increments, enhancements, and bugfixes (`CHG-*` / `TSK-*`). |
+| **`aisdlc-bdd-gherkin`** | Extract canonical `.feature` files, scaffold failing RED step definitions (TS/Python/Go/Rust/C#), and verify BDD sync. |
+| **`aisdlc-spot-audit`** | On-demand spot audit of any artifact (`UC-*`, `FR-*`, `CMP-*`, `TSK-*`, tests, `src/...`) with `agent-auditor` $\parallel$ `agent-adversary`. |
+| **`aisdlc-inspector`** | Interactive technical inspector, AST symbol & semantic search, and traceability graph navigator. |
+| **`aisdlc-security-sca-triage`** | Triage and remediate Gate 6/10 (SCA/Licenses), Gate 11 (Secrets/SAST), and Gate 12 (Privacy/PII) failures. |
+| **`aisdlc-release-compliance`** | Consolidate release milestones (`release/vX.Y.Z`), compute `kpi_release`, SBOM, notices, and regulatory evidence bundles. |
+| **`aisdlc-doctor-migrate`** | Diagnose environment health (`aisdlc doctor`), sync IDE configs, and safely upgrade schemas/policies (`aisdlc migrate`). |
+
+### 4. Pre-Merge Audit & Functional Validation
 Before a PR reaches human Tech Lead review, specialized auditors inspect the diff concurrently:
-1. **`agent-code-reviewer`**: Audits technical health, design patterns, clean code, and AST complexity metrics.
-2. **`agent-security-auditor`**: Examines attack surface, injection vectors, sanitization, and cryptography.
-3. **`agent-compliance-checker`**: Audits manifests, blocks incompatible licenses, and verifies SBOM.
-4. **`agent-privacy-officer`**: Audits personal data flows, RoPA Art. 30 coverage, and deterministic PII-SAST rules (`PRIV-001`–`PRIV-008`).
+1. **`agent-auditor`**: Audits Clean Code, SOLID, DRY, YAGNI, AST complexity thresholds, UI standards, and SPDX license compliance.
+2. **`agent-adversary`**: Audits security vulnerabilities (CVSS v3.1), attack surface, injection vectors, and mutation/boundary resilience with PoCs.
+3. **`agent-privacy-officer`**: Audits personal data flows, RoPA Art. 30 coverage, and deterministic PII-SAST rules (`PRIV-001`–`PRIV-008`).
+4. **`agent-expert-user`**: Performs downstream functional validation against `UC-*` and `FR-*` acceptance criteria.
 
-### 4. Automation & Infrastructure: `agent-devops` and Non-Invasion Guardrail
+### 5. Automation & Infrastructure: `agent-devops` and Non-Invasion Guardrail
 The `agent-devops` agent maintains CI/CD pipelines, container images, and infrastructure scripts under a **strict non-invasion guardrail**:
 - **Permitted scope**: `.github/workflows/`, `Dockerfile*`, `docker-compose*.yml`, IaC manifests, and `scripts/`.
 - **Prohibited scope**: Modifying application source code files (`src/`, `packages/*/src/app/`) is strictly forbidden. Business logic belongs exclusively to `agent-developer`.
 
-### 5. Transversal Quality & Red-Team Feedback Loop (`agent-auditor`, `agent-adversary` & `aisdlc-spot-audit`)
+### 6. Transversal Quality & Red-Team Feedback Loop (`agent-auditor`, `agent-adversary` & `aisdlc-spot-audit`)
 Beyond linear phase progression, the framework introduces two **on-demand transversal meta-agents** that can be invoked during any stage of development (Product, Security/Privacy, Architecture, QA Red Phase, Developer Green Phase, or DevOps) as well as via the dedicated **`aisdlc-spot-audit`** playbook skill:
 - **`agent-auditor` (Constructive Critic)**: Polymorphically inspects deliverables to identify premature abstractions, overengineering, or structural debt, suggesting minimal, standard YAGNI improvements.
 - **`agent-adversary` (Destructive Red Team)**: Actively attempts to break or invalidate deliverables, delivering concrete proofs-of-concept (PoC) such as logic traps in product rules, race conditions in architecture diagrams, mutant code that bypasses QA tests, or boundary payloads that crash implementation code.
 - **On-Demand Spot Auditing (`aisdlc-spot-audit` $\leftrightarrow$ `aisdlc-inspector`)**: Users or workflows can audit any specific artifact (`UC-*`, `FR-*`, `CMP-*`, `TSK-*`, test suite, or source code file `src/...`) on demand by invoking `aisdlc-spot-audit` directly or via interactive handoff from `aisdlc-inspector`, combining deterministic graph inspection (`inspect_element`) and layer-specific gates with parallel isolated runs of `agent-auditor` $\parallel$ `agent-adversary`.
 - **Mandatory Return Handoff & Anti-Ping-Pong Protocol**: Both agents operate under strict non-invasion rules (they inspect without altering files directly) and emit their canonical Workflow Handoff back to the **audited specialist agent** to resolve findings. To eliminate infinite review cycles, the loop is limited to **maximum 1 return round** per increment before escalation.
 
-### 6. Persistent Runtime Observability & Optional Prometheus/Grafana Stack
+### 7. Persistent Runtime Observability & Optional Prometheus/Grafana Stack
 Every software system generated under AI-SDLC instantiates `CMP-OBSERVABILITY` (`FR-009-RUNTIME-OBSERVABILITY-001`) with **local persistence by default** (not ephemeral `stdout`/RAM):
 - **Persistent Local Sinks (`OBS_STORAGE_PATH=.observability`)**: Structured JSONL logs, OpenTelemetry W3C traces (`.otlp.jsonl`), and Prometheus/OpenMetrics RED snapshots (`.prom` / `.jsonl`) with PII redaction (`[REDACTED]`) and guaranteed `ITelemetryStore.flush()` on process exit (`beforeExit`/`SIGTERM`).
 - **Offline Export (`ITelemetryExporter`)**: Query and export historical telemetry by time range or `trace_id` in `jsonl`, `csv`, `openmetrics`, or `otlp` format without requiring a live collector.
@@ -931,4 +948,4 @@ Standard configuration files are ready for automated loading:
 
 ## 📜 License
 
-This framework is published under the [MIT](https://opensource.org/licenses/MIT) license.
+This framework is published under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) license by Alfonso Troyano Montes.
