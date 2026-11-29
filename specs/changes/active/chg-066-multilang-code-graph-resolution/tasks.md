@@ -57,6 +57,8 @@ tasks:
     files-touched:
       - packages/core/src/code-graph/import-resolver.ts
       - packages/core/src/code-graph/code-graph-service.ts
+      - packages/core/src/code-graph/types.ts
+      - packages/core/src/code-graph/cache/fs-code-graph-cache.ts
       - packages/core/src/code-graph/adapters/typescript-graph-adapter.ts
       - packages/core/src/code-graph/adapters/cpp-graph-adapter.ts
     implements-components: *comp_065
@@ -106,7 +108,7 @@ superseded-by: null
   - `packages/core/src/code-graph/adapters/python-graph-adapter.ts`
   - `packages/core/src/code-graph/adapters/rust-graph-adapter.ts`
   - `packages/core/src/code-graph/adapters/go-graph-adapter.ts`
-- **Descripción**: Preservar los puntos de `ast.ImportFrom.level` y manejar `node.module is None` en `PythonGraphAdapter` (p. ej. `from . import foo`), además de extraer importaciones intra-repositorio en `RustGraphAdapter` (`mod`/`pub mod`, `use` agrupados) y `GoGraphAdapter` (fallback de bloques `import (...)`).
+- **Descripción**: Preservar los puntos de `ast.ImportFrom.level` y manejar `node.module is None` en `PythonGraphAdapter` (p. ej. `from . import foo`), además de extraer importaciones intra-repositorio en `RustGraphAdapter` (`mod`/`pub mod`, `use` agrupados `crate::a::{b, c}`) y `GoGraphAdapter` (bloques `import (...)`) mediante escaneo lineal por línea / máquina de estados y patrones sin cuantificadores anidados con límite `MAX_LINE_CHARS = 4096` (resistente a ReDoS).
 - **Verificación**: `pnpm --filter @aisdlc/core test -- tests/language-graph-adapters.spec.ts`
 
 ### Fase 2: Clasificación y Visibilidad en Fallback Políglota (`TSK-066002`)
@@ -116,7 +118,7 @@ superseded-by: null
 - **Requisitos**: `FR-066-MULTILANG-GRAPH-RESOLUTION-001`
 - **Archivos**:
   - `packages/core/src/code-graph/adapters/polyglot-fallback-adapter.ts`
-- **Descripción**: Corregir `PolyglotFallbackAdapter` para Go (`type Name struct/interface` con visibilidad PascalCase), clases multi-modificador (`sealed`/`abstract`/`static`/`partial`/`final`), visibilidad Rust (`pub(crate)`/`pub(super)`), clases en la misma línea tras `namespace` y visibilidad `exported` fiel al lenguaje.
+- **Descripción**: Corregir `PolyglotFallbackAdapter` para Go (`type Name struct/interface` con visibilidad PascalCase), clases multi-modificador (`sealed`/`abstract`/`static`/`partial`/`final`), visibilidad Rust (`pub(crate)`/`pub(super)`), clases en la misma línea tras `namespace` y visibilidad `exported` fiel al lenguaje, utilizando expresiones regulares lineales sin cuantificadores anidados y guarda `MAX_LINE_CHARS = 4096`. Incluir prueba `@security` / `@boundary` en `tests/language-graph-adapters.spec.ts` verificando ejecución en tiempo lineal sobre entradas minificadas o adversariales.
 - **Verificación**: `pnpm --filter @aisdlc/core test -- tests/language-graph-adapters.spec.ts`
 
 ### Fase 3: Resolución Modular Multi-Lenguaje y Kind de Arista (`TSK-066003`)
@@ -127,9 +129,11 @@ superseded-by: null
 - **Archivos**:
   - `packages/core/src/code-graph/import-resolver.ts`
   - `packages/core/src/code-graph/code-graph-service.ts`
+  - `packages/core/src/code-graph/types.ts`
+  - `packages/core/src/code-graph/cache/fs-code-graph-cache.ts`
   - `packages/core/src/code-graph/adapters/typescript-graph-adapter.ts`
   - `packages/core/src/code-graph/adapters/cpp-graph-adapter.ts`
-- **Descripción**: Implementar `resolveImportTarget` en `import-resolver.ts` (funciones modulares `<= 40` líneas, `CC <= 10`, confinamiento FS-Jail `SEC-REQ-065-CODE-GRAPH-FS-JAIL-001`) integrado con `code-graph-service.ts` para Python, Go (`go.mod` / directorio de paquete), Rust (`mod`, `crate::`, `super::`, `self::`), C/C++ (`#include` relativo + raíz), Java (`import com.acme.Foo;` -> `.../com/acme/Foo.java`), C# (`using App.Utils;` -> namespace/dir) y TS/JS (`.mts`/`.cts` + `tsconfig.json` `paths`), emitiendo el `kind` exacto (`'import' | 'include' | 're-export'`).
+- **Descripción**: Implementar `resolveImportTarget` en `import-resolver.ts` (funciones `<= 40` líneas, `CC <= 10`) integrado con `code-graph-service.ts` para las 7 familias de lenguajes operando estrictamente sobre el mapa en memoria `nodes` (prohibido `fs.readdirSync`/`fs.existsSync` durante BFS, con desempate lexicográfico determinista o resolución multi-destino en Go/C#). Aplicar FS-Jail (`SEC-REQ-065-CODE-GRAPH-FS-JAIL-001`): normalizar `\` -> `/` y rechazar `\0`, `..`, `/` inicial y `^[A-Za-z]:` antes de `path.posix.join` o `Object.hasOwn(nodes, ...)`; validar `assertConfinedPath` + `MAX_FILE_BYTES` en `go.mod`/`tsconfig.json` raíz (ignorando `extends`); usar `Object.create(null)` + `FORBIDDEN_PROTO_KEYS` + `Object.hasOwn` en `tsConfigPaths`. Emitir `reexports?: string[]` en `TypeScriptGraphAdapter` y clasificar `'include'` por lenguaje C/C++ sin colisiones, actualizando `CodeGraphDocument.version` a `'1.1'`.
 - **Verificación**: `pnpm --filter @aisdlc/core test -- tests/code-graph-service.spec.ts`
 
 ### Fase 4: Pruebas End-to-End y Step Definitions BDD (`TSK-066004`)
@@ -142,7 +146,7 @@ superseded-by: null
   - `packages/core/tests/language-graph-adapters.spec.ts`
   - `tests/steps/fr-066-multilang-graph-resolution-001.steps.ts`
   - `tests/steps/spec-chg-066-multilang-code-graph-resolution.steps.ts`
-- **Descripción**: Añadir pruebas multi-archivo end-to-end y step definitions BDD verificando que `DefaultCodeGraphService.query(..., 1)` retorna `edges` y `symbols` reales para las 7 familias de lenguajes (TS/JS, Python, Go, Rust, C/C++, Java, C#), incluyendo `kind` exactos y rechazo de rutas fuera de `repoRoot`.
+- **Descripción**: Añadir pruebas multi-archivo end-to-end y step definitions BDD verificando `DefaultCodeGraphService.query(..., 1)` para las 7 familias de lenguajes, `kind` exactos (`'import' | 'include' | 're-export'`), invalidación de caché `'1.0'` -> `'1.1'`, pruebas `@security` / `@boundary` de ejecución lineal anti-ReDoS sobre entradas minificadas/adversariales en `PolyglotFallbackAdapter`/`GoGraphAdapter`/`RustGraphAdapter`, y rechazo FS-Jail/anti-prototype-pollution (`\0`, `..`, `/`, `C:\`, `__proto__`, `tsconfig.json` `extends`).
 - **Verificación**: `pnpm --filter @aisdlc/core test -- tests/code-graph-service.spec.ts tests/language-graph-adapters.spec.ts && pnpm test`
 
 ---
