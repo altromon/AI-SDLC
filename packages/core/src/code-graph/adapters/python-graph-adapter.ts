@@ -22,8 +22,13 @@ const PYTHON_AST_SCRIPT = [
   '        symbols.append({"name": node.name, "kind": "class", "signature": f"class {node.name}", "exported": not node.name.startswith("_")})',
   '    elif isinstance(node, ast.Import):',
   '        imports.extend(a.name for a in node.names)',
-  '    elif isinstance(node, ast.ImportFrom) and node.module:',
-  '        imports.append(node.module)',
+  '    elif isinstance(node, ast.ImportFrom):',
+  '        dots = "." * (node.level or 0)',
+  '        if node.module:',
+  '            imports.append(f"{dots}{node.module}")',
+  '        else:',
+  '            for alias in node.names:',
+  '                imports.append(f"{dots}{alias.name}")',
   'print(json.dumps({"symbols": symbols, "imports": imports}))',
 ].join('\n');
 

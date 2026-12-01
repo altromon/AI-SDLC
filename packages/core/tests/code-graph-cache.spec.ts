@@ -93,7 +93,7 @@ describe('TSK-065001: CodeGraphCachePort & FS-Jail (code-graph-cache.spec.ts)', 
     fs.mkdirSync(cacheDir, { recursive: true });
 
     const poisonedJson = JSON.stringify({
-      version: '1.0',
+      version: '1.1',
       generatedAt: '2026-11-24T00:00:00.000Z',
       nodes: {
         __proto__: { polluted: true },
@@ -144,7 +144,7 @@ describe('TSK-065001: CodeGraphCachePort & FS-Jail (code-graph-cache.spec.ts)', 
     });
 
     const doc: CodeGraphDocument = {
-      version: '1.0',
+      version: '1.1',
       generatedAt: '2026-11-24T00:00:00.000Z',
       nodes: {
         'src/a.ts': {
@@ -175,7 +175,7 @@ describe('TSK-065001: CodeGraphCachePort & FS-Jail (code-graph-cache.spec.ts)', 
     const secretToken = 'ghp_' + '1234567890abcdef1234567890abcdef1234';
 
     const doc: CodeGraphDocument = {
-      version: '1.0',
+      version: '1.1',
       generatedAt: '2026-11-24T00:00:00.000Z',
       nodes: {
         'src/user.ts': {

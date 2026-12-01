@@ -1,0 +1,23 @@
+id: HOF-CHG-066-MULTILANG-CODE-GRAPH-RESOLUTION
+type: handoff
+title: Handoff Canónico de Producto y Arquitectura para Multi-Language Code Graph Symbol and Edge Resolution
+changeId: CHG-066-MULTILANG-CODE-GRAPH-RESOLUTION
+version: 1.0.0
+createdAt: '2026-11-29T16:12:00.993Z'
+subgraph:
+  components:
+    - CMP-065-CODE-GRAPH-CONTEXT-ENGINE
+  requirements:
+    - FR-066-MULTILANG-GRAPH-RESOLUTION-001
+  useCases:
+    - UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
+citations:
+  - id: UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
+    digest: sha256:5e8cd400de85f554ab7e27d7b10adc38a7c265261cddc65a143eb348a6280476
+    comment: Citación de use-case (Multi-Language Code Graph Symbol & Edge Resolution)
+  - id: FR-066-MULTILANG-GRAPH-RESOLUTION-001
+    digest: sha256:625f779c860559642cb441ef972becec2571aa7203710428a53b002436b15ce0
+    comment: Requerimiento derivado de UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
+  - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
+    digest: sha256:5cf40306721e5451b974cffc5cf8cc9a1a440da2292c8ff9a3b91311d923372c
+    comment: Componente de arquitectura hexagonal extendido para resolución multi-lenguaje

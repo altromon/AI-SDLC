@@ -8,6 +8,12 @@ import * as path from 'path';
 import { createDefaultLanguageAdapters } from './adapters/index.js';
 import { assertConfinedPath, FsCodeGraphCache, sanitizeNode } from './cache/fs-code-graph-cache.js';
 import {
+  inferEdgeKind,
+  loadResolverManifests,
+  resolveImportTarget,
+  type ResolverContext,
+} from './import-resolver.js';
+import {
   CODE_GRAPH_LIMITS,
   type CodeGraphCachePort,
   type CodeGraphDocument,
@@ -21,7 +27,6 @@ import {
 const EXCLUDED_DIRS = new Set(['.git', 'node_modules', '.aisdlc', 'dist', 'build', 'target', '.venv', 'venv']);
 const EXCLUDED_EXTENSIONS = new Set(['.pem', '.key', '.p12', '.pfx', '.crt']);
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
-const EXTENSION_CANDIDATES = ['', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.py', '.go', '.rs', '.cpp', '.hpp', '.h'];
 
 function isExcludedFile(name: string): boolean {
   return name === '.env' || name.startsWith('.env.') || EXCLUDED_EXTENSIONS.has(path.extname(name).toLowerCase());
@@ -95,18 +100,13 @@ export function validateTargetInput(repoRoot: string, target: string): string {
   return normalized;
 }
 
-export function resolveImportToNodePath(fromPath: string, specifier: string, nodes: Record<string, CodeGraphNode>): string | null {
-  if (Object.hasOwn(nodes, specifier)) return specifier;
-  if (!specifier.startsWith('.')) return null;
-  const rawJoined = path.posix.normalize(path.posix.join(path.posix.dirname(fromPath), specifier));
-  const strippedExt = rawJoined.replace(/\.(js|jsx|mjs|cjs)$/i, '');
-  for (const base of [rawJoined, strippedExt]) {
-    for (const ext of EXTENSION_CANDIDATES) {
-      if (Object.hasOwn(nodes, `${base}${ext}`)) return `${base}${ext}`;
-      if (ext && Object.hasOwn(nodes, `${base}/index${ext}`)) return `${base}/index${ext}`;
-    }
-  }
-  return null;
+export function resolveImportToNodePath(
+  fromPath: string,
+  specifier: string,
+  nodes: Record<string, CodeGraphNode>,
+  context?: ResolverContext
+): string | null {
+  return resolveImportTarget(fromPath, specifier, nodes, context);
 }
 
 export function resolveStartNodes(doc: CodeGraphDocument, normTarget: string): string[] {
@@ -139,15 +139,43 @@ export function initBfsQueue(doc: CodeGraphDocument, startNodes: readonly string
   return queue;
 }
 
-export function addEdgeIfMissing(from: string, to: string, state: BfsState): boolean {
-  const edgeKey = `${from}->${to}`;
+export function addEdgeIfMissing(
+  from: string,
+  to: string,
+  state: BfsState,
+  kind: CodeGraphEdge['kind'] = 'import'
+): boolean {
+  const edgeKey = `${from}->${to}:${kind}`;
   if (state.edgeKeys.has(edgeKey)) return true;
   if (state.edges.length >= CODE_GRAPH_LIMITS.MAX_EDGES) {
     state.truncated = true;
     return false;
   }
   state.edgeKeys.add(edgeKey);
-  state.edges.push({ from, to, kind: 'import' });
+  state.edges.push({ from, to, kind });
+  return true;
+}
+
+export function enqueueSpecifiers(
+  doc: CodeGraphDocument,
+  node: CodeGraphNode,
+  specifiers: readonly string[],
+  isReexport: boolean,
+  hop: number,
+  queue: Array<{ path: string; hop: number }>,
+  state: BfsState,
+  context?: ResolverContext
+): boolean {
+  const kind = inferEdgeKind(node.language, isReexport);
+  for (const spec of specifiers) {
+    const targetPath = resolveImportToNodePath(node.path, spec, doc.nodes, context);
+    if (!targetPath) continue;
+    if (!addEdgeIfMissing(node.path, targetPath, state, kind)) return false;
+    if (!state.visited.has(targetPath)) {
+      state.visited.add(targetPath);
+      queue.push({ path: targetPath, hop: hop + 1 });
+    }
+  }
   return true;
 }
 
@@ -156,20 +184,21 @@ export function enqueueNeighbors(
   node: CodeGraphNode,
   hop: number,
   queue: Array<{ path: string; hop: number }>,
-  state: BfsState
+  state: BfsState,
+  context?: ResolverContext
 ): void {
-  for (const imp of node.imports) {
-    const targetPath = resolveImportToNodePath(node.path, imp, doc.nodes);
-    if (!targetPath) continue;
-    if (!addEdgeIfMissing(node.path, targetPath, state)) return;
-    if (!state.visited.has(targetPath)) {
-      state.visited.add(targetPath);
-      queue.push({ path: targetPath, hop: hop + 1 });
-    }
+  if (!enqueueSpecifiers(doc, node, node.imports, false, hop, queue, state, context)) return;
+  if (node.reexports?.length) {
+    enqueueSpecifiers(doc, node, node.reexports, true, hop, queue, state, context);
   }
 }
 
-export function traverseKHop(doc: CodeGraphDocument, startNodes: readonly string[], depth: number) {
+export function traverseKHop(
+  doc: CodeGraphDocument,
+  startNodes: readonly string[],
+  depth: number,
+  context?: ResolverContext
+) {
   const state: BfsState = { nodes: [], edges: [], visited: new Set(), edgeKeys: new Set(), truncated: false, approxBytes: 128 };
   const queue = initBfsQueue(doc, startNodes, state.visited);
   while (queue.length > 0) {
@@ -181,7 +210,7 @@ export function traverseKHop(doc: CodeGraphDocument, startNodes: readonly string
     }
     state.nodes.push(node);
     state.approxBytes += Buffer.byteLength(JSON.stringify(node), 'utf-8');
-    if (current.hop < depth) enqueueNeighbors(doc, node, current.hop, queue, state);
+    if (current.hop < depth) enqueueNeighbors(doc, node, current.hop, queue, state, context);
   }
   return { truncated: state.truncated, nodes: state.nodes, edges: state.edges };
 }
@@ -206,6 +235,7 @@ export async function extractWithAdapter(
       sha256,
       symbols: extracted.symbols,
       imports: extracted.imports,
+      ...(extracted.reexports?.length ? { reexports: extracted.reexports } : {}),
     },
     repoRoot
   );
@@ -246,7 +276,7 @@ export class DefaultCodeGraphService implements CodeGraphService {
       const node = await this.indexSingleFile(repoRoot, relPath, cachedNodes);
       if (node) nextNodes[relPath] = node;
     }
-    const doc: CodeGraphDocument = { version: '1.0', generatedAt: new Date().toISOString(), nodes: nextNodes };
+    const doc: CodeGraphDocument = { version: '1.1', generatedAt: new Date().toISOString(), nodes: nextNodes };
     await this.cache.save(repoRoot, doc);
     return doc;
   }
@@ -259,7 +289,8 @@ export class DefaultCodeGraphService implements CodeGraphService {
     if (startNodes.length === 0) {
       throw new Error(`ERR_TARGET_NOT_FOUND: Target '${target}' was not found in code graph.`);
     }
-    return { target: normTarget, depth: validDepth, ...traverseKHop(doc, startNodes, validDepth) };
+    const context = loadResolverManifests(repoRoot);
+    return { target: normTarget, depth: validDepth, ...traverseKHop(doc, startNodes, validDepth, context) };
   }
 
   async queryMultiple(repoRoot: string, targets: readonly string[], depth?: number): Promise<CodeGraphQueryResult> {
@@ -269,6 +300,7 @@ export class DefaultCodeGraphService implements CodeGraphService {
     if (allStartNodes.length === 0) {
       return { target: targets.join(','), depth: validDepth, truncated: false, nodes: [], edges: [] };
     }
-    return { target: targets.join(','), depth: validDepth, ...traverseKHop(doc, allStartNodes, validDepth) };
+    const context = loadResolverManifests(repoRoot);
+    return { target: targets.join(','), depth: validDepth, ...traverseKHop(doc, allStartNodes, validDepth, context) };
   }
 }

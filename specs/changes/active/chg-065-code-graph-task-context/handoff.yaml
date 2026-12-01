@@ -43,7 +43,7 @@ citations:
     digest: sha256:bfd23a3c70a469921bb6243265426000870839926c7887d29dd99a49c869ccfb
     comment: Control de privacidad y minimización de datos AST/especificaciones
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
-    digest: sha256:45ca68dd086cdfcf4ce24f1b46c18e7ad5b83aa2a5712319842495f09b87e932
+    digest: sha256:5cf40306721e5451b974cffc5cf8cc9a1a440da2292c8ff9a3b91311d923372c
     comment: Componente arquitectónico hexagonal del motor de Code Graph
   - id: CMP-MCP-SERVER
     digest: sha256:30d517313e7f48087d5178f61e716ca72bc489eb4ed6599fc342e004e9723dd9

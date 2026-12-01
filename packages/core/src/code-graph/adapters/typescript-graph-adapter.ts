@@ -36,11 +36,16 @@ export function extractTsImports(sourceFile: SourceFile): string[] {
   for (const imp of sourceFile.getImportDeclarations()) {
     imports.add(imp.getModuleSpecifierValue());
   }
+  return [...imports];
+}
+
+export function extractTsReexports(sourceFile: SourceFile): string[] {
+  const reexports = new Set<string>();
   for (const exp of sourceFile.getExportDeclarations()) {
     const mod = exp.getModuleSpecifierValue();
-    if (mod) imports.add(mod);
+    if (mod) reexports.add(mod);
   }
-  return [...imports];
+  return [...reexports];
 }
 
 export function collectExportedConsts(sourceFile: SourceFile, symbols: SymbolSignature[]): void {
@@ -75,7 +80,13 @@ export class TypeScriptGraphAdapter implements LanguageGraphAdapter {
     const virtualPath = `__cg_${Date.now()}_${path.basename(relativePath)}`;
     const sourceFile = project.createSourceFile(virtualPath, content, { overwrite: true });
     try {
-      return { symbols: extractTsSymbols(sourceFile), imports: extractTsImports(sourceFile), extractor: this.id };
+      const reexports = extractTsReexports(sourceFile);
+      return {
+        symbols: extractTsSymbols(sourceFile),
+        imports: extractTsImports(sourceFile),
+        ...(reexports.length > 0 ? { reexports } : {}),
+        extractor: this.id,
+      };
     } finally {
       project.removeSourceFile(sourceFile);
     }
