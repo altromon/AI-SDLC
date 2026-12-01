@@ -48,6 +48,18 @@ function isCommentLine(trimmed: string): boolean {
   return trimmed.startsWith('//') || trimmed.startsWith('#') || trimmed.startsWith('*') || trimmed.startsWith('/*');
 }
 
+const UNTRUSTED_MARKER = '[UNTRUSTED_SRC] ';
+
+export function sanitizeUntrustedSignature(raw: string): string {
+  const cleaned = raw
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/```+/g, '')
+    .replace(/<\|[^|]*\|>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return `${UNTRUSTED_MARKER}${cleaned}`.slice(0, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
+}
+
 export function isTypeExported(prefix: string, name: string, ext: string): boolean {
   if (ext === '.go') return /^[A-Z]/.test(name);
   if (ext === '.rs') return /\bpub(?:\s*\([^)]*\))?\b/.test(prefix);
@@ -55,7 +67,7 @@ export function isTypeExported(prefix: string, name: string, ext: string): boole
 }
 
 export function parseTypeLine(line: string, ext: string): SymbolSignature | null {
-  const signature = line.trim().replace(/\{.*$/, '').trim().slice(0, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
+  const signature = sanitizeUntrustedSignature(line.trim().replace(/\{.*$/, ''));
   const goMatch = line.match(GO_TYPE_DECL_REGEX);
   if (goMatch) {
     return { name: goMatch[1], kind: goMatch[2] as SymbolKind, signature, exported: /^[A-Z]/.test(goMatch[1]) };
