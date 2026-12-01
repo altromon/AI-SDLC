@@ -14,6 +14,7 @@ import {
   collectSourceFiles,
   DefaultCodeGraphService,
   enqueueNeighbors,
+  enqueueSpecifiers,
   extractWithAdapter,
   initBfsQueue,
   processDirEntry,
@@ -25,6 +26,12 @@ import {
 } from '../src/code-graph/code-graph-service.js';
 import { createDefaultLanguageAdapters } from '../src/code-graph/adapters/index.js';
 import { FsCodeGraphCache } from '../src/code-graph/cache/fs-code-graph-cache.js';
+import { loadResolverManifests } from '../src/code-graph/import-resolver.js';
+
+vi.mock('fs', async (importOriginal) => {
+  const mod = await importOriginal<typeof import('fs')>();
+  return { ...mod };
+});
 
 describe('TSK-065003: CodeGraphService incremental indexing & bounded k-hop query (code-graph-service.spec.ts)', () => {
   const tmpDirs: string[] = [];
@@ -205,7 +212,7 @@ describe('TSK-065003: CodeGraphService incremental indexing & bounded k-hop quer
       symbols: [{ name: 'b', kind: 'const', signature: 'export const b', exported: true }],
       imports: [],
     };
-    const doc: CodeGraphDocument = { version: '1.0', generatedAt: '2026-01-01T00:00:00Z', nodes: { 'src/a.ts': nodeA, 'src/b.ts': nodeB } };
+    const doc: CodeGraphDocument = { version: '1.1', generatedAt: '2026-01-01T00:00:00Z', nodes: { 'src/a.ts': nodeA, 'src/b.ts': nodeB } };
 
     expect(resolveImportToNodePath('src/a.ts', './b.js', doc.nodes)).toBe('src/b.ts');
     expect(resolveStartNodes(doc, 'b')).toEqual(['src/b.ts']);
@@ -215,6 +222,7 @@ describe('TSK-065003: CodeGraphService incremental indexing & bounded k-hop quer
     const queue = initBfsQueue(doc, ['src/a.ts'], state.visited);
     expect(queue).toEqual([{ path: 'src/a.ts', hop: 0 }]);
     expect(addEdgeIfMissing('src/a.ts', 'src/b.ts', state)).toBe(true);
+    expect(enqueueSpecifiers(doc, nodeA, ['./b.js'], false, 0, queue, state)).toBe(true);
     enqueueNeighbors(doc, nodeB, 0, queue, state);
     const traversal = traverseKHop(doc, ['src/a.ts'], 1);
     expect(traversal.nodes.length).toBe(2);
@@ -320,8 +328,16 @@ describe('CHG-066: Multi-Language Code Graph Resolution, Edge Kinds, Cache v1.1 
     const doc = await service.indexRepository(repoRoot);
     expect(doc.version).toBe('1.1');
 
+    const manifests = loadResolverManifests(repoRoot);
     const readdirSpy = vi.spyOn(fs, 'readdirSync');
     const existsSpy = vi.spyOn(fs, 'existsSync');
+    const bfsOnly = traverseKHop(doc, ['src/entry.cts'], 1, manifests);
+    expect(bfsOnly.edges).toContainEqual({ from: 'src/entry.cts', to: 'src/util.mts', kind: 'import' });
+    expect(readdirSpy).not.toHaveBeenCalled();
+    expect(existsSpy).not.toHaveBeenCalled();
+    readdirSpy.mockRestore();
+    existsSpy.mockRestore();
+
     const tsEntry = await service.query(repoRoot, 'src/entry.cts', 1);
     const tsBarrel = await service.query(repoRoot, 'src/barrel.ts', 1);
     const pyRes = await service.query(repoRoot, 'src/pkg/main.py', 1);
@@ -339,9 +355,6 @@ describe('CHG-066: Multi-Language Code Graph Resolution, Edge Kinds, Cache v1.1 
     expect(cppRes.edges).toContainEqual({ from: 'cpp/main.cpp', to: 'cpp/local.h', kind: 'include' });
     expect(javaRes.edges).toContainEqual({ from: 'java/com/example/Main.java', to: 'java/com/example/Helper.java', kind: 'import' });
     expect(csRes.edges).toContainEqual({ from: 'csharp/Program.cs', to: 'csharp/Utils/Helper.cs', kind: 'import' });
-
-    expect(readdirSpy).not.toHaveBeenCalled();
-    void existsSpy;
   });
 
   it('invalidates stale version "1.0" caches and upgrades to schema version "1.1"', async () => {

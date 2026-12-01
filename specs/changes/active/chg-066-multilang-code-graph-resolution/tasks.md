@@ -21,7 +21,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- tests/language-graph-adapters.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     files-touched:
       - packages/core/src/code-graph/adapters/python-graph-adapter.ts
       - packages/core/src/code-graph/adapters/rust-graph-adapter.ts
@@ -39,7 +39,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- tests/language-graph-adapters.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     files-touched:
       - packages/core/src/code-graph/adapters/polyglot-fallback-adapter.ts
     implements-components: *comp_065
@@ -53,7 +53,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- tests/code-graph-service.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     files-touched:
       - packages/core/src/code-graph/import-resolver.ts
       - packages/core/src/code-graph/code-graph-service.ts
@@ -72,7 +72,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- tests/code-graph-service.spec.ts tests/language-graph-adapters.spec.ts && pnpm test
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     files-touched:
       - packages/core/tests/code-graph-service.spec.ts
       - packages/core/tests/language-graph-adapters.spec.ts

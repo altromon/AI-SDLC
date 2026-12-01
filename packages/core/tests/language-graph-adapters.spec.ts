@@ -19,6 +19,7 @@ import {
 import {
   collectExportedConsts,
   extractTsImports,
+  extractTsReexports,
   extractTsSymbols,
   headerOnly,
   pushSymbol,
@@ -45,9 +46,16 @@ import {
 } from '../src/code-graph/adapters/cpp-graph-adapter.js';
 import {
   extractPolyglotImports,
+  extractPythonLineImports,
+  extractRustLineImports,
   extractTypeSymbols,
+  isFunctionExported,
+  isTypeExported,
+  matchGeneralImport,
   mergePolyglotSymbols,
+  parseTypeLine,
   PolyglotFallbackAdapter,
+  processImportLine,
 } from '../src/code-graph/adapters/polyglot-fallback-adapter.js';
 import { createDefaultLanguageAdapters } from '../src/code-graph/adapters/index.js';
 import { getSharedProject } from '../src/verifiers/ast/typescript-ast.js';
@@ -329,6 +337,19 @@ describe('TSK-065002: LanguageGraphAdapter & Safe-Exec (language-graph-adapters.
     expect(runCargoMetadata('nonexistent-cargo-bin', repoRoot)).toBeNull();
 
     expect(extractTypeSymbols('export class Foo {}').map((s) => s.name)).toEqual(['Foo']);
+    expect(parseTypeLine('type Server struct {}', '.go')?.kind).toBe('struct');
+    expect(isTypeExported('pub(crate) ', 'TokenStore', '.rs')).toBe(true);
+    expect(isFunctionExported('Run', '.go', ['func Run() {}'])).toBe(true);
+    const pyImps = new Set<string>();
+    expect(extractPythonLineImports('from . import foo', pyImps)).toBe(true);
+    expect(pyImps.has('.foo')).toBe(true);
+    const rsImps = new Set<string>();
+    extractRustLineImports('use crate::a::{b, c};', rsImps);
+    expect(rsImps.has('crate::a::b')).toBe(true);
+    processImportLine('import "fmt"', rsImps, { inGoBlock: false });
+    expect(rsImps.has('fmt')).toBe(true);
+    matchGeneralImport('#include "local.h"', rsImps);
+    expect(rsImps.has('local.h')).toBe(true);
     expect(extractPolyglotImports('import java.util.List;')).toEqual(['java.util.List']);
     const merged = mergePolyglotSymbols(
       [{ name: 'A', kind: 'class', signature: 'class A', exported: true }],
@@ -349,9 +370,10 @@ describe('TSK-065002: LanguageGraphAdapter & Safe-Exec (language-graph-adapters.
     expect(symList.length).toBe(1);
 
     const project = getSharedProject();
-    const sf = project.createSourceFile('__helper_test.ts', "import fs from 'fs';\nexport const C = 1;\n", { overwrite: true });
+    const sf = project.createSourceFile('__helper_test.ts', "import fs from 'fs';\nexport { readFile } from 'fs';\nexport const C = 1;\n", { overwrite: true });
     try {
       expect(extractTsImports(sf)).toEqual(['fs']);
+      expect(extractTsReexports(sf)).toEqual(['fs']);
       const constSyms: SymbolSignature[] = [];
       collectExportedConsts(sf, constSyms);
       expect(constSyms.map((s) => s.name)).toEqual(['C']);

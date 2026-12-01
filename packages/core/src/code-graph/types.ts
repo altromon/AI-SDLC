@@ -16,7 +16,7 @@ export const CODE_GRAPH_LIMITS = {
   DEFAULT_DEPTH: 1,
 } as const;
 
-export type SymbolKind = 'function' | 'class' | 'interface' | 'type' | 'enum' | 'const' | 'method';
+export type SymbolKind = 'function' | 'class' | 'interface' | 'struct' | 'type' | 'enum' | 'const' | 'method';
 
 export interface SymbolSignature {
   readonly name: string;
@@ -33,6 +33,7 @@ export interface CodeGraphNode {
   readonly sha256: string;
   readonly symbols: readonly SymbolSignature[];
   readonly imports: readonly string[];
+  readonly reexports?: readonly string[];
 }
 
 export interface CodeGraphEdge {
@@ -42,7 +43,7 @@ export interface CodeGraphEdge {
 }
 
 export interface CodeGraphDocument {
-  readonly version: '1.0';
+  readonly version: '1.1';
   readonly generatedAt: string;
   readonly nodes: Record<string, CodeGraphNode>;
 }
@@ -50,6 +51,7 @@ export interface CodeGraphDocument {
 export interface AdapterExtractResult {
   symbols: SymbolSignature[];
   imports: string[];
+  reexports?: string[];
   extractor: string;
 }
 

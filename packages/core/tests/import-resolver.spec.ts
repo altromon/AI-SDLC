@@ -5,14 +5,28 @@
 import { describe, expect, it } from 'vitest';
 import type { CodeGraphNode } from '../src/code-graph/types.js';
 import {
+  detectLangFromPath,
+  dispatchLangResolver,
+  findRustCrateSrcDir,
   inferEdgeKind,
+  loadResolverManifests,
+  matchAliasPattern,
+  matchPythonCandidates,
+  matchRustModuleParts,
+  matchTsCandidate,
+  normalizeAliasTargets,
+  parseGoModPrefix,
+  parseTsConfigPaths,
+  readConfinedManifest,
   resolveCppInclude,
   resolveCsharpUsing,
   resolveGoImport,
   resolveImportTarget,
   resolveJavaImport,
   resolvePythonImport,
+  resolveRelativePythonImport,
   resolveRustImport,
+  resolveTsAlias,
   resolveTsJsImport,
   sanitizeRelativeCandidate,
 } from '../src/code-graph/import-resolver.js';
@@ -93,5 +107,25 @@ describe('TSK-066003: import-resolver unit coverage (import-resolver.spec.ts)', 
 
     expect(resolveImportTarget('src/app.mts', '../../etc/passwd', nodes)).toBeNull();
     expect(resolveImportTarget('src/app.mts', 'C:\\Windows\\System32', nodes)).toBeNull();
+  });
+
+  it('covers import-resolver helper functions directly', () => {
+    expect(detectLangFromPath('a.py')).toBe('python');
+    expect(detectLangFromPath('a.cpp')).toBe('cpp');
+    expect(parseGoModPrefix('module example.com/app\ngo 1.22')).toBe('example.com/app');
+    const paths = parseTsConfigPaths('{"compilerOptions":{"baseUrl":".","paths":{"@utils/*":["src/utils/*"],"__proto__":["bad/*"]}}}');
+    expect(paths?.['@utils/*']).toEqual(['src/utils/*']);
+    expect(Object.hasOwn(paths!, '__proto__')).toBe(false);
+    expect(resolveTsAlias('@utils/helper.cts', nodes, paths!)).toBe('src/utils/helper.cts');
+    expect(normalizeAliasTargets(['./src/utils/*'], '.')).toEqual(['src/utils/*']);
+    expect(matchAliasPattern('@utils/*', '@utils/helper.cts', ['src/utils/*'], nodes)).toBe('src/utils/helper.cts');
+    expect(resolveRelativePythonImport('src/pkg/sub/mod.py', '..helper', nodes)).toBe('src/pkg/helper.py');
+    expect(dispatchLangResolver('python', 'src/pkg/sub/mod.py', '..helper', nodes)).toBe('src/pkg/helper.py');
+    expect(matchTsCandidate('src/app.mts', nodes)).toBe('src/app.mts');
+    expect(matchPythonCandidates('src/pkg', nodes)).toBe('src/pkg/__init__.py');
+    expect(findRustCrateSrcDir('rust_crate/src/auth.rs', nodes)).toBe('rust_crate/src');
+    expect(matchRustModuleParts('rust_crate/src', ['auth'], nodes)).toBe('rust_crate/src/auth.rs');
+    expect(readConfinedManifest('.', '../outside.json')).toBeNull();
+    expect(loadResolverManifests('.')).toBeDefined();
   });
 });

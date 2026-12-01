@@ -100,7 +100,7 @@ export function sanitizeSymbols(symbols: readonly SymbolSignature[], repoRoot: s
 }
 
 export function sanitizeNode(node: CodeGraphNode, repoRoot: string): CodeGraphNode {
-  return {
+  const base: CodeGraphNode = {
     path: node.path.replace(/\\/g, '/'),
     language: node.language,
     extractor: node.extractor,
@@ -109,6 +109,10 @@ export function sanitizeNode(node: CodeGraphNode, repoRoot: string): CodeGraphNo
     symbols: sanitizeSymbols(node.symbols || [], repoRoot),
     imports: (node.imports || []).map((imp) => redactSensitiveText(imp, repoRoot)),
   };
+  if (Array.isArray(node.reexports) && node.reexports.length > 0) {
+    return { ...base, reexports: node.reexports.map((reexp) => redactSensitiveText(reexp, repoRoot)) };
+  }
+  return base;
 }
 
 export function tryParseSafeNode(candidate: unknown, repoRoot: string): CodeGraphNode | null {
@@ -163,11 +167,11 @@ export class FsCodeGraphCache implements CodeGraphCachePort {
     if (!fs.existsSync(cacheFile)) return null;
     try {
       const raw = JSON.parse(fs.readFileSync(cacheFile, 'utf-8')) as Record<string, unknown>;
-      if (!raw || raw.version !== '1.0' || !raw.nodes || typeof raw.nodes !== 'object') {
+      if (!raw || raw.version !== '1.1' || !raw.nodes || typeof raw.nodes !== 'object') {
         return null;
       }
       return {
-        version: '1.0',
+        version: '1.1',
         generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : new Date(0).toISOString(),
         nodes: parseSafeNodes(raw.nodes, repoRoot),
       };
@@ -182,7 +186,7 @@ export class FsCodeGraphCache implements CodeGraphCachePort {
     const finalPath = assertConfinedPath(repoRoot, '.aisdlc/cache/code-graph.json');
     const tmpPath = path.join(cacheDir, `code-graph.json.${process.pid}.${crypto.randomUUID()}.tmp`);
     const safeDoc: CodeGraphDocument = {
-      version: '1.0',
+      version: '1.1',
       generatedAt: doc.generatedAt,
       nodes: parseSafeNodes(doc.nodes, repoRoot),
     };
