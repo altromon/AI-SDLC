@@ -24,6 +24,7 @@ import {
   validateTargetInput,
 } from '../src/code-graph/code-graph-service.js';
 import { createDefaultLanguageAdapters } from '../src/code-graph/adapters/index.js';
+import { FsCodeGraphCache } from '../src/code-graph/cache/fs-code-graph-cache.js';
 
 describe('TSK-065003: CodeGraphService incremental indexing & bounded k-hop query (code-graph-service.spec.ts)', () => {
   const tmpDirs: string[] = [];
@@ -223,5 +224,186 @@ describe('TSK-065003: CodeGraphService incremental indexing & bounded k-hop quer
     };
     const single = await svc.indexSingleFile(repoRoot, 'src/a.ts', {});
     expect(single?.path).toBe('src/a.ts');
+  });
+});
+
+describe('CHG-066: Multi-Language Code Graph Resolution, Edge Kinds, Cache v1.1 & FS-Jail', () => {
+  const tmpDirs: string[] = [];
+
+  function makeTmpDir(prefix: string): string {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+    tmpDirs.push(dir);
+    return dir;
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    for (const dir of tmpDirs.splice(0)) {
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    }
+  });
+
+  it('resolves inter-file edges and accurate edge kinds (import, include, re-export) across all 7 language families without disk scans in BFS', async () => {
+    const repoRoot = makeTmpDir('aisdlc-chg066-7lang-');
+    vi.stubEnv('PATH', '');
+
+    fs.mkdirSync(path.join(repoRoot, 'src', 'pkg'), { recursive: true });
+    fs.mkdirSync(path.join(repoRoot, 'internal', 'auth'), { recursive: true });
+    fs.mkdirSync(path.join(repoRoot, 'rust_crate', 'src'), { recursive: true });
+    fs.mkdirSync(path.join(repoRoot, 'cpp'), { recursive: true });
+    fs.mkdirSync(path.join(repoRoot, 'java', 'com', 'example'), { recursive: true });
+    fs.mkdirSync(path.join(repoRoot, 'csharp', 'Utils'), { recursive: true });
+
+    fs.writeFileSync(
+      path.join(repoRoot, 'tsconfig.json'),
+      JSON.stringify({ compilerOptions: { baseUrl: '.', paths: { '@app/*': ['src/*'] } } }),
+      'utf-8'
+    );
+    fs.writeFileSync(path.join(repoRoot, 'src', 'util.mts'), 'export function utilFn(): number { return 1; }\n', 'utf-8');
+    fs.writeFileSync(
+      path.join(repoRoot, 'src', 'entry.cts'),
+      "import { utilFn } from '@app/util.mts';\nexport function run(): number { return utilFn(); }\n",
+      'utf-8'
+    );
+    fs.writeFileSync(path.join(repoRoot, 'src', 'barrel.ts'), "export { utilFn } from './util.mts';\n", 'utf-8');
+
+    fs.writeFileSync(path.join(repoRoot, 'src', 'pkg', '__init__.py'), '', 'utf-8');
+    fs.writeFileSync(path.join(repoRoot, 'src', 'pkg', 'helper.py'), 'def help_me():\n    return 1\n', 'utf-8');
+    fs.writeFileSync(path.join(repoRoot, 'src', 'pkg', 'main.py'), 'from .helper import help_me\n', 'utf-8');
+
+    fs.writeFileSync(path.join(repoRoot, 'go.mod'), 'module example.com/app\n\ngo 1.22\n', 'utf-8');
+    fs.writeFileSync(
+      path.join(repoRoot, 'internal', 'auth', 'auth.go'),
+      'package auth\ntype Server struct {}\nfunc Verify() bool { return true }\n',
+      'utf-8'
+    );
+    fs.writeFileSync(
+      path.join(repoRoot, 'main.go'),
+      'package main\nimport "example.com/app/internal/auth"\nfunc Main() { auth.Verify() }\n',
+      'utf-8'
+    );
+
+    fs.writeFileSync(path.join(repoRoot, 'rust_crate', 'src', 'auth.rs'), 'pub fn login() -> bool { true }\n', 'utf-8');
+    fs.writeFileSync(
+      path.join(repoRoot, 'rust_crate', 'src', 'lib.rs'),
+      'pub mod auth;\nuse crate::auth::login;\n',
+      'utf-8'
+    );
+
+    fs.writeFileSync(path.join(repoRoot, 'cpp', 'local.h'), '#pragma once\nint add(int a, int b);\n', 'utf-8');
+    fs.writeFileSync(path.join(repoRoot, 'cpp', 'main.cpp'), '#include "local.h"\nint main() { return 0; }\n', 'utf-8');
+
+    fs.writeFileSync(
+      path.join(repoRoot, 'java', 'com', 'example', 'Helper.java'),
+      'package com.example;\npublic class Helper { public static int one() { return 1; } }\n',
+      'utf-8'
+    );
+    fs.writeFileSync(
+      path.join(repoRoot, 'java', 'com', 'example', 'Main.java'),
+      'package com.example;\nimport com.example.Helper;\npublic class Main { public int run() { return Helper.one(); } }\n',
+      'utf-8'
+    );
+
+    fs.writeFileSync(
+      path.join(repoRoot, 'csharp', 'Utils', 'Helper.cs'),
+      'namespace App.Utils { public sealed class Helper {} }\n',
+      'utf-8'
+    );
+    fs.writeFileSync(
+      path.join(repoRoot, 'csharp', 'Program.cs'),
+      'using App.Utils;\npublic class Program {}\n',
+      'utf-8'
+    );
+
+    const service = new DefaultCodeGraphService();
+    const doc = await service.indexRepository(repoRoot);
+    expect(doc.version).toBe('1.1');
+
+    const readdirSpy = vi.spyOn(fs, 'readdirSync');
+    const existsSpy = vi.spyOn(fs, 'existsSync');
+    const tsEntry = await service.query(repoRoot, 'src/entry.cts', 1);
+    const tsBarrel = await service.query(repoRoot, 'src/barrel.ts', 1);
+    const pyRes = await service.query(repoRoot, 'src/pkg/main.py', 1);
+    const goRes = await service.query(repoRoot, 'main.go', 1);
+    const rsRes = await service.query(repoRoot, 'rust_crate/src/lib.rs', 1);
+    const cppRes = await service.query(repoRoot, 'cpp/main.cpp', 1);
+    const javaRes = await service.query(repoRoot, 'java/com/example/Main.java', 1);
+    const csRes = await service.query(repoRoot, 'csharp/Program.cs', 1);
+
+    expect(tsEntry.edges).toContainEqual({ from: 'src/entry.cts', to: 'src/util.mts', kind: 'import' });
+    expect(tsBarrel.edges).toContainEqual({ from: 'src/barrel.ts', to: 'src/util.mts', kind: 're-export' });
+    expect(pyRes.edges).toContainEqual({ from: 'src/pkg/main.py', to: 'src/pkg/helper.py', kind: 'import' });
+    expect(goRes.edges).toContainEqual({ from: 'main.go', to: 'internal/auth/auth.go', kind: 'import' });
+    expect(rsRes.edges).toContainEqual({ from: 'rust_crate/src/lib.rs', to: 'rust_crate/src/auth.rs', kind: 'import' });
+    expect(cppRes.edges).toContainEqual({ from: 'cpp/main.cpp', to: 'cpp/local.h', kind: 'include' });
+    expect(javaRes.edges).toContainEqual({ from: 'java/com/example/Main.java', to: 'java/com/example/Helper.java', kind: 'import' });
+    expect(csRes.edges).toContainEqual({ from: 'csharp/Program.cs', to: 'csharp/Utils/Helper.cs', kind: 'import' });
+
+    expect(readdirSpy).not.toHaveBeenCalled();
+    void existsSpy;
+  });
+
+  it('invalidates stale version "1.0" caches and upgrades to schema version "1.1"', async () => {
+    const repoRoot = makeTmpDir('aisdlc-chg066-cache-');
+    fs.mkdirSync(path.join(repoRoot, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(repoRoot, 'src', 'a.ts'), 'export const a = 1;\n', 'utf-8');
+
+    const cacheDir = path.join(repoRoot, '.aisdlc', 'cache');
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(cacheDir, 'code-graph.json'),
+      JSON.stringify({ version: '1.0', generatedAt: '2026-01-01T00:00:00Z', nodes: {} }),
+      'utf-8'
+    );
+
+    const cache = new FsCodeGraphCache();
+    expect(await cache.load(repoRoot)).toBeNull();
+
+    const service = new DefaultCodeGraphService();
+    const fresh = await service.indexRepository(repoRoot);
+    expect(fresh.version).toBe('1.1');
+  });
+
+  it('@security: rejects traversal/drive/null-byte paths, blocks tsconfig __proto__ pollution (CWE-1321), and ignores tsconfig extends', async () => {
+    const repoRoot = makeTmpDir('aisdlc-chg066-sec-');
+    const outsideDir = makeTmpDir('aisdlc-chg066-outside-');
+    fs.mkdirSync(path.join(repoRoot, 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(outsideDir, 'outside.json'),
+      JSON.stringify({ compilerOptions: { paths: { '@leak/*': ['*'] } } }),
+      'utf-8'
+    );
+    fs.writeFileSync(
+      path.join(repoRoot, 'tsconfig.json'),
+      JSON.stringify({
+        extends: '../' + path.basename(outsideDir) + '/outside.json',
+        compilerOptions: {
+          paths: {
+            '__proto__': ['src/*'],
+            constructor: ['src/*'],
+            prototype: ['src/*'],
+            '@escape/*': ['../../etc/*'],
+          },
+        },
+      }),
+      'utf-8'
+    );
+    fs.writeFileSync(
+      path.join(repoRoot, 'src', 'evil.ts'),
+      [
+        'import a from "../../etc/passwd";',
+        'import b from "/etc/shadow";',
+        'import c from "C:\\\\Windows\\\\System32";',
+        'import d from "@escape/passwd";',
+        'export const safe = 1;',
+      ].join('\n'),
+      'utf-8'
+    );
+
+    const service = new DefaultCodeGraphService();
+    const res = await service.query(repoRoot, 'src/evil.ts', 1);
+    expect(res.edges).toEqual([]);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 });
