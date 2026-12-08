@@ -22,6 +22,7 @@ implements-use-cases:
   - UC-053-CLI-MIGRATE
   - UC-065-CODE-GRAPH-CONTEXT
   - UC-078-INSPECTOR-CODE-GRAPH
+  - UC-083-PDAC-V03-CORE
 satisfies-requirements:
   - FR-025-STRUCTURED-JSON-VERIFY-001
   - FR-027-ENV-OUTPUT-JSON-001
@@ -50,12 +51,22 @@ satisfies-requirements:
   - SEC-REQ-065-CODE-GRAPH-FS-JAIL-001
   - PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
   - FR-078-INSPECTOR-CODE-GRAPH-001
+  - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
+  - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
+  - FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
+  - FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
+  - FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
+  - SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
+  - SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
+  - SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
+  - PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
 interfaces:
   - name: CLI Command Line Interface
     protocol: CLI
 supersedes: null
 superseded-by: null
 ---
+
 
 
 
@@ -79,6 +90,7 @@ graph LR
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |
 | **1.0.0** | 2026-11-27 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-078-inspector-code-graph | chg-078-inspector-code-graph |
 | **1.0.0** | 2026-11-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-053-cli-migrate | chg-053-cli-migrate |
 | **1.0.0** | 2026-11-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-052-cli-doctor | chg-052-cli-doctor |
