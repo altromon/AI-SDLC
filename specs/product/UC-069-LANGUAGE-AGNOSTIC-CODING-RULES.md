@@ -3,16 +3,12 @@ id: UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
 type: use-case
 title: Detección recursiva y cumplimiento agnóstico al lenguaje de reglas estrictas de codificación
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-SYSTEM-ARCHITECT
   - ACT-QA-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-069-LANGUAGE-AGNOSTIC-CODING-RULES: Detección recursiva y cumplimiento agnóstico al lenguaje de reglas estrictas de codificación

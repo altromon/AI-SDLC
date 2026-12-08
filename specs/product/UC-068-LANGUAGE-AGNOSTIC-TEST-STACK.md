@@ -3,16 +3,12 @@ id: UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
 type: use-case
 title: Language-Agnostic Test Stack Detection, Polyglot Web E2E Driver Signatures, and Single-Runtime QA Discipline
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-QA-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-068-LANGUAGE-AGNOSTIC-TEST-STACK: Language-Agnostic Test Stack Detection, Polyglot Web E2E Driver Signatures, and Single-Runtime QA Discipline

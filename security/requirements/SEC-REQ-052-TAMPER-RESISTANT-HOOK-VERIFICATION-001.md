@@ -21,6 +21,11 @@ cucumber-tags:
   - '@git-hooks'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-052-TAMPER-RESISTANT-HOOK-VERIFICATION-001
 ---
 
 

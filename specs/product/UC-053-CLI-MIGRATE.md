@@ -3,16 +3,12 @@ id: UC-053-CLI-MIGRATE
 type: use-case
 title: Migración y sincronización automatizada y no destructiva de esquemas, plantillas y políticas (aisdlc migrate)
 status: active
-version: 1.0.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-053-CLI-MIGRATE: Migración y sincronización automatizada y no destructiva de esquemas, plantillas y políticas

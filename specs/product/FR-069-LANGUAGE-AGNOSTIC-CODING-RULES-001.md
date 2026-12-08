@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
-    digest: sha256:df1c6dcc016a36bedc7bf1607b205b5ade86dfbe04602fbefc9e51164c654007
+    digest: sha256:11a9bc47b1e5c6f5c16e53274d30e5e22c983287500da585dd969f16957dc4ba
 ---
 
 # FR-069-LANGUAGE-AGNOSTIC-CODING-RULES-001: language-agnostic-nested-coding-rules-detection-and-enforcement

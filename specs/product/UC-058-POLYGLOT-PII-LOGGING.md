@@ -3,15 +3,11 @@ id: UC-058-POLYGLOT-PII-LOGGING
 type: use-case
 title: Inspección políglota de PII-SAST en logs cruzada con DATA-ASSET-* y privacy-policy.yaml
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
 governed-by:
   - BR-SECURITY-GATE-INTEGRITY
-supersedes: null
-superseded-by: null
 ---
 
 

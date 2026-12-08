@@ -13,10 +13,10 @@ subgraph:
     - CMP-077-POLYGLOT-VERIFY-PARITY
 citations:
   - id: UC-077-POLYGLOT-VERIFY-PARITY
-    digest: sha256:100c4ff0b98a1c535a6d0f28e8f767ed79df0c022e98e9762451ab90e78690d3
+    digest: sha256:8c29cbaab1ac2cc08c824bff306a2fd1346927b2f48a87e1ecc1c726651d8892
     comment: Citación de use-case (Polyglot Parity for Traceability, Quality Gate, and Test Discovery Verifiers)
   - id: FR-077-POLYGLOT-VERIFY-PARITY-001
-    digest: sha256:0ede9c8f3dd03ad248b9bbf35d02455e25fdb9b6afc023e88e1d3b0e7c0480b0
+    digest: sha256:74c22db62a15de003ef7527f4144610207f52a9d4246ecc3a1ca33e67ec09468
     comment: Requerimiento derivado de UC-077-POLYGLOT-VERIFY-PARITY
   - id: CMP-077-POLYGLOT-VERIFY-PARITY
     digest: sha256:095663f43255dfec87d96debd6dc46e0adbc05d0dd9b0a942980dbd03cb0c03e

@@ -15,10 +15,10 @@ contracts:
   - "collectCodingRulesBypassViolations"
 citations:
   - id: UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
-    digest: sha256:df1c6dcc016a36bedc7bf1607b205b5ade86dfbe04602fbefc9e51164c654007
+    digest: sha256:11a9bc47b1e5c6f5c16e53274d30e5e22c983287500da585dd969f16957dc4ba
     comment: Citación de use-case (Detección recursiva y cumplimiento agnóstico al lenguaje de reglas estrictas de codificación)
   - id: FR-069-LANGUAGE-AGNOSTIC-CODING-RULES-001
-    digest: sha256:69f30f40a4ea49d5bebc3ff3acd4200a0d6fa34b4eff33d025575050f270e979
+    digest: sha256:e6235779a0ff7d813f96b90652d3e0ae0a4a54a0826f6955bef12b9564b48ab4
     comment: Requerimiento derivado de UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
 ---
 

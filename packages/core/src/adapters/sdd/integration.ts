@@ -332,7 +332,7 @@ function loadCanonicalArtifacts(rootDir: string): CanonicalMap {
 }
 
 function writeUpdatedArtifact(file: string, frontmatter: Record<string, unknown>, body: string): void {
-  const yamlHeader = `---\n${yaml.dump(frontmatter, { indent: 2, lineWidth: -1 }).trim()}\n---\n`;
+  const yamlHeader = `---\n${yaml.dump(frontmatter, { indent: 2, lineWidth: -1, noRefs: true }).trim()}\n---\n`;
   fs.writeFileSync(file, yamlHeader + body, 'utf-8');
 }
 
@@ -525,6 +525,7 @@ function formatTaskHistoryDescription(completedTasks: string[]): string {
     : 'Integración de especificación';
 }
 
+// Preserve closed v1alpha2 product artifacts without injecting legacy version or Historial
 const V1ALPHA2_CLOSED_TYPES = new Set([
   'actor',
   'journey',
@@ -539,7 +540,7 @@ const V1ALPHA2_CLOSED_TYPES = new Set([
   'domain-lifecycle',
 ]);
 
-function isClosedV1Alpha2Artifact(fm: Record<string, unknown>): boolean {
+export function isClosedV1Alpha2Artifact(fm: Record<string, unknown>): boolean {
   const type = String(fm.type ?? '');
   return V1ALPHA2_CLOSED_TYPES.has(type) && fm.version === undefined;
 }

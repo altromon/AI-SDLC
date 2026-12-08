@@ -2,7 +2,7 @@
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
 # Origen: specs/product/UC-063-UI-E2E-MODALITY-GATE.md
 # ID Requerimiento: UC-063-UI-E2E-MODALITY-GATE
-# Versión: 0.1.0
+# Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.
 # ==============================================================================
 

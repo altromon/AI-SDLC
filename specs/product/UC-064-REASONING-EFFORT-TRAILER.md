@@ -3,16 +3,12 @@ id: UC-064-REASONING-EFFORT-TRAILER
 type: use-case
 title: Registro del nivel de esfuerzo de razonamiento (AI-Reasoning-Effort) en trailers Git y desglose en el Dashboard
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-QA-ENGINEER
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

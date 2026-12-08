@@ -3,16 +3,12 @@ id: UC-OBS-001
 type: use-case
 title: Observabilidad Runtime con Logs Estructurados, Trazas y Métricas
 status: active
-version: "1.0.0"
-schema-version: "1.0"
 primary-actor: ACT-HUMAN-ENGINEER
 supporting-actors:
   - ACT-TECH-LEAD
   - ACT-AI-AGENT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-OBS-001: Observabilidad Runtime con Logs Estructurados, Trazas y Métricas

@@ -3,12 +3,6 @@ id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
 type: business-rule
 title: Deterministic PDaC v0.3 Validation, Lifecycle Liveness, and Zero-Heuristic Contract
 status: draft
-version: 0.1.0
-schema-version: '1.0'
-enforcement-level: strict-invariant
-defined-in: BC-AI-SDLC-GOVERNANCE
-supersedes: null
-superseded-by: null
 ---
 
 # BR-083-01-DETERMINISTIC-PDAC-CONTRACT: Deterministic PDaC v0.3 Validation, Lifecycle Liveness, and Zero-Heuristic Contract

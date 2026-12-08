@@ -1,30 +1,8 @@
 ---
 id: BC-OPERATOR-INTERFACE
 type: bounded-context
-title: "AI-SDLC Operator Interface Bounded Context"
+title: AI-SDLC Operator Interface Bounded Context
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-domain-type: supporting
-strategic-classification:
-  evolutionary-stage: custom-built
-  business-model-role: enabler
-responsibilities:
-  - "Interfaz de línea de comandos (CLI) determinista para operadores humanos y pipelines de CI/CD"
-  - "Orquestación de pre-flight checks unificados (aisdlc check) y autofix determinista"
-  - "Formateo y serialización de salidas estructuradas en texto humano y JSON canónico"
-ubiquitous-language-terms: []
-context-mapping:
-  upstream-dependencies:
-    - BC-AI-SDLC-GOVERNANCE
-  downstream-dependents: []
-  integration-patterns:
-    - pattern: Conformist / In-Process API
-      related-context: BC-AI-SDLC-GOVERNANCE
-components-involved:
-  - CMP-CLI
-supersedes: null
-superseded-by: null
 ---
 
 # BC-OPERATOR-INTERFACE: AI-SDLC Operator Interface Bounded Context

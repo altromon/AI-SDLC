@@ -3,27 +3,9 @@ id: JRN-NAME-001
 type: journey
 title: Descriptive User or Operator Journey Title
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-persona: ACT-OPERATOR-001
-stages:
-  - "Discovery and Planning"
-  - "Configuration and Pre-flight"
-  - "Mission Execution"
-  - "Post-Analysis and Wrap-up"
-touchpoints:
-  - "Mission planning web portal"
-  - "Ground control station (GCS)"
-  - "Real-time telemetry dashboard"
-  - "Flight report exporter"
-related-use-cases:
-  - UC-PLAN-MISSION-001
-  - UC-MONITOR-FLIGHT-001
-pain-points:
-  - "Latency when loading offline navigation maps"
-  - "Complexity in manual flight plan reconciliation"
-supersedes: null
-superseded-by: null
+primary-actor: ACT-NAME-001
+steps:
+  - use-case: UC-ACTION-001
 ---
 
 # JRN-NAME-001: Descriptive User or Operator Journey Title

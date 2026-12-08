@@ -3,12 +3,7 @@ id: ACT-NAME-001
 type: actor
 title: Descriptive Actor Title
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-role-type: human-user # human-user, ai-agent, external-system, sensor-iot
-description: One-sentence summary of the role this actor performs in the system.
-supersedes: null
-superseded-by: null
+actor-kind: human
 ---
 
 # ACT-NAME-001: Descriptive Actor Title

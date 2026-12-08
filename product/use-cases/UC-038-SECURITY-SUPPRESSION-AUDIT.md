@@ -1,8 +1,6 @@
 ---
 id: UC-038-SECURITY-SUPPRESSION-AUDIT
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Supresiones Auditadas con Caducidad e Inventario de Excepciones de Seguridad
 status: active
 primary-actor: ACT-TECH-LEAD
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-038-SECURITY-SUPPRESSION-AUDIT: Supresiones Auditadas con Caducidad e Inventario

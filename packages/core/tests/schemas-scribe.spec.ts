@@ -78,12 +78,7 @@ id: ACT-WEATHER-MONITOR
 type: actor
 title: Sistema de Monitorización Meteorológica en Tiempo Real
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-role-type: external-system
-description: Servicio de radar meteorológico que notifica alertas de tormentas en el espacio aéreo.
-supersedes: null
-superseded-by: null
+actor-kind: external-system
 ---
 `;
     const actorFm = extractFrontmatter(generatedActorYaml)!;
@@ -98,16 +93,11 @@ id: UC-EMERGENCY-ABORT
 type: use-case
 title: Aborto de Emergencia de Misión por Alerta Meteorológica
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
 primary-actor: ACT-WEATHER-MONITOR
 supporting-actors:
   - ACT-DRONE-OPERATOR
 governed-by:
   - BR-EMERGENCY-ABORT-AUTHORITY
-in-context: BC-AIRSPACE-SAFETY
-supersedes: null
-superseded-by: null
 ---
 `;
     const ucFm = extractFrontmatter(generatedUseCaseYaml)!;
@@ -149,12 +139,6 @@ id: BR-EMERGENCY-ABORT-AUTHORITY
 type: business-rule
 title: Autoridad Exclusiva de Aborto en Situación Crítica
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-enforcement-level: strict-invariant
-defined-in: BC-AIRSPACE-SAFETY
-supersedes: null
-superseded-by: null
 ---
 `;
     const ruleFm = extractFrontmatter(generatedRuleYaml)!;
@@ -237,6 +221,11 @@ cucumber-tags:
   - "@mitigation"
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-EMERGENCY-ABORT
+verification:
+  - scenario-ref: SB-ABORT-SIGNATURE
 ---
 `;
     const srFm = extractFrontmatter(generatedSecReqYaml)!;
@@ -278,7 +267,7 @@ unknown-extra-property: "disallowed"
     expect(result.valid).toBe(false);
     expect(result.errors.length).toBeGreaterThan(0);
     expect(result.errors.some((e) => e.includes('length must be >='))).toBe(true);
-    expect(result.errors.some((e) => e.includes('unknown-status'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('must be one of'))).toBe(true);
     expect(result.errors.some((e) => e.includes('disallowed extra property'))).toBe(true);
   });
 
@@ -322,10 +311,8 @@ unknown-extra-property: "disallowed"
       type: 'journey',
       title: 'Ciclo de Vida de Misión de Vuelo Autónomo',
       status: 'active',
-      version: '1.0.0',
-      persona: 'ACT-DRONE-PILOT-001',
-      stages: ['Pre-vuelo', 'Despegue', 'Misión', 'Aterrizaje'],
-      touchpoints: ['App Móvil', 'Estación de Telemetría', 'Bocina de Alerta'],
+      'primary-actor': 'ACT-DRONE-PILOT-001',
+      steps: [{ 'use-case': 'UC-001' }],
     };
     const jrnRes = validateArtifactSchema(journeyFm, 'journey', repoRoot);
     expect(jrnRes.valid).toBe(true);

@@ -22,3 +22,5 @@ export function contentDigestBytes(buf: Buffer): string {
 export function contentDigestFile(filePath: string): string {
   return contentDigestBytes(fs.readFileSync(filePath));
 }
+
+export const contentDigest = contentDigestFile;

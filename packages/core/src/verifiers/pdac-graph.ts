@@ -8,6 +8,7 @@ import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { contentDigestBytes } from '../pdac/digest.js';
+import { evaluatePdacV5Ratchet } from '../pdac/v5-ratchet.js';
 import {
   checkSiblingAndEscape,
   checkSymlinkEscapesRealRoot,
@@ -388,8 +389,10 @@ export function verifyPdacGraph(options: PdacGraphOptions = {}): PdacGraphResult
   const nodes = Array.from(baselineMap.values());
   const reportMarkdown = generatePdacReportMarkdown(nodes, drifts, unresolvedCount, invalidAnchors);
 
+  const ratchet = evaluatePdacV5Ratchet({ rootDir });
+
   return {
-    success: drifts.length === 0 && unresolvedCount === 0 && invalidAnchors.length === 0,
+    success: drifts.length === 0 && unresolvedCount === 0 && invalidAnchors.length === 0 && ratchet.valid,
     totalNodes: nodes.length,
     totalEdges: allCitations.length,
     drifts,
@@ -612,7 +615,7 @@ export interface PdacReciteResult extends PdacSyncResult {
   error?: string;
 }
 
-function checkReciteBranchGuard(rootDir: string): { allowed: boolean; branch?: string; error?: string } {
+export function checkReciteBranchGuard(rootDir: string): { allowed: boolean; branch?: string; error?: string } {
   try {
     const branch = execFileSync('git', ['symbolic-ref', '--short', 'HEAD'], {
       cwd: rootDir,
@@ -631,7 +634,7 @@ function checkReciteBranchGuard(rootDir: string): { allowed: boolean; branch?: s
   }
 }
 
-function resolveJailedReciteTarget(rootDir: string, targetPath?: string): string | undefined {
+export function resolveJailedReciteTarget(rootDir: string, targetPath?: string): string | undefined {
   if (!targetPath) return undefined;
   validateRawInputs(rootDir, targetPath);
   const resolvedRoot = path.resolve(rootDir);

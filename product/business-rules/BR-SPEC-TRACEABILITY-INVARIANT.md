@@ -1,13 +1,8 @@
 ---
 id: BR-SPEC-TRACEABILITY-INVARIANT
 type: business-rule
-version: "1.0.0"
-schema-version: "1.0"
 title: Invariante de Trazabilidad Estricta entre Requisitos, Arquitectura y Pruebas
 status: active
-enforcement-level: strict-invariant
-supersedes: null
-superseded-by: null
 ---
 
 # BR-SPEC-TRACEABILITY-INVARIANT: Invariante de Trazabilidad Estricta

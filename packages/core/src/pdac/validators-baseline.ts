@@ -34,11 +34,11 @@ export interface ParsedProductArtifact {
   body: string;
 }
 
-function diag(code: string, severity: 'error' | 'warning', file: string, message: string, field?: string): PdacDiagnostic {
+export function diag(code: string, severity: 'error' | 'warning', file: string, message: string, field?: string): PdacDiagnostic {
   return { code, severity, file, message, field };
 }
 
-function walkProductMarkdownFiles(dir: string, out: string[] = []): string[] {
+export function walkProductMarkdownFiles(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -51,7 +51,7 @@ function walkProductMarkdownFiles(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-function checkVerificationIds(data: Record<string, unknown>, relFile: string): PdacDiagnostic[] {
+export function checkVerificationIds(data: Record<string, unknown>, relFile: string): PdacDiagnostic[] {
   const list = Array.isArray(data.verification) ? data.verification : [];
   const seen = new Set<string>();
   const diags: PdacDiagnostic[] = [];
@@ -65,7 +65,7 @@ function checkVerificationIds(data: Record<string, unknown>, relFile: string): P
   return diags;
 }
 
-function validateProductMetadata(
+export function validateProductMetadata(
   fullPath: string,
   relFile: string,
   data: Record<string, unknown>,
@@ -87,7 +87,7 @@ function validateProductMetadata(
   return { id, type, status };
 }
 
-function checkSchemaAndBilingual(
+export function checkSchemaAndBilingual(
   meta: { id: string; type: string; status: string },
   relFile: string,
   data: Record<string, unknown>,
@@ -104,7 +104,7 @@ function checkSchemaAndBilingual(
   return diags;
 }
 
-function validateSingleProductFile(
+export function validateSingleProductFile(
   fullPath: string,
   rootDir: string,
   registry: PdacSchemaRegistry,
@@ -120,7 +120,7 @@ function validateSingleProductFile(
   return { relFile, ...meta, data: parsed.data, body: parsed.body ?? '' };
 }
 
-function collectOutgoingRefs(data: Record<string, unknown>): Array<{ field: string; id: string }> {
+export function collectOutgoingRefs(data: Record<string, unknown>): Array<{ field: string; id: string }> {
   const fields = ['derived-from', 'applies-to', 'uses-terms', 'actors', 'bounded-context', 'business-rules', 'steps', 'lifecycle'];
   const refs: Array<{ field: string; id: string }> = [];
   for (const f of fields) {
@@ -131,7 +131,7 @@ function collectOutgoingRefs(data: Record<string, unknown>): Array<{ field: stri
   return refs;
 }
 
-function checkSingleRef(art: ParsedProductArtifact, ref: { field: string; id: string }, byId: Map<string, ParsedProductArtifact>): PdacDiagnostic[] {
+export function checkSingleRef(art: ParsedProductArtifact, ref: { field: string; id: string }, byId: Map<string, ParsedProductArtifact>): PdacDiagnostic[] {
   const target = byId.get(ref.id);
   if (!target) return [diag('PRODUCT006', 'error', art.relFile, `Unknown reference target '${ref.id}'`, ref.field)];
   const diags: PdacDiagnostic[] = [];
@@ -147,11 +147,11 @@ function checkSingleRef(art: ParsedProductArtifact, ref: { field: string; id: st
   return diags;
 }
 
-function validateReferences(artifacts: ParsedProductArtifact[], byId: Map<string, ParsedProductArtifact>): PdacDiagnostic[] {
+export function validateReferences(artifacts: ParsedProductArtifact[], byId: Map<string, ParsedProductArtifact>): PdacDiagnostic[] {
   return artifacts.flatMap((art) => collectOutgoingRefs(art.data).flatMap((ref) => checkSingleRef(art, ref, byId)));
 }
 
-function checkTransitionRow(
+export function checkTransitionRow(
   lc: ParsedProductArtifact,
   tr: Record<string, unknown>,
   transIds: Set<string>,
@@ -169,7 +169,7 @@ function checkTransitionRow(
   return diags;
 }
 
-function collectCoveredTransitionIds(lcId: string, sbs: ParsedProductArtifact[]): Set<string> {
+export function collectCoveredTransitionIds(lcId: string, sbs: ParsedProductArtifact[]): Set<string> {
   const covered = new Set<string>();
   for (const sb of sbs) {
     const cov = sb.data['covers-transition'] as Record<string, unknown> | undefined;
@@ -180,7 +180,7 @@ function collectCoveredTransitionIds(lcId: string, sbs: ParsedProductArtifact[])
   return covered;
 }
 
-function checkActiveLcCoverage(
+export function checkActiveLcCoverage(
   lc: ParsedProductArtifact,
   stateIds: Set<string>,
   transIds: Set<string>,
@@ -199,7 +199,7 @@ function checkActiveLcCoverage(
   return diags;
 }
 
-function indexLcStates(lc: ParsedProductArtifact, states: Array<Record<string, unknown>>): {
+export function indexLcStates(lc: ParsedProductArtifact, states: Array<Record<string, unknown>>): {
   diags: PdacDiagnostic[];
   stateIds: Set<string>;
   terminalIds: Set<string>;
@@ -221,7 +221,7 @@ function indexLcStates(lc: ParsedProductArtifact, states: Array<Record<string, u
   return { diags, stateIds, terminalIds, reachable };
 }
 
-function validateSingleLifecycle(lc: ParsedProductArtifact, sbs: ParsedProductArtifact[]): PdacDiagnostic[] {
+export function validateSingleLifecycle(lc: ParsedProductArtifact, sbs: ParsedProductArtifact[]): PdacDiagnostic[] {
   const states = Array.isArray(lc.data.states) ? (lc.data.states as Array<Record<string, unknown>>) : [];
   const { diags, stateIds, terminalIds, reachable } = indexLcStates(lc, states);
   const transitions = Array.isArray(lc.data.transitions) ? (lc.data.transitions as Array<Record<string, unknown>>) : [];
@@ -233,7 +233,7 @@ function validateSingleLifecycle(lc: ParsedProductArtifact, sbs: ParsedProductAr
   return [...diags, ...checkActiveLcCoverage(lc, stateIds, transIds, reachable, sbs)];
 }
 
-function validateLifecyclesAndSb(artifacts: ParsedProductArtifact[], byId: Map<string, ParsedProductArtifact>): PdacDiagnostic[] {
+export function validateLifecyclesAndSb(artifacts: ParsedProductArtifact[], byId: Map<string, ParsedProductArtifact>): PdacDiagnostic[] {
   const sbs = artifacts.filter((a) => a.type === 'structured-behaviour');
   const lcDiags = artifacts.filter((a) => a.type === 'domain-lifecycle').flatMap((lc) => validateSingleLifecycle(lc, sbs));
   const sbDiags = sbs.flatMap((sb) => {
@@ -248,7 +248,7 @@ function validateLifecyclesAndSb(artifacts: ParsedProductArtifact[], byId: Map<s
   return [...lcDiags, ...sbDiags];
 }
 
-function checkOrphanArtifact(
+export function checkOrphanArtifact(
   art: ParsedProductArtifact,
   hasActor: boolean,
   referenced: Set<string>,
@@ -264,7 +264,7 @@ function checkOrphanArtifact(
   return diags;
 }
 
-function validateGraphWarnings(artifacts: ParsedProductArtifact[]): PdacDiagnostic[] {
+export function validateGraphWarnings(artifacts: ParsedProductArtifact[]): PdacDiagnostic[] {
   const hasActor = artifacts.some((a) => a.type === 'actor');
   const referenced = new Set(artifacts.flatMap((a) => collectOutgoingRefs(a.data).map((r) => r.id)));
   const usedTerms = new Set(artifacts.flatMap((a) => (Array.isArray(a.data['uses-terms']) ? (a.data['uses-terms'] as string[]) : [])));

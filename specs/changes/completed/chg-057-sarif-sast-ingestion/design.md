@@ -12,16 +12,16 @@ status: draft
 contracts: []
 citations:
   - id: UC-057-SARIF-SAST-INGESTION
-    digest: sha256:a463989346a55975ffa55d722f57bcb2e320951c20c28f9f34b52765f7532ab2
+    digest: sha256:a52d282984a69056fe86a3a4d1de802beb7bbe1982dc9421bc923bdbd39475ac
     comment: Citación de use-case (Ingesta de reportes OASIS SARIF v2.1.0 externos para evaluación SAST determinista)
   - id: FR-057-SARIF-SAST-INGESTION-001
     digest: sha256:554ab924ee95f7425d4ecc2e12918c151035c55b6d688d9971d051df8118e988
     comment: Requerimiento derivado de UC-057-SARIF-SAST-INGESTION
   - id: SEC-REQ-057-SARIF-INGESTION-SAFETY-001
-    digest: sha256:c5ab52c706341fa9abcc219e00e859c0f0613316e6f6ec476fbd5ac7427cc7c5
+    digest: sha256:ac47cfe0df3bec9e62c9d1f164a4ca5513b5c53ac1774560baf34fc960af5cdf
     comment: Control de seguridad de ingesta SARIF
   - id: SEC-REQ-057-SARIF-OUTPUT-SANITIZATION-001
-    digest: sha256:73fc0b59a6525a6c99e705d2aa94ac1c1be186d9a4b9a2ac3d77a465469c7310
+    digest: sha256:1c8937eac9c31f0d3e1c540d21be17a3977ca7ac44c296edf16e4068307cd938
     comment: Control de saneamiento de salida y normalización de URIs SARIF
   - id: CMP-057-SARIF-SAST-INGESTION
     digest: sha256:5c42a50447717e2024c1ffc19ec0a44369abb3b4531f3d5fa588783bd979fc7d

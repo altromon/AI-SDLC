@@ -12,9 +12,9 @@ related-components:
   - CMP-081-UNIFY-YAML-FRONTMATTER-CITATIONS
 citations:
   - id: UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
-    digest: sha256:a2a242d3050d7627f9e7d010f69627b5e3cb704cc4b46f0ee0531e4ce8130397
+    digest: sha256:44cdd80cfc300e3a16f7c5d0a9d9bec3bb8a1c682a12f8a70772cb9e27d40de4
   - id: FR-081-UNIFY-YAML-FRONTMATTER-CITATIONS-001
-    digest: sha256:a3ec47b4829f5c26ae709d6442144a7bf715769601d68adc410fac344cf64481
+    digest: sha256:c33f3bacd03c9842584f5b24ad1c1d22c0cb910dcdb08b2ece934c0c44abbb9a
 ---
 
 # ADR-081: Unify PDaC Upstream Citations into YAML Frontmatter and Deprecate Prose Blockquotes

@@ -25,20 +25,25 @@ cucumber-tags:
   - '@ratchet-fs-confinement'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
 ---
 
 <!--
 citations:
   - id: ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE
-    digest: sha256:668c4373a867f20e387183f627fba56cff12ddecb716400ab59b1abbf6f7f156
+    digest: sha256:fbc0391f17248f9312f3fba08d613fc0311a3640e94ac95d56a0e0ed171433dd
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
+    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
   - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
-    digest: sha256:73d4747e8ba8b7a4d6b67ef7283e2b4761adc53ec56bbdbebefc8f910193ed5c
+    digest: sha256:044d83c22d3d38c3f8ace394d1583639902a06e1f7b043996828f5ca27893935
   - id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
-    digest: sha256:c7987f61bf58a88aa050f335e81791e05aedc210392fdd0169734fd78d2315b9
+    digest: sha256:8a019d20c4d21f98c8715d60b7c18d79f1c477b896bacbf6c975ac0d27efe2f9
   - id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
-    digest: sha256:12cb40947cd13f59616ebc38476caa1baef36b3b433060af86858e77c7130d59
+    digest: sha256:5663764749746170278ac7f334043c37ea9f7cc91f7a397a2509f36dce51cafe
 -->
 
 # SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT: Immutable Shrink-Only v5 Ratchet Enforcement and Repository-Root Filesystem Confinement

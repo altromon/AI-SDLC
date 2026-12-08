@@ -19,6 +19,11 @@ cucumber-tags:
   - '@safe-exec'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-055-SAFE-EXEC-HARDENING-001
 ---
 
 

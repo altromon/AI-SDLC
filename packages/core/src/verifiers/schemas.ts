@@ -27,7 +27,7 @@ const ajvInstance = new (Ajv2020 as unknown as typeof import('ajv').default)({
 (addFormats as unknown as (instance: unknown) => void)(ajvInstance);
 
 let commonSchemaRegistered = false;
-function ensureCommonSchemaRegistered(rootDir: string): void {
+export function ensureCommonSchemaRegistered(rootDir: string): void {
   if (commonSchemaRegistered) return;
   const rel = 'schemas/product/common.schema.json';
   const common = loadJsonSchema(findSchemaFile(rel, rootDir), rel);

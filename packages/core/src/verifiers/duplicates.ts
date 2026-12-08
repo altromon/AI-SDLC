@@ -51,6 +51,11 @@ const GENERIC_BDD_TAGS = new Set([
   'unit',
   'e2e',
   'integration',
+  'nominal',
+  'boundary',
+  'invalid',
+  'privacy',
+  'security',
 ]);
 
 const REQ_PREFIXES = ['FR-', 'QR-', 'CON-', 'SEC-REQ-', 'PRIV-REQ-', 'SAF-REQ-'];

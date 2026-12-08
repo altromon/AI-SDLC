@@ -3,16 +3,12 @@ id: UC-051-REGULATORY-COMPLIANCE-BUNDLE
 type: use-case
 title: Generación del paquete de evidencia de cumplimiento normativo (EU AI Act, ISO/IEC 42001, NIST SSDF)
 status: active
-version: 1.0.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-COMPLIANCE-AUDITOR
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

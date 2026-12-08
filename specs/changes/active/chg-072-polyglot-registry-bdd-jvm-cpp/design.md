@@ -20,10 +20,10 @@ contracts:
   - detectDefaultScaffoldLanguage
 citations:
   - id: UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:62eb51c0d1be1e83dff467acc98e0a3f0f65f5992f68f1ca5c9e1419971d834b
+    digest: sha256:f0bb4d83707358d52e0ac1c988ffb30c72f5d373b9d97e4f69f5c9e236a76a14
     comment: Citación de use-case (Registro políglota unificado y soporte BDD para JVM (Java/Kotlin) y C/C++)
   - id: FR-072-POLYGLOT-REGISTRY-BDD-JVM-CPP-001
-    digest: sha256:eeb3c48e0c8fc93472df8085f12ce9113853975432db25fcfb28253bccb65341
+    digest: sha256:f7bb6bd402282c9745990b3ad2d6657c41d5926c7c5824cc738d38e2164ed39b
     comment: Requerimiento derivado de UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
   - id: CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
     digest: sha256:567916992ce77aea52dcc8f0f9d5a439a8242ccfd1efe387bc7eccd73d8753a2

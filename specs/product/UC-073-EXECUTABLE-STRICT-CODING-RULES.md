@@ -3,16 +3,12 @@ id: UC-073-EXECUTABLE-STRICT-CODING-RULES
 type: use-case
 title: Reglas estrictas de codificación ejecutables y desacopladas por stack
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-SYSTEM-ARCHITECT
   - ACT-QA-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

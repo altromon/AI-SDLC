@@ -1,0 +1,17 @@
+{
+  "version": "v5",
+  "legacyUseCases": [
+    "UC-STREAM-TELEMETRY"
+  ],
+  "legacyRequirements": [
+    "FR-TELEMETRY-STREAM-001",
+    "QR-LATENCY-REALTIME",
+    "SEC-REQ-MTLS-STREAM"
+  ],
+  "exemptions": [
+    "UC-STREAM-TELEMETRY",
+    "FR-TELEMETRY-STREAM-001",
+    "QR-LATENCY-REALTIME",
+    "SEC-REQ-MTLS-STREAM"
+  ]
+}

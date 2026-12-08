@@ -3,16 +3,12 @@ id: UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
 type: use-case
 title: Registro políglota unificado y soporte BDD para JVM (Java/Kotlin) y C/C++
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-QA-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP: Registro políglota unificado y soporte BDD para JVM (Java/Kotlin) y C/C++

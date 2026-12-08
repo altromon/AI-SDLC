@@ -58,7 +58,7 @@ export function stripCodeFencesAndHtmlComments(md: string): string {
   return kept.join('\n').replace(/<!--[\s\S]*?-->/g, '');
 }
 
-function extractLevel2Headings(strippedMd: string): string[] {
+export function extractLevel2Headings(strippedMd: string): string[] {
   const headings: string[] = [];
   for (const line of strippedMd.split(/\r?\n/)) {
     const m = line.match(/^##\s+(.+?)\s*$/);
@@ -67,7 +67,7 @@ function extractLevel2Headings(strippedMd: string): string[] {
   return headings;
 }
 
-function isOrderedSubsequence(actual: string[], required: readonly string[]): boolean {
+export function isOrderedSubsequence(actual: string[], required: readonly string[]): boolean {
   let idx = 0;
   for (const h of actual) {
     if (h === required[idx]) idx++;
@@ -76,7 +76,7 @@ function isOrderedSubsequence(actual: string[], required: readonly string[]): bo
   return required.length === 0;
 }
 
-function checkSbClausePrefixes(strippedMd: string, file: string): PdacDiagnostic[] {
+export function checkSbClausePrefixes(strippedMd: string, file: string): PdacDiagnostic[] {
   const diags: PdacDiagnostic[] = [];
   const lines = strippedMd.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
@@ -132,4 +132,13 @@ export function validateBilingualSections(type: string, body: string, file: stri
     diags.push(...checkSbClausePrefixes(stripped, file));
   }
   return diags;
+}
+
+export const validateDocumentSections = validateBilingualSections;
+
+/**
+ * Validates structured-behaviour clause prefixes and bilingual headings.
+ */
+export function validateStructuredBehaviourLanguage(body: string, file = 'unknown'): PdacDiagnostic[] {
+  return validateBilingualSections('structured-behaviour', body, file);
 }

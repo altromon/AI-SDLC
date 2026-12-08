@@ -337,7 +337,7 @@ describe('M3.2 Init Subsystem Unit & Regression Suite', () => {
       expect(rels).toContain('license-policy.yaml');
       expect(rels).toContain('privacy-policy.yaml');
       expect(rels).toContain('templates/coding-rules/dotnet/Directory.Build.props');
-      expect(rels.filter((r) => r.startsWith('schemas/'))).toHaveLength(34);
+      expect(rels.filter((r) => r.startsWith('schemas/'))).toHaveLength(45);
 
       expect(collectArchitectureTemplateFiles('minimal')).toHaveLength(3);
       expect(collectArchitectureTemplateFiles('full')).toHaveLength(13);

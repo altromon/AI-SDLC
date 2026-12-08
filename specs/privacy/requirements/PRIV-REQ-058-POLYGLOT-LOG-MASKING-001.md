@@ -24,6 +24,11 @@ cucumber-tags:
   - '@invalid'
 supersedes: null
 superseded-by: null
+quality-attribute: privacy
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-058-POLYGLOT-LOG-MASKING-001
 ---
 
 

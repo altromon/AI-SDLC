@@ -28,6 +28,7 @@ export const PDAC_SCHEMA_KIND_MAP: Record<string, string> = {
   'product-change': 'schemas/product/product-change.schema.json',
   'verification-evidence': 'schemas/product/verification-evidence.schema.json',
   'citation-sidecar': 'schemas/product/citation-sidecar.schema.json',
+  config: 'schemas/product/config.schema.json',
   'task-plan': 'schemas/sdd/tasks.schema.json',
 };
 
@@ -48,7 +49,7 @@ export interface PdacSchemaRegistry {
   validate(kind: string, data: unknown): PdacSchemaValidationResult;
 }
 
-function loadSchemaJson(relPath: string, rootDir: string): Record<string, unknown> | null {
+export function loadSchemaJson(relPath: string, rootDir: string): Record<string, unknown> | null {
   const candidates = [path.join(rootDir, relPath), path.join(process.cwd(), relPath)];
   for (const full of candidates) {
     if (fs.existsSync(full)) {
@@ -63,7 +64,7 @@ function loadSchemaJson(relPath: string, rootDir: string): Record<string, unknow
   return embedded ? (embedded as Record<string, unknown>) : null;
 }
 
-function formatRegistryError(err: ErrorObject): PdacSchemaError {
+export function formatRegistryError(err: ErrorObject): PdacSchemaError {
   const pointer = err.instancePath || '/';
   const params = err.params as Record<string, unknown>;
   let message = err.message ?? 'schema validation failed';
@@ -77,7 +78,7 @@ function formatRegistryError(err: ErrorObject): PdacSchemaError {
   return { path: pointer, keyword: err.keyword, message };
 }
 
-function createAjvWithCommon(rootDir: string): InstanceType<typeof import('ajv').default> {
+export function createAjvWithCommon(rootDir: string): InstanceType<typeof import('ajv').default> {
   const ajv = new (Ajv2020 as unknown as typeof import('ajv').default)({
     allErrors: true,
     strict: false,
@@ -92,7 +93,7 @@ function createAjvWithCommon(rootDir: string): InstanceType<typeof import('ajv')
   return ajv;
 }
 
-function compileValidatorForKind(
+export function compileValidatorForKind(
   ajv: InstanceType<typeof import('ajv').default>,
   compiled: Map<string, ValidateFunction>,
   kind: string,
@@ -110,7 +111,7 @@ function compileValidatorForKind(
   return fn;
 }
 
-function validateWithRegistry(
+export function validateWithRegistry(
   ajv: InstanceType<typeof import('ajv').default>,
   compiled: Map<string, ValidateFunction>,
   kind: string,

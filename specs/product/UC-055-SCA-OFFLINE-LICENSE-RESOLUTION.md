@@ -3,16 +3,12 @@ id: UC-055-SCA-OFFLINE-LICENSE-RESOLUTION
 type: use-case
 title: Resolución offline de licencias por ecosistema (Python, Rust, Go, Java, .NET, Node)
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
 governed-by:
   - BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
   - BR-SCA-EXTERNAL-CLI-SAFE-EXECUTION
-supersedes: null
-superseded-by: null
 ---
 
 # UC-055-SCA-OFFLINE-LICENSE-RESOLUTION: Resolución offline de licencias por ecosistema

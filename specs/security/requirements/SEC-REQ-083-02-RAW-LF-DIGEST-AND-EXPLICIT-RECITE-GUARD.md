@@ -24,16 +24,21 @@ cucumber-tags:
   - '@cryptographic-recite-guard'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
 ---
 
 <!--
 citations:
   - id: ABUSE-083-02-SILENT-DIGEST-REFRESH-AND-DRIFT-MASKING
-    digest: sha256:d632a1da7668d51b85b2961af516c024b21b0652a14697e2898732159688dbe8
+    digest: sha256:9e5e8200da912c6a36a741c438b8ff4ea284550f04cbe0d8cbf967ef9eef9020
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
+    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
   - id: FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
-    digest: sha256:c36e9852a7ac43c9d2e47703405fdaad92587ac47aef9ddf7637405e8017e0ba
+    digest: sha256:6abc2e521e44e2c9f78ff21797dff2d983be0bfa86d0de9bd89098a7598fb9e5
 -->
 
 # SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD: Full-Byte RFC 0038 SHA-256 Integrity, Anti-Silent-Recite Isolation, and Protected-Branch Guard

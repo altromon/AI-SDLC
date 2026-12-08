@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-078-INSPECTOR-CODE-GRAPH
-    digest: sha256:1ecb59635d11c47b34e941f0bc4adbf2f7c862052e305c143098408437b4c3fa
+    digest: sha256:e77d1fe4937a625c08cb4192f201329a750ad0d761002ab6ea498b7b91b98d79
 ---
 
 

@@ -3,20 +3,15 @@ id: UC-083-PDAC-V03-CORE
 type: use-case
 title: Enforce Deterministic PDaC v0.3 Core Validation, Bilingual Contracts, and QR Security-Privacy Parity
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-HUMAN-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-TECH-LEAD
   - ACT-PRODUCT-OWNER
-in-context: BC-AI-SDLC-GOVERNANCE
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
   - BR-083-01-DETERMINISTIC-PDAC-CONTRACT
   - BR-083-02-MONOTONIC-RATCHET-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-083-PDAC-V03-CORE: Enforce Deterministic PDaC v0.3 Core Validation, Bilingual Contracts, and QR Security-Privacy Parity

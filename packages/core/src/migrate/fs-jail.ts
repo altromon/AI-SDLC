@@ -65,7 +65,7 @@ export function resolveRealRoot(resolvedRoot: string): string {
   }
 }
 
-function assertNoGitSegment(rootReal: string, candidateReal: string): void {
+export function assertNoGitSegment(rootReal: string, candidateReal: string): void {
   const rel = path.relative(rootReal, candidateReal);
   const parts = rel.split(/[\\/]/).filter(Boolean);
   if (parts.includes('.git')) {

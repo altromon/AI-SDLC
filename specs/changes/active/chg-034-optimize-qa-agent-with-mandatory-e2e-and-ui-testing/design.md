@@ -12,7 +12,7 @@ status: approved
 contracts: []
 citations:
   - id: UC-026-AGENT-NATIVE-CONFIGS
-    digest: sha256:36b9a61c13c5fc0ca219251871049de03a2c4ebfcd32405e134c51a21265fe37
+    digest: sha256:7537dd78d120eab9e6014e74fd6cf19ddf5f11df5e4d0e30c1e905c38954a98a
     comment: Citación de use-case (Configuración Nativa y Prevención de Deriva para Agentes)
   - id: FR-026-AGENT-NATIVE-CONFIGS-001
     digest: sha256:150eac6d377c0af3a7668f11b320d127bf3244b3da3623f3747b4c3eec358c31

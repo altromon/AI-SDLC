@@ -1,15 +1,11 @@
 ---
 id: UC-026-AGENT-NATIVE-CONFIGS
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Configuración Nativa y Prevención de Deriva para Agentes
 status: active
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-HUMAN-ENGINEER
-supersedes: null
-superseded-by: null
 ---
 
 # UC-026-AGENT-NATIVE-CONFIGS: Configuración Nativa para Agentes

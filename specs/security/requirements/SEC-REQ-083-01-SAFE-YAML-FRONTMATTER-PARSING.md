@@ -25,18 +25,23 @@ cucumber-tags:
   - '@yaml-parser-hardening'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-083-01-SAFE-YAML-FRONTMATTER-PARSING
 ---
 
 <!--
 citations:
   - id: ABUSE-083-01-YAML-ANCHOR-DUPLICATE-KEY-BYPASS
-    digest: sha256:e4a4c42618014993adf772ea516ea584c4680552c85af46f58c1ef6c38e9281d
+    digest: sha256:2695f30adc8937301ee043cafd629794a10aeb7464e14be872f4dde56a1af053
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
+    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
   - id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
-    digest: sha256:193438d9406c2ff8fc1af310aeae3dfd2d2ee83002d1b15e7511844f3d437850
+    digest: sha256:e3930503b34c20b43628c2f2412649b4f96ebacb4f669e06c98b31fbbb8ae391
   - id: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
-    digest: sha256:9c8a1b827069736e8158270a4db05a69d7e4754bc9ee1114f877b4ce286747d0
+    digest: sha256:6988348f23b9ddc98247df8ccc53c6895f71442af70377d2f7dca3e7e68aa2da
 -->
 
 # SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING: Fail-Closed YAML Frontmatter and Sidecar Parsing Without Anchors or Duplicate Keys

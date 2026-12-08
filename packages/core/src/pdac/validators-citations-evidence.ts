@@ -15,11 +15,11 @@ import type { ParsedProductArtifact } from './validators-baseline.js';
 const DIGEST_RE = /^sha256:[0-9a-f]{64}$/;
 const EVIDENCE_ALLOWED_TARGET_KINDS = new Set(['functional-requirement', 'quality-requirement', 'constraint', 'structured-behaviour']);
 
-function diag(code: string, file: string, message: string, field?: string): PdacDiagnostic {
+export function diag(code: string, file: string, message: string, field?: string): PdacDiagnostic {
   return { code, severity: 'error', file, message, field };
 }
 
-function walkFilesByExt(dir: string, exts: string[], out: string[] = []): string[] {
+export function walkFilesByExt(dir: string, exts: string[], out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -29,13 +29,13 @@ function walkFilesByExt(dir: string, exts: string[], out: string[] = []): string
   return out;
 }
 
-function checkCitationAnchor(rel: string, c: Record<string, unknown>, idx: number, target: ParsedProductArtifact): PdacDiagnostic[] {
+export function checkCitationAnchor(rel: string, c: Record<string, unknown>, idx: number, target: ParsedProductArtifact): PdacDiagnostic[] {
   if (typeof c.anchor !== 'string') return [];
   const found = target.body.includes(c.anchor) || JSON.stringify(target.data).includes(c.anchor);
   return found ? [] : [diag('PRODUCT063', rel, `Citation anchor '${c.anchor}' not found`, `/citations/${idx}/anchor`)];
 }
 
-function checkSingleCitation(
+export function checkSingleCitation(
   rel: string,
   c: Record<string, unknown>,
   idx: number,
@@ -56,7 +56,7 @@ function checkSingleCitation(
   return [...diags, ...checkCitationAnchor(rel, c, idx, target)];
 }
 
-function checkSddScope(rel: string, data: Record<string, unknown>, citationsCount: number): PdacDiagnostic[] {
+export function checkSddScope(rel: string, data: Record<string, unknown>, citationsCount: number): PdacDiagnostic[] {
   const scope = data['pdac-scope'];
   if (!scope) return [diag('PRODUCT064', rel, 'SDD consumer document missing pdac-scope', '/pdac-scope')];
   if (scope === 'cited' && citationsCount === 0) return [diag('PRODUCT065', rel, 'pdac-scope: cited requires citations', '/citations')];
@@ -65,7 +65,7 @@ function checkSddScope(rel: string, data: Record<string, unknown>, citationsCoun
   return [];
 }
 
-function checkSingleSddConsumer(
+export function checkSingleSddConsumer(
   full: string,
   rootDir: string,
   byId: Map<string, ParsedProductArtifact>
@@ -85,7 +85,7 @@ function checkSingleSddConsumer(
   return diags;
 }
 
-function validateSddConsumers(rootDir: string, byId: Map<string, ParsedProductArtifact>, diags: PdacDiagnostic[]): void {
+export function validateSddConsumers(rootDir: string, byId: Map<string, ParsedProductArtifact>, diags: PdacDiagnostic[]): void {
   const sddDir = path.join(rootDir, 'specs', 'changes');
   for (const full of walkFilesByExt(sddDir, ['.md'])) diags.push(...checkSingleSddConsumer(full, rootDir, byId));
   for (const sidecar of walkFilesByExt(sddDir, ['.citations.yaml'])) {
@@ -95,7 +95,7 @@ function validateSddConsumers(rootDir: string, byId: Map<string, ParsedProductAr
   }
 }
 
-function parseEvidenceFile(full: string, rel: string): Record<string, unknown> | null {
+export function parseEvidenceFile(full: string, rel: string): Record<string, unknown> | null {
   const raw = fs.readFileSync(full, 'utf8');
   if (full.endsWith('.json')) {
     try { return JSON.parse(raw) as Record<string, unknown>; } catch { return null; }
@@ -104,7 +104,7 @@ function parseEvidenceFile(full: string, rel: string): Record<string, unknown> |
   return parsed.ok && parsed.data ? parsed.data : null;
 }
 
-function checkEvidenceTargetAndTestId(
+export function checkEvidenceTargetAndTestId(
   rel: string,
   data: Record<string, unknown>,
   byId: Map<string, ParsedProductArtifact>,
@@ -123,7 +123,7 @@ function checkEvidenceTargetAndTestId(
   return diags;
 }
 
-function checkSingleEvidence(
+export function checkSingleEvidence(
   full: string,
   rootDir: string,
   registry: PdacSchemaRegistry,
@@ -137,7 +137,7 @@ function checkSingleEvidence(
   return [...schemaDiags, ...checkEvidenceTargetAndTestId(rel, data, byId, seenTestIds)];
 }
 
-function validateVerificationEvidence(
+export function validateVerificationEvidence(
   rootDir: string,
   registry: PdacSchemaRegistry,
   byId: Map<string, ParsedProductArtifact>,

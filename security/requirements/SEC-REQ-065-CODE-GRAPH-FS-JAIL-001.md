@@ -1,9 +1,9 @@
 ---
 id: SEC-REQ-065-CODE-GRAPH-FS-JAIL-001
 type: security-requirement
-version: "1.0.0"
-schema-version: "1.0"
-title: "Repository Root Confinement (FS-Jail) & Cache Integrity for Code Graph & Task Context"
+version: 1.0.0
+schema-version: '1.0'
+title: Repository Root Confinement (FS-Jail) & Cache Integrity for Code Graph & Task Context
 status: draft
 security-domain: input-validation
 mitigates-abuse-case:
@@ -16,13 +16,18 @@ compliance-references:
   - CWE-1321-Prototype-Pollution
 acceptance-format: gherkin
 cucumber-tags:
-  - "@SEC-REQ-065-CODE-GRAPH-FS-JAIL-001"
-  - "@security"
-  - "@mitigation"
-  - "@code-graph"
-  - "@fs-jail"
+  - '@SEC-REQ-065-CODE-GRAPH-FS-JAIL-001'
+  - '@security'
+  - '@mitigation'
+  - '@code-graph'
+  - '@fs-jail'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-065-CODE-GRAPH-FS-JAIL-001
 ---
 
 # SEC-REQ-065-CODE-GRAPH-FS-JAIL-001: Repository Root Confinement (FS-Jail) & Cache Integrity for Code Graph & Task Context

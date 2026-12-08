@@ -451,22 +451,24 @@ function collectArchIntroTraces(reqId: string, artifactMap: Map<string, Artifact
   return traces;
 }
 
+export function extractVerificationScenarioRefs(fm: ArtifactFrontmatter): string[] {
+  if (!Array.isArray(fm.verification)) return [];
+  return (fm.verification as Array<Record<string, unknown>>)
+    .map((v) => (typeof v?.['scenario-ref'] === 'string' ? v['scenario-ref'] : ''))
+    .filter(Boolean);
+}
+
 function resolveProductTraces(
   fm: ArtifactFrontmatter,
   reqId: string,
   associatedHandoff: ProductHandoff | undefined,
   artifactMap: Map<string, ArtifactEntry>
 ): { traces: string[]; isConforme: boolean } {
-  const verificationRefs = Array.isArray(fm.verification)
-    ? (fm.verification as Array<Record<string, unknown>>)
-        .map((v) => (typeof v?.['scenario-ref'] === 'string' ? v['scenario-ref'] : ''))
-        .filter(Boolean)
-    : [];
   const traces: string[] = [
     ...extractArrayOrSingle(fm['derives-from']),
     ...extractArrayOrSingle(fm['derived-from']),
     ...extractArrayOrSingle(fm['applies-to']),
-    ...verificationRefs,
+    ...extractVerificationScenarioRefs(fm),
     ...extractArrayOrSingle(fm['mitigates-abuse-case']),
     ...extractArrayOrSingle(fm['governs-ropa']),
     ...extractArrayOrSingle(fm['protects-data-assets']),

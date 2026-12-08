@@ -410,18 +410,29 @@ function connectIntroRelationships(
   }
 }
 
+export function resolveJourneyPersona(fm: Record<string, unknown>): string | undefined {
+  if (typeof fm['primary-actor'] === 'string') return fm['primary-actor'];
+  if (typeof fm.persona === 'string') return fm.persona;
+  return typeof fm.actor === 'string' ? fm.actor : undefined;
+}
+
+export function resolveJourneyUseCases(fm: Record<string, unknown>): unknown {
+  const stepUcs = Array.isArray(fm.steps)
+    ? fm.steps.map((s) => (typeof s === 'string' ? s : String((s as Record<string, unknown>)?.['use-case'] ?? ''))).filter(Boolean)
+    : [];
+  return fm['related-use-cases'] || fm['use-cases'] || (stepUcs.length > 0 ? stepUcs : undefined);
+}
+
 function connectJourneyRelationships(
   art: ScannedArtifact,
   nodeMap: Map<string, CytoscapeNodeData>,
   addEdge: (e: CytoscapeEdgeData) => void
 ): void {
-  const fm = art.frontmatter;
-  const persona = typeof fm.persona === 'string' ? fm.persona : (typeof fm.actor === 'string' ? fm.actor : undefined);
+  const persona = resolveJourneyPersona(art.frontmatter);
   if (persona) {
     connectTargets(persona, [art.id], 'pursues', nodeMap, addEdge, 'actor', 'product');
   }
-  const relatedUcs = fm['related-use-cases'] || fm['use-cases'];
-  connectTargets(art.id, relatedUcs, 'decomposes-into', nodeMap, addEdge, 'use-case', 'product');
+  connectTargets(art.id, resolveJourneyUseCases(art.frontmatter), 'decomposes-into', nodeMap, addEdge, 'use-case', 'product');
 }
 
 function toList(val: unknown): string[] {
@@ -575,16 +586,20 @@ function connectAdrRelationships(art: ScannedArtifact, nodeMap: Map<string, Cyto
   }
 }
 
+export function resolveBcComponentIds(art: ScannedArtifact): string[] {
+  const cmps = toList(art.frontmatter['components-involved'] || art.frontmatter.components);
+  if (cmps.length > 0) return cmps;
+  return Array.from(new Set((art.content || '').match(/\bCMP-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/g) || []));
+}
+
 function connectBoundedContextRelationships(
   art: ScannedArtifact,
   nodeMap: Map<string, CytoscapeNodeData>,
   addEdge: (e: CytoscapeEdgeData) => void
 ): void {
-  for (const cmp of toList(art.frontmatter['components-involved'] || art.frontmatter.components)) {
+  for (const cmp of resolveBcComponentIds(art)) {
     const id = cmp.trim();
-    if (id) {
-      connectTargets(art.id, [id], 'encompasses', nodeMap, addEdge, 'component', 'architecture');
-    }
+    if (id) connectTargets(art.id, [id], 'encompasses', nodeMap, addEdge, 'component', 'architecture');
   }
 
   const cm = art.frontmatter['context-mapping'] as Record<string, unknown> | undefined;

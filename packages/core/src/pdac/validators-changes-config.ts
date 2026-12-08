@@ -12,11 +12,11 @@ import { contentDigestFile } from './digest.js';
 import type { PdacSchemaRegistry } from './schema-registry.js';
 import type { ParsedProductArtifact } from './validators-baseline.js';
 
-function diag(code: string, severity: 'error' | 'warning', file: string, message: string, field?: string): PdacDiagnostic {
+export function diag(code: string, severity: 'error' | 'warning', file: string, message: string, field?: string): PdacDiagnostic {
   return { code, severity, file, message, field };
 }
 
-function checkManagedFiles(rootDir: string, rel: string, data: Record<string, unknown>): PdacDiagnostic[] {
+export function checkManagedFiles(rootDir: string, rel: string, data: Record<string, unknown>): PdacDiagnostic[] {
   const managed = Array.isArray(data['managed-files']) ? (data['managed-files'] as Array<Record<string, unknown>>) : [];
   const diags: PdacDiagnostic[] = [];
   for (const m of managed) {
@@ -30,7 +30,7 @@ function checkManagedFiles(rootDir: string, rel: string, data: Record<string, un
   return diags;
 }
 
-function validateConfigFile(rootDir: string, registry: PdacSchemaRegistry): PdacDiagnostic[] {
+export function validateConfigFile(rootDir: string, registry: PdacSchemaRegistry): PdacDiagnostic[] {
   const cfgPath = path.join(rootDir, 'specs', 'product', 'config.yaml');
   if (!fs.existsSync(cfgPath)) return [];
   const rel = 'specs/product/config.yaml';
@@ -46,7 +46,7 @@ function validateConfigFile(rootDir: string, registry: PdacSchemaRegistry): Pdac
   return [...diags, ...checkManagedFiles(rootDir, rel, parsed.data)];
 }
 
-function collectChangeFiles(rootDir: string): string[] {
+export function collectChangeFiles(rootDir: string): string[] {
   const changesDir = path.join(rootDir, 'specs', 'product', 'changes');
   if (!fs.existsSync(changesDir)) return [];
   const out: string[] = [];
@@ -60,16 +60,16 @@ function collectChangeFiles(rootDir: string): string[] {
   return out;
 }
 
-function hasOpenQuestionsListItem(body: string): boolean {
+export function hasOpenQuestionsListItem(body: string): boolean {
   const m = body.match(/##\s+(?:Open Questions|Preguntas Abiertas)\b([\s\S]*?)(?:\n##\s|$)/i);
   return Boolean(m && /^\s*[-*]\s+\S+/m.test(m[1]));
 }
 
-function hasDanglingActiveRef(id: string, baselineById: Map<string, ParsedProductArtifact>): boolean {
+export function hasDanglingActiveRef(id: string, baselineById: Map<string, ParsedProductArtifact>): boolean {
   return Array.from(baselineById.values()).some((a) => a.status === 'active' && JSON.stringify(a.data).includes(id));
 }
 
-function checkModifyOrRemoveOp(
+export function checkModifyOrRemoveOp(
   rel: string,
   kind: string,
   id: string,
@@ -91,13 +91,13 @@ function checkModifyOrRemoveOp(
   return diags;
 }
 
-function checkOpTargetFile(rel: string, op: Record<string, unknown>, idx: number): PdacDiagnostic[] {
+export function checkOpTargetFile(rel: string, op: Record<string, unknown>, idx: number): PdacDiagnostic[] {
   if (typeof op.file !== 'string') return [];
   if (fs.existsSync(path.join(path.dirname(rel), op.file))) return [];
   return [diag('PRODUCT026', 'error', rel, `Proposed file '${op.file}' mismatches operations`, `/operations/${idx}/file`)];
 }
 
-function checkSingleChangeOp(
+export function checkSingleChangeOp(
   rel: string,
   op: Record<string, unknown>,
   idx: number,
@@ -119,7 +119,7 @@ function checkSingleChangeOp(
   return [...diags, ...checkOpTargetFile(rel, op, idx)];
 }
 
-function validateChangeOps(
+export function validateChangeOps(
   rel: string,
   data: Record<string, unknown>,
   baselineById: Map<string, ParsedProductArtifact>,
@@ -131,7 +131,7 @@ function validateChangeOps(
   ops.forEach((op, i) => diags.push(...checkSingleChangeOp(rel, op, i, seenOps, baselineById, liveTargets)));
 }
 
-function checkImpactFlags(rel: string, data: Record<string, unknown>, diags: PdacDiagnostic[]): void {
+export function checkImpactFlags(rel: string, data: Record<string, unknown>, diags: PdacDiagnostic[]): void {
   const unaccounted = Array.isArray(data['unaccounted-impacts']) ? data['unaccounted-impacts'] : [];
   if (unaccounted.length > 0) {
     diags.push(diag('PRODUCT029', 'error', rel, 'Direct model impact unaccounted'));
@@ -140,7 +140,7 @@ function checkImpactFlags(rel: string, data: Record<string, unknown>, diags: Pda
   if (data['unaffected-impact-stale'] === true) diags.push(diag('PRODUCT033', 'error', rel, 'Stale unaffected-impact acknowledgement'));
 }
 
-function validateChangeGovernance(rel: string, data: Record<string, unknown>, body: string, diags: PdacDiagnostic[]): void {
+export function validateChangeGovernance(rel: string, data: Record<string, unknown>, body: string, diags: PdacDiagnostic[]): void {
   const status = String(data.status ?? 'draft');
   if (data['apply-requested'] === true && status !== 'approved') {
     diags.push(diag('PRODUCT028', 'error', rel, `Change apply attempted when status is '${status}'`, '/status'));

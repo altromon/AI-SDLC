@@ -13,8 +13,8 @@ subgraph:
     - CMP-074-POLYGLOT-LINTER-VERIFY-ALL
 citations:
   - id: UC-074-POLYGLOT-LINTER-VERIFY-ALL
-    digest: sha256:e0ccfc0763ae8755fc931e6d7fe9ff8d28ad711f302ad032f75fae3ce30b0814
+    digest: sha256:4ee2ece92f3da51fa9f52197422ebcc0f01c45fabd4a938ed21601feaaa1763b
     comment: Citación de use-case (Polyglot Native Linter and Compiler Execution in aisdlc verify all)
   - id: FR-074-POLYGLOT-LINTER-VERIFY-ALL-001
-    digest: sha256:38a3684fd89ce26fbefc8e26a0f5cc7e424f37e731164f9d967f350697f23c59
+    digest: sha256:f4476786a515dd2ba4cd2061066d9047e813d351a19a3c0f105aa9c8c321c67f
     comment: Requerimiento derivado de UC-074-POLYGLOT-LINTER-VERIFY-ALL

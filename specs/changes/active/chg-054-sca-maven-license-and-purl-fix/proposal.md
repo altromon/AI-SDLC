@@ -6,13 +6,13 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-054-SCA-MAVEN-LICENSE-PURL-FIX
-    digest: sha256:205354315e6f9b6ea28aeccf32526218d5d92fef63fb56fedb6fff839abb37d7
+    digest: sha256:6616ff3500761ce26d92df7802290c9a00d57d38f4316990b8bf71b6fa4eea3c
     comment: Citación upstream
   - id: FR-054-SCA-MAVEN-LICENSE-PURL-FIX-001
     digest: sha256:2a69ed39684f961e72d8400bdbb695a643828319866c77006e8860f4e95c4a52
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-    digest: sha256:b967c3e510f66024ee48be54ae3c0175a02055fa7a4a5dd265e313e3672f4a94
+    digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb
     comment: Citación upstream
 ---
 

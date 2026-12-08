@@ -12,10 +12,10 @@ status: draft
 contracts: []
 citations:
   - id: UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY
-    digest: sha256:6f4c25f337494bd642897dd0c1728d84cdbfae86bd7d4900847806e4fa05815b
+    digest: sha256:137bba40d0e920ca4fd841bd4a8062c7df1ecb442d12aaba031cd8688606f391
     comment: Citación de use-case (Regla de presupuesto de contexto cross-IDE y consistencia de reglas y skills)
   - id: FR-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY-001
-    digest: sha256:7659e6b52208a6992e2c6d36f4180f7a87408aa2c43e6693b0de42301c7e02c3
+    digest: sha256:1185b9d487d028a43f76e5e173a22624956a83e9e4dec41b89fcc11a91e92cdf
     comment: Requerimiento derivado de UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY
 ---
 

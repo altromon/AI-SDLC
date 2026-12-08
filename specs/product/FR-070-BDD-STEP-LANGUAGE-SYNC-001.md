@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-070-BDD-STEP-LANGUAGE-SYNC
-    digest: sha256:92e6ec3d32d7d28c75b23c12bf1428cc7bf667790254cc13e94fbadb7b88ec20
+    digest: sha256:2372657bcabcdeee199be5c1cb4364a014609ff4dbf342f87251ac22bc12240f
 ---
 
 

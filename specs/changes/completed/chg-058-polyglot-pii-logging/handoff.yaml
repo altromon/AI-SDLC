@@ -15,13 +15,13 @@ subgraph:
     - PRIV-REQ-058-POLYGLOT-LOG-MASKING-001
 citations:
   - id: UC-058-POLYGLOT-PII-LOGGING
-    digest: sha256:799bb26276d50559326b60f66f2eeb7575a2a7a11efcfb37668855a319bc68a1
+    digest: sha256:8372f1d0dacd51f64b31121baded1294765bd4de569f0e87a22a1dee9af50fae
     comment: Citación de use-case (Inspección políglota de PII-SAST en logs cruzada con DATA-ASSET-* y privacy-policy.yaml)
   - id: FR-058-POLYGLOT-PII-LOGGING-001
     digest: sha256:d882c7a17d7ab9ee36953af1d3ad131f6ededd82c459b77d474a91aaf01a1212
     comment: Requerimiento derivado de UC-058-POLYGLOT-PII-LOGGING
   - id: PRIV-REQ-058-POLYGLOT-LOG-MASKING-001
-    digest: sha256:7b4195c7755c0d013b6c7fbb7907a782bc562b2ce0608a9ccab2c753d63fb15a
+    digest: sha256:0a2e9d643cee133b26477eda5f28cb3ebfe25264c014500ee3de89f806ebe5a8
     comment: Control de privacidad PDaC para enmascaramiento de logs políglotas y redacción de diagnósticos
   - id: CMP-058-POLYGLOT-PII-LOGGING
     digest: sha256:46f56ad1cf9f9b7c58d8819d0c27e10994f29d20c4d089fe32145847e9f54f07

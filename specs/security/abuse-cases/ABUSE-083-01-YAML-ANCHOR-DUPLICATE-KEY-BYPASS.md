@@ -21,9 +21,9 @@ superseded-by: null
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
+    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
   - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
-    digest: sha256:2c2ecf2ec0ab6dd8c156eb5696145f7212f226c31158b1c048110d40385cb4f4
+    digest: sha256:9e8d94954998c7cb00115490070b54b254bc6aa1fc0fcaab8dfe2b0a394df481
   - id: ACT-THREAT-COMPLIANCE-SPOOFER
     digest: sha256:3f76725535f08f5c54cd98be2873f0a9718bbd6a9e32dbd1273c5769c0c66248
 -->

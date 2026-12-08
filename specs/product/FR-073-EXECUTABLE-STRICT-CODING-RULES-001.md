@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-073-EXECUTABLE-STRICT-CODING-RULES
-    digest: sha256:992d6af2fc6c0363ddf0214988b4d7225111f63aeb953f84af018462d34a0a2d
+    digest: sha256:811e96f9a2fc0909b30804da8312939334a7aa05121cc0be8127a4a11ad5fe4a
 ---
 
 

@@ -1,8 +1,8 @@
 ---
 id: SEC-REQ-DETERMINISTIC-VERIFY
 type: security-requirement
-version: "1.0.0"
-schema-version: "1.0"
+version: 1.0.0
+schema-version: '1.0'
 title: Verificación Criptográfica y Validación de Esquemas Obligatoria
 status: active
 security-domain: input-validation
@@ -11,6 +11,11 @@ mitigates-abuse-case:
 acceptance-format: declarative-prose
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-DETERMINISTIC-VERIFY
 ---
 
 # SEC-REQ-DETERMINISTIC-VERIFY: Verificación Criptográfica Obligatoria

@@ -12,7 +12,7 @@ status: draft
 contracts: []
 citations:
   - id: UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
-    digest: sha256:a90e64f7894d0950babec5f6db93e7c0ee61ec38ad00ff8ae45ed80aea1d5796
+    digest: sha256:da46df77cd98fb78c02fda01f8e905db87f4d92a62175b4c52e21c806b66858d
     comment: Caso de uso para triaje interactivo de perfil, SemVer por precedencia y bloqueo SDD en guard-branch.cjs
   - id: FR-061-INCREMENT-PROFILE-AND-SEMVER-GUARD-001
     digest: sha256:5ed9934c532217af1f5840417ecd22e1265b106b57f3942b68b528aed15fe582

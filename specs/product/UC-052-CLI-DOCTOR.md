@@ -3,16 +3,12 @@ id: UC-052-CLI-DOCTOR
 type: use-case
 title: Diagnóstico determinista de entorno, herramientas y estado del repositorio (aisdlc doctor)
 status: active
-version: 1.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

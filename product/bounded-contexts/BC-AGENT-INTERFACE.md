@@ -1,30 +1,8 @@
 ---
 id: BC-AGENT-INTERFACE
 type: bounded-context
-title: "AI-SDLC Agent Interface Bounded Context"
+title: AI-SDLC Agent Interface Bounded Context
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-domain-type: supporting
-strategic-classification:
-  evolutionary-stage: custom-built
-  business-model-role: enabler
-responsibilities:
-  - "Servidor Model Context Protocol (MCP) nativo sobre stdio para agentes de IA"
-  - "Exposición de herramientas granulares de auditoría, verificación SDD y generación de reportes"
-  - "Suministro de recursos de contexto de desarrollo y gobernanza para asistentes de código"
-ubiquitous-language-terms: []
-context-mapping:
-  upstream-dependencies:
-    - BC-AI-SDLC-GOVERNANCE
-  downstream-dependents: []
-  integration-patterns:
-    - pattern: Open Host Service / JSON-RPC stdio
-      related-context: BC-AI-SDLC-GOVERNANCE
-components-involved:
-  - CMP-MCP-SERVER
-supersedes: null
-superseded-by: null
 ---
 
 # BC-AGENT-INTERFACE: AI-SDLC Agent Interface Bounded Context

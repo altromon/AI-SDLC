@@ -1,16 +1,12 @@
 ---
 id: UC-033-ARCHITECTURE-TEMPLATES
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Estandarización de Plantillas de Arquitectura arc42 y NAF v4
 status: active
 primary-actor: ACT-TECH-LEAD
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-HUMAN-ENGINEER
-supersedes: null
-superseded-by: null
 ---
 
 # UC-033-ARCHITECTURE-TEMPLATES: Plantillas de Arquitectura arc42 y NAF v4

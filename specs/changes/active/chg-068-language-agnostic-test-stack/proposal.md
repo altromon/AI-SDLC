@@ -6,10 +6,10 @@ status: proposed
 author: "agent-system-architect"
 citations:
   - id: UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
-    digest: sha256:4dc7ca58a5ca06c4d0eb8b6dd786a6671d3f0beb95baf5f5f20c31566e3ac098
+    digest: sha256:9a56edb34705b291dccca906a3c4586b97fecd76886703513071859273541f80
     comment: Citación de use-case (Language-Agnostic Test Stack Detection, Polyglot Web E2E Driver Signatures, and Single-Runtime QA Discipline)
   - id: FR-068-LANGUAGE-AGNOSTIC-TEST-STACK-001
-    digest: sha256:3a2bbd1e0b980726ce7f9240e21baefc80e35b267055fc40941994e3ca1f66aa
+    digest: sha256:ced625089f11af10558685218fc12723ef2b06716d2bfe2d06b9b9e2de768645
     comment: Requerimiento derivado de UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
 ---
 

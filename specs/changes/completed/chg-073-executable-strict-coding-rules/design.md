@@ -14,10 +14,10 @@ contracts:
   - packages/core/src/verifiers/coding-rules-bypass.ts
 citations:
   - id: UC-073-EXECUTABLE-STRICT-CODING-RULES
-    digest: sha256:992d6af2fc6c0363ddf0214988b4d7225111f63aeb953f84af018462d34a0a2d
+    digest: sha256:811e96f9a2fc0909b30804da8312939334a7aa05121cc0be8127a4a11ad5fe4a
     comment: Citación de use-case (Reglas estrictas de codificación ejecutables y desacopladas por stack)
   - id: FR-073-EXECUTABLE-STRICT-CODING-RULES-001
-    digest: sha256:bfd133c388f8d615070550452ce3e17980d4c536fb76619caba99c602ae2f40b
+    digest: sha256:dc0614a07859baf738b6ea2be97a46956fa3eaf5131621cf3a0531ca84feab4d
     comment: Requerimiento derivado de UC-073-EXECUTABLE-STRICT-CODING-RULES
 ---
 

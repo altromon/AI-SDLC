@@ -3,12 +3,7 @@ id: ACT-DRONE-OPERATOR
 type: actor
 title: Operador de Vuelo de Drones (UAV Flight Operator)
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-role-type: human-user
-description: Ingeniero de operaciones de vuelo responsable de supervisar misiones de drones autónomos en tiempo real.
-supersedes: null
-superseded-by: null
+actor-kind: human
 ---
 
 # ACT-DRONE-OPERATOR: Operador de Vuelo de Drones

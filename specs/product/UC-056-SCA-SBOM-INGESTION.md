@@ -3,15 +3,11 @@ id: UC-056-SCA-SBOM-INGESTION
 type: use-case
 title: Ingesta de SBOM CycloneDX/SPDX pre-generados como fuente de dependencias y licencias
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
 governed-by:
   - BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-supersedes: null
-superseded-by: null
 ---
 
 # UC-056-SCA-SBOM-INGESTION: Ingesta de SBOM CycloneDX/SPDX pre-generados

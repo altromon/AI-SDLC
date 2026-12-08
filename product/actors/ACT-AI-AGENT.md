@@ -1,14 +1,9 @@
 ---
 id: ACT-AI-AGENT
 type: actor
-version: "1.0.0"
-schema-version: "1.0"
 title: Agente de Inteligencia Artificial Autónomo
 status: active
-role-type: ai-agent
-description: Agente de IA autónomo o semi-autónomo (ej. Claude, Gemini, GPT) que ejecuta tareas de análisis, modelado, implementación y verificación bajo guardrails deterministas.
-supersedes: null
-superseded-by: null
+actor-kind: external-system
 ---
 
 # ACT-AI-AGENT: Agente de Inteligencia Artificial Autónomo

@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:62eb51c0d1be1e83dff467acc98e0a3f0f65f5992f68f1ca5c9e1419971d834b
+    digest: sha256:f0bb4d83707358d52e0ac1c988ffb30c72f5d373b9d97e4f69f5c9e236a76a14
 ---
 
 # FR-072-POLYGLOT-REGISTRY-BDD-JVM-CPP-001: polyglot-registry-bdd-jvm-cpp

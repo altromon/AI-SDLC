@@ -1,14 +1,9 @@
 ---
 id: ACT-TECH-LEAD
 type: actor
-version: "1.0.0"
-schema-version: "1.0"
 title: Líder Técnico y Revisor de Arquitectura
 status: active
-role-type: human-user
-description: Ingeniero líder responsable de la gobernanza técnica, aprobación de excepciones de licencias, revisión de ADRs y validación de compuertas de calidad.
-supersedes: null
-superseded-by: null
+actor-kind: human
 ---
 
 # ACT-TECH-LEAD: Líder Técnico y Revisor de Arquitectura

@@ -16,10 +16,10 @@ contracts:
   - "SafeProcessRunnerAdapter"
 citations:
   - id: UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
-    digest: sha256:649c1a9846278be031474280ca4ad664c0eb799ad548e453ba372ce0fbea485c
+    digest: sha256:3fa5fbc0df6f5ecd838ea1bd87fa60d7b4bc221d680feb4d7c7c80e2f191b8cb
     comment: Citación de use-case (Recursive Multi-Ecosystem SCA Scanning and Stack-Aware Doctor Toolchains)
   - id: FR-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS-001
-    digest: sha256:2452fb97d9c3e8654f1f1ae98269e0fb97f25c805728091e0cbc0a3994ba0a0c
+    digest: sha256:1da2573c88a0629f2d777f1351b917de209431e3bb092a21e7a994d1404b9fd6
     comment: Requerimiento derivado de UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
   - id: CMP-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
     digest: sha256:b69ffcd78d3041e8ece6fc208a2c5ea931ae12ecf056df520bb41ea7d432667f

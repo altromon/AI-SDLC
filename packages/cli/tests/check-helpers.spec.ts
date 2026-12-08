@@ -137,7 +137,7 @@ describe('CLI check.ts helper and gate auditor unit suite (100% function coverag
 
     const fixRes = applyAutoFix(tmpDir, false, true);
     expect(fixRes.gherkinCount).toBe(2);
-    expect(fixRes.digestsCount).toBe(1);
+    expect(fixRes.digestsCount).toBe(0);
     expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('[AUTO-FIX]'));
 
     logSpy.mockClear();

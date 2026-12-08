@@ -12,7 +12,7 @@ status: draft
 contracts: []
 citations:
   - id: UC-030-INIT-AGENT-SCAFFOLDING
-    digest: sha256:cab2aae26204d8a004f782c6a83535806d6cd9ca9aa8dc44152f136999d47f54
+    digest: sha256:0ef2e0347f57e59f351a2f117be326f4a38eb68a70d5cdacd4fa9ab3a0d0b0da
     comment: Citación de use-case (Scaffolding de Reglas de Agente en Inicialización de Proyecto)
   - id: FR-030-INIT-AGENT-SCAFFOLDING-001
     digest: sha256:821870a5d179701d1d133519aa5ba061f0e162f143fabefd144871a3f5189aa1

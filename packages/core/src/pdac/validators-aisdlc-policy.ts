@@ -23,11 +23,11 @@ interface PolicyDoc {
   body: string;
 }
 
-function diag(code: string, file: string, message: string, field?: string): PdacDiagnostic {
+export function diag(code: string, file: string, message: string, field?: string): PdacDiagnostic {
   return { code, severity: 'error', file, message, field };
 }
 
-function walkMd(dir: string, out: string[] = []): string[] {
+export function walkMd(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, e.name);
@@ -37,7 +37,7 @@ function walkMd(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-function validateSbKeywords(doc: PolicyDoc): PdacDiagnostic[] {
+export function validateSbKeywords(doc: PolicyDoc): PdacDiagnostic[] {
   if (doc.type !== 'structured-behaviour') return [];
   const diags: PdacDiagnostic[] = [];
   for (const key of ['given', 'when', 'then']) {
@@ -51,14 +51,14 @@ function validateSbKeywords(doc: PolicyDoc): PdacDiagnostic[] {
   return diags;
 }
 
-function checkStateCounts(doc: PolicyDoc, states: Array<Record<string, unknown>>, terminalIds: Set<string>): PdacDiagnostic[] {
+export function checkStateCounts(doc: PolicyDoc, states: Array<Record<string, unknown>>, terminalIds: Set<string>): PdacDiagnostic[] {
   const initialCount = states.filter((s) => s.initial === true).length;
   const intermediateCount = states.filter((s) => s.initial !== true && s.terminal !== true).length;
   if (initialCount === 1 && intermediateCount >= 1 && terminalIds.size >= 1) return [];
   return [diag('AISDLC002', doc.relFile, 'LC-* requires 1 initial, >=1 intermediate, and >=1 terminal state', '/states')];
 }
 
-function checkLifecyclePolarity(doc: PolicyDoc, states: Array<Record<string, unknown>>): PdacDiagnostic[] {
+export function checkLifecyclePolarity(doc: PolicyDoc, states: Array<Record<string, unknown>>): PdacDiagnostic[] {
   const terminalIds = new Set(states.filter((s) => s.terminal === true).map((s) => String(s.id ?? '')));
   const diags = checkStateCounts(doc, states, terminalIds);
   const polarities = new Map<string, Set<string>>();
@@ -76,7 +76,7 @@ function checkLifecyclePolarity(doc: PolicyDoc, states: Array<Record<string, unk
   return diags;
 }
 
-function buildReverseAdjacency(transitions: Array<Record<string, unknown>>): Map<string, string[]> {
+export function buildReverseAdjacency(transitions: Array<Record<string, unknown>>): Map<string, string[]> {
   const revAdj = new Map<string, string[]>();
   for (const tr of transitions) {
     const to = String(tr.to ?? '');
@@ -87,7 +87,7 @@ function buildReverseAdjacency(transitions: Array<Record<string, unknown>>): Map
   return revAdj;
 }
 
-function computeTerminalReachable(states: Array<Record<string, unknown>>, revAdj: Map<string, string[]>): Set<string> {
+export function computeTerminalReachable(states: Array<Record<string, unknown>>, revAdj: Map<string, string[]>): Set<string> {
   const queue = states.filter((s) => s.terminal === true).map((s) => String(s.id ?? ''));
   const reached = new Set<string>(queue);
   while (queue.length > 0) {
@@ -102,7 +102,7 @@ function computeTerminalReachable(states: Array<Record<string, unknown>>, revAdj
   return reached;
 }
 
-function checkLifecycleDeadlocks(doc: PolicyDoc, states: Array<Record<string, unknown>>): PdacDiagnostic[] {
+export function checkLifecycleDeadlocks(doc: PolicyDoc, states: Array<Record<string, unknown>>): PdacDiagnostic[] {
   const transitions = Array.isArray(doc.data.transitions) ? (doc.data.transitions as Array<Record<string, unknown>>) : [];
   const reached = computeTerminalReachable(states, buildReverseAdjacency(transitions));
   return states
@@ -110,7 +110,7 @@ function checkLifecycleDeadlocks(doc: PolicyDoc, states: Array<Record<string, un
     .map((st) => diag('AISDLC003', doc.relFile, `Non-terminal state '${String(st.id ?? '')}' cannot reach terminal state`));
 }
 
-function collectCoveredTokens(docs: PolicyDoc[]): Set<string> {
+export function collectCoveredTokens(docs: PolicyDoc[]): Set<string> {
   const tokens = new Set<string>();
   for (const sb of docs.filter((d) => d.type === 'structured-behaviour')) {
     for (const m of sb.body.matchAll(COVERS_MARKER_RE)) {
@@ -120,7 +120,7 @@ function collectCoveredTokens(docs: PolicyDoc[]): Set<string> {
   return tokens;
 }
 
-function validateSingleUcMarkers(uc: PolicyDoc, coveredTokens: Set<string>): PdacDiagnostic[] {
+export function validateSingleUcMarkers(uc: PolicyDoc, coveredTokens: Set<string>): PdacDiagnostic[] {
   const diags: PdacDiagnostic[] = [];
   const pres = new Set<string>();
   for (const m of uc.body.matchAll(PRE_MARKER_RE)) {
@@ -140,16 +140,16 @@ function validateSingleUcMarkers(uc: PolicyDoc, coveredTokens: Set<string>): Pda
   return diags;
 }
 
-function validateUcAndSbMarkers(docs: PolicyDoc[]): PdacDiagnostic[] {
+export function validateUcAndSbMarkers(docs: PolicyDoc[]): PdacDiagnostic[] {
   const coveredTokens = collectCoveredTokens(docs);
   return docs.filter((d) => d.type === 'use-case').flatMap((uc) => validateSingleUcMarkers(uc, coveredTokens));
 }
 
-function hasValidScenarioRef(ver: unknown[]): boolean {
+export function hasValidScenarioRef(ver: unknown[]): boolean {
   return ver.length > 0 && ver.every((v) => typeof (v as Record<string, unknown>)?.['scenario-ref'] === 'string' && Boolean((v as Record<string, unknown>)['scenario-ref']));
 }
 
-function validateQrVerificationParity(doc: PolicyDoc, legacyIds?: ReadonlySet<string>): PdacDiagnostic[] {
+export function validateQrVerificationParity(doc: PolicyDoc, legacyIds?: ReadonlySet<string>): PdacDiagnostic[] {
   const reqTypes = new Set(['functional-requirement', 'quality-requirement', 'security-requirement', 'privacy-requirement']);
   if (!reqTypes.has(doc.type) || legacyIds?.has(doc.id)) return [];
   const ver = Array.isArray(doc.data.verification) ? doc.data.verification : [];
@@ -191,3 +191,5 @@ export function validateAisdlcPolicies(
   diags.push(...validateUcAndSbMarkers(docs));
   return { success: diags.length === 0, diagnostics: diags };
 }
+
+export const validatePdacPolicies = validateAisdlcPolicies;

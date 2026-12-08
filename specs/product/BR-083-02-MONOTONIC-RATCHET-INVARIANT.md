@@ -3,12 +3,6 @@ id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
 type: business-rule
 title: Monotonic Shrink-Only v5 Ratchet Invariant for Legacy Product Artifacts
 status: draft
-version: 0.1.0
-schema-version: '1.0'
-enforcement-level: strict-invariant
-defined-in: BC-AI-SDLC-GOVERNANCE
-supersedes: null
-superseded-by: null
 ---
 
 # BR-083-02-MONOTONIC-RATCHET-INVARIANT: Monotonic Shrink-Only v5 Ratchet Invariant for Legacy Product Artifacts

@@ -1,30 +1,11 @@
 ---
 id: JRN-AI-ASSISTED-SDLC
 type: journey
-version: "1.0.0"
-schema-version: "1.0"
 title: Flujo Autónomo de Especificación, Verificación y Entrega Determinista
 status: active
-persona: ACT-AI-AGENT
-stages:
-  - Spec Scaffolding & Design
-  - Implementation & Autonomous Handoff
-  - Deterministic Verification & Quality Gate
-touchpoints:
-  - Scaffolding inicial y configs nativas
-  - Servidor Nativo MCP e IDE
-  - Verificación estructurada JSON y Quality Gate
-related-use-cases:
-  - UC-028-NATIVE-MCP-SERVER
-  - UC-025-STRUCTURED-JSON-VERIFY
-  - UC-026-AGENT-NATIVE-CONFIGS
-  - UC-030-INIT-AGENT-SCAFFOLDING
-  - UC-031-WORKFLOW-AGENT-HANDOFF
-pain-points:
-  - Deriva silenciosa de especificaciones cuando los agentes de IA generan código sin validación de esquemas.
-  - Bloqueo en ciclos de revisión manual sin ventanas explícitas de acción humana.
-supersedes: null
-superseded-by: null
+primary-actor: ACT-HUMAN-USER
+steps:
+  - use-case: UC-001
 ---
 
 # JRN-AI-ASSISTED-SDLC: Flujo Autónomo de Desarrollo Asistido por IA

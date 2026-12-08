@@ -43,21 +43,36 @@ export function compareCodePoints(a: string, b: string): number {
   return cpsA.length < cpsB.length ? -1 : 1;
 }
 
+export function compareDiagnostics(a: PdacDiagnostic, b: PdacDiagnostic): number {
+  const byFile = compareCodePoints(a.file, b.file);
+  if (byFile !== 0) return byFile;
+  const byLine = (a.line ?? 0) - (b.line ?? 0);
+  if (byLine !== 0) return byLine;
+  const byField = compareCodePoints(a.field ?? '', b.field ?? '');
+  if (byField !== 0) return byField;
+  const byCode = compareCodePoints(a.code, b.code);
+  return byCode !== 0 ? byCode : compareCodePoints(a.message, b.message);
+}
+
 /**
  * Deterministically sorts diagnostics by file, line, field, code, and message.
  */
 export function sortDiagnostics<T extends PdacDiagnostic>(diags: T[]): T[] {
-  return [...diags].sort((a, b) => {
-    const byFile = compareCodePoints(a.file, b.file);
-    if (byFile !== 0) return byFile;
-    const byLine = (a.line ?? 0) - (b.line ?? 0);
-    if (byLine !== 0) return byLine;
-    const byField = compareCodePoints(a.field ?? '', b.field ?? '');
-    if (byField !== 0) return byField;
-    const byCode = compareCodePoints(a.code, b.code);
-    if (byCode !== 0) return byCode;
-    return compareCodePoints(a.message, b.message);
-  });
+  return [...diags].sort(compareDiagnostics);
+}
+
+/**
+ * Filters diagnostics to error-severity blocking items.
+ */
+export function blockingDiagnostics<T extends PdacDiagnostic>(diags: T[]): T[] {
+  return diags.filter((d) => d.severity === 'error');
+}
+
+/**
+ * Merges and deduplicates multiple diagnostic lists deterministically.
+ */
+export function mergeDiagnosticReports<T extends PdacDiagnostic>(...lists: T[][]): T[] {
+  return dedupeDiagnostics(lists.flat());
 }
 
 /**

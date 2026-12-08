@@ -20,6 +20,11 @@ cucumber-tags:
   - '@backup'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-053-NON-DESTRUCTIVE-BACKUP-001
 ---
 
 

@@ -3,16 +3,12 @@ id: UC-074-POLYGLOT-LINTER-VERIFY-ALL
 type: use-case
 title: Polyglot Native Linter and Compiler Execution in aisdlc verify all
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-QA-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

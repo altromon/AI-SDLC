@@ -29,3 +29,5 @@ export function verifyPdacModel(options: { rootDir?: string } = {}): VerifyPdacM
     diagnostics,
   };
 }
+
+export const validatePdacModel = verifyPdacModel;

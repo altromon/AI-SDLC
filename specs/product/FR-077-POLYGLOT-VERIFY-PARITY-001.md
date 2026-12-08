@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-077-POLYGLOT-VERIFY-PARITY
-    digest: sha256:100c4ff0b98a1c535a6d0f28e8f767ed79df0c022e98e9762451ab90e78690d3
+    digest: sha256:8c29cbaab1ac2cc08c824bff306a2fd1346927b2f48a87e1ecc1c726651d8892
 ---
 
 

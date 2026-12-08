@@ -1,15 +1,11 @@
 ---
 id: UC-029-EXPERT-USER-AGENT
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Evaluación de Usabilidad y Feedback por Agente Usuario Experto
 status: active
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-PRODUCT-OWNER
-supersedes: null
-superseded-by: null
 ---
 
 # UC-029-EXPERT-USER-AGENT: Feedback de Usuario Experto

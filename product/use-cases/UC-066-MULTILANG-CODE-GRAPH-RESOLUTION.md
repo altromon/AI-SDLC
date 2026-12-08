@@ -1,9 +1,7 @@
 ---
 id: UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
-title: "Multi-Language Code Graph Symbol & Edge Resolution"
+title: Multi-Language Code Graph Symbol & Edge Resolution
 status: draft
 primary-actor: ACT-AI-AGENT
 supporting-actors:
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-TECH-LEAD
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-066-MULTILANG-CODE-GRAPH-RESOLUTION: Multi-Language Code Graph Symbol & Edge Resolution

@@ -1,15 +1,11 @@
 ---
 id: UC-031-WORKFLOW-AGENT-HANDOFF
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Handoff de Flujo entre Agentes Especializados
 status: active
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-HUMAN-ENGINEER
-supersedes: null
-superseded-by: null
 ---
 
 # UC-031-WORKFLOW-AGENT-HANDOFF: Handoff entre Agentes

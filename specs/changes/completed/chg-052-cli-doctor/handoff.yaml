@@ -18,22 +18,22 @@ subgraph:
     - CMP-052-DOCTOR-ENGINE
 citations:
   - id: UC-052-CLI-DOCTOR
-    digest: sha256:107f844b17bafbe09dd9435cc433b50a4fed2f2347ca2a99387c682125b2b809
+    digest: sha256:d595e39f52f348d1d2de3b89da0a9a7b5abc62c038180579db5306d88681bfd6
     comment: Artefacto citado en CHG-052-CLI-DOCTOR
   - id: FR-052-CLI-DOCTOR-001
     digest: sha256:9471921357e990c129b29d191c3d62cd24ff29e8fbce9420eba5210d4e19c289
     comment: Citación de requirement (cli-doctor-health-check)
   - id: SEC-REQ-052-TAMPER-RESISTANT-HOOK-VERIFICATION-001
-    digest: sha256:e1360a2149f2f6165d8a741f3fcc734d562efecbd368fa1a2b7f772928b84a66
+    digest: sha256:fc6e3dc7fc37d5953e7e74c004a75de93db96b1da4cf810ffe447ec6f69d0ee9
     comment: Citación de security-requirement (Verificación de Integridad y Detección de Suplantación en Git Hooks)
   - id: SEC-REQ-052-SAFE-TOOLCHAIN-PROBE-001
-    digest: sha256:071d798369088029c5679fced4771619021add2f2df2e5a6622c25377d4015d5
+    digest: sha256:9ff5c4d07ee0fc353119b747554765dd0a40337459025f9a035d1c974d073fa7
     comment: Citación de security-requirement (Invocación Segura de Procesos de Sondeo de Toolchains sin Shell Intermedio)
   - id: SEC-REQ-052-NO-SECRET-LEAK-DIAGNOSTICS-001
-    digest: sha256:78050fc8169f48ce48441309b9e63b65d40c3675afab28b67a84c6b516222b02
+    digest: sha256:9c87b0c7190929128e5a87e9910a623025b9ac5e590e5ee588d6a0e3fd7a19d7
     comment: Citación de security-requirement (Prevención de Fuga de Secretos y Enmascaramiento de Tokens en Diagnósticos)
   - id: SEC-REQ-052-RESILIENT-DIAGNOSTIC-TIMEOUTS-001
-    digest: sha256:decc6061ef3dbc1a7ca64fbaf0643dc7b0c4ccd55988935559fb6dd5c9588332
+    digest: sha256:6b8ada7f0c7113230a7893abe3a7868f5d3275742ad21c775b9437e0002afd50
     comment: Citación de security-requirement (Delimitación Estricta de Timeouts en Sondas de Red y Resiliencia Anti-DoS)
   - id: CMP-052-DOCTOR-ENGINE
     digest: sha256:1954c7f6bbe9d0cf2283aa47bdb9f08b2687699d9f8167a3c5af0324b1116269

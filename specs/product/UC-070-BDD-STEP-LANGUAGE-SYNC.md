@@ -3,16 +3,12 @@ id: UC-070-BDD-STEP-LANGUAGE-SYNC
 type: use-case
 title: Separación BDD declarativo vs ejecutable e inferencia estricta de lenguaje de step definitions por feature
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-QA-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

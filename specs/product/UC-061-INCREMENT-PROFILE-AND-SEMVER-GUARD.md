@@ -3,8 +3,6 @@ id: UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
 type: use-case
 title: Selección interactiva de perfil de fricción, versionado SemVer por precedencia en aisdlc-increment y bloqueo determinista SDD en guard-branch.cjs
 status: active
-version: 0.2.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
@@ -12,8 +10,6 @@ supporting-actors:
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
   - BR-SECURITY-GATE-INTEGRITY
-supersedes: null
-superseded-by: null
 ---
 
 

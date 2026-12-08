@@ -3,12 +3,7 @@ id: ACT-AUTONOMOUS-UAV
 type: actor
 title: Vehículo Aéreo Autónomo No Tripulado (UAV Drone)
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-role-type: sensor-iot
-description: Dispositivo autónomo embarcado que transmite ráfagas de telemetría geospacial cada 100 milisegundos.
-supersedes: null
-superseded-by: null
+actor-kind: human
 ---
 
 # ACT-AUTONOMOUS-UAV: Vehículo Aéreo Autónomo

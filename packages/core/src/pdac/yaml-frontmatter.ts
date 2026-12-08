@@ -19,18 +19,18 @@ export interface SafeYamlParseResult {
   diagnostics: PdacDiagnostic[];
 }
 
-function makeYamlDiag(file: string, message: string, line?: number, field?: string): PdacDiagnostic {
+export function makeYamlDiag(file: string, message: string, line?: number, field?: string): PdacDiagnostic {
   return { code: 'PRODUCT001', severity: 'error', file, message, line, field };
 }
 
-function advanceQuotedIndex(line: string, i: number, quote: '"' | "'"): { nextIndex: number; closed: boolean } {
+export function advanceQuotedIndex(line: string, i: number, quote: '"' | "'"): { nextIndex: number; closed: boolean } {
   const ch = line[i];
   if (quote === '"' && ch === '\\') return { nextIndex: i + 1, closed: false };
   if (quote === "'" && ch === "'" && line[i + 1] === "'") return { nextIndex: i + 1, closed: false };
   return { nextIndex: i, closed: ch === quote };
 }
 
-function stripUnquotedCommentAndQuotes(line: string): string {
+export function stripUnquotedCommentAndQuotes(line: string): string {
   let out = '';
   let quote: '"' | "'" | null = null;
   for (let i = 0; i < line.length; i++) {
@@ -48,7 +48,7 @@ function stripUnquotedCommentAndQuotes(line: string): string {
   return out;
 }
 
-function detectStructuralHazards(unquoted: string, file: string, lineNum: number): PdacDiagnostic[] {
+export function detectStructuralHazards(unquoted: string, file: string, lineNum: number): PdacDiagnostic[] {
   const diags: PdacDiagnostic[] = [];
   if (MERGE_KEY_RE.test(unquoted)) {
     diags.push(makeYamlDiag(file, 'Disallowed YAML merge key "<<:"', lineNum));
@@ -65,7 +65,7 @@ function detectStructuralHazards(unquoted: string, file: string, lineNum: number
   return diags;
 }
 
-function lineIndent(line: string): number {
+export function lineIndent(line: string): number {
   const m = line.match(/^(\s*)/);
   return m ? m[1].length : 0;
 }
@@ -101,7 +101,7 @@ export function scanSafeYamlPreLexer(rawYaml: string, file = 'unknown'): PdacDia
   return diags;
 }
 
-function findPoisonedKeys(
+export function findPoisonedKeys(
   value: unknown,
   file: string,
   segments: Array<string | number> = []
@@ -144,14 +144,25 @@ export function parseSafeYamlObject(rawYaml: string, file = 'unknown'): SafeYaml
   }
 }
 
+export const parseSafeYamlDocument = parseSafeYamlObject;
+
+/**
+ * Splits a Markdown document into raw YAML frontmatter and body.
+ */
+export function splitMarkdownDocument(content: string): { frontmatterRaw: string | null; body: string } {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
+  if (!match) return { frontmatterRaw: null, body: content };
+  return { frontmatterRaw: match[1], body: match[2] ?? '' };
+}
+
 /**
  * Extracts and safely parses YAML frontmatter from a Markdown document.
  */
 export function parseSafeYamlFrontmatter(content: string, file = 'unknown'): SafeYamlParseResult {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
-  if (!match) {
-    return { ok: false, body: content, diagnostics: [makeYamlDiag(file, 'Missing YAML frontmatter block')] };
+  const { frontmatterRaw, body } = splitMarkdownDocument(content);
+  if (frontmatterRaw === null) {
+    return { ok: false, body, diagnostics: [makeYamlDiag(file, 'Missing YAML frontmatter block')] };
   }
-  const res = parseSafeYamlObject(match[1], file);
-  return { ...res, body: match[2] ?? '' };
+  const res = parseSafeYamlObject(frontmatterRaw, file);
+  return { ...res, body };
 }

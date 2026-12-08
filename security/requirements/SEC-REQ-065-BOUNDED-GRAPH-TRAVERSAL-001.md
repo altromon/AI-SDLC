@@ -1,9 +1,9 @@
 ---
 id: SEC-REQ-065-BOUNDED-GRAPH-TRAVERSAL-001
 type: security-requirement
-version: "1.0.0"
-schema-version: "1.0"
-title: "Bounded k-Hop Traversal, Cycle/Symlink-Loop Protection & Output Redaction"
+version: 1.0.0
+schema-version: '1.0'
+title: Bounded k-Hop Traversal, Cycle/Symlink-Loop Protection & Output Redaction
 status: draft
 security-domain: input-validation
 mitigates-abuse-case:
@@ -16,13 +16,18 @@ compliance-references:
   - CWE-200-Exposure-of-Sensitive-Information
 acceptance-format: gherkin
 cucumber-tags:
-  - "@SEC-REQ-065-BOUNDED-GRAPH-TRAVERSAL-001"
-  - "@security"
-  - "@mitigation"
-  - "@code-graph"
-  - "@dos-protection"
+  - '@SEC-REQ-065-BOUNDED-GRAPH-TRAVERSAL-001'
+  - '@security'
+  - '@mitigation'
+  - '@code-graph'
+  - '@dos-protection'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-065-BOUNDED-GRAPH-TRAVERSAL-001
 ---
 
 # SEC-REQ-065-BOUNDED-GRAPH-TRAVERSAL-001: Bounded k-Hop Traversal, Cycle/Symlink-Loop Protection & Output Redaction

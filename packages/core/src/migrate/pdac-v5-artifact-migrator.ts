@@ -20,7 +20,7 @@ export interface CaseSafeRenameResult {
   toRel: string;
 }
 
-function isGitTracked(rootDir: string, relPath: string): boolean {
+export function isGitTracked(rootDir: string, relPath: string): boolean {
   try {
     const out = execFileSync('git', ['ls-files', '--error-unmatch', relPath], {
       cwd: rootDir,
@@ -33,7 +33,7 @@ function isGitTracked(rootDir: string, relPath: string): boolean {
   }
 }
 
-function twoStepGitMv(rootDir: string, fromRel: string, toRel: string): void {
+export function twoStepGitMv(rootDir: string, fromRel: string, toRel: string): void {
   const tmpRel = `${fromRel}.__case_tmp_${Date.now()}__`;
   execFileSync('git', ['mv', fromRel, tmpRel], { cwd: rootDir, stdio: 'ignore' });
   try {
@@ -48,7 +48,7 @@ function twoStepGitMv(rootDir: string, fromRel: string, toRel: string): void {
   }
 }
 
-function twoStepFsRename(fromAbs: string, toAbs: string): void {
+export function twoStepFsRename(fromAbs: string, toAbs: string): void {
   const tmpAbs = `${fromAbs}.__case_tmp_${Date.now()}__`;
   fs.renameSync(fromAbs, tmpAbs);
   try {
@@ -96,4 +96,38 @@ export function migrateArtifactToV1Alpha2Frontmatter(data: Record<string, unknow
     delete out['derives-from'];
   }
   return out;
+}
+
+export function collectUppercaseSpecFiles(dir: string, rootDir: string, out: Array<{ fromRel: string; toRel: string }> = []): Array<{ fromRel: string; toRel: string }> {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) collectUppercaseSpecFiles(full, rootDir, out);
+    else if (e.name.endsWith('.md') && e.name !== e.name.toLowerCase()) {
+      const fromRel = path.relative(rootDir, full).replace(/\\/g, '/');
+      const toRel = path.relative(rootDir, path.join(dir, e.name.toLowerCase())).replace(/\\/g, '/');
+      out.push({ fromRel, toRel });
+    }
+  }
+  return out;
+}
+
+/**
+ * Migrates uppercase PDaC spec filenames to lowercase via case-safe rename.
+ */
+export function migratePdacV5Artifacts(options: { rootDir?: string; dryRun?: boolean } = {}): { migratedCount: number; renamedFiles: string[] } {
+  const rootDir = options.rootDir || process.cwd();
+  const candidates = ['product', 'security', 'privacy'].flatMap((d) =>
+    collectUppercaseSpecFiles(path.join(rootDir, 'specs', d), rootDir)
+  );
+  const renamedFiles: string[] = [];
+  for (const c of candidates) {
+    if (!options.dryRun) {
+      const res = renameSpecCaseSafe({ rootDir, fromRel: c.fromRel, toRel: c.toRel });
+      if (res.renamed) renamedFiles.push(c.toRel);
+    } else {
+      renamedFiles.push(c.toRel);
+    }
+  }
+  return { migratedCount: renamedFiles.length, renamedFiles };
 }

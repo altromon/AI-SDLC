@@ -18,7 +18,7 @@ contracts:
   - renderModelTelemetryTable
 citations:
   - id: UC-064-REASONING-EFFORT-TRAILER
-    digest: sha256:312057f2e4585bab504bb4fba3eb978f9b52ea1bc974323f714e33d1820acfa6
+    digest: sha256:5ee8bab344d14d90dec63f0bf66a5354f68f118b75ad3ea3c4f8a3cd46708564
     comment: Caso de uso para el registro del nivel de esfuerzo de razonamiento (AI-Reasoning-Effort) en trailers Git y su desglose en el Dashboard
   - id: FR-064-REASONING-EFFORT-TRAILER-001
     digest: sha256:3ee1e3789dc244ed63c0acafa10b736806a2e9027c3f967823bdc3adb3d75506

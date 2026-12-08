@@ -922,7 +922,7 @@ function renderTasksFile(
 ): { tasksPath: string; tasksFm: Record<string, unknown> } {
   const tasksPath = path.join(changeDir, 'tasks.md');
   const tasksFm = buildTasksFrontmatter(canonicalId, name, reqIds);
-  const header = `---\n${yaml.dump(tasksFm, { indent: 2, lineWidth: -1 }).trim()}\n---\n`;
+  const header = `---\n${yaml.dump(tasksFm, { indent: 2, lineWidth: -1, noRefs: true }).trim()}\n---\n`;
   const body = TASKS_BODY.replaceAll('{{CANONICAL_ID}}', canonicalId).replaceAll('{{NAME}}', name).replaceAll('{{AUTHOR}}', author).replaceAll('{{DATE}}', dateStr);
   fs.writeFileSync(tasksPath, `${header}\n${body}`, 'utf-8');
   return { tasksPath, tasksFm };

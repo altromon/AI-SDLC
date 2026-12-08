@@ -3,16 +3,12 @@ id: UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
 type: use-case
 title: Unify Upstream Cryptographic Citations into YAML Frontmatter
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVELOPER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-DEVOPS
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

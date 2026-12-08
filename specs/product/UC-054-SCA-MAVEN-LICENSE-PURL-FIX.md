@@ -3,15 +3,11 @@ id: UC-054-SCA-MAVEN-LICENSE-PURL-FIX
 type: use-case
 title: Corrección de herencia de licencia Maven y PURL por ecosistema en SBOM
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
 governed-by:
   - BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-supersedes: null
-superseded-by: null
 ---
 
 # UC-054-SCA-MAVEN-LICENSE-PURL-FIX: Corrección de herencia de licencia Maven y PURL por ecosistema
