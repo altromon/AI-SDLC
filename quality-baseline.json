@@ -7243,5 +7243,28 @@
       "metric": "unit-test",
       "message": "Missing unit test for function 'registerSearchSpecsTool'"
     }
-  ]
+  ],
+  "mutation": {
+    "killed": 316,
+    "survived": 173,
+    "timeout": 1,
+    "noCoverage": 43,
+    "score": 59.47467166979362,
+    "totalMutants": 533,
+    "packages": {
+      "packages/core": {
+        "score": 56.344086021505376,
+        "totalMutants": 465
+      },
+      "packages/cli": {
+        "score": 79.06976744186046,
+        "totalMutants": 43
+      },
+      "packages/mcp": {
+        "score": 84,
+        "totalMutants": 25
+      }
+    },
+    "updatedAt": "2026-12-08T20:17:47.697Z"
+  }
 }

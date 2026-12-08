@@ -54,3 +54,12 @@ thresholds:
     require_function_unit_tests: true
     require_ui_component_tests: true
     enforce_bdd_variants: true
+  mutation_testing:
+    min_mutation_score: 0
+    break_on_regression: true
+    report_path: "reports/mutation/mutation.json"
+    incremental: true
+    packages:
+      - "packages/core"
+      - "packages/cli"
+      - "packages/mcp"
