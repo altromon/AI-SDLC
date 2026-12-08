@@ -154,12 +154,12 @@ export function validateSddConsumers(rootDir: string, byId: Map<string, ParsedPr
 }
 
 export function parseEvidenceFile(full: string, rel: string): Record<string, unknown> | null {
-  const raw = fs.readFileSync(full, 'utf8');
   if (full.endsWith('.json')) {
-    try { return JSON.parse(raw) as Record<string, unknown>; } catch { return null; }
+    return parseBoundedEvidenceJson(full, rel).data ?? null;
   }
+  const raw = fs.readFileSync(full, 'utf8');
   const parsed = parseSafeYamlObject(raw, rel);
-  return parsed.ok && parsed.data ? parsed.data : null;
+  return parsed.ok && parsed.data && !hasPrototypePollutionKey(parsed.data) ? parsed.data : null;
 }
 
 export function checkEvidenceCitationTargetKind(

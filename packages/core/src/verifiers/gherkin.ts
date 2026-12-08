@@ -112,11 +112,7 @@ export function isSafeWithinRoot(rootDir: string, candidate: string): boolean {
 }
 
 export function resolveCustomFeatureTarget(rootDir: string, customTarget: string): string {
-  const resolved = path.resolve(rootDir, customTarget);
-  if (!isSafeWithinRoot(rootDir, resolved)) {
-    throw new Error(`ERR_PATH_TRAVERSAL_DETECTED: cucumber-feature-file '${customTarget}' escapes rootDir`);
-  }
-  return resolved;
+  return assertConfinedOutputPath(rootDir, customTarget);
 }
 
 export function resolveFeatureFilePath(

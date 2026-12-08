@@ -94,8 +94,9 @@ export function checkNoSymlinkSegments(resolvedRoot: string, relPath: string): v
     let stat: fs.Stats;
     try {
       stat = fs.lstatSync(current);
-    } catch {
-      return;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') return;
+      throw err;
     }
     if (stat.isSymbolicLink()) {
       throw new Error(`ERR_SYMLINK_FORBIDDEN: symlink segment detected at '${seg}'`);
@@ -113,7 +114,7 @@ export function assertConfinedOutputPath(rootDir: string, candidatePath: string)
   const rel = path.relative(resolvedRoot, resolvedCandidate);
   const parts = rel.split(/[\\/]/).filter(Boolean);
 
-  if (!rel || rel === '.' || rel.startsWith('..') || path.isAbsolute(rel) || parts.includes('.git')) {
+  if (!rel || rel === '.' || parts[0] === '..' || path.isAbsolute(rel) || parts.some((p) => p.toLowerCase() === '.git')) {
     throw new Error(`ERR_PATH_TRAVERSAL_DETECTED: '${candidatePath}' escapes confined rootDir`);
   }
   checkNoSymlinkSegments(resolvedRoot, rel);

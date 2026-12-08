@@ -38,6 +38,7 @@ export interface VerifyFeatureStepBindingsOptions {
 const MAX_REGEX_LENGTH = 512;
 const MAX_STEP_TEXT_LENGTH = 2048;
 const MAX_BRACE_REPEAT = 32;
+const MAX_REPEATING_QUANTIFIERS = 6;
 
 interface GroupFrame {
   hasQuantifier: boolean;
@@ -47,43 +48,54 @@ interface GroupFrame {
 interface QuantifierScan {
   endIdx: number;
   unbounded: boolean;
+  nullable: boolean;
+  repeating: boolean;
   valid: boolean;
+}
+
+export function consumeQuantifierModifier(pattern: string, endIdx: number): number {
+  const next = pattern[endIdx + 1];
+  return next === '?' || next === '+' ? endIdx + 1 : endIdx;
+}
+
+export function makeBraceScan(endIdx: number, min: number, maxStr: string | undefined): QuantifierScan {
+  if (maxStr === undefined) {
+    return { endIdx, unbounded: false, nullable: min === 0, repeating: false, valid: min <= MAX_BRACE_REPEAT };
+  }
+  if (maxStr === '') {
+    return { endIdx, unbounded: true, nullable: min === 0, repeating: true, valid: true };
+  }
+  const max = Number(maxStr);
+  return { endIdx, unbounded: false, nullable: min === 0, repeating: max > 1 && max !== min, valid: max <= MAX_BRACE_REPEAT && max >= min };
 }
 
 export function parseBraceQuantifier(pattern: string, openIdx: number): QuantifierScan {
   const closeIdx = pattern.indexOf('}', openIdx + 1);
-  if (closeIdx === -1) return { endIdx: openIdx, unbounded: false, valid: true };
-  const inner = pattern.slice(openIdx + 1, closeIdx);
-  const match = /^(\d+)(?:,(\d*))?$/.exec(inner);
-  if (!match) return { endIdx: openIdx, unbounded: false, valid: true };
-  const min = Number(match[1]);
-  const hasComma = match[2] !== undefined;
-  if (!hasComma) {
-    return { endIdx: closeIdx, unbounded: false, valid: min <= MAX_BRACE_REPEAT };
-  }
-  if (match[2] === '') {
-    return { endIdx: closeIdx, unbounded: true, valid: true };
-  }
-  const max = Number(match[2]);
-  return { endIdx: closeIdx, unbounded: false, valid: max <= MAX_BRACE_REPEAT && max >= min };
+  if (closeIdx === -1) return { endIdx: openIdx, unbounded: false, nullable: false, repeating: false, valid: true };
+  const match = /^(\d+)(?:,(\d*))?$/.exec(pattern.slice(openIdx + 1, closeIdx));
+  if (!match) return { endIdx: openIdx, unbounded: false, nullable: false, repeating: false, valid: true };
+  return makeBraceScan(closeIdx, Number(match[1]), match[2]);
 }
 
 export function scanTrailingQuantifier(pattern: string, idx: number, isGroup: boolean): QuantifierScan | null {
   if (idx >= pattern.length) return null;
   const ch = pattern[idx];
   if (ch === '+' || ch === '*') {
-    return { endIdx: idx, unbounded: true, valid: true };
+    const endIdx = consumeQuantifierModifier(pattern, idx);
+    return { endIdx, unbounded: true, nullable: ch === '*', repeating: true, valid: true };
   }
   if (ch === '?') {
-    return { endIdx: idx, unbounded: false, valid: true };
+    const endIdx = consumeQuantifierModifier(pattern, idx);
+    return { endIdx, unbounded: false, nullable: true, repeating: false, valid: true };
   }
   if (ch === '{') {
     const brace = parseBraceQuantifier(pattern, idx);
     if (brace.endIdx === idx) return null;
+    const endIdx = consumeQuantifierModifier(pattern, brace.endIdx);
     if (!brace.valid || (isGroup && brace.unbounded)) {
-      return { endIdx: brace.endIdx, unbounded: brace.unbounded, valid: false };
+      return { ...brace, endIdx, valid: false };
     }
-    return brace;
+    return { ...brace, endIdx };
   }
   return null;
 }
@@ -128,7 +140,20 @@ export function isUnsafeEscape(pattern: string, slashIdx: number): boolean {
 
 interface ScannerState {
   stack: GroupFrame[];
-  consecutiveUnbounded: number;
+  consecutiveRepeating: number;
+  totalRepeating: number;
+}
+
+export function updateRepeatingCounts(q: QuantifierScan, state: ScannerState): boolean {
+  if (q.repeating) {
+    state.consecutiveRepeating += 1;
+    state.totalRepeating += 1;
+    return state.consecutiveRepeating <= 2 && state.totalRepeating <= MAX_REPEATING_QUANTIFIERS;
+  }
+  if (!q.nullable) {
+    state.consecutiveRepeating = 0;
+  }
+  return true;
 }
 
 export function applyQuantifierToState(
@@ -140,19 +165,13 @@ export function applyQuantifierToState(
 ): { nextIdx: number; safe: boolean } {
   const q = scanTrailingQuantifier(pattern, atomEndIdx + 1, isGroup);
   if (!q) {
-    state.consecutiveUnbounded = 0;
+    state.consecutiveRepeating = 0;
     return { nextIdx: atomEndIdx + 1, safe: true };
   }
-  if (!q.valid) return { nextIdx: q.endIdx + 1, safe: false };
-  if (isGroup && group && (group.hasQuantifier || group.hasAlternation)) {
-    return { nextIdx: q.endIdx + 1, safe: false };
-  }
-  if (state.stack.length > 0) {
-    state.stack[state.stack.length - 1].hasQuantifier = true;
-  }
-  state.consecutiveUnbounded = q.unbounded ? state.consecutiveUnbounded + 1 : 0;
-  if (state.consecutiveUnbounded > 2) return { nextIdx: q.endIdx + 1, safe: false };
-  return { nextIdx: q.endIdx + 1, safe: true };
+  const groupBad = isGroup && group && (group.hasQuantifier || group.hasAlternation);
+  if (!q.valid || groupBad) return { nextIdx: q.endIdx + 1, safe: false };
+  if (state.stack.length > 0) state.stack[state.stack.length - 1].hasQuantifier = true;
+  return { nextIdx: q.endIdx + 1, safe: updateRepeatingCounts(q, state) };
 }
 
 export function handleParenStep(
@@ -164,7 +183,7 @@ export function handleParenStep(
   if (ch === '(') {
     if (isLookaroundPrefix(pattern, i)) return { nextIdx: i + 2, safe: false };
     state.stack.push({ hasQuantifier: false, hasAlternation: false });
-    state.consecutiveUnbounded = 0;
+    state.consecutiveRepeating = 0;
     return { nextIdx: skipGroupHeader(pattern, i) + 1, safe: true };
   }
   const popped = state.stack.pop();
@@ -185,7 +204,7 @@ export function stepRegexScanner(pattern: string, i: number, state: ScannerState
   }
   if (ch === '|' && state.stack.length > 0) {
     state.stack[state.stack.length - 1].hasAlternation = true;
-    state.consecutiveUnbounded = 0;
+    state.consecutiveRepeating = 0;
     return { nextIdx: i + 1, safe: true };
   }
   return applyQuantifierToState(pattern, i, false, undefined, state);
@@ -196,7 +215,7 @@ export function isSafeStepRegex(pattern: string): boolean {
   if (typeof pattern !== 'string' || pattern.length === 0 || pattern.length > MAX_REGEX_LENGTH) {
     return false;
   }
-  const state: ScannerState = { stack: [], consecutiveUnbounded: 0 };
+  const state: ScannerState = { stack: [], consecutiveRepeating: 0, totalRepeating: 0 };
   let i = 0;
   while (i < pattern.length) {
     const step = stepRegexScanner(pattern, i, state);
@@ -243,9 +262,10 @@ export function isPendingBody(rawBody: string, language: StepVerifierLanguage): 
   }
   const stripped = stripCommentsForPendingCheck(rawBody, language);
   if (!stripped) return true;
-  if (language === 'python') return stripped === 'pass' || stripped === '...';
-  if (language === 'go') return /^return\s+nil\s*;?$/.test(stripped);
-  return /^return(?:\s+undefined)?\s*;?$/.test(stripped);
+  if (language === 'python') return stripped === 'pass' || stripped === '...' || /^return(?:\s+None)?$/.test(stripped);
+  if (language === 'go') return /^(?:_\s*=\s*[^;\r\n]+[\r\n;\s]*)?return\s+nil\s*;?$/.test(stripped);
+  if (language === 'rust') return /^(?:let\s+_\s*=\s*\(\s*\)\s*;?\s*)?(?:\(\s*\)|return(?:\s+\(\s*\))?\s*;?)?$/.test(stripped);
+  return /^(?:return(?:\s+(?:undefined|void\s+0))?|void\s+0)\s*;?$/.test(stripped);
 }
 
 export function extractBalancedBlock(content: string, openIdx: number, openChar: string, closeChar: string): { body: string; endIdx: number } {
@@ -304,26 +324,54 @@ export function buildStepDef(pattern: string, isRegex: boolean, body: string, la
   };
 }
 
+export function skipWhitespace(content: string, idx: number): number {
+  let pos = idx;
+  while (pos < content.length && /\s/.test(content[pos])) pos++;
+  return pos;
+}
+
+export function extractArrowBodyAfterParams(content: string, pos: number): string | null {
+  const searchStart = content[pos] === '(' ? extractBalancedBlock(content, pos, '(', ')').endIdx : pos;
+  const arrowIdx = content.indexOf('=>', searchStart);
+  if (arrowIdx === -1) return null;
+  const bodyPos = skipWhitespace(content, arrowIdx + 2);
+  if (content[bodyPos] === '{') {
+    return extractBalancedBlock(content, bodyPos, '{', '}').body;
+  }
+  const end = content.indexOf('\n', bodyPos);
+  return content.slice(bodyPos, end === -1 ? content.length : end).trim();
+}
+
 export function extractTsArrowOrFnBody(content: string, afterCommaIdx: number): string {
-  const braceIdx = content.indexOf('{', afterCommaIdx);
-  const parenEnd = content.indexOf(')', afterCommaIdx);
-  if (braceIdx !== -1 && (parenEnd === -1 || braceIdx < parenEnd + 20)) {
-    return extractBalancedBlock(content, braceIdx, '{', '}').body;
+  let pos = skipWhitespace(content, afterCommaIdx);
+  if (content.startsWith('async', pos) && /\s/.test(content[pos + 5] ?? '')) {
+    pos = skipWhitespace(content, pos + 5);
   }
-  const arrowIdx = content.indexOf('=>', afterCommaIdx);
-  if (arrowIdx !== -1) {
-    const end = content.indexOf('\n', arrowIdx);
-    return content.slice(arrowIdx + 2, end === -1 ? content.length : end).trim();
+  if (!content.startsWith('function', pos)) {
+    const arrowBody = extractArrowBodyAfterParams(content, pos);
+    if (arrowBody !== null) return arrowBody;
   }
-  return '';
+  const braceIdx = content.indexOf('{', pos);
+  return braceIdx !== -1 ? extractBalancedBlock(content, braceIdx, '{', '}').body : '';
+}
+
+export function extractRegisterLoopCallbackPending(content: string): boolean {
+  const registerIdx = content.search(/export\s+function\s+registerSteps\b/);
+  if (registerIdx === -1) return true;
+  const braceIdx = content.indexOf('{', registerIdx);
+  if (braceIdx === -1) return true;
+  const registerBody = extractBalancedBlock(content, braceIdx, '{', '}').body;
+  const callMatch = /registry(?:\[[^\]]+\]|\.[A-Za-z0-9_]+)\s*\([^,)]+,/.exec(registerBody);
+  if (!callMatch) return true;
+  const cbBody = extractTsArrowOrFnBody(registerBody, callMatch.index + callMatch[0].length);
+  return isPendingBody(cbBody, 'typescript');
 }
 
 export function parseTsStepSpecsFallback(content: string): ParsedStepDefinition[] {
   const defs: ParsedStepDefinition[] = [];
-  const specsMatch = /const\s+STEP_SPECS[\s\S]*?=\s*\[([\s\S]*?)\];/.exec(content);
+  const specsMatch = /const\s+STEP_SPECS[^=]*=\s*\[([\s\S]*?)\](?:\s*as\s+const)?\s*;/.exec(content);
   if (!specsMatch) return defs;
-  const registerMatch = /export\s+function\s+registerSteps[\s\S]*?\{([\s\S]*)\}/.exec(content);
-  const loopPending = registerMatch ? isPendingBody(registerMatch[1], 'typescript') : true;
+  const loopPending = extractRegisterLoopCallbackPending(content);
   const entryRe = /\[\s*['"](?:given|when|then)['"]\s*,\s*(\/(?:\\\/|[^/\r\n])+\/[gimsuy]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*\]/g;
   let m: RegExpExecArray | null;
   while ((m = entryRe.exec(specsMatch[1])) !== null) {
@@ -379,16 +427,27 @@ export function parsePySteps(content: string): ParsedStepDefinition[] {
   return defs;
 }
 
+export function parseGoPatternExpr(expr: string): string | null {
+  const litRe = /(`[^`]*`|"(?:\\.|[^"\\])*")/g;
+  const parts: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = litRe.exec(expr)) !== null) {
+    const tok = m[1];
+    parts.push(tok.startsWith('`') ? tok.slice(1, -1) : tok.slice(1, -1).replace(/\\"/g, '"'));
+  }
+  return parts.length > 0 ? parts.join('') : null;
+}
+
 export function parseGoSteps(content: string): ParsedStepDefinition[] {
   const defs: ParsedStepDefinition[] = [];
-  const stepRe = /ctx\.Step\s*\(\s*(`[^`]*`|"(?:\\.|[^"\\])*")\s*,\s*func\s*\([^)]*\)[^{]*\{/g;
+  const stepRe = /ctx\.Step\s*\(\s*((?:`[^`]*`|"(?:\\.|[^"\\])*")(?:\s*\+\s*(?:`[^`]*`|"(?:\\.|[^"\\])*"))*)\s*,\s*func\s*\([^)]*\)[^{]*\{/g;
   let m: RegExpExecArray | null;
   while ((m = stepRe.exec(content)) !== null) {
-    const parsed = parseQuotedPattern(m[1]);
-    if (!parsed) continue;
+    const pattern = parseGoPatternExpr(m[1]);
+    if (!pattern) continue;
     const openBrace = m.index + m[0].length - 1;
     const { body } = extractBalancedBlock(content, openBrace, '{', '}');
-    defs.push(buildStepDef(parsed.pattern, true, body, 'go'));
+    defs.push(buildStepDef(pattern, true, body, 'go'));
   }
   return defs;
 }

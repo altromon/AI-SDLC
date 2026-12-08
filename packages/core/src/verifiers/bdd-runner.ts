@@ -487,10 +487,11 @@ export function writeCucumberJsonReport(
   options: { rootDir?: string } = {}
 ): void {
   const rootDir = options.rootDir || process.cwd();
-  const dir = path.dirname(outputPath);
+  const confinedPath = assertConfinedOutputPath(rootDir, outputPath);
+  const dir = path.dirname(confinedPath);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   const payload = JSON.stringify(reports.map((r) => mapFeatureToCucumberJson(r, rootDir)), null, 2);
-  fs.writeFileSync(outputPath, payload, 'utf-8');
+  fs.writeFileSync(confinedPath, payload, 'utf-8');
 }
 
 export function verifyFeatureDiskSha256(rootDir: string, uri: string, expectedSha: string, errors: string[]): void {
@@ -498,7 +499,13 @@ export function verifyFeatureDiskSha256(rootDir: string, uri: string, expectedSh
     errors.push(`BDD attested feature file missing on disk: ${String(uri ?? '')}`);
     return;
   }
-  const fullPath = path.join(rootDir, uri);
+  let fullPath: string;
+  try {
+    fullPath = assertConfinedOutputPath(rootDir, uri);
+  } catch {
+    errors.push(`BDD attested feature path escapes rootDir: ${uri}`);
+    return;
+  }
   if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) {
     errors.push(`BDD attested feature file missing on disk: ${uri}`);
     return;

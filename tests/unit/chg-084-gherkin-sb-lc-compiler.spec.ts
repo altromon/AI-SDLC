@@ -323,4 +323,27 @@ describe('@FR-084-01 @TSK-084-01: Deterministic SB-* & Active LC-* Gherkin Compi
       expect(res.content).not.toContain('<trigger>');
     }
   });
+
+  it('rejects case-insensitive .GIT confinement bypass and absolute outside featurePath in scaffold', async () => {
+    const compiler = await loadCompilerModule();
+    expect(() => compiler.assertConfinedOutputPath(tmpDir, '.GIT/hooks/pre-commit')).toThrow(
+      /ERR_PATH_TRAVERSAL_DETECTED/
+    );
+
+    const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aisdlc-outside-feat-'));
+    try {
+      const outsideFeature = path.join(outsideDir, 'evil.feature');
+      fs.writeFileSync(outsideFeature, 'Feature: Evil\n  Scenario: S\n    Given x\n', 'utf-8');
+      const scaffoldRes = scaffoldGherkinSteps({
+        rootDir: tmpDir,
+        featurePath: outsideFeature,
+        lang: 'ts',
+        allowFallback: true,
+      });
+      expect(scaffoldRes.success).toBe(false);
+      expect(scaffoldRes.errorCode).toBe('ERR_FEATURE_NOT_FOUND');
+    } finally {
+      fs.rmSync(outsideDir, { recursive: true, force: true });
+    }
+  });
 });

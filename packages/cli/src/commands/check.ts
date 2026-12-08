@@ -91,17 +91,20 @@ export function runAutoFix(rootDir: string, silent?: boolean): { gherkinCount: n
 export function buildGherkinFailedGate(
   totalOut: number,
   hasMissingSteps: boolean,
-  hasLanguageMismatch = false
+  hasLanguageMismatch = false,
+  hasStepBindingIssues = false
 ): PreflightGateSummary {
   const remediation = hasLanguageMismatch
     ? "STEP_LANGUAGE_MISMATCH: Run 'aisdlc gherkin scaffold <feature-file> [--lang <expected>] --fallback' or 'aisdlc check --fix' to generate matching step definitions."
     : hasMissingSteps
       ? "Run 'aisdlc gherkin scaffold <feature-file> [--lang <lang>] --fallback' to generate step definitions in tests/steps/."
-      : "Run 'aisdlc check --fix' to extract and regenerate .feature files, and remove orphan manual .feature files.";
+      : hasStepBindingIssues
+        ? "AISDLC005: Implement or fix pending/undefined/unsafe step definitions in tests/steps/ and re-run 'aisdlc verify gherkin'."
+        : "Run 'aisdlc check --fix' to extract and regenerate .feature files, and remove orphan manual .feature files.";
   return {
     name: 'BDD Synchronization (Gherkin -> .feature & steps)',
     status: 'FAILED',
-    message: `${totalOut} Gherkin sync/step-scaffold violation(s) detected`,
+    message: `${Math.max(totalOut, 1)} Gherkin sync/step-scaffold violation(s) detected`,
     remediation,
   };
 }
@@ -113,18 +116,20 @@ export function countGherkinSyncIssues(syncCheck: ReturnType<typeof checkGherkin
     (syncCheck.orphanFeatureFiles?.length ?? 0) +
     (syncCheck.missingStepFiles?.length ?? 0) +
     (syncCheck.stepLanguageMismatches?.length ?? 0) +
-    (syncCheck.compilerErrors?.length ?? 0)
+    (syncCheck.compilerErrors?.length ?? 0) +
+    (syncCheck.stepBindingIssues?.length ?? 0)
   );
 }
 
 export function auditGherkinGate(rootDir: string, wasAutoFixed: boolean): PreflightGateSummary {
   const syncCheck = checkGherkinInSync({ rootDir });
   const totalOut = countGherkinSyncIssues(syncCheck);
-  if (totalOut > 0) {
+  if (!syncCheck.inSync || totalOut > 0) {
     return buildGherkinFailedGate(
       totalOut,
       (syncCheck.missingStepFiles?.length ?? 0) > 0,
-      (syncCheck.stepLanguageMismatches?.length ?? 0) > 0
+      (syncCheck.stepLanguageMismatches?.length ?? 0) > 0,
+      (syncCheck.stepBindingIssues?.length ?? 0) > 0
     );
   }
   return {

@@ -175,7 +175,7 @@ describe('CHG-084 Gherkin Compiler & Step Verifier Helpers', () => {
     expect(isLookaroundPrefix('(?=a)', 0)).toBe(true);
     expect(skipGroupHeader('(?:a)', 0)).toBe(2);
     expect(isUnsafeEscape('\\1', 0)).toBe(true);
-    const st = { stack: [], consecutiveUnbounded: 0 };
+    const st = { stack: [], consecutiveRepeating: 0, totalRepeating: 0 };
     expect(applyQuantifierToState('a+', 0, false, undefined, st).safe).toBe(true);
     expect(stepRegexScanner('a', 0, st).safe).toBe(true);
     expect(handleParenStep('()', 0, '(', st).safe).toBe(true);

@@ -291,4 +291,61 @@ describe('@FR-084-02 @TSK-084-02: ReDoS-Safe 5-Language AISDLC005 Step Verifier'
     expect(Array.isArray(stepIssues)).toBe(true);
     expect(stepIssues!.some((d) => d.code === 'AISDLC005')).toBe(true);
   });
+
+  it('rejects ReDoS PoCs (.*? repeat, a+b? repeat, .{0,32} repeat) while accepting normal step regexes', async () => {
+    const verifier = await loadStepVerifier();
+    expect(verifier.isSafeStepRegex('.*?'.repeat(8))).toBe(false);
+    expect(verifier.isSafeStepRegex('a+b?'.repeat(8))).toBe(false);
+    expect(verifier.isSafeStepRegex('^' + '.{0,32}'.repeat(8))).toBe(false);
+    expect(verifier.isSafeStepRegex('^I have (\\d+) apples?$')).toBe(true);
+    expect(verifier.isSafeStepRegex('^user "([^"]*)" has (\\d+) items?$')).toBe(true);
+  });
+
+  it('detects pending RED stubs in long typed TS arrows, STEP_SPECS empty callbacks, Go split literals, and trivial no-ops', async () => {
+    const verifier = await loadStepVerifier();
+
+    const longTypedArrow = [
+      'export function registerSteps(registry: any) {',
+      '  registry.given("typed step", async (ctx: SomeLongContextTypeName): Promise<void> => {',
+      "    throw new Error('RED: Step not implemented');",
+      '  });',
+      '  registry.when("void zero step", () => { void 0; });',
+      '}',
+    ].join('\n');
+    const tsParsed = verifier.parsePolyglotStepDefinitions(longTypedArrow, 'typescript');
+    expect(tsParsed.map((s) => s.isPending)).toEqual([true, true]);
+
+    const stepSpecsEmptyCb = [
+      "const STEP_SPECS = [['given', 'spec step a'], ['then', 'spec step b']] as const;",
+      'export function registerSteps(registry: any) {',
+      '  for (const [kind, pattern] of STEP_SPECS) {',
+      '    registry[kind](pattern, () => {});',
+      '  }',
+      '}',
+    ].join('\n');
+    const specsParsed = verifier.parsePolyglotStepDefinitions(stepSpecsEmptyCb, 'typescript');
+    expect(specsParsed.length).toBe(2);
+    expect(specsParsed.every((s) => s.isPending)).toBe(true);
+
+    const goSplit = verifier.parsePolyglotStepDefinitions(
+      'ctx.Step(`^foo ` + "`" + `bar$`, func() error { _ = 1; return nil })',
+      'go'
+    );
+    expect(goSplit.length).toBe(1);
+    expect(goSplit[0].pattern).toBe('^foo `bar$');
+    expect(goSplit[0].isPending).toBe(true);
+
+    expect(verifier.isPendingBody('return None', 'python')).toBe(true);
+    expect(verifier.isPendingBody('let _ = ();', 'rust')).toBe(true);
+
+    // Direct helper coverage for quality-gate unit-test mapping
+    expect(verifier.consumeQuantifierModifier('a*?', 1)).toBe(2);
+    expect(verifier.skipWhitespace('  abc', 0)).toBe(2);
+    expect(verifier.parseGoPatternExpr('`^a` + "b$"')).toBe('^ab$');
+    expect(verifier.extractRegisterLoopCallbackPending('export function registerSteps(registry) { registry.given("x", () => {}); }')).toBe(true);
+    expect(verifier.extractArrowBodyAfterParams('() => 1', 0)).toBe('1');
+    expect(verifier.makeBraceScan(3, 0, '32').repeating).toBe(true);
+    const st = { stack: [], consecutiveRepeating: 2, totalRepeating: 2 };
+    expect(verifier.updateRepeatingCounts({ endIdx: 1, unbounded: true, nullable: false, repeating: true, valid: true }, st)).toBe(false);
+  });
 });

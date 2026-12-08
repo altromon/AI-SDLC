@@ -352,14 +352,16 @@ export function resolveValidatedFeaturePath(rootDir: string, featurePath: string
     ? path.resolve(featurePath)
     : path.resolve(absRoot, featurePath);
 
-  const relFirst = path.relative(absRoot, fullPath).split(path.sep)[0];
-  if (!path.isAbsolute(featurePath) && relFirst === '..') {
+  let confined: string;
+  try {
+    confined = assertConfinedOutputPath(absRoot, fullPath);
+  } catch {
     return null;
   }
-  if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) {
+  if (!fs.existsSync(confined) || !fs.statSync(confined).isFile()) {
     return null;
   }
-  return fullPath;
+  return confined;
 }
 
 export function buildErrorResult(
