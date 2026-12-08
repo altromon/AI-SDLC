@@ -13,11 +13,11 @@ subgraph:
     - CMP-060-DOCTOR-SECURITY-TOOLS
 citations:
   - id: UC-060-DOCTOR-SECURITY-TOOLS
-    digest: sha256:d5e4bbf355dec2447f5696f69c26d85bf8b30d1cee5a516e59b667431537658a
+    digest: sha256:c627fe81cf4254ad4d3003184562ae3562299eed31c18df0714214eb115ee14f
     comment: Caso de uso para diagnóstico de herramientas opcionales de seguridad en aisdlc doctor
   - id: FR-060-DOCTOR-SECURITY-TOOLS-001
-    digest: sha256:139b76c9d23414b6a301368225bf1093c5de32933a22a9052140f835e5b16fb7
+    digest: sha256:ca200aa936e45f0a65f5aa39fdf74d0ea15df26cc740285d08617f01c5c136b3
     comment: Requerimiento funcional de diagnóstico no bloqueante para semgrep, trivy y gitleaks
   - id: CMP-060-DOCTOR-SECURITY-TOOLS
-    digest: sha256:afd9d2ee5585294f7df1c074a18a7322e743ac76a93aca7046ce894e40fcb040
+    digest: sha256:fdfe4c20a420dadb8a40901a872e10a6289f542acd72b07ebea1f69d73e3d835
     comment: Componente arquitectónico de diagnóstico de herramientas opcionales de seguridad

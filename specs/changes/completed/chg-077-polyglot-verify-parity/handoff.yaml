@@ -13,11 +13,11 @@ subgraph:
     - CMP-077-POLYGLOT-VERIFY-PARITY
 citations:
   - id: UC-077-POLYGLOT-VERIFY-PARITY
-    digest: sha256:8c29cbaab1ac2cc08c824bff306a2fd1346927b2f48a87e1ecc1c726651d8892
+    digest: sha256:5f8f27d23a5cb362d28395981590a5f4774e07ac56444ef1f6f42fcd3fad6229
     comment: Citación de use-case (Polyglot Parity for Traceability, Quality Gate, and Test Discovery Verifiers)
   - id: FR-077-POLYGLOT-VERIFY-PARITY-001
-    digest: sha256:74c22db62a15de003ef7527f4144610207f52a9d4246ecc3a1ca33e67ec09468
+    digest: sha256:e21ec32418903ed572f7ca7b5854fec6b85f36abb9b9bb89040c621fe0f273c5
     comment: Requerimiento derivado de UC-077-POLYGLOT-VERIFY-PARITY
   - id: CMP-077-POLYGLOT-VERIFY-PARITY
-    digest: sha256:095663f43255dfec87d96debd6dc46e0adbc05d0dd9b0a942980dbd03cb0c03e
+    digest: sha256:586b39e6a8f10ff8df7bcd392a60b4b5df3fd4ee8902df537b717f1351b504dc
     comment: Componente arquitectónico que materializa la paridad polyglot en traceability, quality-gate y test-discovery

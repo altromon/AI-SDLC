@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
-    digest: sha256:9a56edb34705b291dccca906a3c4586b97fecd76886703513071859273541f80
+    digest: sha256:e46a03d61c98744324d9e5683c9534c92c38d2fb4e1f453a138ddcde12423b5f
 ---
 
 # FR-068-LANGUAGE-AGNOSTIC-TEST-STACK-001: language-agnostic-test-stack-detection-and-polyglot-web-e2e-drivers

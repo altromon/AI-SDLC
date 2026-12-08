@@ -48,68 +48,68 @@ subgraph:
     - TSK-083-08
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
     comment: Primary Use Case for PDaC v0.3 Deterministic Core (1 UC = 1 CHG)
   - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
-    digest: sha256:9e8d94954998c7cb00115490070b54b254bc6aa1fc0fcaab8dfe2b0a394df481
+    digest: sha256:123746357326070006a5dfd7b35d1587e15c777bddc40d54c8e0e262a7b7fdeb
     comment: Governing Business Rule for deterministic PDaC validation and zero heuristics
   - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
-    digest: sha256:044d83c22d3d38c3f8ace394d1583639902a06e1f7b043996828f5ca27893935
+    digest: sha256:68e26e990190f46942b3eebd8d0073c394f79c480d4968fe1c359b8f13fe9540
     comment: Governing Business Rule for monotonic shrink-only v5 ratchet
   - id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
-    digest: sha256:e3930503b34c20b43628c2f2412649b4f96ebacb4f669e06c98b31fbbb8ae391
+    digest: sha256:9f0732cdcf0d50264fdc7e45e724aaaca9a0a45651a19e728a71d3ade0c53281
     comment: Closed PDaC v1alpha2 schemas and QR-aligned SEC-REQ/PRIV-REQ parity
   - id: FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
-    digest: sha256:6abc2e521e44e2c9f78ff21797dff2d983be0bfa86d0de9bd89098a7598fb9e5
+    digest: sha256:e0a0dace2dd09bc5ca5fae88aa2e53f35190cb862e921bc75045469a62c6873a
     comment: RFC 0038 raw-LF SHA-256 digest unification and explicit aisdlc pdac recite
   - id: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
-    digest: sha256:6988348f23b9ddc98247df8ccc53c6895f71442af70377d2f7dca3e7e68aa2da
+    digest: sha256:cb2d23983e2bfe60342a04081e5cb7188c35e4e875f5f65cca8f8de5b8f46e7b
     comment: Deterministic 50 non-OpenSpec PRODUCT* validators with RFC 6901 pointers and EN/ES headings
   - id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
-    digest: sha256:8a019d20c4d21f98c8715d60b7c18d79f1c477b896bacbf6c975ac0d27efe2f9
+    digest: sha256:0919651d26cc858483d654e69f29703bc6021c59e270aec74de163f528e9715a
     comment: Single-polarity lifecycle topology, 1:1 COVERS failure coverage, and heuristic removal
   - id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
-    digest: sha256:5663764749746170278ac7f334043c37ea9f7cc91f7a397a2509f36dce51cafe
+    digest: sha256:f01639036ddee2fc3290070ce86da7652d946238fc394d1e9628409daf306090
     comment: Mechanical v5 repository and example migration, shrink-only ratchet, and native UC-083 model
   - id: ABUSE-083-01-YAML-ANCHOR-DUPLICATE-KEY-BYPASS
-    digest: sha256:2695f30adc8937301ee043cafd629794a10aeb7464e14be872f4dde56a1af053
+    digest: sha256:65a080568a1091198b3dd50e4a735f0f0f302b28856ecaa5743729b5d98e2615
     comment: STRIDE Tampering abuse case on YAML anchors and duplicate keys
   - id: ABUSE-083-02-SILENT-DIGEST-REFRESH-AND-DRIFT-MASKING
-    digest: sha256:9e5e8200da912c6a36a741c438b8ff4ea284550f04cbe0d8cbf967ef9eef9020
+    digest: sha256:f8935fc87626b72680b0491c5eaa36b74599837894e2507ffdbfa48128579462
     comment: STRIDE Repudiation abuse case on silent CLI/MCP digest refresh and section stripping
   - id: ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE
-    digest: sha256:fbc0391f17248f9312f3fba08d613fc0311a3640e94ac95d56a0e0ed171433dd
+    digest: sha256:da17f32629ae64716a09c9055178626521e92a5da1f78ed3e5d4fd2efe27d59f
     comment: STRIDE Elevation-of-Privilege abuse case on ratchet tampering and ancestor/git escape
   - id: SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
-    digest: sha256:17ab6ee604103f3c0df57867f09c95a38137281c55c3dad73ee5c2290a255f51
+    digest: sha256:5ad8ea84596bcd80f4728d0bd7071182601b4ac1e284b8480fd6db809d115053
     comment: Security control for scalar-aware pre-lexer and single shared JSON_SCHEMA YAML parser
   - id: SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
-    digest: sha256:8ced0a493d8fb5d445695ed56a8bb9ac61ad3c01790acdf8d29ba551365c7fa7
+    digest: sha256:dffb12bb67a98abdf14c0261cfe7514304b6d8f13ba0a3210f6dc41c63337070
     comment: Security control for CLI/MCP anti-silent-recite parity and fail-closed symbolic-ref guard
   - id: SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
-    digest: sha256:f18d556e4260664bf9b7ee63094b66aee762bbde2bd3741d2e7876ec03bc2a52
+    digest: sha256:10cd9ba31ee53abc42207cdfa47e0d6a86984cfa9e0d388ade7406c64e11079f
     comment: Security control for immutable ReadonlySet ratchet, Git-base subset, and ancestor/.git fs-jail
   - id: DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS
-    digest: sha256:f802c7cf88be4e4251e51bdf8bfc56e535c86280b4ee3ccfe61bb678d436b65d
+    digest: sha256:58c97a0748799025422ca0acdf119a4403c1ef1a2c150ba81a31e792305b475c
     comment: Personal data asset inventory for incidental operator identifiers
   - id: PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION
-    digest: sha256:e3e0a44d9d394c341cc846201114e2634da762b749f19cc53e01178081b61dc8
+    digest: sha256:e7ad33e35dd67d63e7d3a2e546e2e143e8596b40cadde8141a3b227d82228826
     comment: GDPR Art. 30 ROPA record for PDaC v0.3 verify, recite, and migrate
   - id: PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
-    digest: sha256:5b0fdfe6131a0a8f2dbb0429bfde1459cb5d575862c3e493b33179955caf8fd8
+    digest: sha256:f3ae73eb5af5977754d784d791be1b632cc324c22eb25e561a3d6666cc544a53
     comment: Privacy control for POSIX-relative paths, zero err.data scalar echo, and gitignored backups
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:584155037bb016971f7f750511fdd41235a5a7c9a2b4cac2b48aac1f08adf776
+    digest: sha256:665e5d561afd1cf46a40f6d4dee1157d50c0fd3cbc6c3a563d4857863ebefc89
     comment: Architecture component for PDaC v0.3 Domain and Validation Core
   - id: CMP-053-MIGRATE-ENGINE
-    digest: sha256:39269d73684863dff2f29beb1a72a0e84b6240c4f59c345ead7342f64572af78
+    digest: sha256:470dbbf5f7faa3d735f9eb5f4bf2ffc362daf56a7052bd792ffb7ade35c58d37
     comment: Architecture component for deterministic schema and PDaC v5 artifact migration
   - id: CMP-CLI
-    digest: sha256:8dc7d58394a3e413a15f06b2eaa6517964e41c351171bd68e6fa405c3fe538a7
+    digest: sha256:f729554cf4c1ec0e604ac3c9404e1e468d2a0cc89d702be6fb3944e222a56d63
     comment: Driving CLI component for aisdlc pdac recite, verify, check, and migrate
   - id: CMP-MCP-SERVER
-    digest: sha256:30d517313e7f48087d5178f61e716ca72bc489eb4ed6599fc342e004e9723dd9
+    digest: sha256:7fad8fef4279bdaee009b41528cb4b3a003529962f6e4e91f932ed13c3c9ab1d
     comment: Driving MCP server component enforcing sdd_check_fix and verify_pdac anti-silent-recite parity
   - id: ADR-083-PDAC-V03-DETERMINISTIC-CORE
-    digest: sha256:4c1e965ce2cee5977f5d83e4a9f26db60ea5ada67c83ed1c51557470def9c21f
+    digest: sha256:e94f644807cfad4c1f20d6089323b0aea84780fad51cc0cd7907d619d2ca1daa
     comment: Architecture Decision Record governing PDaC v0.3 deterministic core

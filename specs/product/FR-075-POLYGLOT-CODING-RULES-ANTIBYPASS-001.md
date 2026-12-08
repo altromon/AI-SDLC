@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
-    digest: sha256:c61a82df2f84e1ab22608b42f3a802d17a9d2ae4e4e057fb96de8bfe14a4a845
+    digest: sha256:0c3f619d64cd9ebed3fef04aca5148c4abaad12e9ae710b8c3da48241e4cb90c
 ---
 
 

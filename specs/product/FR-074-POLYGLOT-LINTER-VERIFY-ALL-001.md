@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-074-POLYGLOT-LINTER-VERIFY-ALL
-    digest: sha256:4ee2ece92f3da51fa9f52197422ebcc0f01c45fabd4a938ed21601feaaa1763b
+    digest: sha256:ea5cc69e18dbc06d277b5fec92ee43262eb102947da5cbe85911751cb855dc3e
 ---
 
 

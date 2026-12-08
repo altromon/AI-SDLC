@@ -6,13 +6,13 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-070-BDD-STEP-LANGUAGE-SYNC
-    digest: sha256:2372657bcabcdeee199be5c1cb4364a014609ff4dbf342f87251ac22bc12240f
+    digest: sha256:1f7f29f8b8520ccf9b4bcf5fe5d1f088cc8263547f6dc96ce6d5104ce9961807
     comment: Citación de use-case (Separación BDD declarativo vs ejecutable e inferencia estricta de lenguaje de step definitions por feature)
   - id: FR-070-BDD-STEP-LANGUAGE-SYNC-001
-    digest: sha256:a30557d3460628e37cb05f772832ab1bc785a054a0b9d6b864d7e6fd7eeda808
+    digest: sha256:221e26e6f888b89b1ca5017e0494c220706f44763b14dd6221c3dbce93a4be60
     comment: Requerimiento derivado de UC-070-BDD-STEP-LANGUAGE-SYNC
   - id: CMP-070-BDD-STEP-LANGUAGE-SYNC
-    digest: sha256:c753b8576df4159e0bdc7129efdf7be97e406b51dbf9d206ffd83f4555f880c7
+    digest: sha256:25067d07d3afe0bf32956b5af92856324ba9053066309cad56bb8e0a86a6f354
     comment: Componente arquitectónico que materializa la separación BDD declarativo/ejecutable y la inferencia por feature
 ---
 

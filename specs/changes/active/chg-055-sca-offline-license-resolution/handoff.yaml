@@ -22,10 +22,10 @@ blockedBy:
   - CHG-054-SCA-MAVEN-LICENSE-AND-PURL-FIX
 citations:
   - id: UC-055-SCA-OFFLINE-LICENSE-RESOLUTION
-    digest: sha256:2590881b0bc83e45c3b5b06c29912fc5a891037c4205c4eedf407c2fd9d38237
+    digest: sha256:31949bb5b3ea001b5b436f54d4faeb47d224b5108375c665fce766db44e56971
     comment: Citación upstream
   - id: FR-055-SCA-OFFLINE-LICENSE-RESOLUTION-001
-    digest: sha256:3c5d2e59cbeec0bac5bd87a94595bff7a3c5c3789943fd2b582b836997942562
+    digest: sha256:6262cdf6b4fbd51b3e2d66551f28182154312f44112ea9df987fc95a67aae92d
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
     digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb

@@ -1,26 +1,19 @@
 ---
 id: FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
-type: requirement
+type: functional-requirement
 title: RFC 0038 Raw LF Byte SHA-256 Digest Unification and Explicit Recite Command
 status: draft
-version: 0.1.0
-schema-version: '1.0'
-category: functional
-derives-from:
+derived-from:
   - UC-083-PDAC-V03-CORE
-verifiable-by: cucumber-bdd
-acceptance-format: gherkin
-enforce-bdd-variants: true
-cucumber-tags:
-  - '@FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE'
-  - '@automated'
-  - '@regression'
-supersedes: null
-superseded-by: null
+verification:
+  - scenario-ref: SB-083-PDAC-VALIDATION
+---
+<!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
----
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
+-->
+## Requirement
 
 # FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE: RFC 0038 Raw LF Byte SHA-256 Digest Unification and Explicit Recite Command
 
@@ -72,3 +65,7 @@ Feature: RFC 0038 Raw LF Byte SHA-256 Digest Unification and Explicit Recite Com
     Then "aisdlc check --fix" leaves the stale citation pin unchanged on disk
     And "aisdlc pdac recite" on "main" exits non-zero without modifying any file
 ```
+
+## Rationale
+
+Enforces deterministic PDaC v0.3 core governance.

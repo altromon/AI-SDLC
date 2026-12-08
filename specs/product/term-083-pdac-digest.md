@@ -10,6 +10,10 @@ defined-in: BC-AI-SDLC-GOVERNANCE
 
 Lossless `latin1` byte-sequence SHA-256 digest (`sha256:<64-hex>`) computed after normalizing `\r\n` and `\r` to `\n`.
 
-## Context
+## Distinguish From
+
+Differs from UTF-8 decoded or semantic-body-only SHA-256 hashes that strip frontmatter or comments.
+
+## Usage
 
 Used by `contentDigestBytes` across `pdac-graph.ts`, `bdd-runner.ts`, `diff-detector.ts`, and `aisdlc pdac recite`.

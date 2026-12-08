@@ -43,10 +43,16 @@ const VALID_LC = (extra = '', status = 'active'): string => [
   '    to: DONE',
   extra,
   '---',
-  '## States',
-  'INIT, PENDING, DONE',
-  '## Transitions',
+  '## Purpose',
+  'P',
+  '## Invariants',
+  'I',
+  '## State Semantics',
+  '[DONE -> NOMINAL]',
+  '## Transition Semantics',
   'T1, T2',
+  '## Boundaries',
+  'B',
 ].filter(Boolean).join('\n');
 
 const FIXTURE_BUILDERS: Record<string, (root: string) => void> = {
@@ -74,7 +80,7 @@ const FIXTURE_BUILDERS: Record<string, (root: string) => void> = {
   PRODUCT013: (r) => writeFile(r, 'specs/product/lc-1.md', '---\nid: LC-1\ntype: domain-lifecycle\ntitle: LC\nstatus: draft\nstates:\n  - id: S1\n    initial: true\n  - id: END\n    terminal: true\ntransitions:\n  - id: T1\n    from: END\n    to: S1\n---\n## States\nS\n## Transitions\nT\n'),
   PRODUCT014: (r) => {
     writeFile(r, 'specs/product/lc-1.md', VALID_LC('', 'active'));
-    writeFile(r, 'specs/product/sb-1.md', '---\nid: SB-1\ntype: structured-behaviour\ntitle: SB\nstatus: active\ncovers-transition:\n  lifecycle: LC-1\n  transition: T-UNKNOWN\n---\n## Behaviour\nB\n## Notes\nN\n');
+    writeFile(r, 'specs/product/sb-1.md', '---\nid: SB-1\ntype: structured-behaviour\ntitle: SB\nstatus: active\ncovers-transition:\n  lifecycle: LC-1\n  transition: T-UNKNOWN\n---\n## Intent\n[COVERS: NOMINAL]\n## Boundaries\nB\n');
   },
   PRODUCT020: (r) => {
     writeFile(r, 'specs/product/fr-1.md', '---\nid: FR-1\ntype: functional-requirement\ntitle: F1\nstatus: active\n---\n## Requirement\nR\n## Rationale\nR\n');

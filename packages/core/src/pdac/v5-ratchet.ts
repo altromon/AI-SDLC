@@ -83,14 +83,48 @@ export function readGitBaseRatchetIds(rootDir: string): Set<string> | null {
 }
 
 /**
+ * Reads exempted legacy IDs from pdac-v5-ratchet.json if present.
+ */
+export function readRatchetExemptions(rootDir: string): ReadonlySet<string> {
+  const ratchetPath = path.join(rootDir, 'pdac-v5-ratchet.json');
+  const legacyPath = path.join(rootDir, 'specs', 'product', 'pdac-v5-ratchet.json');
+  const target = fs.existsSync(ratchetPath) ? ratchetPath : legacyPath;
+  if (!fs.existsSync(target)) return new Set();
+  try {
+    const parsed = JSON.parse(fs.readFileSync(target, 'utf8')) as { exemptions?: unknown };
+    return new Set(Array.isArray(parsed.exemptions) ? parsed.exemptions.map(String) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function resolveRatchetPath(rootDir: string): string | null {
+  const rootRatchet = path.join(rootDir, 'pdac-v5-ratchet.json');
+  if (fs.existsSync(rootRatchet)) return rootRatchet;
+  const specRatchet = path.join(rootDir, 'specs', 'product', 'pdac-v5-ratchet.json');
+  return fs.existsSync(specRatchet) ? specRatchet : null;
+}
+
+export function collectRatchetViolations(exemptions: string[], baseIds: Set<string> | null): RatchetViolation[] {
+  const violations: RatchetViolation[] = [];
+  for (const id of exemptions) {
+    if (!LEGACY_PDAC_V5_COMPILED_IDS.has(id)) {
+      violations.push({ code: 'RATCHET002', id, message: `ID '${id}' is not in compiled pre-CHG-083 ReadonlySet` });
+    }
+    if (baseIds && !baseIds.has(id)) {
+      violations.push({ code: 'RATCHET003', id, message: `Ratchet expansion detected: '${id}' not in Git base` });
+    }
+  }
+  return violations;
+}
+
+/**
  * Evaluates specs/product/pdac-v5-ratchet.json against the compiled ReadonlySet and Git-base subset invariant.
  */
 export function evaluatePdacV5Ratchet(options: { rootDir?: string } = {}): PdacV5RatchetResult {
   const rootDir = options.rootDir || process.cwd();
-  const ratchetPath = path.join(rootDir, 'specs', 'product', 'pdac-v5-ratchet.json');
-  if (!fs.existsSync(ratchetPath)) {
-    return { valid: true, ratchetViolations: [], exemptCount: 0 };
-  }
+  const ratchetPath = resolveRatchetPath(rootDir);
+  if (!ratchetPath) return { valid: true, ratchetViolations: [], exemptCount: 0 };
 
   let parsed: { exemptions?: unknown };
   try {
@@ -100,19 +134,6 @@ export function evaluatePdacV5Ratchet(options: { rootDir?: string } = {}): PdacV
   }
 
   const exemptions = Array.isArray(parsed.exemptions) ? parsed.exemptions.map(String) : [];
-  const violations: RatchetViolation[] = [];
-  for (const id of exemptions) {
-    if (!LEGACY_PDAC_V5_COMPILED_IDS.has(id)) {
-      violations.push({ code: 'RATCHET002', id, message: `ID '${id}' is not in compiled pre-CHG-083 ReadonlySet` });
-    }
-  }
-  const baseIds = readGitBaseRatchetIds(rootDir);
-  if (baseIds) {
-    for (const id of exemptions) {
-      if (!baseIds.has(id)) {
-        violations.push({ code: 'RATCHET003', id, message: `Ratchet expansion detected: '${id}' not in Git base` });
-      }
-    }
-  }
+  const violations = collectRatchetViolations(exemptions, readGitBaseRatchetIds(rootDir));
   return { valid: violations.length === 0, ratchetViolations: violations, exemptCount: exemptions.length };
 }

@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-076-GHERKIN-RESOLVER-MCP-PARITY
-    digest: sha256:9d4739f7def135346adbc4aff6c1338f71bdf711847b548238d7c6bcd77a32b6
+    digest: sha256:e3e04574f246a53380fa5381e757a3c2d7d6edaa5a8f2c811bb9cfd06b430949
 ---
 
 

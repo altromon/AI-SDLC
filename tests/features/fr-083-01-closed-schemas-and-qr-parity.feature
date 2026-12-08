@@ -1,8 +1,8 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/product/FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY.md
+# Origen: specs/product/fr-083-01-closed-schemas-and-qr-parity.md
 # ID Requerimiento: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
-# Versión: 0.1.0
+# Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.
 # ==============================================================================
 

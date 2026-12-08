@@ -21,11 +21,11 @@ superseded-by: null
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
   - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
-    digest: sha256:9e8d94954998c7cb00115490070b54b254bc6aa1fc0fcaab8dfe2b0a394df481
+    digest: sha256:123746357326070006a5dfd7b35d1587e15c777bddc40d54c8e0e262a7b7fdeb
   - id: ACT-THREAT-COMPLIANCE-SPOOFER
-    digest: sha256:3f76725535f08f5c54cd98be2873f0a9718bbd6a9e32dbd1273c5769c0c66248
+    digest: sha256:6932b3170506f9642392f860ad4f5036f85df94ec73102be7f75710a7d6102ae
 -->
 
 # ABUSE-083-01-YAML-ANCHOR-DUPLICATE-KEY-BYPASS: YAML Anchor Expansion Bomb and Duplicate-Key Schema Shadowing in PDaC Frontmatter

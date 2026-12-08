@@ -6,10 +6,10 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
-    digest: sha256:c61a82df2f84e1ab22608b42f3a802d17a9d2ae4e4e057fb96de8bfe14a4a845
+    digest: sha256:0c3f619d64cd9ebed3fef04aca5148c4abaad12e9ae710b8c3da48241e4cb90c
     comment: Citación de use-case (Polyglot Coding Rules Anti-Bypass Detection and Protected Path Alignment in Verify Friction)
   - id: FR-075-POLYGLOT-CODING-RULES-ANTIBYPASS-001
-    digest: sha256:69c1396020ee20d81ae66f57f6d5d13cae56c4e04dec69aa6023d11fd5f02b1a
+    digest: sha256:dc7dd081c0b133ed4c1dd5f51f669ffb1ee1d2aaed21f1ebe9780927825c8375
     comment: Requerimiento derivado de UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
 ---
 

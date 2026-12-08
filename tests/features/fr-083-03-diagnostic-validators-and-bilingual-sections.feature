@@ -1,8 +1,8 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/product/FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS.md
+# Origen: specs/product/fr-083-03-diagnostic-validators-and-bilingual-sections.md
 # ID Requerimiento: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
-# Versión: 0.1.0
+# Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.
 # ==============================================================================
 

@@ -1,8 +1,8 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/product/FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE.md
+# Origen: specs/product/fr-083-02-raw-lf-digest-and-pdac-recite.md
 # ID Requerimiento: FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
-# Versión: 0.1.0
+# Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.
 # ==============================================================================
 

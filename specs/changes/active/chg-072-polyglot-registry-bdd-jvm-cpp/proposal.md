@@ -6,13 +6,13 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:f0bb4d83707358d52e0ac1c988ffb30c72f5d373b9d97e4f69f5c9e236a76a14
+    digest: sha256:936e575182e3f747d8bc51cdb4c9d800d3ec1ee23c88bcee5c0e71bac9bfff45
     comment: Citación de use-case (Registro políglota unificado y soporte BDD para JVM (Java/Kotlin) y C/C++)
   - id: FR-072-POLYGLOT-REGISTRY-BDD-JVM-CPP-001
-    digest: sha256:f7bb6bd402282c9745990b3ad2d6657c41d5926c7c5824cc738d38e2164ed39b
+    digest: sha256:eb75986971faa8f87bf62d66a76fee9d556d42306fb43d35d71f83f51462e22f
     comment: Requerimiento derivado de UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
   - id: CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:567916992ce77aea52dcc8f0f9d5a439a8242ccfd1efe387bc7eccd73d8753a2
+    digest: sha256:fc63bbd771c0d4a2c5bd770b24a45e73a7d4b6642d4dd7ec59e274122100b954
     comment: Componente arquitectónico que materializa el registro políglota unificado y el soporte BDD para Java, Kotlin, C y C++
 ---
 

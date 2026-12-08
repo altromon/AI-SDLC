@@ -16,25 +16,25 @@ governed-by:
 
 # UC-083-PDAC-V03-CORE: Enforce Deterministic PDaC v0.3 Core Validation, Bilingual Contracts, and QR Security-Privacy Parity
 
-## 1. Intent and Outcome
+## Summary
 As an ACT-HUMAN-ENGINEER
 I want `@aisdlc/core` and `@aisdlc/cli` to enforce the closed PDaC v0.3 (`v1alpha2`) schema family, `QR-*`-aligned `SEC-REQ-*`/`PRIV-REQ-*` contracts, RFC 0038 raw-LF SHA-256 digests with explicit `aisdlc pdac recite`, all 50 non-OpenSpec `PRODUCT*` validators (`PRODUCT001`–`113` excluding OpenSpec-only `PRODUCT068`–`069`, with RFC 6901 JSON Pointers), AI-SDLC policies `AISDLC001`–`004` and `AISDLC008` (homogeneous `en`/`es` bilingualism, 4-role single-polarity deadlock-free `LC-*` topology, 1:1 `[FAIL -> PRE | BR]` and `[COVERS: NOMINAL | FAIL-j]` `SB-*` coverage, and zero `*_KEYWORDS` or untagged fallbacks), and mechanical repository migration with a shrink-only `pdac-v5-ratchet.json`
 To guarantee platform-independent, zero-heuristic structural and cryptographic product governance across `verify:all` and `verify:example` immediately on `feat/v5-pdac-deterministic-validation` while preserving 100% upstream `prodshape v1alpha2` compatibility.
 
-## 2. Preconditions
+## Preconditions
 - `[PRE-1]` The workspace contains Markdown product artifacts (`product/` / `specs/product/`), isolated security/privacy requirements (`security/` / `specs/security/`, `privacy/` / `specs/privacy/`), and JSON schemas under `schemas/`.
 - `[PRE-2]` Every schema in `schemas/product/` resolves shared `$defs` against `urn:product-definition-as-code:schema:common:v1alpha2` in Ajv Draft 2020-12.
 - `[PRE-3]` Active branch is a non-protected working branch (`feat/CHG-083-pdac-v03-core` targeting `feat/v5-pdac-deterministic-validation`) when running mutating `aisdlc migrate` or `aisdlc pdac recite` operations.
 - `[PRE-4]` Pre-existing legacy artifacts are inventoried separately for the root repository (`138` governed artifacts excluding `examples/` and `ACT-THREAT-*`: `4` `ACT-*`, `1` `JRN-*`, `3` `BC-*`, `3` `BR-*`, `48` `UC-*` [`35` `active` + `13` `draft`], `55` `FR-*`, `0` `QR-*`, `22` `SEC-REQ-*`, `2` `PRIV-REQ-*` -> `48` legacy `UC-*` and `79` legacy requirements) and for `examples/sentinel-core/` (`8` governed artifacts: `2` `ACT-*`, `1` `JRN-*`, `1` `BR-*`, `1` `UC-*`, `1` `FR-*`, `1` `QR-*`, `1` `SEC-REQ-*` -> `1` legacy `UC-*` and `3` legacy requirements) prior to `#254` and `#257` formalization.
 
-## 3. Main Flow (Nominal)
+## Main Flow
 1. `ACT-HUMAN-ENGINEER` or `ACT-AI-AGENT` runs `aisdlc migrate` and `aisdlc pdac recite` on the root repository (and `-r examples/sentinel-core` for the isolated example workspace) to align schemas, artifact frontmatters, lowercase filenames (`<id.toLowerCase()>.md`), homogeneous `en` or `es` `##` headings, and raw-LF SHA-256 digests.
 2. `@aisdlc/core` loads the closed `v1alpha2` schema registry (`common.schema.json` + 11 product artifact schemas + `verification-evidence.schema.json` + `citation-sidecar.schema.json` + `product-change.schema.json` + `config.schema.json`) alongside `QR-*`-aligned `security-req.schema.json` and `privacy-req.schema.json`.
 3. `@aisdlc/core` computes SHA-256 digests strictly over raw file bytes after CRLF and lone CR byte normalization to LF (`/\r\n?/g` -> `\n`, RFC 0038) across both `pdac-graph.ts` and `bdd-runner.ts`, without stripping body sections and without refreshing digests during `aisdlc check --fix`.
 4. `@aisdlc/core` strips fenced code blocks and HTML comments before Markdown section/token scanning, then executes the 50 non-OpenSpec `PRODUCT*` validators (`PRODUCT001`–`113` excluding OpenSpec-only `PRODUCT068`–`069`, emitting RFC 6901 JSON Pointers in `field` and sorting diagnostics deterministically by Unicode code point) and the 5 AI-SDLC v5 policy validators (`AISDLC001` homogeneous `en`/`es` headings and `SB-*` clause keywords, `AISDLC002` 4-role `LC-*` topology with single-polarity `[<STATE-ID> -> NOMINAL | FAIL]` tags on `terminal: true` states in `State Semantics` / `Semántica de Estados`, `AISDLC003` `LC-*` liveness without deadlocks, `AISDLC004` `[PRE-k]` / `[FAIL-j -> PRE-k | BR-*]` and `[COVERS: NOMINAL | FAIL-j]` 1:1 `SB-*` coverage, and `AISDLC008` executable `verification[].scenario-ref` + `SEC-REQ`/`PRIV-REQ` = `QR` parity without `*_KEYWORDS` or untagged fallbacks).
 5. `aisdlc verify all` enforces global zero-error blocking across 100% of root repository artifacts (all `25` root `SEC-REQ-*` [`22` legacy + `3` `SEC-REQ-083-*`] and `3` root `PRIV-REQ-*` [`2` legacy + `1` `PRIV-REQ-083-01`] passing with 0 PDaC errors, and `pnpm run verify:example` verifying `examples/sentinel-core/`), honoring `pdac-v5-ratchet.json` strictly as a shrink-only allowlist (`48` root legacy `UC-*` and `79` root legacy requirements; `1` `UC-*` and `3` requirements in `examples/sentinel-core/`) on `AISDLC004`/`AISDLC008` while requiring `UC-083` (`TERM-083-*`, `LC-083-*`, `SB-083-*`, `BR-083-*`, `FR-083-*`, `SEC-REQ-083-*`, `PRIV-REQ-083-01`) to pass 100% natively outside the ratchet.
 
-## 4. Alternative and Exception Flows
+## Failure Conditions
 - **Alternative Flow A (Explicit Citation Refresh via `aisdlc pdac recite`)**:
   - When an upstream artifact's raw-LF bytes legitimately change (`PRODUCT061`), the operator runs `aisdlc pdac recite [target]` to re-pin downstream `sha256:<64-hex>` digests deterministically; running `aisdlc check --fix` leaves stale citation digests untouched so drift remains visible.
 - **Failure Conditions (`[FAIL-j -> PRE-k | BR-*]`)**:

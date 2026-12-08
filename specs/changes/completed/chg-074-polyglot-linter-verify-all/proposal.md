@@ -6,10 +6,10 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-074-POLYGLOT-LINTER-VERIFY-ALL
-    digest: sha256:4ee2ece92f3da51fa9f52197422ebcc0f01c45fabd4a938ed21601feaaa1763b
+    digest: sha256:ea5cc69e18dbc06d277b5fec92ee43262eb102947da5cbe85911751cb855dc3e
     comment: Citación de use-case (Polyglot Native Linter and Compiler Execution in aisdlc verify all)
   - id: FR-074-POLYGLOT-LINTER-VERIFY-ALL-001
-    digest: sha256:f4476786a515dd2ba4cd2061066d9047e813d351a19a3c0f105aa9c8c321c67f
+    digest: sha256:5bac9117ee425e11ecdf7a92f96827aed030bb281b4717a845b450dd8893912e
     comment: Requerimiento derivado de UC-074-POLYGLOT-LINTER-VERIFY-ALL
 ---
 

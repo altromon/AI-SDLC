@@ -11,8 +11,8 @@ subgraph:
     - UC-073-EXECUTABLE-STRICT-CODING-RULES
 citations:
   - id: UC-073-EXECUTABLE-STRICT-CODING-RULES
-    digest: sha256:811e96f9a2fc0909b30804da8312939334a7aa05121cc0be8127a4a11ad5fe4a
+    digest: sha256:0744f18d9bdc1166cb87ade43d40d1b008d918e91ccea7fa5aa9e219da065a94
     comment: Citación de use-case (Reglas estrictas de codificación ejecutables y desacopladas por stack)
   - id: FR-073-EXECUTABLE-STRICT-CODING-RULES-001
-    digest: sha256:dc0614a07859baf738b6ea2be97a46956fa3eaf5131621cf3a0531ca84feab4d
+    digest: sha256:09bd20afd8ff2c32435dc3b61fd85237d5c8b604f3c9d46624405fc740908d8c
     comment: Requerimiento derivado de UC-073-EXECUTABLE-STRICT-CODING-RULES

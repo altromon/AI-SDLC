@@ -22,18 +22,18 @@ subgraph:
     - ACT-THREAT-SPOOFER
 citations:
   - id: UC-STREAM-TELEMETRY
-    digest: "sha256:7b270ac1300fef95202206e4795808b8d44d5f0981f308247bc3985a96ff7162"
+    digest: "sha256:b73d69700ee46c3dbaef779861e10446a53d72770f6e4e3a25e92aaea0eebc64"
     comment: "Caso de uso que define la transmisión continua de telemetría a 10 Hz."
   - id: FR-TELEMETRY-STREAM-001
-    digest: "sha256:bba2b12aa4ba1876f96d30a4e8f437afcc55520a45ad511e99c0d487c2bc9a69"
+    digest: "sha256:cc642276f282fc911986b14beaa3e535d06d97e2f94978ce9fbc9329699e3bae"
     comment: "Requerimiento funcional de ingesta con trazabilidad 360° y criterios Gherkin/Cucumber."
   - id: SEC-REQ-MTLS-STREAM
-    digest: "sha256:bb567c40ad66780c072f00d3d13b2217e8b5fbe2d65d04eb4af00e35bf2990e9"
+    digest: "sha256:ed2dcdc7bfb5f9e585837d6b03e92168e9b3de5d89ebe8e104e67de269c16a0a"
     comment: "Requisito de seguridad mTLS con trazabilidad 360° a enclave y pruebas."
   - id: QR-LATENCY-REALTIME
-    digest: "sha256:279b3563352b21e1636c43405ebbeede63d53c54d89172e59b0707b288dfbbee"
+    digest: "sha256:037ee80babaf32b81ec5b4ca7a98dcb2f92fa5d8db3e6d67ebf1a09d0d3c2c83"
     comment: "Requerimiento de calidad para latencia de ingesta sub-100ms."
   - id: CMP-TELEMETRY-INGEST
-    digest: "sha256:4e56f09d2accb7036767ae35fdd902a5ecfd6dc8eca090d38d2d5a7bd06649df"
+    digest: "sha256:47392488b8bacab46e832c3d68b130e3115f49d87f7830e663933ea53072fcc6"
     comment: "Servicio arquitectónico que implementa el gateway."
 

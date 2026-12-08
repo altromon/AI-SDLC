@@ -6,10 +6,10 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-063-UI-E2E-MODALITY-GATE
-    digest: sha256:ee6954bd5a89e50839371adb8f8c1c2951d2e5b871d488e9133adc4f9b235ff1
+    digest: sha256:65d453b031b059244c880c8e56d582ad8cab4d729ab514afd58a3e89dfb6f862
     comment: Caso de uso para verificación determinista de pruebas UI y E2E por modalidad (Web Playwright, Desktop FlaUI, Consola CLI/TUI y Mobile) en el Quality Gate
   - id: FR-063-UI-E2E-MODALITY-GATE-001
-    digest: sha256:e3120949399c5bc3a8bdd7230973a7cffca029f747f0d8ddbfa8bbf371872c8e
+    digest: sha256:dc43c80a4b393632349e573a01d8915a7ad271693e40faece01e523b3e6cf794
     comment: Requisito funcional del gate determinista políglota de pruebas UI y E2E en las 4 modalidades
 ---
 

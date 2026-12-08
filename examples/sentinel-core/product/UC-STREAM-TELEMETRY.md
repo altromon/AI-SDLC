@@ -8,8 +8,6 @@ supporting-actors:
   - ACT-DRONE-OPERATOR
 governed-by:
   - BR-TELEMETRY-VALIDITY
-uses-terms:
-  - TERM-TELEMETRY-BURST
 ---
 
 # UC-STREAM-TELEMETRY: Transmisión y Procesamiento de Telemetría

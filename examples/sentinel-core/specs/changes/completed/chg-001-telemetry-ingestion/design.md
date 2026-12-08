@@ -11,13 +11,13 @@ enclave: "SEC-ENC-DMZ-INGEST"
 status: approved
 citations:
   - id: "FR-TELEMETRY-STREAM-001"
-    digest: "sha256:bba2b12aa4ba1876f96d30a4e8f437afcc55520a45ad511e99c0d487c2bc9a69"
+    digest: "sha256:cc642276f282fc911986b14beaa3e535d06d97e2f94978ce9fbc9329699e3bae"
     comment: "Requerimiento funcional de ingesta continua."
   - id: "SEC-REQ-MTLS-STREAM"
-    digest: "sha256:bb567c40ad66780c072f00d3d13b2217e8b5fbe2d65d04eb4af00e35bf2990e9"
+    digest: "sha256:ed2dcdc7bfb5f9e585837d6b03e92168e9b3de5d89ebe8e104e67de269c16a0a"
     comment: "Autenticación mTLS obligatoria en enclave perimetral."
   - id: "CMP-TELEMETRY-INGEST"
-    digest: "sha256:4e56f09d2accb7036767ae35fdd902a5ecfd6dc8eca090d38d2d5a7bd06649df"
+    digest: "sha256:47392488b8bacab46e832c3d68b130e3115f49d87f7830e663933ea53072fcc6"
     comment: "Servicio de arquitectura Whitebox L2."
 ---
 

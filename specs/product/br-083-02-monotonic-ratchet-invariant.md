@@ -4,6 +4,7 @@ type: business-rule
 title: Monotonic Shrink-Only v5 Ratchet Invariant for Legacy Product Artifacts
 status: draft
 ---
+## Rule
 
 # BR-083-02-MONOTONIC-RATCHET-INVARIANT: Monotonic Shrink-Only v5 Ratchet Invariant for Legacy Product Artifacts
 
@@ -18,3 +19,7 @@ Immediate global blocking prevents regression on `feat/v5-pdac-deterministic-val
 
 ## 3. Step 5 Native PDaC v0.3 Migration Contract
 During Step 5 implementation of `CHG-083`, this artifact MUST be migrated to `product/business-rules/br-083-02-monotonic-ratchet-invariant.md` conforming to closed `schemas/product/business-rule.schema.json` (`v1alpha2`) with `applies-to: [BC-AI-SDLC-GOVERNANCE]` and canonical `Rule`, `Rationale`, `Examples`, and `Exceptions` sections.
+
+## Rationale
+
+Preserves deterministic PDaC invariants.

@@ -1,29 +1,21 @@
 ---
 id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
-type: requirement
+type: functional-requirement
 title: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gate
 status: draft
-version: 0.1.0
-schema-version: '1.0'
-category: functional
-derives-from:
+derived-from:
   - UC-083-PDAC-V03-CORE
-  - BR-083-02-MONOTONIC-RATCHET-INVARIANT
-verifiable-by: cucumber-bdd
-acceptance-format: gherkin
-enforce-bdd-variants: true
-cucumber-tags:
-  - '@FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET'
-  - '@automated'
-  - '@regression'
-supersedes: null
-superseded-by: null
+verification:
+  - scenario-ref: SB-083-PDAC-VALIDATION
+---
+<!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
   - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
-    digest: sha256:044d83c22d3d38c3f8ace394d1583639902a06e1f7b043996828f5ca27893935
----
+    digest: sha256:68e26e990190f46942b3eebd8d0073c394f79c480d4968fe1c359b8f13fe9540
+-->
+## Requirement
 
 # FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gate
 
@@ -80,3 +72,7 @@ Feature: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gat
     When "aisdlc verify all" runs
     Then verification fails immediately with "AISDLC004" or "AISDLC008" and exit code "1"
 ```
+
+## Rationale
+
+Enforces deterministic PDaC v0.3 core governance.

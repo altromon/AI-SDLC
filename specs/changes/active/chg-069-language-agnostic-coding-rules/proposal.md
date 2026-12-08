@@ -6,10 +6,10 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
-    digest: sha256:11a9bc47b1e5c6f5c16e53274d30e5e22c983287500da585dd969f16957dc4ba
+    digest: sha256:206e47a262b492ea43d3dc59304f4da5de9148be016593f1b8b2ed45226583d7
     comment: Citación de use-case (Detección recursiva y cumplimiento agnóstico al lenguaje de reglas estrictas de codificación)
   - id: FR-069-LANGUAGE-AGNOSTIC-CODING-RULES-001
-    digest: sha256:e6235779a0ff7d813f96b90652d3e0ae0a4a54a0826f6955bef12b9564b48ab4
+    digest: sha256:7d15f4aae320328f2f7480fa1479c0e77c4ae580a243aa5e05b4099ade417c57
     comment: Requerimiento derivado de UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
 ---
 

@@ -12,16 +12,16 @@ status: draft
 contracts: []
 citations:
   - id: UC-059-POLYGLOT-CLI-ORCHESTRATION
-    digest: sha256:e77ead4761758f5d835157e7872e65c3294423ab05e986e8375b77a55fd7cdd8
+    digest: sha256:80bb9f61d11664d1da619633fbf1dfb0c88580c97d93fbab5b5bc629696674b8
     comment: Citación de use-case (Orquestación políglota de CLIs SAST nativos vía SARIF v2.1.0 e instalador interactivo de herramientas)
   - id: FR-059-POLYGLOT-CLI-ORCHESTRATION-001
-    digest: sha256:0280a0dff4d9e83aab0d39bb4db9c6dc0017164b0030872e5d36b1bd2cf97895
+    digest: sha256:5631b1041f82c0836488b3411538776054beabe265d3fc0c6d1198aaef7be0d6
     comment: Requerimiento derivado de UC-059-POLYGLOT-CLI-ORCHESTRATION
   - id: SEC-REQ-059-CLI-ORCHESTRATION-SAFETY-001
-    digest: sha256:650a2eb4122eacdd69819b7ff19d0c7e911c680d3cf0f3487454d244b854b2c7
+    digest: sha256:52a740288b83d3bf5b65cccbac0d9de41c350fba4a0e19905afeea52d6201203
     comment: Control de seguridad para orquestación de CLIs SAST e instalación segura sin shell ni sudo
   - id: CMP-059-POLYGLOT-CLI-ORCHESTRATION
-    digest: sha256:48253bf6e91fb5a8e39ceafe145b71dbc046b6f0f6a7330366c5bb4d3dcfa942
+    digest: sha256:6ff91a81b90456f507454a66a363f9c8fc65a35627fd66ee2115207094168736
     comment: Componente arquitectónico de orquestación políglota e instalador de herramientas
 ---
 

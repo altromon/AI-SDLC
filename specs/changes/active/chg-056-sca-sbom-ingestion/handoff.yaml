@@ -18,10 +18,10 @@ subgraph:
     - SEC-REQ-055-OUTPUT-SANITIZATION-INTEGRITY-001
 citations:
   - id: UC-056-SCA-SBOM-INGESTION
-    digest: sha256:faddcd69997371219557d2a7fc9dac09e5233884dad9f8380a32b91dfec9aa03
+    digest: sha256:8638138c511f282163a708bc0079aa88d0e43f53664fbbe8e8be9ff5fdd746c4
     comment: Citación upstream
   - id: FR-056-SCA-SBOM-INGESTION-001
-    digest: sha256:798419682a1d8b413f2c8e3d72fd16f4905b74832abcdceb2eb1d7a51b2dfc4a
+    digest: sha256:471c4bc2953ce894b0bbd016126d0ab7f16ace326fbddf5b197a634520b638d3
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
     digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb

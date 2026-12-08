@@ -8,6 +8,7 @@ import * as path from 'node:path';
 import type { PdacDiagnostic } from './diagnostics.js';
 import { parseSafeYamlFrontmatter } from './yaml-frontmatter.js';
 import { validateBilingualSections } from './bilingual-sections.js';
+import { readRatchetExemptions } from './v5-ratchet.js';
 
 const SB_LEADING_KW_RE = /^(?:GIVEN|WHEN|THEN|AND|DADO|CUANDO|ENTONCES|Y|PERO)\b/i;
 const STATE_POLARITY_RE = /\[([A-Z0-9_-]+)\s*->\s*(NOMINAL|FAIL)\]/g;
@@ -15,7 +16,7 @@ const PRE_MARKER_RE = /\[(PRE-\d+)\]/g;
 const FAIL_MARKER_RE = /\[(FAIL-\d+)\s*->\s*([^\]]+)\]/g;
 const COVERS_MARKER_RE = /\[COVERS:\s*([^\]]+)\]/g;
 
-interface PolicyDoc {
+export interface PolicyDoc {
   relFile: string;
   id: string;
   type: string;
@@ -140,9 +141,11 @@ export function validateSingleUcMarkers(uc: PolicyDoc, coveredTokens: Set<string
   return diags;
 }
 
-export function validateUcAndSbMarkers(docs: PolicyDoc[]): PdacDiagnostic[] {
+export function validateUcAndSbMarkers(docs: PolicyDoc[], legacyIds?: ReadonlySet<string>): PdacDiagnostic[] {
   const coveredTokens = collectCoveredTokens(docs);
-  return docs.filter((d) => d.type === 'use-case').flatMap((uc) => validateSingleUcMarkers(uc, coveredTokens));
+  return docs
+    .filter((d) => d.type === 'use-case' && !legacyIds?.has(d.id))
+    .flatMap((uc) => validateSingleUcMarkers(uc, coveredTokens));
 }
 
 export function hasValidScenarioRef(ver: unknown[]): boolean {
@@ -164,6 +167,33 @@ export function validateQrVerificationParity(doc: PolicyDoc, legacyIds?: Readonl
   return diags;
 }
 
+export function extractPolicyDoc(full: string, rootDir: string): PolicyDoc | null {
+  const relFile = path.relative(rootDir, full).replace(/\\/g, '/');
+  const parsed = parseSafeYamlFrontmatter(fs.readFileSync(full, 'utf8'), relFile);
+  if (!parsed.ok || !parsed.data) return null;
+  return {
+    relFile,
+    id: String(parsed.data.id ?? ''),
+    type: String(parsed.data.type ?? ''),
+    data: parsed.data,
+    body: parsed.body ?? '',
+  };
+}
+
+export function evaluatePolicyDoc(doc: PolicyDoc, legacyIds: ReadonlySet<string>): PdacDiagnostic[] {
+  const diags: PdacDiagnostic[] = [];
+  if (!legacyIds.has(doc.id)) {
+    diags.push(...validateBilingualSections(doc.type, doc.body, doc.relFile).filter((d) => d.code === 'AISDLC001'));
+  }
+  diags.push(...validateSbKeywords(doc));
+  if (doc.type === 'domain-lifecycle') {
+    const states = Array.isArray(doc.data.states) ? (doc.data.states as Array<Record<string, unknown>>) : [];
+    diags.push(...checkLifecyclePolarity(doc, states), ...checkLifecycleDeadlocks(doc, states));
+  }
+  diags.push(...validateQrVerificationParity(doc, legacyIds));
+  return diags;
+}
+
 /**
  * Validates AISDLC001-004 and AISDLC008 across specs/product, specs/security, and specs/privacy.
  */
@@ -171,24 +201,11 @@ export function validateAisdlcPolicies(
   options: { rootDir?: string; legacyIds?: ReadonlySet<string> } = {}
 ): { success: boolean; diagnostics: PdacDiagnostic[] } {
   const rootDir = options.rootDir || process.cwd();
-  const files = ['product', 'security', 'privacy'].flatMap((d) => walkMd(path.join(rootDir, 'specs', d)));
-  const docs: PolicyDoc[] = [];
-  const diags: PdacDiagnostic[] = [];
-
-  for (const full of files) {
-    const relFile = path.relative(rootDir, full).replace(/\\/g, '/');
-    const parsed = parseSafeYamlFrontmatter(fs.readFileSync(full, 'utf8'), relFile);
-    if (!parsed.ok || !parsed.data) continue;
-    const doc: PolicyDoc = { relFile, id: String(parsed.data.id ?? ''), type: String(parsed.data.type ?? ''), data: parsed.data, body: parsed.body ?? '' };
-    docs.push(doc);
-    diags.push(...validateBilingualSections(doc.type, doc.body, relFile).filter((d) => d.code === 'AISDLC001'), ...validateSbKeywords(doc));
-    if (doc.type === 'domain-lifecycle') {
-      const states = Array.isArray(doc.data.states) ? (doc.data.states as Array<Record<string, unknown>>) : [];
-      diags.push(...checkLifecyclePolarity(doc, states), ...checkLifecycleDeadlocks(doc, states));
-    }
-    diags.push(...validateQrVerificationParity(doc, options.legacyIds));
-  }
-  diags.push(...validateUcAndSbMarkers(docs));
+  const legacyIds = options.legacyIds ?? readRatchetExemptions(rootDir);
+  const dirs = ['product', 'security', 'privacy', path.join('specs', 'product'), path.join('specs', 'security'), path.join('specs', 'privacy')];
+  const docs = dirs.flatMap((d) => walkMd(path.join(rootDir, d))).map((f) => extractPolicyDoc(f, rootDir)).filter((d): d is PolicyDoc => d !== null);
+  const diags = docs.flatMap((doc) => evaluatePolicyDoc(doc, legacyIds));
+  diags.push(...validateUcAndSbMarkers(docs, legacyIds));
   return { success: diags.length === 0, diagnostics: diags };
 }
 

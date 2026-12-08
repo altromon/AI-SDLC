@@ -4,6 +4,7 @@ type: business-rule
 title: Deterministic PDaC v0.3 Validation, Lifecycle Liveness, and Zero-Heuristic Contract
 status: draft
 ---
+## Rule
 
 # BR-083-01-DETERMINISTIC-PDAC-CONTRACT: Deterministic PDaC v0.3 Validation, Lifecycle Liveness, and Zero-Heuristic Contract
 
@@ -18,3 +19,7 @@ Keyword heuristics (`NOMINAL_KEYWORDS`, `BOUNDARY_KEYWORDS`, `INVALID_KEYWORDS`)
 
 ## 3. Step 5 Native PDaC v0.3 Migration Contract
 During Step 5 implementation of `CHG-083`, this artifact MUST be migrated to `product/business-rules/br-083-01-deterministic-pdac-contract.md` conforming to closed `schemas/product/business-rule.schema.json` (`v1alpha2`) with `applies-to: [BC-AI-SDLC-GOVERNANCE]` and canonical `Rule`, `Rationale`, `Examples`, and `Exceptions` sections.
+
+## Rationale
+
+Preserves deterministic PDaC invariants.

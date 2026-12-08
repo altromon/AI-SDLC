@@ -18,34 +18,34 @@ contracts:
   - CliCodeGraphCommands
 citations:
   - id: UC-065-CODE-GRAPH-CONTEXT
-    digest: sha256:d3a2c383fb03e63aca7460019ecd1bda9a6322976b492a816307b481916a1c20
+    digest: sha256:4064305cd2260e02a8b07f94b3a755e4f294fb8eb60c65c90986357fa04dd1f4
     comment: Citación de use-case (Code Graph Repo-Map & Task Context Packer)
   - id: FR-065-CODE-GRAPH-REPO-MAP-001
-    digest: sha256:d9e8c848393d9be459dfaae32a6f53a211608af25a828ea611a0cf47d27af93f
+    digest: sha256:e1c895ecabca764af423dab6cecd75dc267f7f0e2c8f95f892ce97828ba46380
     comment: Requerimiento funcional de grafo incremental y consulta k-hop
   - id: FR-065-TASK-CONTEXT-PACKER-001
-    digest: sha256:d4af77bdd657927493d3de493052cc11194379d5fb8287b3b24375d8dbda1423
+    digest: sha256:4fff300d132b16a7db68ed3b303fe7b373dea7432c7c69958eaba73b99bba594
     comment: Requerimiento funcional de empaquetador de contexto de tarea
   - id: SEC-REQ-065-BOUNDED-GRAPH-TRAVERSAL-001
-    digest: sha256:b404cd5baf9295cad3f071658e05c3095e640174c81098e9f2ae7abeb6848f1e
+    digest: sha256:6f157b7674c7d4f0055447a3bd7157ca95a2fdd693ecf65baccbe356f5266b50
     comment: Control de seguridad para límites de profundidad, ciclos y redacción
   - id: SEC-REQ-065-CODE-GRAPH-FS-JAIL-001
-    digest: sha256:5eb141419e072a085fe0cc411b3a516022ade93acfe440f4f4f67f59d819a51d
+    digest: sha256:a28d5d53444b73be69f35608fecedca9e022f523570821bfd1736bf9598c7fa8
     comment: Control de seguridad FS-Jail en repoRoot e integridad de caché
   - id: SEC-REQ-065-CODE-GRAPH-SAFE-EXEC-001
-    digest: sha256:88928be80800b9060a619b22b1e42000c265ac4164b7f7ac5609290b4e922178
+    digest: sha256:211380d1b81a4a34a58fcde1523cfbe2751593d13c98af25901e67ab48ff2e22
     comment: Control de seguridad para ejecución segura de toolchains nativos
   - id: PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
-    digest: sha256:bce68c9b382b8437980cefcffa4a0b8d8bb8721b1a0dc564d75d00d80f47fba1
+    digest: sha256:e3cd26db2a0a8edcd2870d47c4e573bf84ed9ddb73c187e4858f324d8fec7b99
     comment: Control de privacidad y minimización de datos AST/especificaciones
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
-    digest: sha256:5cf40306721e5451b974cffc5cf8cc9a1a440da2292c8ff9a3b91311d923372c
+    digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
     comment: Componente arquitectónico hexagonal del motor de Code Graph
   - id: CMP-MCP-SERVER
-    digest: sha256:30d517313e7f48087d5178f61e716ca72bc489eb4ed6599fc342e004e9723dd9
+    digest: sha256:7fad8fef4279bdaee009b41528cb4b3a003529962f6e4e91f932ed13c3c9ab1d
     comment: Puerto de entrada MCP para query_code_graph y get_task_context
   - id: CMP-CLI
-    digest: sha256:8dc7d58394a3e413a15f06b2eaa6517964e41c351171bd68e6fa405c3fe538a7
+    digest: sha256:f729554cf4c1ec0e604ac3c9404e1e468d2a0cc89d702be6fb3944e222a56d63
     comment: Puerto de entrada CLI para graph query y context pack
 ---
 

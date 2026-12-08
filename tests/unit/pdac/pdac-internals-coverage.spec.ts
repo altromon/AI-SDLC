@@ -69,6 +69,9 @@ describe('PDaC v0.3 & Migration 1:1 Internal Helpers', () => {
     expect(registry.validateWithRegistry(ajv, compiled, 'unknown', {}, process.cwd()).valid).toBe(false);
 
     expect(ratchet.readGitBaseRatchetIds(tmpDir)).toBeNull();
+    expect(ratchet.readRatchetExemptions(tmpDir).size).toBe(0);
+    expect(ratchet.resolveRatchetPath(tmpDir)).toBeNull();
+    expect(ratchet.collectRatchetViolations(['UNKNOWN-ID'], new Set(['OTHER']))).toHaveLength(2);
 
     expect(yamlFm.makeYamlDiag('a.md', 'err').code).toBe('PRODUCT001');
     expect(yamlFm.advanceQuotedIndex('"a"', 0, '"').closed).toBe(true);
@@ -94,10 +97,18 @@ describe('PDaC v0.3 & Migration 1:1 Internal Helpers', () => {
     expect(policy.validateUcAndSbMarkers([pDoc])).toEqual([]);
     expect(policy.hasValidScenarioRef([{ 'scenario-ref': 'SB-1' }])).toBe(true);
     expect(policy.validateQrVerificationParity({ ...pDoc, type: 'functional-requirement', data: {} }).length).toBeGreaterThan(0);
+    const pFile = path.join(tmpDir, 'sb-1.md');
+    fs.writeFileSync(pFile, '---\nid: SB-1\ntype: structured-behaviour\n---\n## Intent\nok\n', 'utf8');
+    const extractedDoc = policy.extractPolicyDoc(pFile, tmpDir);
+    fs.unlinkSync(pFile);
+    expect(extractedDoc?.id).toBe('SB-1');
+    expect(policy.evaluatePolicyDoc(pDoc, new Set()).length).toBeGreaterThan(0);
 
     expect(baseline.diag('PRODUCT001', 'error', 'f.md', 'm').code).toBe('PRODUCT001');
     expect(baseline.walkProductMarkdownFiles(tmpDir)).toEqual([]);
     expect(baseline.checkVerificationIds({ verification: [{ id: 'V1' }, { id: 'V1' }] }, 'f.md').length).toBe(1);
+    expect(baseline.checkProductIdPrefix('fr-1.md', 'BAD-1', 'functional-requirement')?.code).toBe('PRODUCT004');
+    expect(baseline.checkProductFilename(path.join(tmpDir, 'wrong.md'), 'wrong.md', 'FR-1')?.code).toBe('PRODUCT101');
     const bDiags: Array<{ code: string; severity: 'error' | 'warning'; file: string; message: string }> = [];
     expect(baseline.validateProductMetadata(path.join(tmpDir, 'fr-1.md'), 'fr-1.md', { id: 'FR-1', type: 'functional-requirement', status: 'draft' }, bDiags)?.id).toBe('FR-1');
     expect(baseline.checkSchemaAndBilingual({ id: 'FR-1', type: 'functional-requirement', status: 'draft' }, 'fr-1.md', { id: 'FR-1', type: 'functional-requirement', title: 'T', status: 'draft', 'derived-from': ['UC-1'], verification: [{ scenario: 's' }] }, '## Requirement\na\n## Rationale\nb\n', reg)).toEqual([]);
@@ -133,7 +144,11 @@ describe('PDaC v0.3 & Migration 1:1 Internal Helpers', () => {
     expect(citEv.walkFilesByExt(tmpDir, ['.md'])).toHaveLength(1);
     expect(citEv.checkCitationAnchor('s.md', {}, 0, art)).toEqual([]);
     expect(citEv.checkSingleCitation('s.md', { id: 'X', digest: 'bad' }, 0, new Map(), tmpDir).length).toBe(2);
+    const targetFile = path.join(tmpDir, 'target.txt');
+    fs.writeFileSync(targetFile, 'hello\n', 'utf8');
+    expect(citEv.checkCitationDigest('s.md', 'FR-1', '0'.repeat(64), 0, targetFile)).toHaveLength(1);
     expect(citEv.checkSddScope('s.md', {}, 0).length).toBe(1);
+    citEv.indexCrossLayerTargets(tmpDir, new Map());
     const sddFile = path.join(tmpDir, 's.md');
     fs.writeFileSync(sddFile, '---\nid: S-1\n---\n', 'utf8');
     expect(citEv.checkSingleSddConsumer(sddFile, tmpDir, new Map()).length).toBe(1);

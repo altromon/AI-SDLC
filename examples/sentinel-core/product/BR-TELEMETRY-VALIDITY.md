@@ -3,8 +3,6 @@ id: BR-TELEMETRY-VALIDITY
 type: business-rule
 title: Invariante de Coherencia Cinemática de Telemetría
 status: active
-uses-terms:
-  - TERM-TELEMETRY-BURST
 ---
 
 # BR-TELEMETRY-VALIDITY: Invariante de Coherencia Cinemática

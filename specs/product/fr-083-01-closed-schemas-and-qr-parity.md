@@ -1,26 +1,19 @@
 ---
 id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
-type: requirement
+type: functional-requirement
 title: Closed PDaC v1alpha2 JSON Schemas and Security-Privacy QR Structural Alignment
 status: draft
-version: 0.1.0
-schema-version: '1.0'
-category: functional
-derives-from:
+derived-from:
   - UC-083-PDAC-V03-CORE
-verifiable-by: cucumber-bdd
-acceptance-format: gherkin
-enforce-bdd-variants: true
-cucumber-tags:
-  - '@FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY'
-  - '@automated'
-  - '@regression'
-supersedes: null
-superseded-by: null
+verification:
+  - scenario-ref: SB-083-PDAC-VALIDATION
+---
+<!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
----
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
+-->
+## Requirement
 
 # FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY: Closed PDaC v1alpha2 JSON Schemas and Security-Privacy QR Structural Alignment
 
@@ -80,3 +73,7 @@ Feature: Closed PDaC v1alpha2 JSON Schemas and Security-Privacy QR Structural Al
     When "verifyArtifactsSchemas" evaluates the document
     Then validation fails and reports the offending additional property
 ```
+
+## Rationale
+
+Enforces deterministic PDaC v0.3 core governance.

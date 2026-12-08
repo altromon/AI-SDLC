@@ -19,29 +19,45 @@ states:
 transitions:
   - id: TR-VALIDATE
     title: Validate Artifact
-    from: [DRAFT]
+    from:
+      - DRAFT
     to: VALIDATED
     trigger: Validation requested
   - id: TR-ACCEPT
     title: Accept Artifact
-    from: [VALIDATED]
+    from:
+      - VALIDATED
     to: ACTIVE
     trigger: Zero diagnostic errors
   - id: TR-REJECT
     title: Reject Artifact
-    from: [VALIDATED]
+    from:
+      - VALIDATED
     to: REJECTED
     trigger: Diagnostic errors detected
 ---
 
-## States
+## Purpose
 
-`DRAFT` (initial), `VALIDATED` (intermediate), `ACTIVE` (terminal), `REJECTED` (terminal).
-[ACTIVE -> NOMINAL]
-[REJECTED -> FAIL]
+Defines the deterministic validation lifecycle of a PDaC v0.3 artifact.
 
-## Transitions
+## Invariants
+
+Every non-terminal state has a directed path to at least one terminal state (`ACTIVE` or `REJECTED`).
+
+## State Semantics
+
+- `DRAFT`: initial unvalidated state.
+- `VALIDATED`: intermediate schema-checked state.
+- [ACTIVE -> NOMINAL]
+- [REJECTED -> FAIL]
+
+## Transition Semantics
 
 - `TR-VALIDATE`: `DRAFT -> VALIDATED`
 - `TR-ACCEPT`: `VALIDATED -> ACTIVE`
 - `TR-REJECT`: `VALIDATED -> REJECTED`
+
+## Boundaries
+
+Applies to all governed PDaC v0.3 artifacts outside `pdac-v5-ratchet.json`.

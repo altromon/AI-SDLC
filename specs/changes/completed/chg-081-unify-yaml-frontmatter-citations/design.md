@@ -16,10 +16,10 @@ contracts:
   - "processCitationBlockLine"
 citations:
   - id: UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
-    digest: sha256:44cdd80cfc300e3a16f7c5d0a9d9bec3bb8a1c682a12f8a70772cb9e27d40de4
+    digest: sha256:93efbedcc64d6663b217e6bd7687e3694740b140b72d82bffecf31783422394a
     comment: Citación de use-case (Unify Upstream Cryptographic Citations into YAML Frontmatter)
   - id: FR-081-UNIFY-YAML-FRONTMATTER-CITATIONS-001
-    digest: sha256:c33f3bacd03c9842584f5b24ad1c1d22c0cb910dcdb08b2ece934c0c44abbb9a
+    digest: sha256:4ef9b240126c37e4c4be9dbe76cecc4844c38e7240258c741f8cfcbf423d74b6
     comment: Requerimiento derivado de UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
 ---
 

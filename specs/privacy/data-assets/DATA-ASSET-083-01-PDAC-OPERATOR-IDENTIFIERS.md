@@ -37,7 +37,7 @@ superseded-by: null
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
 -->
 
 # DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS: Operator Identifiers Incidentally Processed by PDaC v0.3 Verify, Recite, and Migrate

@@ -1,29 +1,21 @@
 ---
 id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
-type: requirement
+type: functional-requirement
 title: Domain Lifecycle Liveness Topology, Precondition-Failure Coverage, and Heuristic Removal
 status: draft
-version: 0.1.0
-schema-version: '1.0'
-category: functional
-derives-from:
+derived-from:
   - UC-083-PDAC-V03-CORE
-  - BR-083-01-DETERMINISTIC-PDAC-CONTRACT
-verifiable-by: cucumber-bdd
-acceptance-format: gherkin
-enforce-bdd-variants: true
-cucumber-tags:
-  - '@FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS'
-  - '@automated'
-  - '@regression'
-supersedes: null
-superseded-by: null
+verification:
+  - scenario-ref: SB-083-PDAC-VALIDATION
+---
+<!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
   - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
-    digest: sha256:9e8d94954998c7cb00115490070b54b254bc6aa1fc0fcaab8dfe2b0a394df481
----
+    digest: sha256:123746357326070006a5dfd7b35d1587e15c777bddc40d54c8e0e262a7b7fdeb
+-->
+## Requirement
 
 # FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS: Domain Lifecycle Liveness Topology, Precondition-Failure Coverage, and Heuristic Removal
 
@@ -94,3 +86,7 @@ Feature: Domain Lifecycle Liveness Topology, Precondition-Failure Coverage, and 
     When "verifyTestingCoverage" audits variant and requirement coverage
     Then neither keyword matching nor untagged Scenario/Scenario Outline fallbacks mark "@nominal" or "@boundary" as covered
 ```
+
+## Rationale
+
+Enforces deterministic PDaC v0.3 core governance.

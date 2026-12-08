@@ -14,10 +14,10 @@ contracts:
   - "hasModalityDriverSignature"
 citations:
   - id: UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
-    digest: sha256:9a56edb34705b291dccca906a3c4586b97fecd76886703513071859273541f80
+    digest: sha256:e46a03d61c98744324d9e5683c9534c92c38d2fb4e1f453a138ddcde12423b5f
     comment: Citación de use-case (Language-Agnostic Test Stack Detection, Polyglot Web E2E Driver Signatures, and Single-Runtime QA Discipline)
   - id: FR-068-LANGUAGE-AGNOSTIC-TEST-STACK-001
-    digest: sha256:ced625089f11af10558685218fc12723ef2b06716d2bfe2d06b9b9e2de768645
+    digest: sha256:4cbafc77aecd9e89727cc4bd1d33f4a3e2acde57a132b8003a2b390251362b4f
     comment: Requerimiento derivado de UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
 ---
 

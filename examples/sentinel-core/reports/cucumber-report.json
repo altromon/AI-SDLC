@@ -58,7 +58,7 @@
             "name": "el gateway procesa la trama recibida",
             "result": {
               "status": "passed",
-              "duration": 1000000
+              "duration": 0
             }
           },
           {
@@ -66,7 +66,7 @@
             "name": "la trama es validada exitosamente en menos de 50 milisegundos",
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
@@ -82,7 +82,7 @@
             "name": "se publica el evento en el topic Kafka \"telemetry.normalized.v1\"",
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           }
         ]
@@ -155,7 +155,7 @@
             "name": "el gateway debe responder con el error \"NACK-INVALID-KINEMATICS\"",
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
@@ -220,7 +220,7 @@
             "name": "el sistema debe detectar la violación de la regla cinemática BR-TELEMETRY-VALIDITY",
             "result": {
               "status": "passed",
-              "duration": 1000000
+              "duration": 0
             }
           },
           {
@@ -249,6 +249,14 @@
           }
         ]
       }
-    ]
+    ],
+    "attestation": {
+      "featureUri": "tests/features/fr-telemetry-stream-001.feature",
+      "featureSha256": "13684658e1f47b959f26b424bb20b3e99ff281d7d87482ca19bd026b9692ac69",
+      "commitSha": "902d51eb19160b67ef26caf3aee64b4d8845693c",
+      "reportDigestSha256": "9488eed57941f27769ef99dba380dd68e5d3ffec6524ce863de8e3467fa7e091",
+      "signatureSha256": "a9293561e13bca231683afd9f27f6376f5f16924ea05ecbc758055b6f7f2e227",
+      "attestedAt": "2026-12-08T07:44:00.000Z"
+    }
   }
 ]

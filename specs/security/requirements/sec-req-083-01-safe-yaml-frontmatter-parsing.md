@@ -27,21 +27,21 @@ supersedes: null
 superseded-by: null
 quality-attribute: security
 applies-to:
-  - UC-001
+  - UC-083-PDAC-V03-CORE
 verification:
-  - scenario-ref: SB-083-01-SAFE-YAML-FRONTMATTER-PARSING
+  - scenario-ref: SB-083-PDAC-VALIDATION
 ---
 
 <!--
 citations:
   - id: ABUSE-083-01-YAML-ANCHOR-DUPLICATE-KEY-BYPASS
-    digest: sha256:2695f30adc8937301ee043cafd629794a10aeb7464e14be872f4dde56a1af053
+    digest: sha256:65a080568a1091198b3dd50e4a735f0f0f302b28856ecaa5743729b5d98e2615
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:64a99598f8919a0842d59e9ef43d0d9bc00282eb3c2efb7bc8de377891c7fc24
+    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
   - id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
-    digest: sha256:e3930503b34c20b43628c2f2412649b4f96ebacb4f669e06c98b31fbbb8ae391
+    digest: sha256:9f0732cdcf0d50264fdc7e45e724aaaca9a0a45651a19e728a71d3ade0c53281
   - id: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
-    digest: sha256:6988348f23b9ddc98247df8ccc53c6895f71442af70377d2f7dca3e7e68aa2da
+    digest: sha256:cb2d23983e2bfe60342a04081e5cb7188c35e4e875f5f65cca8f8de5b8f46e7b
 -->
 
 # SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING: Fail-Closed YAML Frontmatter and Sidecar Parsing Without Anchors or Duplicate Keys

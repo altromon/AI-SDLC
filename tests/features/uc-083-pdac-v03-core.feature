@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/product/UC-083-PDAC-V03-CORE.md
+# Origen: specs/product/uc-083-pdac-v03-core.md
 # ID Requerimiento: UC-083-PDAC-V03-CORE
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

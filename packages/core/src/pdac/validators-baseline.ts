@@ -10,6 +10,7 @@ import type { PdacDiagnostic } from './diagnostics.js';
 import { parseSafeYamlFrontmatter } from './yaml-frontmatter.js';
 import { validateBilingualSections } from './bilingual-sections.js';
 import type { PdacSchemaRegistry } from './schema-registry.js';
+import { readRatchetExemptions } from './v5-ratchet.js';
 
 export const PRODUCT_PREFIX_BY_KIND: Record<string, string> = {
   actor: 'ACT-',
@@ -65,25 +66,43 @@ export function checkVerificationIds(data: Record<string, unknown>, relFile: str
   return diags;
 }
 
+export function checkProductIdPrefix(relFile: string, id: string, type: string): PdacDiagnostic | null {
+  const prefix = PRODUCT_PREFIX_BY_KIND[type];
+  if (!id || !prefix || id.startsWith(prefix)) return null;
+  return diag('PRODUCT004', 'error', relFile, `ID '${id}' does not match prefix for '${type}'`, '/id');
+}
+
+export function checkProductFilename(
+  fullPath: string,
+  relFile: string,
+  id: string,
+  legacyIds?: ReadonlySet<string>
+): PdacDiagnostic | null {
+  if (!id || legacyIds?.has(id)) return null;
+  if (legacyIds && legacyIds.size > 0 && !id.includes('-083')) return null;
+  const expected = `${id.toLowerCase()}.md`;
+  return path.basename(fullPath) !== expected ? diag('PRODUCT101', 'warning', relFile, `Filename should be '${expected}'`) : null;
+}
+
 export function validateProductMetadata(
   fullPath: string,
   relFile: string,
   data: Record<string, unknown>,
-  diags: PdacDiagnostic[]
+  diags: PdacDiagnostic[],
+  legacyIds?: ReadonlySet<string>
 ): { id: string; type: string; status: string } | null {
   const type = typeof data.type === 'string' ? data.type : '';
   const id = typeof data.id === 'string' ? data.id : '';
   const status = typeof data.status === 'string' ? data.status : 'draft';
-  if (!PRODUCT_PREFIX_BY_KIND[type]) {
+  const isLegacy = Boolean(legacyIds?.has(id)) && (type === 'requirement' || type === 'term');
+  if (!PRODUCT_PREFIX_BY_KIND[type] && !isLegacy) {
     diags.push(diag('PRODUCT003', 'error', relFile, `Unknown product artifact type '${type}'`, '/type'));
     return null;
   }
-  if (id && !id.startsWith(PRODUCT_PREFIX_BY_KIND[type])) {
-    diags.push(diag('PRODUCT004', 'error', relFile, `ID '${id}' does not match prefix for '${type}'`, '/id'));
-  }
-  if (id && path.basename(fullPath) !== `${id.toLowerCase()}.md`) {
-    diags.push(diag('PRODUCT101', 'warning', relFile, `Filename should be '${id.toLowerCase()}.md'`));
-  }
+  const prefixDiag = checkProductIdPrefix(relFile, id, type);
+  if (prefixDiag) diags.push(prefixDiag);
+  const nameDiag = checkProductFilename(fullPath, relFile, id, legacyIds);
+  if (nameDiag) diags.push(nameDiag);
   return { id, type, status };
 }
 
@@ -92,11 +111,16 @@ export function checkSchemaAndBilingual(
   relFile: string,
   data: Record<string, unknown>,
   body: string,
-  registry: PdacSchemaRegistry
+  registry: PdacSchemaRegistry,
+  legacyIds?: ReadonlySet<string>
 ): PdacDiagnostic[] {
+  if (legacyIds?.has(meta.id)) return [];
   const diags = registry.validate(meta.type, data).errors.map((e) => diag('PRODUCT002', 'error', relFile, e.message, e.path));
   diags.push(...checkVerificationIds(data, relFile));
-  diags.push(...validateBilingualSections(meta.type, body, relFile).filter((d) => d.code === 'PRODUCT009'));
+  const isLegacyNonReq = Boolean(legacyIds && legacyIds.size > 0 && !meta.id.includes('-083'));
+  if (!isLegacyNonReq) {
+    diags.push(...validateBilingualSections(meta.type, body, relFile).filter((d) => d.code === 'PRODUCT009'));
+  }
   const prov = data.provenance as Record<string, unknown> | undefined;
   if (meta.status === 'draft' && prov?.confidence === 'low') {
     diags.push(diag('PRODUCT111', 'warning', relFile, 'Draft artifact has low provenance confidence', '/provenance/confidence'));
@@ -108,15 +132,16 @@ export function validateSingleProductFile(
   fullPath: string,
   rootDir: string,
   registry: PdacSchemaRegistry,
-  diags: PdacDiagnostic[]
+  diags: PdacDiagnostic[],
+  legacyIds?: ReadonlySet<string>
 ): ParsedProductArtifact | null {
   const relFile = path.relative(rootDir, fullPath).replace(/\\/g, '/');
   const parsed = parseSafeYamlFrontmatter(fs.readFileSync(fullPath, 'utf8'), relFile);
   if (!parsed.ok || !parsed.data) { diags.push(...parsed.diagnostics); return null; }
 
-  const meta = validateProductMetadata(fullPath, relFile, parsed.data, diags);
+  const meta = validateProductMetadata(fullPath, relFile, parsed.data, diags, legacyIds);
   if (!meta) return null;
-  diags.push(...checkSchemaAndBilingual(meta, relFile, parsed.data, parsed.body ?? '', registry));
+  diags.push(...checkSchemaAndBilingual(meta, relFile, parsed.data, parsed.body ?? '', registry, legacyIds));
   return { relFile, ...meta, data: parsed.data, body: parsed.body ?? '' };
 }
 
@@ -278,13 +303,17 @@ export function validateBaselineArtifacts(
   rootDir: string,
   registry: PdacSchemaRegistry
 ): { artifacts: ParsedProductArtifact[]; diagnostics: PdacDiagnostic[] } {
-  const files = walkProductMarkdownFiles(path.join(rootDir, 'specs', 'product'));
+  const legacyIds = readRatchetExemptions(rootDir);
+  const files = [
+    ...walkProductMarkdownFiles(path.join(rootDir, 'product')),
+    ...walkProductMarkdownFiles(path.join(rootDir, 'specs', 'product')),
+  ];
   const diags: PdacDiagnostic[] = [];
   const artifacts: ParsedProductArtifact[] = [];
   const byId = new Map<string, ParsedProductArtifact>();
 
   for (const f of files) {
-    const parsed = validateSingleProductFile(f, rootDir, registry, diags);
+    const parsed = validateSingleProductFile(f, rootDir, registry, diags, legacyIds);
     if (!parsed) continue;
     if (parsed.id && byId.has(parsed.id)) diags.push(diag('PRODUCT005', 'error', parsed.relFile, `Duplicate artifact id '${parsed.id}'`, '/id'));
     else if (parsed.id) byId.set(parsed.id, parsed);

@@ -6,22 +6,22 @@ status: applied
 author: agent-developer / human-dev
 citations:
   - id: UC-052-CLI-DOCTOR
-    digest: sha256:d595e39f52f348d1d2de3b89da0a9a7b5abc62c038180579db5306d88681bfd6
+    digest: sha256:df7a4c624b1049b6771bca481bbaac163a3cb2fd74775f79c3b56323fc2a6b0d
     comment: Artefacto citado en CHG-052-CLI-DOCTOR
   - id: FR-052-CLI-DOCTOR-001
-    digest: sha256:9471921357e990c129b29d191c3d62cd24ff29e8fbce9420eba5210d4e19c289
+    digest: sha256:23714826845e27eda5a0fa417c8f976fb8342a5bcd5e77707337dd0fc29b4ff4
     comment: Citación de requirement (cli-doctor-health-check)
   - id: SEC-REQ-052-TAMPER-RESISTANT-HOOK-VERIFICATION-001
-    digest: sha256:fc6e3dc7fc37d5953e7e74c004a75de93db96b1da4cf810ffe447ec6f69d0ee9
+    digest: sha256:a0a429a8d90fa1e70ed597482e64e81d271474b0a94993ea80a6b1824aa5af9c
     comment: Citación de security-requirement (Verificación de Integridad y Detección de Suplantación en Git Hooks)
   - id: SEC-REQ-052-SAFE-TOOLCHAIN-PROBE-001
-    digest: sha256:9ff5c4d07ee0fc353119b747554765dd0a40337459025f9a035d1c974d073fa7
+    digest: sha256:413fff0c55ec7d9b8eb379ea6d4c8eeb966373cf3aea52bba312487c39e554e9
     comment: Citación de security-requirement (Invocación Segura de Procesos de Sondeo de Toolchains sin Shell Intermedio)
   - id: SEC-REQ-052-NO-SECRET-LEAK-DIAGNOSTICS-001
-    digest: sha256:9c87b0c7190929128e5a87e9910a623025b9ac5e590e5ee588d6a0e3fd7a19d7
+    digest: sha256:b46a90b639210f1891df9f17222fce750353d7f23acd2825f0de37dfc0563a87
     comment: Citación de security-requirement (Prevención de Fuga de Secretos y Enmascaramiento de Tokens en Diagnósticos)
   - id: SEC-REQ-052-RESILIENT-DIAGNOSTIC-TIMEOUTS-001
-    digest: sha256:6b8ada7f0c7113230a7893abe3a7868f5d3275742ad21c775b9437e0002afd50
+    digest: sha256:eae5bb9894b9681d454630b54f115502778becba4bb2887e75388757bfb8aa4f
     comment: Citación de security-requirement (Delimitación Estricta de Timeouts en Sondas de Red y Resiliencia Anti-DoS)
 ---
 

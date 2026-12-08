@@ -9,7 +9,7 @@ citations:
     digest: sha256:35adefade104f1dd6b045bf0fbc46b0e242972a5444bdafe2312fe0c28fa4d71
     comment: Citación de use-case (Generación de Reportes de Seguridad SAST y Secretos en Estándar OASIS SARIF 2.1.0)
   - id: FR-043-SARIF-SECURITY-REPORTING-001
-    digest: sha256:c7d6f547af0c384b4708ea530b5859b257610e7ea483ddb0f22fefb515af6f45
+    digest: sha256:c55b4dcaf97c2e0008ae85e023116f4afdcac36e2357caa8f744d503ee95d202
     comment: Citación de requirement (Generación de Reportes SARIF 2.1.0 para Verificaciones de Seguridad SAST y Secretos)
 ---
 

@@ -9,6 +9,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { contentDigestBytes } from '../pdac/digest.js';
 import { evaluatePdacV5Ratchet } from '../pdac/v5-ratchet.js';
+import { verifyPdacModel } from '../pdac/verify-model.js';
+import { validateAisdlcPolicies } from '../pdac/validators-aisdlc-policy.js';
 import {
   checkSiblingAndEscape,
   checkSymlinkEscapesRealRoot,
@@ -277,13 +279,14 @@ function processPdacFile(
 
     if (id) {
       const citations = extractCitations(content, relFile);
+      const rawHex = contentDigestBytes(fs.readFileSync(file)).slice('sha256:'.length);
       baselineMap.set(id, {
         id,
         type: type || 'artifact',
         filePath: relFile,
         title,
-        digest: computeCanonicalSha256(content),
-        rawDigest: computeRawSha256(content),
+        digest: rawHex,
+        rawDigest: rawHex,
         rawContent: content,
         citations: citations.map((c) => ({
           targetId: c.targetId,
@@ -390,9 +393,17 @@ export function verifyPdacGraph(options: PdacGraphOptions = {}): PdacGraphResult
   const reportMarkdown = generatePdacReportMarkdown(nodes, drifts, unresolvedCount, invalidAnchors);
 
   const ratchet = evaluatePdacV5Ratchet({ rootDir });
+  const model = verifyPdacModel({ rootDir });
+  const policies = validateAisdlcPolicies({ rootDir });
 
   return {
-    success: drifts.length === 0 && unresolvedCount === 0 && invalidAnchors.length === 0 && ratchet.valid,
+    success:
+      drifts.length === 0 &&
+      unresolvedCount === 0 &&
+      invalidAnchors.length === 0 &&
+      ratchet.valid &&
+      model.success &&
+      policies.success,
     totalNodes: nodes.length,
     totalEdges: allCitations.length,
     drifts,

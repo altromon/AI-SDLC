@@ -120,7 +120,7 @@ describe('PDaC Wave A Helpers', () => {
     expect(split.frontmatterRaw).toBe('id: FR-1');
 
     expect(validateDocumentSections('functional-requirement', '## Requirement\nok\n## Rationale\nok\n', 'fr.md')).toHaveLength(0);
-    expect(validateStructuredBehaviourLanguage('## Behaviour\nUser submits.\n## Notes\nok\n', 'sb.md')).toHaveLength(0);
+    expect(validateStructuredBehaviourLanguage('## Intent\n[COVERS: NOMINAL]\nUser submits.\n## Boundaries\nok\n', 'sb.md')).toHaveLength(0);
 
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aisdlc-contract-'));
     try {

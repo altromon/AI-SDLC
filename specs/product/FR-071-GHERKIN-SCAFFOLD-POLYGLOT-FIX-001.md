@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
-    digest: sha256:1917d1a786b36c10fd60ec78c23f05a5bb3bf04d4a210a67fd497a745bb2d256
+    digest: sha256:7edeac95e2a3285daa434342c7ef6e6560bd64e59dab1926ed3d3f379572f44f
 ---
 
 # FR-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX-001: gherkin-scaffold-polyglot-fix

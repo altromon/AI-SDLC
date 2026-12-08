@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/security/requirements/SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING.md
+# Origen: specs/security/requirements/sec-req-083-01-safe-yaml-frontmatter-parsing.md
 # ID Requerimiento: SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
 # Versión: 0.1.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

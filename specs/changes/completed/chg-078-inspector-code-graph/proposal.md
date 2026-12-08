@@ -6,10 +6,10 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-078-INSPECTOR-CODE-GRAPH
-    digest: sha256:e77d1fe4937a625c08cb4192f201329a750ad0d761002ab6ea498b7b91b98d79
+    digest: sha256:8dff75701f4c39126b3902556bf50571bf86b1f888526f91a2bf3d853702b8e1
     comment: Citación de use-case (Element Inspector Integration with CodeGraphService for Code-Level Traceability)
   - id: FR-078-INSPECTOR-CODE-GRAPH-001
-    digest: sha256:4c8334b10b31b253a3ca180dd7a16838c40a00db234f7e5fda62b51bf6cf0e02
+    digest: sha256:0efd3c12ec565f0151907cd5a79ba522d910ec9f5f29b3dade2236e07fb2b91d
     comment: Requerimiento derivado de UC-078-INSPECTOR-CODE-GRAPH
 ---
 
