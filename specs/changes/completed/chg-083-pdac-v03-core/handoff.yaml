@@ -105,7 +105,7 @@ citations:
     digest: sha256:7d41fafdf3cecc1d315c9f0c8788ef023c4daee05d3284227e201273c745305d
     comment: Architecture component for deterministic schema and PDaC v5 artifact migration
   - id: CMP-CLI
-    digest: sha256:080533a2010bc8415f776cf375adeee10aec240d90810b505ae1f00575821b03
+    digest: sha256:19590328711f712137a77a66701399b00bd1e26e2d46a1dbab6b28a6dad641cf
     comment: Driving CLI component for aisdlc pdac recite, verify, check, and migrate
   - id: CMP-MCP-SERVER
     digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
