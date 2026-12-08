@@ -51,6 +51,10 @@ export function registerSteps(registry: BddStepRegistry): void {
   });
 
   registry.when('"aisdlc migrate" executes', async () => {
+    if (!tmpDir) {
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sec-085-01-guard-'));
+      fs.mkdirSync(path.join(tmpDir, 'specs/product'), { recursive: true });
+    }
     try {
       const service = new MigrationService();
       const res = await service.migrate({ root: tmpDir, force: true, backup: true });
