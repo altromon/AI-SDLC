@@ -79,13 +79,13 @@ tasks:
       - PdacV5MigrationContract.migratePdacV5Artifacts
       - PdacV5MigrationContract.migrateArtifactToV1Alpha2Frontmatter
       - PdacV5MigrationContract.renameSpecCaseSafe
-      - AgentSkillGuardSyncContract.runMigrate
+      - PdacV5MigrationContract.runMigrate
     satisfies-requirements:
       - FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
       - SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
       - PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
   - id: TSK-085-04
-    title: Update all 10 agent templates, 8 skill references, .agent/rules, AGENTS.md, CLAUDE.md, and workspace-confined PDaC v0.3 guard-post-edit.cjs, then run aisdlc sync with zero drift
+    title: Update all 10 agent templates, 9 canonical skill references, .agent/rules, AGENTS.md, CLAUDE.md, and workspace-confined PDaC v0.3 guard-post-edit.cjs, then run aisdlc sync with zero drift
     complexity: MEDIUM
     risk-level: MEDIUM
     autonomy-mode: HUMAN_REVIEW_PLAN
@@ -142,7 +142,7 @@ superseded-by: null
 | Autonomy Mode | Badge | Activation Criterion | Agent & Human Behavior |
 | :--- | :---: | :--- | :--- |
 | **`AUTONOMOUS`** | 🟢 | Bounded BDD step suite authoring and verification evidence wiring governed by approved specs (`1` task). | Autonomous execution with full unit, BDD, and Quality Gate verification. |
-| **`HUMAN_REVIEW_PLAN`** | 🟡 | SDD/MCP contract changes, graph/inspector/exporter security hardening, v5.0.0 filesystem migration confinement, and 10-agent/8-skill template sync (`4` tasks). | Requires Human Gate 1 plan approval prior to implementation. |
+| **`HUMAN_REVIEW_PLAN`** | 🟡 | SDD/MCP contract changes, graph/inspector/exporter security hardening, v5.0.0 filesystem migration confinement, and 10-agent/9-skill template sync (`4` tasks). | Requires Human Gate 1 plan approval prior to implementation. |
 | **`AMBIGUOUS`** | 🟠 | Unresolved product or architectural ambiguity (`0` tasks in `CHG-085`). | Blocked until upstream clarification. |
 | **`HIGH_RISK_MANUAL`** | 🔴 | Destructive production infrastructure or irreversible key operations (`0` tasks). | Direct human execution only. |
 
@@ -152,7 +152,7 @@ superseded-by: null
 
 ### `TSK-085-01`: SDD Integration, Scaffolding, Handoff Schema & MCP `sdd_deposit` PDaC v0.3 Alignment
 - **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`, `CMP-MCP-SERVER`
-- **Scope**: Extend `schemas/sdd/handoff.schema.json` and `ProductHandoffSubgraph` (`packages/core/src/types/index.ts`) with `domainLifecycles`, `structuredBehaviours`, `domainTerms`, and `constraints`. Update `packages/core/src/adapters/sdd/integration.ts` to stop injecting/replacing fenced ```gherkin blocks into `FR-*` or closed `v1alpha2` artifacts, promote `LC-*`/`SB-*`/`TERM-*`/`CON-*`/`BR-*` to `active` alongside `FR-*`/`UC-*`/`QR-*`/`SEC-REQ-*`/`PRIV-REQ-*`, validate canonical IDs fail-closed (`SEC-REQ-085-02`), and serialize YAML safely (`JSON_SCHEMA`). Update `packages/core/src/adapters/sdd/scaffold.ts` to carry `LC-*`/`SB-*`/`TERM-*`/`CON-*`, discover `derived-from` children, and emit closed `v1alpha2` lowercase filenames without legacy `D2` keys or fenced Gherkin in `FR-*`. Update `packages/mcp/src/tools/lifecycle.ts` (`sdd_deposit`) to accept/validate PDaC v0.3 subgraph arrays and return strictly `repoRoot`-relative POSIX `depositedPath` (`PRIV-REQ-085-01`).
+- **Scope**: Extend `schemas/sdd/handoff.schema.json` and `ProductHandoffSubgraph` (`packages/core/src/types/index.ts`) with `domainLifecycles`, `structuredBehaviours`, `domainTerms`, and `constraints`. Update `packages/core/src/adapters/sdd/integration.ts` to stop injecting/replacing fenced ```gherkin blocks into `FR-*` or closed `v1alpha2` artifacts, promote `LC-*`/`SB-*`/`TERM-*`/`CON-*`/`BR-*` to `active` alongside `FR-*`/`UC-*`/`QR-*`/`SEC-REQ-*`/`PRIV-REQ-*`, validate canonical IDs fail-closed (`SEC-REQ-085-02`), enforce `rootDir` confinement in `materializeCanonicalArtifact`, and serialize YAML safely (`JSON_SCHEMA`). Update `packages/core/src/adapters/sdd/scaffold.ts` to carry `LC-*`/`SB-*`/`TERM-*`/`CON-*`, discover `derived-from` children, and update `createGreenfieldRequirement` / `createMissingDraftRequirement` to emit closed `v1alpha2` lowercase filenames with a valid minimal `verification` array (`minItems: 1`, e.g. `verification: [{ scenario: "Draft acceptance verification for <ID> pending SB-* binding" }]`) on scaffolded `FR-*` (and `quality-attribute`, `applies-to`, `verification` when scaffolding `QR-*`) without legacy `D2` keys or fenced Gherkin in `FR-*`. Update `packages/mcp/src/tools/lifecycle.ts` (`sdd_deposit`) to accept/validate PDaC v0.3 subgraph arrays and return strictly `repoRoot`-relative POSIX `depositedPath` (`PRIV-REQ-085-01`).
 - **files-touched**:
   - `schemas/sdd/handoff.schema.json`
   - `packages/core/src/types/index.ts`
@@ -164,10 +164,11 @@ superseded-by: null
 
 ### `TSK-085-02`: Complete PDaC v0.3 Artifact Graph, Inspector, Traceability, Task Context Packer & Bilingual Export
 - **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`, `CMP-083-PDAC-V03-ENGINE`, `CMP-CLI`
-- **Scope**: Remove `'term'` from `NON_GRAPH_TYPES` and `TERM` from `classifyArtifactLayerAndType` exclusions in `packages/core/src/reporters/dashboard-graph.ts`; register `TERM-*` (`domain-term`), `LC-*` (`domain-lifecycle`), `SB-*` (`structured-behaviour`), and `CON-*` (`constraint`) nodes and semantic edges (`uses-terms`, `subject`, `illustrates`, `covers-transition`, `derived-from`, `verification[].scenario-ref`) with safe YAML frontmatter parsing, prototype-pollution key filtering, and XSS-safe HTML/JSON serialization in `dashboard-html.ts` (`SEC-REQ-085-02`). Extend `packages/core/src/inspector/index.ts`, `packages/core/src/verifiers/traceability.ts`, and `packages/core/src/code-graph/task-context-packer.ts` (`CANONICAL_SPEC_DIRS` covering `specs/product`, `specs/architecture`, `specs/security`, `specs/privacy`) to traverse and hydrate all PDaC v0.3 artifacts using `repoRoot`-relative POSIX paths. Upgrade `scripts/export-active-requirements.ts` to support homogeneous `en`/`es` PDaC v0.3 headings, `derived-from`, active `LC-*`/`SB-*`/`TERM-*`/`CON-*` artifacts, and relative POSIX links (replacing `file:///` host paths per `PRIV-REQ-085-01`).
+- **Scope**: Remove `'term'` from `NON_GRAPH_TYPES` and `TERM` from `classifyArtifactLayerAndType` exclusions in `packages/core/src/reporters/dashboard-graph.ts`; register `TERM-*` (`domain-term`), `LC-*` (`domain-lifecycle`), `SB-*` (`structured-behaviour`), and `CON-*` (`constraint`) nodes and semantic edges (`uses-terms`, `subject`, `illustrates`, `covers-transition`, `derived-from`, `verification[].scenario-ref`) with safe YAML frontmatter parsing, prototype-pollution key filtering, and XSS-safe HTML/JSON serialization in `dashboard-html.ts` (`SEC-REQ-085-02`). Update `packages/core/src/reporters/dashboard-template.ts` (`showNodeDetails`) to eliminate client-side DOM XSS by wrapping `data.id`, `data.title || data.label || data.id`, `data.status`, `cleanMetaPath`, `metaHref`, `data.upstream`, and `data.downstream` in `escHtml(...)`, and add typology branches for `domain-term`, `domain-lifecycle`, `structured-behaviour`, and `constraint`. Extend `packages/core/src/inspector/index.ts`, `packages/core/src/verifiers/traceability.ts`, and `packages/core/src/code-graph/task-context-packer.ts` (`CANONICAL_SPEC_DIRS` covering `specs/product`, `specs/architecture`, `specs/security`, `specs/privacy`) to traverse and hydrate all PDaC v0.3 artifacts using `repoRoot`-relative POSIX paths. Upgrade `scripts/export-active-requirements.ts` with a case-insensitive accent-aware bilingual heading regex supporting homogeneous `en`/`es` PDaC v0.3 headings, `derived-from`, active `LC-*`/`SB-*`/`TERM-*`/`CON-*` artifacts, and relative POSIX links (replacing `file:///` host paths per `PRIV-REQ-085-01`).
 - **files-touched**:
   - `packages/core/src/reporters/dashboard-graph.ts`
   - `packages/core/src/reporters/dashboard-html.ts`
+  - `packages/core/src/reporters/dashboard-template.ts`
   - `packages/core/src/inspector/index.ts`
   - `packages/core/src/verifiers/traceability.ts`
   - `packages/core/src/code-graph/task-context-packer.ts`
@@ -176,11 +177,12 @@ superseded-by: null
 
 ### `TSK-085-03`: Safe `aisdlc migrate` v5.0.0 Engine (`LC-085` Lifecycle, Backup, Two-Step Rename, `v1alpha2` Rewrite) & Test Fixtures
 - **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`, `CMP-083-PDAC-V03-ENGINE`, `CMP-CLI`
-- **Scope**: Wire `LC-085-PDAC-V5-MIGRATION-LIFECYCLE` (`LEGACY-V4 -> BACKED-UP -> MIGRATED-V5 | MIGRATION-FAILED`) across `packages/core/src/migrate/{service,backup-manager,fs-jail,pdac-v5-artifact-migrator,reporter}.ts`, `packages/core/src/types/migrate.ts`, and `packages/cli/src/commands/migrate.ts`: enforce `lstatSync`/`realpathSync` confinement rejecting symlinks, NTFS junctions, `..`, and `.git/` (`SEC-REQ-085-01`); capture and verify gitignored `.backup/` snapshot (`TERM-085-V5-MIGRATION-BACKUP`) before any mutation (`TR-FAIL-BACKUP` aborts with zero changes); pre-check case-folding rename collisions before collision-checked two-step temporary lowercase renaming (`PRODUCT101`); strip legacy `D2` fields and normalize `FR`/`QR`/`CON`/`SEC-REQ`/`PRIV-REQ` artifacts to closed `v1alpha2` schemas; emit strictly `repoRoot`-relative POSIX paths in `backupPath` and JSON/terminal reports (`PRIV-REQ-085-01`). Update affected test fixtures in `packages/*/tests/` to closed `v1alpha2` schemas and lowercase naming. **Explicit constraint: NO version bump in `package.json` or `.aisdlc.json`.**
+- **Scope**: Wire `LC-085-PDAC-V5-MIGRATION-LIFECYCLE` (`LEGACY-V4 -> BACKED-UP -> MIGRATED-V5 | MIGRATION-FAILED`) across `packages/core/src/migrate/{service,backup-manager,transaction-manager,fs-jail,pdac-v5-artifact-migrator,reporter}.ts`, `packages/core/src/types/migrate.ts`, and `packages/cli/src/commands/migrate.ts`: enforce `lstatSync`/`realpathSync` confinement on `.gitignore`, `.backup`, and every walked `specs/` entry (`if (e.isSymbolicLink()) throw ERR_SYMLINK_ESCAPE_DETECTED`) before any write, rejecting symlinks, NTFS junctions, `..`, and `.git/` (`SEC-REQ-085-01`); ensure `MigrationService.executeMigration` (`service.ts`) includes v5 spec migration candidates when deciding whether to run backup + mutation (no early-return when only spec migration is needed); capture and verify gitignored `.backup/` snapshot (`TERM-085-V5-MIGRATION-BACKUP`) before any mutation (`TR-FAIL-BACKUP` aborts with zero changes); perform pre-mutation in-memory validation (compute & `validateArtifactSchema`-verify all transformed frontmatters and pre-check case-folding rename collisions before any disk rename or write), pass `'--'` in `git mv`/`git ls-files`, and track completed two-step renames to revert them on failure (`PRODUCT101`); implement type-aware `migrateArtifactToV1Alpha2Frontmatter` stripping full `D2` keys only on closed `v1alpha2` product types while preserving required `version` and schema-valid fields on `SEC-REQ-*`/`PRIV-REQ-*`; resolve `backupPath` via `path.resolve(resolvedRoot, backupPath)` inside `rollbackSync`/`restoreBackup` while emitting strictly `repoRoot`-relative POSIX paths in `MigrationResult`, manifests, and JSON/terminal reports (`PRIV-REQ-085-01`). Update affected test fixtures in `packages/*/tests/` to closed `v1alpha2` schemas and lowercase naming. **Explicit constraint: NO version bump in `package.json` or `.aisdlc.json`.**
 - **files-touched**:
   - `packages/core/src/types/migrate.ts`
   - `packages/core/src/migrate/fs-jail.ts`
   - `packages/core/src/migrate/backup-manager.ts`
+  - `packages/core/src/migrate/transaction-manager.ts`
   - `packages/core/src/migrate/pdac-v5-artifact-migrator.ts`
   - `packages/core/src/migrate/service.ts`
   - `packages/core/src/migrate/reporter.ts`
@@ -189,9 +191,9 @@ superseded-by: null
   - `packages/cli/tests`
 - **Verification**: `pnpm test -- migrate pdac-v5-artifact-migrator backup-manager fs-jail`
 
-### `TSK-085-04`: Align All 10 Agents, 8 Skills, Rules, Directives, Confined `guard-post-edit.cjs` & Zero-Drift `aisdlc sync`
+### `TSK-085-04`: Align All 10 Agents, 9 Canonical Skills, Rules, Directives, Confined `guard-post-edit.cjs` & Zero-Drift `aisdlc sync`
 - **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`, `CMP-CLI`
-- **Scope**: Update all 10 agent templates in `packages/core/src/init/agent-templates.ts`, all 8 skill references in `packages/core/src/init/skill-references.ts`, `.agent/rules/ai-sdlc-{specs,testing,code}.md`, `AGENTS.md`, and `CLAUDE.md` to reflect `UC -> TERM -> LC -> SB`, `derived-from`, closed `v1alpha2` schemas, `aisdlc pdac recite`, `verification-evidence.json`, and `aisdlc migrate` v5.0.0. Harden `scripts/guard-post-edit.cjs` with `process.cwd()` `lstatSync`/`realpathSync` confinement (rejecting out-of-workspace/symlink paths before reading, normalizing paths to relative POSIX, zero `process.env` dumps per `SEC-REQ-085-02` & `PRIV-REQ-085-01`) and `SB-*`/`LC-*` edit detection emitting reminders for `npx aisdlc gherkin extract`, `npx aisdlc pdac recite`, and `npx aisdlc check --fix`. Run `pnpm exec tsx packages/cli/src/index.ts sync` so `aisdlc verify skills` and `agent-native-configs-drift.spec.ts` pass with zero drift.
+- **Scope**: Update all 10 agent templates in `packages/core/src/init/agent-templates.ts`, all **9** canonical skill references in `packages/core/src/init/skill-references.ts` (preserving existing assertions in `agent-native-configs-drift.spec.ts`), `.agent/rules/ai-sdlc-{specs,testing,code}.md`, `AGENTS.md`, and `CLAUDE.md` to reflect `UC -> TERM -> LC -> SB`, `derived-from`, closed `v1alpha2` schemas, `aisdlc pdac recite`, `verification-evidence.json`, and `aisdlc migrate` v5.0.0. Harden `scripts/guard-post-edit.cjs` with `process.cwd()` `lstatSync`/`realpathSync` confinement (rejecting out-of-workspace/symlink paths before reading, normalizing paths to relative POSIX, zero `process.env` dumps per `SEC-REQ-085-02` & `PRIV-REQ-085-01`) and `SB-*`/`LC-*` edit detection emitting reminders for `npx aisdlc gherkin extract`, `npx aisdlc pdac recite`, and `npx aisdlc check --fix`. Run `pnpm exec tsx packages/cli/src/index.ts sync` so `aisdlc verify skills` and `agent-native-configs-drift.spec.ts` pass with zero drift.
 - **files-touched**:
   - `packages/core/src/init/agent-templates.ts`
   - `packages/core/src/init/skill-references.ts`

@@ -31,15 +31,15 @@ citations:
   - id: FR-085-02-GRAPH-INSPECTOR-TRACEABILITY-CONTEXT-EXPORT
     digest: sha256:d1526b123142fff136464eec33ce70d827777d8a68777717b5bd6b971a1784e9
   - id: FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
-    digest: sha256:552c89eff8d763e8b9092e80737b0b348fe7dc73f00587dda51bbb895aa727be
+    digest: sha256:37f5c410075572bf9980244541cb00920e49e0bda27b8cfdfaa354739b4b75c8
   - id: FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
     digest: sha256:5058ddbfc438711443f98b2baaecd347cacaa38012d664ae2f487494b4c51c34
   - id: SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
-    digest: sha256:f7d25a667ca75de9864bd2f278033a881ed3c3d61116fb283a375e1c63c1e67b
+    digest: sha256:455241dc163dda19bf7da2cd52fe9dc2497ff109370ab2cf8ba88ff24a6139c3
   - id: SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
     digest: sha256:54610e5c1c9e6e862d71dccbc6ae795e9f8a47f3078f88b8fe1e696a84e20aaa
   - id: PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
-    digest: sha256:48adcb8700dbe08dec4b631698b61686c5f982f5474780c36383b0d71348ebca
+    digest: sha256:1cf4b8b4b7c22b776e7bf676a443acb19f73c3fbaeb628a1470b69fc05208403
 -->
 
 # ADR-085-01: PDaC v0.3 Transversal Integration Across SDD, MCP, Artifact Graph, Safe v5.0.0 Migration, and Zero-Drift Agent/Skill Sync
@@ -68,13 +68,13 @@ We adopt **Option 3** across `CMP-CORE`, `CMP-083-PDAC-V03-ENGINE`, `CMP-CLI`, a
    - Extend `inspector/index.ts`, `traceability.ts`, and `task-context-packer.ts` (`CANONICAL_SPEC_DIRS` including `specs/product`, `specs/architecture`, `specs/security`, `specs/privacy`) to index, traverse, and hydrate `TERM-*`, `LC-*`, `SB-*`, and `CON-*` with `repoRoot`-relative POSIX paths only.
    - Upgrade `scripts/export-active-requirements.ts` to extract homogeneous `en`/`es` PDaC v0.3 headings (`## Requirement` / `## Requisito`, `## Purpose` / `## Propósito`, `## Definition` / `## Definición`, `## Intent` / `## Intención`, plus legacy `## 1. ...`), read both `derived-from` and `derives-from`, include PDaC v0.3 active artifacts (`FR-*`, `QR-*`, `CON-*`, `SEC-REQ-*`, `PRIV-REQ-*`, `LC-*`, `SB-*`, `TERM-*`), and replace absolute `file:///` links with `repoRoot`-relative POSIX paths.
 3. **Safe v5.0.0 Migration Engine & Test Fixtures (`FR-085-03`, `SEC-REQ-085-01`, `PRIV-REQ-085-01`)**:
-   - Wire `LC-085-PDAC-V5-MIGRATION-LIFECYCLE` (`LEGACY-V4 -> BACKED-UP -> MIGRATED-V5 | MIGRATION-FAILED`) in `MigrationService` and `pdac-v5-artifact-migrator.ts`: enforce `lstatSync`/`realpathSync` confinement inside `repoRoot` rejecting symlinks, junctions, `..`, and `.git/`; create and verify confined `.backup/` snapshot (`TERM-085-V5-MIGRATION-BACKUP`) before any mutation (`TR-FAIL-BACKUP` aborts with zero changes on failure); pre-check case-folding rename collisions before collision-checked two-step temporary renaming (`Original.md -> Original.md.<unique-tmp> -> original.md`, `TR-ABORT-MIGRATION` preserves backup on failure); strip legacy `D2` fields (`gherkin`, `verifiable-by`, `acceptance-format`, `cucumber-tags`, `enforce-bdd-variants`, `version`, `schema-version`, `derives-from` -> `derived-from`) and rewrite `FR`/`QR`/`CON`/`SEC-REQ`/`PRIV-REQ` artifacts to closed `v1alpha2` schemas; and emit strictly `repoRoot`-relative POSIX paths in `backupPath` and reports.
+   - Wire `LC-085-PDAC-V5-MIGRATION-LIFECYCLE` (`LEGACY-V4 -> BACKED-UP -> MIGRATED-V5 | MIGRATION-FAILED`) in `MigrationService` and `pdac-v5-artifact-migrator.ts`: enforce `lstatSync`/`realpathSync` confinement inside `repoRoot` on `.gitignore`, `.backup`, and every walked `specs/` entry rejecting symlinks, junctions, `..`, and `.git/`; create and verify confined `.backup/` snapshot (`TERM-085-V5-MIGRATION-BACKUP`) before any mutation (`TR-FAIL-BACKUP` aborts with zero changes on failure); pre-validate transformed frontmatters in memory and pre-check case-folding rename collisions before collision-checked two-step temporary renaming (`Original.md -> Original.md.<unique-tmp> -> original.md`, `TR-ABORT-MIGRATION` preserves backup on failure); apply **type-aware** `migrateArtifactToV1Alpha2Frontmatter` stripping full legacy `D2` keys (`version`, `schema-version`, `category`, `verifiable-by`, `acceptance-format`, `cucumber-tags`, `enforce-bdd-variants`, `gherkin`, `supersedes`, `superseded-by`, plus `derives-from` -> `derived-from`) ONLY for closed `v1alpha2` product artifact types (`functional-requirement`, `quality-requirement`, `constraint`, `use-case`, `business-rule`, `domain-term`, `domain-lifecycle`, `structured-behaviour`, `actor`, `journey`, `bounded-context`) while **preserving** required `version` and schema-valid fields on `security-requirement` (`SEC-REQ-*`) and `privacy-requirement` (`PRIV-REQ-*`); and emit strictly `repoRoot`-relative POSIX paths in `backupPath` and reports (resolving `backupPath` against `repoRoot` internally during rollback).
    - Update affected `packages/*/tests/` fixtures to closed `v1alpha2` schemas and lowercase `PRODUCT101` filenames.
-4. **10 Agents, 8 Skills, Rules, Guard & `aisdlc sync` (`FR-085-04`, `SEC-REQ-085-02`, `PRIV-REQ-085-01`)**:
-   - Update all 10 templates in `packages/core/src/init/agent-templates.ts`, all 8 skills in `packages/core/src/init/skill-references.ts`, `.agent/rules/`, `AGENTS.md`, and `CLAUDE.md` to standardize on `UC -> TERM -> LC -> SB`, closed `v1alpha2` schemas, `aisdlc pdac recite`, `verification-evidence.json`, and `aisdlc migrate` v5.0.0.
+4. **10 Agents, 9 Canonical Skills, Rules, Guard & `aisdlc sync` (`FR-085-04`, `SEC-REQ-085-02`, `PRIV-REQ-085-01`)**:
+   - Update all 10 templates in `packages/core/src/init/agent-templates.ts`, all 9 canonical skills in `packages/core/src/init/skill-references.ts`, `.agent/rules/`, `AGENTS.md`, and `CLAUDE.md` to standardize on `UC -> TERM -> LC -> SB`, closed `v1alpha2` schemas, `aisdlc pdac recite`, `verification-evidence.json`, and `aisdlc migrate` v5.0.0.
    - Harden `scripts/guard-post-edit.cjs` with `process.cwd()` `realpath`/`lstat` confinement (never reading out-of-workspace paths or echoing host prefixes/`process.env`), detect edits to `SB-*` and `LC-*` specs alongside legacy Gherkin specs, and emit deterministic reminders for `npx aisdlc gherkin extract`, `npx aisdlc pdac recite`, and `npx aisdlc check --fix`.
    - Execute `aisdlc sync` so all native IDE configs pass `aisdlc verify skills` and `agent-native-configs-drift.spec.ts` with zero drift.
 
 ## 4. Consequences
-- **Positive**: Completes end-to-end PDaC v0.3 adoption across SDD, MCP, dashboards, inspector, traceability, context packing, exports, v5.0.0 migrations, and all 10 agents/8 skills with strict security confinement and GDPR data minimization.
+- **Positive**: Completes end-to-end PDaC v0.3 adoption across SDD, MCP, dashboards, inspector, traceability, context packing, exports, v5.0.0 migrations, and all 10 agents/9 canonical skills with strict security confinement and GDPR data minimization.
 - **Trade-offs**: Legacy v4 repositories must run `aisdlc migrate` (which safely captures `.backup/` and performs two-step lowercase renames) before strict v5.0.0 gates pass; no package version bump is performed in this PR per explicit release-timing scope.

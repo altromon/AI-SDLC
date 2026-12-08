@@ -46,7 +46,7 @@ citations:
   - id: LC-085-PDAC-V5-MIGRATION-LIFECYCLE
     digest: sha256:1639254e55bb6f228853a81042bee7e4935b480ee2f3c3a73b4effe70f761a93
   - id: FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
-    digest: sha256:552c89eff8d763e8b9092e80737b0b348fe7dc73f00587dda51bbb895aa727be
+    digest: sha256:37f5c410075572bf9980244541cb00920e49e0bda27b8cfdfaa354739b4b75c8
 -->
 
 # SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME: Symlink-Safe Backup Confinement, Fail-Closed Pre-Mutation Abort, and Collision-Safe Two-Step Lowercase Renaming in aisdlc migrate v5.0.0

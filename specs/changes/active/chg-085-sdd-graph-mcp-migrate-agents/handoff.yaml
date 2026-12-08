@@ -73,7 +73,7 @@ citations:
     digest: sha256:d1526b123142fff136464eec33ce70d827777d8a68777717b5bd6b971a1784e9
     comment: Complete PDaC v0.3 dashboard graph, inspector, traceability, task context packer, and bilingual requirements export
   - id: FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
-    digest: sha256:552c89eff8d763e8b9092e80737b0b348fe7dc73f00587dda51bbb895aa727be
+    digest: sha256:37f5c410075572bf9980244541cb00920e49e0bda27b8cfdfaa354739b4b75c8
     comment: Safe aisdlc migrate v5.0.0 engine with backup, two-step lowercase rename, v1alpha2 normalization, and updated test fixtures
   - id: FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
     digest: sha256:5058ddbfc438711443f98b2baaecd347cacaa38012d664ae2f487494b4c51c34
@@ -100,7 +100,7 @@ citations:
     digest: sha256:eefe0a70f9b5ebeae12532fc8f64a1dbefe48358a2478b079e833c9579444799
     comment: STRIDE abuse case for SDD/MCP ID/YAML injection, dashboard XSS, and guard bypass
   - id: SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
-    digest: sha256:f7d25a667ca75de9864bd2f278033a881ed3c3d61116fb283a375e1c63c1e67b
+    digest: sha256:455241dc163dda19bf7da2cd52fe9dc2497ff109370ab2cf8ba88ff24a6139c3
     comment: Security control for symlink-safe backup confinement, fail-closed abort, and collision-safe two-step rename
   - id: SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
     digest: sha256:54610e5c1c9e6e862d71dccbc6ae795e9f8a47f3078f88b8fe1e696a84e20aaa
@@ -112,7 +112,7 @@ citations:
     digest: sha256:eddabe8e2e5624f73dc7dbe6e2d6c90ce41561fe571ba706b835c86fe2fb196b
     comment: GDPR Art. 30 ROPA record for CHG-085 data minimization
   - id: PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
-    digest: sha256:48adcb8700dbe08dec4b631698b61686c5f982f5474780c36383b0d71348ebca
+    digest: sha256:1cf4b8b4b7c22b776e7bf676a443acb19f73c3fbaeb628a1470b69fc05208403
     comment: Privacy control for repoRoot-relative POSIX paths and zero PII leakage across migration, graph, MCP, and guard
   - id: CMP-CORE
     digest: sha256:38056e10f9ad1d76e04610d04c13fc9041d306638511e0ebbe4005ae8c7a7ce9
@@ -127,5 +127,5 @@ citations:
     digest: sha256:5698cefea1476393f925c76491d710958e4be968d79428f1569438f58d19d33a
     comment: MCP server adapter component exposing sdd_deposit, sdd_change_new, sdd_integrate, and verification tools
   - id: ADR-085-01-SDD-GRAPH-MCP-MIGRATE-V5-AND-AGENTS-SYNC
-    digest: sha256:cb2edc2d48ed0f71dd12d8ac7c713f43a72eaa9c9341f9ae5d65dc28bc27e645
+    digest: sha256:14c26e4f3907fd4b7c51645ccf67bb16a0f8c1d64d63b2a37e4eb68c4effcba8
     comment: Architecture Decision Record governing CHG-085 transversal PDaC v0.3 integration
