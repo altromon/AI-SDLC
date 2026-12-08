@@ -16,7 +16,7 @@ import {
 } from '../types/index.js';
 import { canonicalSort, walkMdFiles } from '../utils/fs.js';
 import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
-import { LEGACY_PDAC_V5_COMPILED_IDS } from '../pdac/v5-ratchet.js';
+import { isLegacySddChangeRel, LEGACY_PDAC_V5_COMPILED_IDS } from '../pdac/v5-ratchet.js';
 import {
   LifecycleStateInput,
   LifecycleTransitionInput,
@@ -357,10 +357,14 @@ export function toStepVerifierLanguage(lang: GherkinScaffoldLanguage): StepVerif
 
 export function shouldEnforceStrictStepBindings(
   id: string,
-  sourceKind: 'structured-behaviour' | 'domain-lifecycle' | 'fenced'
+  sourceKind: 'structured-behaviour' | 'domain-lifecycle' | 'fenced',
+  relSourcePath?: string
 ): boolean {
   if (sourceKind === 'structured-behaviour' || sourceKind === 'domain-lifecycle') {
     return true;
+  }
+  if (relSourcePath && isLegacySddChangeRel(relSourcePath, LEGACY_PDAC_V5_COMPILED_IDS)) {
+    return false;
   }
   return !LEGACY_PDAC_V5_COMPILED_IDS.has(id) && !LEGACY_PRE_084_FENCED_STEP_IDS.has(id);
 }
@@ -370,9 +374,10 @@ export function checkStrictStepBindings(
   targetPath: string,
   id: string,
   sourceKind: 'structured-behaviour' | 'domain-lifecycle' | 'fenced',
-  state: SyncCheckState
+  state: SyncCheckState,
+  relSourcePath?: string
 ): void {
-  if (!shouldEnforceStrictStepBindings(id, sourceKind)) return;
+  if (!shouldEnforceStrictStepBindings(id, sourceKind, relSourcePath)) return;
   for (const lang of getPresentStepLanguages(rootDir, targetPath)) {
     const verifierLang = toStepVerifierLanguage(lang);
     if (!verifierLang) continue;
@@ -450,7 +455,8 @@ export function checkSingleMarkdownFeatureSync(rootDir: string, filePath: string
   }
   verifyExistingFeatureFile(rootDir, targetPath, resolved.content, relTarget, state);
   if (!state.featuresOnly) {
-    checkStrictStepBindings(rootDir, targetPath, resolved.id, resolved.sourceKind, state);
+    const relSource = path.relative(rootDir, filePath).replace(/\\/g, '/');
+    checkStrictStepBindings(rootDir, targetPath, resolved.id, resolved.sourceKind, state, relSource);
   }
 }
 
