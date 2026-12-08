@@ -3,9 +3,17 @@ import { resolveDeterministicDate } from '../utils/time.js';
  * AI-SDLC: Product Definition as Code (PDaC) Graph & Cryptographic Drift Verifier
  */
 
+import { execFileSync } from 'node:child_process';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
+import { contentDigestBytes } from '../pdac/digest.js';
+import {
+  checkSiblingAndEscape,
+  checkSymlinkEscapesRealRoot,
+  resolveRealRoot,
+  validateRawInputs,
+} from '../migrate/fs-jail.js';
 import {
   PdacDrift,
   PdacGraphOptions,
@@ -64,8 +72,7 @@ export function validateAnchorExistence(targetContent: string, anchor: string): 
 }
 
 export function computeRawSha256(content: string): string {
-  const normalized = content.replace(/\r\n/g, '\n');
-  return crypto.createHash('sha256').update(normalized, 'utf-8').digest('hex');
+  return contentDigestBytes(Buffer.from(content, 'utf-8')).slice('sha256:'.length);
 }
 
 export function computeCanonicalSha256(content: string): string {
@@ -591,4 +598,75 @@ export function syncPdacDigests(options: PdacSyncOptions = {}): PdacSyncResult {
     updatedFiles,
     details,
   };
+}
+
+export interface PdacReciteOptions {
+  rootDir?: string;
+  targetPath?: string;
+  dryRun?: boolean;
+}
+
+export interface PdacReciteResult extends PdacSyncResult {
+  exitCode: number;
+  branch?: string;
+  error?: string;
+}
+
+function checkReciteBranchGuard(rootDir: string): { allowed: boolean; branch?: string; error?: string } {
+  try {
+    const branch = execFileSync('git', ['symbolic-ref', '--short', 'HEAD'], {
+      cwd: rootDir,
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (!branch || branch === 'HEAD') {
+      return { allowed: false, error: 'Refusing recite on detached or unknown HEAD.' };
+    }
+    if (branch === 'main' || branch === 'master' || branch.startsWith('release/')) {
+      return { allowed: false, branch, error: `Refusing recite on protected branch '${branch}'.` };
+    }
+    return { allowed: true, branch };
+  } catch {
+    return { allowed: false, error: 'Refusing recite: unable to determine git branch (detached HEAD or non-git directory).' };
+  }
+}
+
+function resolveJailedReciteTarget(rootDir: string, targetPath?: string): string | undefined {
+  if (!targetPath) return undefined;
+  validateRawInputs(rootDir, targetPath);
+  const resolvedRoot = path.resolve(rootDir);
+  const resolvedTarget = path.resolve(resolvedRoot, targetPath);
+  checkSiblingAndEscape(resolvedRoot, resolvedTarget);
+  const realRoot = resolveRealRoot(resolvedRoot);
+  if (fs.existsSync(resolvedTarget)) {
+    checkSymlinkEscapesRealRoot(realRoot, resolvedTarget);
+  }
+  return resolvedTarget;
+}
+
+/**
+ * Explicitly refreshes PDaC citation digests on non-protected branches with fs-jail confinement.
+ */
+export function recitePdacCitations(options: PdacReciteOptions = {}): PdacReciteResult {
+  const rootDir = options.rootDir || process.cwd();
+  const guard = checkReciteBranchGuard(rootDir);
+  if (!guard.allowed) {
+    return { success: false, exitCode: 1, syncedCount: 0, updatedFiles: [], details: [], branch: guard.branch, error: guard.error };
+  }
+  const jailedTarget = resolveJailedReciteTarget(rootDir, options.targetPath);
+  const { baselineMap } = scanPdacWorkspace(rootDir);
+  const candidateFiles = collectCandidateFilesForSync(rootDir, jailedTarget);
+  const details: PdacSyncDetail[] = [];
+  const updatedFiles: string[] = [];
+
+  for (const file of candidateFiles) {
+    const content = fs.readFileSync(file, 'utf-8');
+    const relFile = path.relative(rootDir, file).replace(/\\/g, '/');
+    const { updatedContent, changed } = updateCitationsInContent(content, baselineMap, relFile, details);
+    if (changed) {
+      if (!options.dryRun) fs.writeFileSync(file, updatedContent, 'utf-8');
+      updatedFiles.push(relFile);
+    }
+  }
+  return { success: true, exitCode: 0, syncedCount: details.length, updatedFiles, details, branch: guard.branch };
 }

@@ -3,9 +3,9 @@
  */
 
 import { execFileSync } from 'child_process';
-import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
+import { contentDigestBytes } from '../pdac/digest.js';
 import {
   BddAttestationRecord,
   BddAttestationVerificationResult,
@@ -335,8 +335,7 @@ export async function runAllExpandedScenarios(
 }
 
 export function computeLfSha256(content: string): string {
-  const normalized = content.replace(/\r\n/g, '\n');
-  return crypto.createHash('sha256').update(normalized, 'utf-8').digest('hex');
+  return contentDigestBytes(Buffer.from(content, 'utf-8')).slice('sha256:'.length);
 }
 
 export function resolveCurrentGitCommit(rootDir: string): string | null {

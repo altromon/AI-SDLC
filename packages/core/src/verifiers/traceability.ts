@@ -9,7 +9,7 @@ import { resolveDeterministicDate } from '../utils/time.js';
 
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import { scanAllProductHandoffs } from '../adapters/sdd/index.js';
 import {
   ArtifactFrontmatter,
@@ -45,13 +45,9 @@ export function parseFrontmatter(content: string): { frontmatter: ArtifactFrontm
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return { frontmatter: {}, body: content };
 
-  try {
-    const parsed = yaml.load(match[1]);
-    const frontmatter = parsed && typeof parsed === 'object' ? (parsed as ArtifactFrontmatter) : {};
-    return { frontmatter, body: content.substring(match[0].length) };
-  } catch {
-    return { frontmatter: {}, body: content.substring(match[0].length) };
-  }
+  const res = parseSafeYamlFrontmatter(content);
+  const frontmatter = res.ok && res.data ? (res.data as unknown as ArtifactFrontmatter) : {};
+  return { frontmatter, body: content.substring(match[0].length) };
 }
 
 export function extractFeatureTags(featureContent: string): string[] {

@@ -4,7 +4,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter, parseSafeYamlObject } from '../pdac/yaml-frontmatter.js';
 import {
   BddVariantCoverage,
   RequirementAuditItem,
@@ -77,18 +77,12 @@ export function parseGenericDoc(content: string): { frontmatter: GenericFrontmat
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return { frontmatter: {}, body: content };
 
-  let parsed: unknown;
-  try {
-    parsed = yaml.load(match[1]);
-  } catch {
+  const res = parseSafeYamlFrontmatter(content);
+  if (!res.ok || !res.data) {
     return { frontmatter: {}, body: content };
   }
 
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    return { frontmatter: {}, body: content };
-  }
-
-  const raw = parsed as Record<string, unknown>;
+  const raw = res.data;
   const rawTasks = Array.isArray(raw['tasks']) ? (raw['tasks'] as Record<string, unknown>[]) : [];
   const tasks = rawTasks.map(parseTaskItem);
 
@@ -711,7 +705,8 @@ export function resolvePolicyTestPatterns(rootDir: string, options: TestingCover
   const policyFile = resolvePolicyFilePath(rootDir, options.policyPath);
   if (!fs.existsSync(policyFile)) return undefined;
   try {
-    return extractPatternsFromPolicyDoc(yaml.load(fs.readFileSync(policyFile, 'utf-8')));
+    const res = parseSafeYamlObject(fs.readFileSync(policyFile, 'utf-8'), policyFile);
+    return res.ok && res.data ? extractPatternsFromPolicyDoc(res.data) : undefined;
   } catch {
     return undefined;
   }
@@ -730,7 +725,8 @@ export function resolvePolicyEnforceBddVariants(rootDir: string, options: Testin
   const policyFile = resolvePolicyFilePath(rootDir, options.policyPath);
   if (!fs.existsSync(policyFile)) return false;
   try {
-    return extractEnforceBddVariantsFromPolicyDoc(yaml.load(fs.readFileSync(policyFile, 'utf-8')));
+    const res = parseSafeYamlObject(fs.readFileSync(policyFile, 'utf-8'), policyFile);
+    return res.ok && res.data ? extractEnforceBddVariantsFromPolicyDoc(res.data) : false;
   } catch {
     return false;
   }

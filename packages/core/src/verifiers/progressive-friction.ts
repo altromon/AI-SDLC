@@ -9,7 +9,7 @@ import { collectCodingRulesBypassViolations } from './coding-rules-bypass.js';
 import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import {
   ChangeProfile,
   ProgressiveFrictionOptions,
@@ -36,13 +36,8 @@ export const PROTECTED_BYPASS_PATTERNS: RegExp[] = [
 
 export function parseSpecFrontmatter(specFile: string): Record<string, unknown> | null {
   const rawSpec = fs.readFileSync(specFile, 'utf-8').replace(/^\uFEFF/, '');
-  const match = rawSpec.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-  try {
-    return yaml.load(match[1]) as Record<string, unknown> | null;
-  } catch {
-    return null;
-  }
+  const res = parseSafeYamlFrontmatter(rawSpec, specFile);
+  return res.ok && res.data ? res.data : null;
 }
 
 export function detectProfileFromChange(changeDir: string): ChangeProfile {

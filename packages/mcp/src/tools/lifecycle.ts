@@ -25,7 +25,6 @@ import {
   resolveDeterministicDate,
   scaffoldSddChange,
   submitReviewReport,
-  syncPdacDigests,
   verifyPdacGraph,
 } from '@aisdlc/core';
 import {
@@ -184,7 +183,6 @@ export function registerSddCheckFixTool(server: McpServer, options: RegisterTool
         const featuresOnly = Boolean(params.featuresOnly);
         const gherkinRes = extractGherkinFeatures({ rootDir: root });
         const scaffoldedStepFilesCount = featuresOnly ? 0 : autoScaffoldMissingSteps(root);
-        const pdacRes = syncPdacDigests({ rootDir: root });
         const gherkinSync = checkGherkinInSync({ rootDir: root, featuresOnly });
         const pdacVerify = verifyPdacGraph({ rootDir: root });
         const success = gherkinSync.inSync && pdacVerify.success;
@@ -194,8 +192,8 @@ export function registerSddCheckFixTool(server: McpServer, options: RegisterTool
             extractedFeaturesCount: gherkinRes.features.length,
             totalScenarios: gherkinRes.totalScenarios,
             scaffoldedStepFilesCount,
-            syncedDigestsCount: pdacRes.syncedCount,
-            updatedFiles: pdacRes.updatedFiles,
+            syncedDigestsCount: 0,
+            updatedFiles: [],
             gherkinInSync: gherkinSync.inSync,
             pdacInSync: pdacVerify.success,
           },

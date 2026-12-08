@@ -6,7 +6,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter, parseSafeYamlObject } from '../pdac/yaml-frontmatter.js';
 import {
   ArtifactSchemaOptions,
   ArtifactSchemaResult,
@@ -22,9 +22,20 @@ const ajvInstance = new (Ajv2020 as unknown as typeof import('ajv').default)({
   allErrors: true,
   strict: false,
   validateFormats: true,
-  verbose: true,
+  verbose: false,
 });
 (addFormats as unknown as (instance: unknown) => void)(ajvInstance);
+
+let commonSchemaRegistered = false;
+function ensureCommonSchemaRegistered(rootDir: string): void {
+  if (commonSchemaRegistered) return;
+  const rel = 'schemas/product/common.schema.json';
+  const common = loadJsonSchema(findSchemaFile(rel, rootDir), rel);
+  if (common && typeof common.$id === 'string' && !ajvInstance.getSchema(common.$id)) {
+    ajvInstance.addSchema(common as object);
+  }
+  commonSchemaRegistered = true;
+}
 
 const compiledSchemaCache = new WeakMap<object, ValidateFunction>();
 
@@ -38,9 +49,9 @@ const KEYWORD_FORMATTERS: Record<string, (p: Record<string, unknown>, err: Error
   additionalProperties: (p, _err, fullPath) => `'${fullPath}' contains disallowed extra property '${String(p?.additionalProperty)}'`,
   minLength: (p, _err, fullPath) => `'${fullPath}' length must be >= ${String(p?.limit)}`,
   maxLength: (p, _err, fullPath) => `'${fullPath}' length must be <= ${String(p?.limit)}`,
-  enum: (p, err, fullPath) => `'${fullPath}' must be one of [${Array.isArray(p?.allowedValues) ? p.allowedValues.join(', ') : ''}], received '${String(err.data)}'`,
+  enum: (p, _err, fullPath) => `'${fullPath}' must be one of [${Array.isArray(p?.allowedValues) ? p.allowedValues.join(', ') : ''}]`,
   uniqueItems: (_p, _err, fullPath) => `'${fullPath}' contains duplicate items (must have unique items)`,
-  pattern: (p, err, fullPath) => `'${fullPath}' value '${String(err.data)}' does not match pattern ${String(p?.pattern)}`,
+  pattern: (p, _err, fullPath) => `'${fullPath}' value does not match pattern ${String(p?.pattern)}`,
 };
 
 function formatKeywordMessage(err: ErrorObject, fullPath: string): string {
@@ -62,6 +73,15 @@ export const TYPE_TO_SCHEMA_MAP: Record<string, string> = {
   journey: 'schemas/product/journey.schema.json',
   requirement: 'schemas/product/requirement.schema.json',
   term: 'schemas/product/term.schema.json',
+  'domain-term': 'schemas/product/domain-term.schema.json',
+  'functional-requirement': 'schemas/product/functional-requirement.schema.json',
+  'quality-requirement': 'schemas/product/quality-requirement.schema.json',
+  constraint: 'schemas/product/constraint.schema.json',
+  'domain-lifecycle': 'schemas/product/domain-lifecycle.schema.json',
+  'structured-behaviour': 'schemas/product/structured-behaviour.schema.json',
+  'product-change': 'schemas/product/product-change.schema.json',
+  'verification-evidence': 'schemas/product/verification-evidence.schema.json',
+  'citation-sidecar': 'schemas/product/citation-sidecar.schema.json',
   'bounded-context': 'schemas/product/bounded-context.schema.json',
   'use-case': 'schemas/product/use-case.schema.json',
 
@@ -91,6 +111,7 @@ export const TYPE_TO_SCHEMA_MAP: Record<string, string> = {
   'production-manual': 'schemas/manuals/production-manual.schema.json',
 
   // SDD
+  'task-plan': 'schemas/sdd/tasks.schema.json',
   tasks: 'schemas/sdd/tasks.schema.json',
   handoff: 'schemas/sdd/handoff.schema.json',
   'spec-change-proposal': 'schemas/sdd/proposal.schema.json',
@@ -124,6 +145,8 @@ const PREFIX_TAXONOMY: Array<[string, string]> = [
   ['JRN-', 'journey'],
   ['TERM-', 'term'],
   ['BC-', 'bounded-context'],
+  ['SB-', 'structured-behaviour'],
+  ['LC-', 'domain-lifecycle'],
   ['ABUSE-', 'abuse-case'],
   ['SEC-ENC-', 'security-enclave'],
   ['SEC-REQ-', 'security-requirement'],
@@ -143,6 +166,7 @@ const PREFIX_TAXONOMY: Array<[string, string]> = [
   ['MAN-LIC-', 'license-manifest'],
   ['LIC-MAN-', 'license-manifest'],
   ['LIC-', 'license-manifest'],
+  ['TSK-PLAN-', 'task-plan'],
   ['TSK-', 'tasks'],
   ['HOF-WORKFLOW-', 'agent-handoff'],
   ['AHOF-', 'agent-handoff'],
@@ -172,17 +196,8 @@ export function inferArtifactTypeFromId(id: string): string | null {
 }
 
 export function extractFrontmatter(content: string): Record<string, unknown> | null {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-  try {
-    const parsed = yaml.load(match[1]);
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      return parsed as Record<string, unknown>;
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  const res = parseSafeYamlFrontmatter(content);
+  return res.ok && res.data ? res.data : null;
 }
 
 const EXCLUDED_SCHEMA_DIRS = new Set([
@@ -224,10 +239,14 @@ function walkHandoffSidecars(dir: string, fileList: string[] = []): string[] {
 
 export function parseStructuredObject(raw: string, isJson: boolean): Record<string, unknown> | null {
   try {
-    const parsed = isJson ? JSON.parse(raw.replace(/^\uFEFF/, '')) : yaml.load(raw);
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as Record<string, unknown>)
-      : null;
+    if (isJson) {
+      const parsed = JSON.parse(raw.replace(/^\uFEFF/, ''));
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? (parsed as Record<string, unknown>)
+        : null;
+    }
+    const res = parseSafeYamlObject(raw);
+    return res.ok && res.data ? res.data : null;
   } catch {
     return null;
   }
@@ -265,6 +284,7 @@ export interface JsonSchemaRule {
 }
 
 function getOrCompileSchema(schema: JsonSchemaRule): ValidateFunction {
+  ensureCommonSchemaRegistered(process.cwd());
   const schemaObj = schema as Record<string, unknown>;
   if (typeof schemaObj.$id === 'string') {
     const existing = ajvInstance.getSchema(schemaObj.$id);

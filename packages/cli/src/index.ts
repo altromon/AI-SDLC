@@ -24,6 +24,7 @@ import { runInspect } from './commands/inspect.js';
 import { runSearch } from './commands/search.js';
 import { runGraphIndex, runGraphQuery } from './commands/graph.js';
 import { runContextPack } from './commands/context.js';
+import { runPdacRecite } from './commands/pdac.js';
 import { parseDoctorTimeout, runDoctor } from './commands/doctor.js';
 import { runMigrate } from './commands/migrate.js';
 import { runChangeNew, runSddDeposit, runSddIntegrate, runSddVerify } from './commands/sdd.js';
@@ -965,6 +966,18 @@ contextCmd
   .option('--json', 'Output result as deterministic JSON')
   .action(async (taskId: string, opts) => {
     const code = await runContextPack(taskId, { root: opts.root, depth: opts.depth, json: opts.json });
+    process.exit(code);
+  });
+
+const pdacCmd = program.command('pdac').description('Product Definition as Code (PDaC) commands');
+pdacCmd
+  .command('recite [target]')
+  .description('Explicitly recalculate PDaC citation digests on non-protected branches')
+  .option('-r, --root <path>', 'Repository root directory')
+  .option('--dry-run', 'Preview digest updates without modifying files')
+  .option('--json', 'Output result as deterministic JSON')
+  .action((target: string | undefined, opts) => {
+    const code = runPdacRecite(target, { root: opts.root, dryRun: opts.dryRun, json: opts.json });
     process.exit(code);
   });
 

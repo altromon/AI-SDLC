@@ -15,7 +15,7 @@ import { resolveDeterministicDate } from '../utils/time.js';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import {
   ArtifactFrontmatter,
   DuplicateIssue,
@@ -141,18 +141,14 @@ function extractCucumberTags(raw: unknown): string[] {
 function extractParsedFrontmatter(content: string): { fm: ArtifactFrontmatter; matchLen: number } | null {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return null;
-  try {
-    const parsed = yaml.load(match[1]);
-    if (parsed && typeof parsed === 'object') {
-      const fm = parsed as ArtifactFrontmatter;
-      if (fm.id && isRequirementArtifact(fm)) {
-        return { fm, matchLen: match[0].length };
-      }
+  const res = parseSafeYamlFrontmatter(content);
+  if (res.ok && res.data) {
+    const fm = res.data as unknown as ArtifactFrontmatter;
+    if (fm.id && isRequirementArtifact(fm)) {
+      return { fm, matchLen: match[0].length };
     }
-    return null;
-  } catch {
-    return null;
   }
+  return null;
 }
 
 function buildSemanticTokensForReq(title: string, normative: string, gherkin: string) {
