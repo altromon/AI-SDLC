@@ -106,20 +106,26 @@ export function buildGherkinFailedGate(
   };
 }
 
+export function countGherkinSyncIssues(syncCheck: ReturnType<typeof checkGherkinInSync>): number {
+  return (
+    syncCheck.missingFiles.length +
+    syncCheck.outOfSyncFiles.length +
+    (syncCheck.orphanFeatureFiles?.length ?? 0) +
+    (syncCheck.missingStepFiles?.length ?? 0) +
+    (syncCheck.stepLanguageMismatches?.length ?? 0) +
+    (syncCheck.compilerErrors?.length ?? 0)
+  );
+}
+
 export function auditGherkinGate(rootDir: string, wasAutoFixed: boolean): PreflightGateSummary {
   const syncCheck = checkGherkinInSync({ rootDir });
-  const orphans = syncCheck.orphanFeatureFiles ?? [];
-  const missingSteps = syncCheck.missingStepFiles ?? [];
-  const mismatches = syncCheck.stepLanguageMismatches ?? [];
-
-  if (!syncCheck.inSync) {
-    const totalOut =
-      syncCheck.missingFiles.length +
-      syncCheck.outOfSyncFiles.length +
-      orphans.length +
-      missingSteps.length +
-      mismatches.length;
-    return buildGherkinFailedGate(totalOut, missingSteps.length > 0, mismatches.length > 0);
+  const totalOut = countGherkinSyncIssues(syncCheck);
+  if (totalOut > 0) {
+    return buildGherkinFailedGate(
+      totalOut,
+      (syncCheck.missingStepFiles?.length ?? 0) > 0,
+      (syncCheck.stepLanguageMismatches?.length ?? 0) > 0
+    );
   }
   return {
     name: 'BDD Synchronization (Gherkin -> .feature & steps)',

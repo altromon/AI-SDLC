@@ -6,7 +6,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { executePreflightCheck, runCheck } from '../src/commands/check.js';
+import { countGherkinSyncIssues, executePreflightCheck, runCheck } from '../src/commands/check.js';
 import { computeCanonicalSha256 } from '@aisdlc/core';
 
 describe('@aisdlc/cli check command and auto-fix suite', () => {
@@ -156,5 +156,21 @@ describe('@aisdlc/cli check command and auto-fix suite', () => {
     const passed = runCheck({ root: tempDir, silent: true });
     expect(typeof passed).toBe('boolean');
     expect(passed).toBe(true);
+  });
+
+  it('countGherkinSyncIssues should sum sync/scaffold/compiler counts without stepBindingIssues', () => {
+    expect(
+      countGherkinSyncIssues({
+        inSync: false,
+        outOfSyncFiles: ['a.feature'],
+        missingFiles: ['b.feature'],
+        orphanFeatureFiles: [],
+        missingStepFiles: ['c.feature'],
+        stepLanguageMismatches: [],
+        compilerErrors: [],
+        stepBindingIssues: [{ code: 'AISDLC005', severity: 'error', file: 'a.steps.ts', step: 'x', language: 'typescript', classification: 'UNIMPLEMENTED_STUB', message: 'stub' }],
+        totalFeatures: 2,
+      })
+    ).toBe(3);
   });
 });
