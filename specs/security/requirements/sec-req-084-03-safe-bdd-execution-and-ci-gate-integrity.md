@@ -42,7 +42,7 @@ citations:
   - id: UC-084-GHERKIN-SB-LC-COMPILER
     digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
   - id: FR-084-04-ROOT-BDD-CI-WIRING
-    digest: sha256:5db2020c78aedd83104454fe5dad3680c3ff8120196a78334cda7a1b5e8fb14b
+    digest: sha256:73d0237c5fdbf68c9a4953119518adb7c180d8589fd465fda6f268f862198f90
 -->
 
 # SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY: Shell-Free BDD Subprocess Execution and Non-Bypassable Root BDD CI Gate Ordering

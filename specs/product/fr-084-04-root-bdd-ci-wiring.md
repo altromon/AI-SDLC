@@ -17,7 +17,7 @@ verification:
 
 ## 1. Normative Specification
 1. **Root `package.json` `test:bdd` Script**:
-   - The `test:bdd` script in root `package.json` MUST execute BOTH the root repository BDD step suite (`tests/steps/`) AND `examples/sentinel-core/tests/steps` (replacing the current `examples/sentinel-core`-only command), emitting `reports/verification-evidence.json` for the root repository.
+   - The `test:bdd` script in root `package.json` MUST execute BOTH the root repository BDD step suite (`vitest run tests/steps --no-file-parallelism`) AND `examples/sentinel-core` (`vitest run examples/sentinel-core/tests/steps --no-file-parallelism`) sequentially with fail-fast `&&` (replacing the current `examples/sentinel-core`-only command), emitting `reports/verification-evidence.json` deterministically without concurrent-writer races for the root repository.
 2. **Root `tests/features/` and `tests/steps/` Execution**:
    - Root `.feature` files under `tests/features/` MUST be wired to executable Vitest/BDD step runners under `tests/steps/` so that running `pnpm run test:bdd` exercises real assertions against `@aisdlc/core` and produces fresh `reports/verification-evidence.json`.
 3. **CI Pipeline Integration (`.github/workflows/ci.yml`)**:

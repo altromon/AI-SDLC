@@ -2,7 +2,7 @@
 id: LC-084-VERIFICATION-EVIDENCE-LIFECYCLE
 type: domain-lifecycle
 title: BDD Verification Evidence Lifecycle
-status: draft
+status: active
 subject: TERM-084-VERIFICATION-EVIDENCE
 states:
   - id: PENDING

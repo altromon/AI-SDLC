@@ -46,16 +46,20 @@ citations:
   - id: FR-084-01-SB-LC-GHERKIN-COMPILER
     digest: sha256:5ec84f09f898c160a172ddccbb9a958f835214ae2993248d282ba64adf4b67fd
   - id: FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
-    digest: sha256:02cb11f3f399c4cbbc937e0447be4ac0ca07432520f02223b8b10893f44dd612
+    digest: sha256:9160b13dbdb931e8299a6ea3548ba80a21572f24d880562891a27037a5b2495b
 -->
 
 # SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING: Safe SB/LC Gherkin Escaping, Output Path Confinement, and ReDoS-Safe Polyglot Step Matching
 
 ## 1. Technical Control Statement
 All SB/LC Gherkin compilation, polyglot step scaffolding, and `AISDLC005` step verification in `@aisdlc/core` (`gherkin.ts`, `gherkin-scaffold.ts`, `gherkin-auto-scaffold.ts`, `polyglot-registry.ts`) MUST enforce fail-closed input, path, and regex hardening:
-1. **Strict Gherkin Structural & Table Escaping (`CWE-74`, `CWE-94`)**: Every interpolated `SB-*` clause (`given[]`, `when`, `then[]`), `LC-*` state/trigger cell, feature title, and tag MUST reject or neutralize raw line breaks (`\r`, `\n`), escape Gherkin `Examples` table delimiters (`\` -> `\\`, `|` -> `\|`), and validate emitted tags against `^@[A-Za-z0-9_-]+$` so no input can inject synthetic `# language:`, `@tag`, or `Scenario:` directives.
-2. **Canonical Output & Scaffold Path Confinement (`CWE-22`, `CWE-59`)**: Before creating or writing any compiled `.feature` file or polyglot step scaffold, the compiler and scaffolder MUST normalize the target path, reject `..` segments, absolute/drive-prefixed IDs, `.git/` targets, and any symlink in the target path or its ancestor directories via `lstat`, ensuring all writes remain strictly confined within the authorized `tests/features/` or `tests/steps/` directory under `repoRoot`.
-3. **ReDoS-Safe Polyglot Step Regex Evaluation (`CWE-1333`)**: `aisdlc verify gherkin` (`AISDLC005`) across all 5 polyglot languages (`typescript`, `python`, `go`, `rust`, `csharp`) MUST enforce strict bounds on step pattern length, reject nested-quantifier / catastrophic-backtracking regex patterns fail-closed before evaluation, and bound per-step text length so untrusted step definitions cannot stall CLI or CI verification.
+1. **Strict Gherkin Structural & Table Escaping (`CWE-74`, `CWE-94`)**: Every interpolated `SB-*` clause (`given[]`, `when`, `then[]`), `LC-*` state/trigger cell, feature title, and tag MUST strip or reject raw line breaks (`\r`, `\n`) and Unicode line separators (`\u2028`, `\u2029`, `\u0085`), escape Gherkin `Examples` table delimiters (`\` -> `\\`, `|` -> `\|`) with escape-aware table cell parsing in `bdd-runner.ts`, and validate emitted tags against `^@[A-Za-z0-9_-]+$` so no input can inject synthetic `# language:`, `@tag`, or `Scenario:` directives.
+2. **Canonical Output & Scaffold Path Confinement & No Fail-Open Catch (`CWE-22`, `CWE-59`)**: Before creating or writing any compiled `.feature` file or polyglot step scaffold, the compiler and scaffolder MUST normalize the target path, reject `..` segments, absolute/drive-prefixed IDs, `.git/` targets, and any symlink in the target path or its ancestor directories via `lstat`, ensuring all writes remain strictly confined within the authorized `tests/features/` or `tests/steps/` directory under `repoRoot`. Blanket fail-open `catch {}` blocks in `extractGherkinFeatures` and `checkGherkinInSync` MUST be removed/narrowed so confinement (`ERR_PATH_TRAVERSAL_DETECTED`, `ERR_SYMLINK_FORBIDDEN`), invalid tags, and malformed `SB-*`/`LC-*` errors ALWAYS record blocking compiler errors and return `success: false` / `inSync: false` (exit `1`).
+3. **ReDoS-Safe Linear Parenthesis-Stack Scanner (`CWE-1333`)**: `aisdlc verify gherkin` (`AISDLC005`) across all 5 polyglot languages (`typescript`, `python`, `go`, `rust`, `csharp`) MUST enforce strict bounds on step pattern length ($\le 512$ chars) and step text length ($\le 2048$ chars) and validate every step regex with a **linear single-pass parenthesis-stack scanner** (zero new deps) that fail-closed rejects:
+   - (a) any group `(...)` containing any quantifier (`+`, `*`, `{m,n}`) that is itself followed by any quantifier (`+`, `*`, `?`, `{m,n}`) at any nesting depth (e.g. `((a)+)+`, `(a+){2,}`),
+   - (b) any unbounded or large `{m,n}` quantifier (`n > 32` or omitted upper bound on a group),
+   - (c) any backreference (`\1`–`\9`, `\k<`), lookaround (`(?=`, `(?!`, `(?<=`, `(?<!`), or `> 2` adjacent overlapping unbounded quantifiers (`.*`, `.+`, `\s+`, `[...]+`),
+   - (d) any rejected pattern MUST emit an explicit blocking `AISDLC005` error (never silently skipped).
 
 ## 2. Upstream Traceability
 - **Upstream References (digests recorded exclusively in canonical `citations` carrier)**: `ABUSE-084-01-GHERKIN-INJECTION-PATH-ESCAPE-AND-REDOS`, `UC-084-GHERKIN-SB-LC-COMPILER`, `FR-084-01-SB-LC-GHERKIN-COMPILER`, `FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION`.

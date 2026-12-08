@@ -24,23 +24,23 @@ citations:
   - id: BR-084-01-DETERMINISTIC-GHERKIN-AND-EVIDENCE-CONTRACT
     digest: sha256:c112270d9fa246bdf723ac504f7e4c3f3ff3ffecea35e383d0294e005119ebe2
   - id: LC-084-VERIFICATION-EVIDENCE-LIFECYCLE
-    digest: sha256:01c078040b292341cc4b1aa308786f04e9eef5a3ef65eecbc69fdf3c62a1a431
+    digest: sha256:6494fa68a3f0f3f96da53ff7f5ccf2eadc494c6bf51b40468eff2b2b35992fc7
   - id: FR-084-01-SB-LC-GHERKIN-COMPILER
     digest: sha256:5ec84f09f898c160a172ddccbb9a958f835214ae2993248d282ba64adf4b67fd
   - id: FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
-    digest: sha256:02cb11f3f399c4cbbc937e0447be4ac0ca07432520f02223b8b10893f44dd612
+    digest: sha256:9160b13dbdb931e8299a6ea3548ba80a21572f24d880562891a27037a5b2495b
   - id: FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
-    digest: sha256:5d9afc41e084dd177998205bffc24421728dfd5679b27015eb370ba7bb0ad13f
+    digest: sha256:949d7d3fb04cecb5e2dddeb1a4c1909f9c85691c9b372a955cdacbe78c84daa0
   - id: FR-084-04-ROOT-BDD-CI-WIRING
-    digest: sha256:5db2020c78aedd83104454fe5dad3680c3ff8120196a78334cda7a1b5e8fb14b
+    digest: sha256:73d0237c5fdbf68c9a4953119518adb7c180d8589fd465fda6f268f862198f90
   - id: SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
-    digest: sha256:f229e24fcb6dd43d7545f14c941296e50253b800ef704373dfb75947c07984cd
+    digest: sha256:778740827db2f138e03a48b87bc9718a769410358d2bdcd41da34d7629122167
   - id: SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
-    digest: sha256:03664abbb82264bc72ca857e1a10f10c100c447a7e64b831ba1ac4a59f3b9cee
+    digest: sha256:d081fc84615aefb21efbdb586a7243bca6d1c1cc9fd4ebf72516a4200fae727e
   - id: SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
-    digest: sha256:65a9bc001709f507fe103dd72d283bd03dfe866f7740b8d98feac8e4bdc039e9
+    digest: sha256:d19c93257762e5546dbdc0d78f3c4d4c4e7ad144bf8fc31361d7e446cb5d8888
   - id: PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
-    digest: sha256:1947a2a7957e18420ffab419f5da5dcda2bbc39b2ef0b0c4142814ed118ef52f
+    digest: sha256:8a37810d4668f764bac9cf9279490db15fc8a9a9aea5e70d72a9adc72d355db9
 -->
 
 # ADR-084-01: Deterministic SB and LC Sneak-Path Gherkin Compiler, Strict AISDLC005 Polyglot Step Gate, Verification Evidence, and Root BDD CI Wiring
@@ -60,18 +60,20 @@ Following `CHG-083` (PDaC v0.3 Deterministic Core), four structural gaps remain 
 ## 3. Decision
 We adopt **Option 3** across `CMP-CORE`, `CMP-083-PDAC-V03-ENGINE`, and `CMP-CLI` with zero new third-party dependencies:
 1. **Deterministic `SB-*` & Active `LC-*` Sneak-Path Compiler (`gherkin-compiler.ts`, `gherkin.ts`, `gherkin-scaffold.ts`, `polyglot-registry.ts`)**:
-   - Compile every `SB-*` artifact directly from `given[]`, `when`, `then[]`, `illustrates[]`, `covers-transition`, and homogeneous `en`/`es` `##` headings, emitting `# language: en` or `# language: es` with canonical LF bytes and Unicode code-point sorting.
-   - For every `active` `LC-*` artifact, compute `sneakPaths = (nonTerminalStates × distinctTriggers) \ declaredTransitions` and emit a `@<LC-ID> @invalid @sneak-path` `Scenario Outline` (`Esquema del escenario`) with a canonically sorted `Examples` (`Ejemplos`) table (omitting output when the complement is empty).
-   - Preserve legacy fenced ```` ```gherkin ```` extraction for non-`SB`/`LC` specs while enforcing Gherkin newline/pipe escaping, strict tag regex (`^@[A-Za-z0-9_-]+$`), `lstat` no-symlink output path confinement (`SEC-REQ-084-01`), and host-path/PII-free headers (`PRIV-REQ-084-01`).
+   - Compile every `SB-*` artifact directly from `given[]` (optional; omit `Given`/`Dado` when absent/empty), `when`, `then[]`, `illustrates[]`, `covers-transition`, and homogeneous `en`/`es` `##` headings, emitting `# language: en` or `# language: es` with canonical LF bytes and Unicode code-point sorting.
+   - For every `active` `LC-*` artifact (`LC-083-PDAC-LIFECYCLE`, `LC-084-VERIFICATION-EVIDENCE-LIFECYCLE`, etc.), compute `sneakPaths = (nonTerminalStates × distinctTriggers) \ declaredTransitions` and emit a `@<LC-ID> @invalid @sneak-path` `Scenario Outline` (`Esquema del escenario`) with a canonically sorted `Examples` (`Ejemplos`) table (omitting output when the complement is empty).
+   - Preserve legacy fenced ```` ```gherkin ```` extraction for non-`SB`/`LC` specs while enforcing Gherkin newline/Unicode line-separator (`\u2028`, `\u2029`, `\u0085`) stripping and pipe/backslash escaping (`escapeGherkinTableCell` paired with escape-aware `parseTableRowCells` in `bdd-runner.ts`), strict tag regex (`^@[A-Za-z0-9_-]+$`), `lstat` no-symlink output path confinement (`SEC-REQ-084-01`), removal/narrowing of blanket fail-open `catch {}` blocks in `gherkin.ts`, and host-path/PII-free headers (`PRIV-REQ-084-01`).
    - Align all 5 polyglot scaffolding targets (`typescript`, `python`, `go`, `rust`, `csharp`, accepting both short and canonical aliases) to generate valid parameterized step signatures for `<state>` / `<trigger>` placeholders without duplicates.
 2. **Strict ReDoS-Safe `AISDLC005` Step Verification (`gherkin-step-verifier.ts`, `gherkin.ts`)**:
-   - Expand `Scenario Outline` rows and parse step definitions for `typescript`, `python`, `go`, `rust`, and `csharp`, rejecting pathological nested-quantifier regexes and over-length patterns/steps fail-closed (`SEC-REQ-084-01`).
-   - Emit blocking `AISDLC005` diagnostics (with `repoRoot`-relative POSIX paths and classification `undefined` | `ambiguous` | `pending`) and exit `1` for any non-ratcheted feature containing an undefined, ambiguous, or pending/stub step.
+   - Enforce a **1:1 paired step-file lookup contract**: each feature `tests/features/<sub?>/<stem>.feature` binds strictly to its paired step file `tests/steps/<stem>.steps.ts` (exporting `registerSteps(registry)`, imported by Vitest `tests/steps/*.spec.ts` runners) or its polyglot equivalent (`<stem>_steps.py`, `<stem>_test.go`, `<stem>_steps.rs`, `<Stem>Steps.cs`), eliminating cross-feature ambiguity.
+   - Expand `Scenario Outline` rows and parse step definitions for `typescript`, `python`, `go`, `rust`, and `csharp`, validating every regex via a **linear single-pass parenthesis-stack scanner** (zero new deps) that fail-closed rejects nested group quantifiers at any depth, unbounded or large `{m,n}` (`n > 32` or omitted upper bound on a group), backreferences, lookarounds, and `> 2` adjacent overlapping unbounded quantifiers, emitting an explicit blocking `AISDLC005` error (never silently skipping).
+   - Classify empty/comment-only/no-op bodies (`() => {}`, `async () => {}`, Python `pass`/`...`, Go `{ return nil }`, Rust `{}`, C# `{}`) and language-aware pending markers (never bare substring `pending`, avoiding false positives on domain state `'PENDING'`) as `AISDLC005 (pending)`.
+   - Enforce `AISDLC005` fail-closed (exit `1`) on **all compiled `SB-*` and active `LC-*` features** (`SB-083-*`, `LC-083-PDAC-LIFECYCLE`, `SB-084-*`, `LC-084-VERIFICATION-EVIDENCE-LIFECYCLE`, and all future `SB-*`/`LC-*`) AND **all non-ratcheted `*-084-*`+ features**; freeze only pre-v5 `LEGACY_PDAC_V5_COMPILED_IDS` and the 11 pre-CHG-084 fenced-block `*-083-*` IDs in a shrink-only legacy set (`LEGACY_PRE_084_FENCED_STEP_IDS`).
 3. **Tamper-Evident `pdac-verification-evidence/v1alpha1` Emission & Gate (`bdd-runner.ts`, `validators-citations-evidence.ts`, `testing-coverage.ts`, `verify.ts`)**:
-   - `bdd-runner.ts` writes `reports/verification-evidence.json` (strictly confined inside `repoRoot` via `lstat` no-symlink checks, using `execFileSync('git', ['rev-parse', 'HEAD'], { shell: false })`, `contentDigestBytes` raw-LF SHA-256 digests, and closed-schema fields with zero PII/host paths).
-   - `aisdlc verify testing` validates `reports/verification-evidence.json` fail-closed: missing file or stale digest or non-`passed` outcome -> `AISDLC006`; malformed JSON or closed-schema violation (with RFC 6901 JSON Pointer, zero raw scalar echo) -> `PRODUCT080`; duplicate `test-id` or disallowed target kind -> `PRODUCT081`.
+   - `bdd-runner.ts` writes `reports/verification-evidence.json` using **deterministic single-writer atomic replacement** (truncating/clearing stale evidence at suite start or writing a temp file + atomic `fs.renameSync` under `--no-file-parallelism`), strictly confined inside `repoRoot` via `lstat` no-symlink checks, using `execFileSync('git', ['rev-parse', 'HEAD'], { shell: false })`, `contentDigestBytes` raw-LF SHA-256 digests, and closed-schema fields with zero PII/host paths.
+   - `aisdlc verify testing` validates `reports/verification-evidence.json` fail-closed: missing file, `evidence.revision !== currentHeadSha` (inside Git repos), missing active `SB-*` completeness coverage, stale digest, or non-`passed` outcome -> `AISDLC006`; malformed JSON or closed-schema violation (with RFC 6901 JSON Pointer, zero raw scalar echo) -> `PRODUCT080`; duplicate `results[].test-id` or disallowed target kind in `results[].citations[].id` (outside `EVIDENCE_ALLOWED_TARGET_KINDS`) -> `PRODUCT081`.
 4. **Root + Example BDD CI Wiring (`vitest.config.ts`, `package.json`, `.github/workflows/ci.yml`, `tests/steps/`)**:
-   - Include `tests/steps/**/*.spec.ts` in `vitest.config.ts`, author executable root BDD step runners covering `CHG-084` compiled `SB-084-*`/`LC-084-*` features that emit fresh `reports/verification-evidence.json`, chain `"test:bdd": "vitest run tests/steps && vitest run examples/sentinel-core/tests/steps"` with fail-fast `&&`, and enforce `pnpm run test:bdd` strictly before `verify all` in `.github/workflows/ci.yml` without `continue-on-error`.
+   - Include `tests/steps/**/*.spec.ts` in `vitest.config.ts`, author executable root BDD step runners covering all compiled `SB-083-*`, `LC-083-PDAC-LIFECYCLE`, `SB-084-*`, `LC-084-VERIFICATION-EVIDENCE-LIFECYCLE`, and `*-084-*` features that emit fresh `reports/verification-evidence.json`, chain `"test:bdd": "vitest run tests/steps --no-file-parallelism && vitest run examples/sentinel-core/tests/steps --no-file-parallelism"` with fail-fast `&&`, and enforce `pnpm run test:bdd` strictly before `verify all` in `.github/workflows/ci.yml` without `continue-on-error`.
 
 ## 4. Consequences
 - **Positive**: Eliminates manual Gherkin drift for `SB-*`/`LC-*` models, closes the pending-step loophole across all 5 polyglot languages (`AISDLC005`), binds `verify testing` to cryptographically fresh `pdac-verification-evidence/v1alpha1` records (`AISDLC006`, `PRODUCT080`–`PRODUCT081`), and executes root BDD suites on every CI run with zero new third-party dependencies.

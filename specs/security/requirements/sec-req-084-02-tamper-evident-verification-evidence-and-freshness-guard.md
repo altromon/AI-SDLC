@@ -18,7 +18,7 @@ compliance-references:
   - CWE-59-Improper-Link-Resolution
 acceptance-format: gherkin
 cucumber-tags:
-  - '@SEC-REQ-084-02-TAMPER-EVIDENCE-AND-FRESHNESS'
+  - '@SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD'
   - '@security'
   - '@mitigation'
   - '@automated'
@@ -40,21 +40,21 @@ uses-terms:
 <!--
 citations:
   - id: ABUSE-084-02-VERIFICATION-EVIDENCE-FORGERY-AND-STALE-REPLAY
-    digest: sha256:e7ffd8cb00b08097bb1b3a8e4a7750c6a93a10609d10cd763bd9b1094a38d778
+    digest: sha256:3da7994bcb60631f22c377fea6db18ab6ec1912655d06a2b60bcfc8640a0c28b
   - id: UC-084-GHERKIN-SB-LC-COMPILER
     digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
   - id: LC-084-VERIFICATION-EVIDENCE-LIFECYCLE
-    digest: sha256:01c078040b292341cc4b1aa308786f04e9eef5a3ef65eecbc69fdf3c62a1a431
+    digest: sha256:6494fa68a3f0f3f96da53ff7f5ccf2eadc494c6bf51b40468eff2b2b35992fc7
   - id: FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
-    digest: sha256:5d9afc41e084dd177998205bffc24421728dfd5679b27015eb370ba7bb0ad13f
+    digest: sha256:949d7d3fb04cecb5e2dddeb1a4c1909f9c85691c9b372a955cdacbe78c84daa0
 -->
 
 # SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD: Tamper-Evident Verification Evidence Validation, Raw-LF Freshness Verification, and Symlink Rejection
 
 ## 1. Technical Control Statement
 Emission (`bdd-runner.ts`) and verification (`aisdlc verify testing`, `PRODUCT080`–`PRODUCT081`, `AISDLC006`) of `reports/verification-evidence.json` MUST enforce cryptographic freshness, strict closed-schema integrity, and filesystem confinement:
-1. **Closed-Schema & Anti-Pollution Parsing (`PRODUCT080`–`PRODUCT081`)**: `reports/verification-evidence.json` MUST be read under a bounded byte cap, parsed without prototype-polluting keys (`__proto__`, `constructor`, `prototype`), and validated strictly against `schemas/product/verification-evidence.schema.json` (`additionalProperties: false`). Duplicate `test-id` values, unknown properties, invalid `revision` SHAs, or disallowed citation target kinds MUST fail closed with `PRODUCT080` or `PRODUCT081` and exit code `1`.
-2. **Live RFC 0038 Raw-LF SHA-256 Freshness & Passed-Only Gate (`AISDLC006`, `CWE-345`, `CWE-294`)**: `verify testing` MUST recompute `contentDigestBytes` (raw-LF SHA-256) against the live workspace file for every `results[].citations[]` entry. Any missing evidence file, forged/mismatched/stale digest, unresolvable artifact ID, or non-`passed` outcome (`failed` or `inconclusive`) MUST emit `AISDLC006` and exit with status `1`, never falling back to file modification timestamps.
+1. **Closed-Schema & Anti-Pollution Parsing (`PRODUCT080`–`PRODUCT081`)**: `reports/verification-evidence.json` MUST be read under a bounded byte cap ($\le 5$ MiB), parsed without prototype-polluting keys (`__proto__`, `constructor`, `prototype`), and validated strictly against `schemas/product/verification-evidence.schema.json` (`additionalProperties: false`). Duplicate `results[].test-id` values, unknown properties, invalid `revision` SHAs, or disallowed citation target kinds in `results[].citations[].id` (outside `EVIDENCE_ALLOWED_TARGET_KINDS`) MUST fail closed with `PRODUCT080` or `PRODUCT081` and exit code `1`.
+2. **Revision Binding, Completeness, Live RFC 0038 Raw-LF SHA-256 Freshness & Passed-Only Gate (`AISDLC006`, `CWE-345`, `CWE-294`)**: `verify testing` MUST verify that `evidence.revision === currentHeadSha` when running inside a Git repository (`0000...` permitted only in non-Git test fixtures), that every non-ratcheted active `SB-*` in the workspace has at least one `passed` citation in `results[]` (blocking single-entry cherry-picking), and MUST recompute `contentDigestBytes` (raw-LF SHA-256) against the live workspace file for every `results[].citations[]` entry. Any missing evidence file, revision mismatch, missing active `SB-*` coverage, forged/mismatched/stale digest, unresolvable artifact ID, or non-`passed` outcome (`failed` or `inconclusive`) MUST emit `AISDLC006` and exit with status `1`, never falling back to file modification timestamps.
 3. **No-Symlink Workspace Confinement (`CWE-59`, `CWE-22`)**: Both `bdd-runner.ts` (when writing `reports/verification-evidence.json`) and `verify testing` (when reading it) MUST verify via `lstat` that neither `reports/` nor `reports/verification-evidence.json` is a symlink and that the resolved path stays strictly inside `repoRoot`.
 
 ## 2. Upstream Traceability
@@ -63,7 +63,7 @@ Emission (`bdd-runner.ts`) and verification (`aisdlc verify testing`, `PRODUCT08
 ## 3. Mitigation Criteria in Gherkin Format
 
 ```gherkin
-@SEC-REQ-084-02-TAMPER-EVIDENCE-AND-FRESHNESS @security @mitigation @automated @regression
+@SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD @security @mitigation @automated @regression
 Feature: Tamper-Evident Verification Evidence Validation, Raw-LF Freshness Verification, and Symlink Rejection
   As a security engineer governing AI-SDLC
   I want verification-evidence.json to be confined to repoRoot, validated against the closed v1alpha1 schema, and cryptographically matched against live raw-LF SHA-256 artifact digests

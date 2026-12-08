@@ -27,11 +27,12 @@ uses-terms:
      - `run-id`: non-empty deterministic/traceable run identifier
      - `revision`: 40-hex or 64-hex Git commit SHA (`^([0-9a-f]{40}|[0-9a-f]{64})$`)
      - `results[]`: non-empty array of `{ "test-id", "level", "outcome", "citations": [{ "id", "digest" }] }` where `digest` is computed via RFC 0038 raw-LF SHA-256 (`contentDigestBytes`) over the cited product artifact file.
+   - Evidence emission MUST use **deterministic single-writer atomic replacement** (clearing stale `reports/verification-evidence.json` at suite start or writing a temp file in `reports/` followed by atomic `fs.renameSync` under `--no-file-parallelism`) so concurrent workers cannot corrupt JSON or retain orphaned entries from deleted/skipped tests.
 2. **Gate Validation (`verify testing` & PDaC validators)**:
    - `aisdlc verify testing` MUST inspect `reports/verification-evidence.json` and validate:
      - **Existence (`AISDLC006`)**: Missing `reports/verification-evidence.json` emits blocking diagnostic `AISDLC006` and exits `1`.
-     - **Schema & Target Integrity (`PRODUCT080`–`PRODUCT081`)**: Malformed JSON or schema violations against `verification-evidence.schema.json` emit `PRODUCT080`; duplicate test IDs or disallowed target kinds emit `PRODUCT081`.
-     - **Digest Freshness & Outcome (`AISDLC006`)**: Any `citations[].digest` that differs from the current raw-LF SHA-256 digest of the cited product artifact (`stale`) or any non-`passed` outcome (`failed` / `inconclusive`) emits blocking diagnostic `AISDLC006` and exits `1`.
+     - **Schema & Target Integrity (`PRODUCT080`–`PRODUCT081`)**: Malformed JSON or schema violations against `verification-evidence.schema.json` emit `PRODUCT080`; duplicate `results[].test-id` values or disallowed target artifact kinds in `results[].citations[].id` (outside `EVIDENCE_ALLOWED_TARGET_KINDS`: `functional-requirement`, `quality-requirement`, `constraint`, `structured-behaviour`, `domain-lifecycle`, `security-requirement`, `privacy-requirement`) emit `PRODUCT081`.
+     - **Revision Binding, Completeness, Digest Freshness & Outcome (`AISDLC006`)**: `evidence.revision` MUST equal the current Git `HEAD` SHA when running inside a Git repository (`0000...` permitted only in non-Git test fixtures); every non-ratcheted active `SB-*` in the workspace MUST have at least one `passed` citation in `results[]` (preventing single-entry cherry-picking); and any `citations[].digest` that differs from the current raw-LF SHA-256 digest of the cited artifact (`stale`) or any non-`passed` outcome (`failed` / `inconclusive`) MUST emit blocking diagnostic `AISDLC006` and exit `1`.
 
 ## 2. Acceptance Criteria in Gherkin Format (Cucumber)
 

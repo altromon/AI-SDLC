@@ -24,6 +24,7 @@ tasks:
     status: PENDING
     implements-components:
       - CMP-CORE
+      - CMP-CLI
     implements-contracts:
       - GherkinSbLcCompilerContract.compileStructuredBehaviourFeature
       - GherkinSbLcCompilerContract.computeLifecycleSneakPaths
@@ -31,6 +32,7 @@ tasks:
       - GherkinSbLcCompilerContract.assertConfinedOutputPath
       - GherkinSbLcCompilerContract.sanitizeGherkinLine
       - GherkinSbLcCompilerContract.escapeGherkinTableCell
+      - BddCliGateContract.runGherkinExtract
     satisfies-requirements:
       - FR-084-01-SB-LC-GHERKIN-COMPILER
       - SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
@@ -52,7 +54,6 @@ tasks:
       - PolyglotStepVerifierContract.isSafeStepRegex
       - PolyglotStepVerifierContract.parsePolyglotStepDefinitions
       - PolyglotStepVerifierContract.verifyFeatureStepBindings
-      - BddCliGateContract.runGherkinExtract
       - BddCliGateContract.runVerifyGherkin
     satisfies-requirements:
       - FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
@@ -71,6 +72,7 @@ tasks:
     implements-components:
       - CMP-CORE
     implements-contracts:
+      - BddVerificationEvidenceContract.parseTableRowCells
       - BddVerificationEvidenceContract.buildVerificationEvidence
       - BddVerificationEvidenceContract.writeVerificationEvidence
       - BddVerificationEvidenceContract.appendVerificationEvidenceResults
@@ -161,8 +163,8 @@ superseded-by: null
 ## 2. Detailed Atomic Tasks, Touch-Scope & Verification Checkpoints
 
 ### `TSK-084-01`: Deterministic `SB-*` & Active `LC-*` Sneak-Path Compiler + 5-Language Polyglot Scaffolding
-- **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`
-- **Scope**: Implement `packages/core/src/verifiers/gherkin-compiler.ts` (`compileStructuredBehaviourFeature`, `computeLifecycleSneakPaths`, `compileLifecycleSneakPathFeature`, `sanitizeGherkinLine`, `escapeGherkinTableCell`, `assertConfinedOutputPath`), integrate it into `gherkin.ts` alongside legacy fenced ```` ```gherkin ```` extraction, add canonical language aliases (`typescript`, `python`, `rust`, `csharp`) in `polyglot-registry.ts`, and update `gherkin-scaffold.ts` / `gherkin-auto-scaffold.ts` so all 5 polyglot languages generate valid parameterized step definitions for `<state>`/`<trigger>` `Scenario Outline` placeholders under `lstat` no-symlink confinement and host-path/PII-free headers.
+- **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`, `CMP-CLI`
+- **Scope**: Implement `packages/core/src/verifiers/gherkin-compiler.ts` (`compileStructuredBehaviourFeature`, `computeLifecycleSneakPaths`, `compileLifecycleSneakPathFeature`, `sanitizeGherkinLine` stripping `\r`, `\n`, `\u2028`, `\u2029`, `\u0085`, `escapeGherkinTableCell`, `assertConfinedOutputPath`, clean omission of `Given`/`Dado` when optional `SB.given` is absent/empty), integrate it into `gherkin.ts` alongside legacy fenced ```` ```gherkin ```` extraction while removing/narrowing blanket fail-open `catch {}` blocks in `extractGherkinFeatures` so confinement (`ERR_PATH_TRAVERSAL_DETECTED`, `ERR_SYMLINK_FORBIDDEN`), invalid tags, and malformed `SB-*`/`LC-*` errors ALWAYS return `success: false` (exit `1`), pair `BddCliGateContract.runGherkinExtract` in `packages/cli/src/commands/gherkin.ts`, add canonical language aliases (`typescript`, `python`, `rust`, `csharp`) in `polyglot-registry.ts`, and update `gherkin-scaffold.ts` / `gherkin-auto-scaffold.ts` so all 5 polyglot languages generate valid parameterized step definitions for `<state>`/`<trigger>` `Scenario Outline` placeholders under `lstat` no-symlink confinement and host-path/PII-free headers.
 - **files-touched**:
   - `packages/core/src/verifiers/gherkin-compiler.ts`
   - `packages/core/src/verifiers/gherkin.ts`
@@ -170,49 +172,49 @@ superseded-by: null
   - `packages/core/src/verifiers/gherkin-auto-scaffold.ts`
   - `packages/core/src/verifiers/polyglot-registry.ts`
   - `packages/core/src/index.ts`
+  - `packages/cli/src/commands/gherkin.ts`
 - **Verification**: `pnpm --filter @aisdlc/core test -- gherkin-compiler gherkin-scaffold polyglot-registry`
 
-### `TSK-084-02`: ReDoS-Safe 5-Language `AISDLC005` Step Verifier & CLI Gate
+### `TSK-084-02`: ReDoS-Safe Linear-Scanner 5-Language `AISDLC005` Step Verifier & CLI Gate
 - **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`, `CMP-CLI`
-- **Scope**: Implement `packages/core/src/verifiers/gherkin-step-verifier.ts` (`isSafeStepRegex`, `parsePolyglotStepDefinitions`, `verifyFeatureStepBindings`) expanding `Scenario Outline` placeholders and checking step definitions across `typescript`, `python`, `go`, `rust`, and `csharp` for `undefined`, `ambiguous`, and `pending` bodies. Wire `AISDLC005` into `checkGherkinInSync` (`gherkin.ts`) honoring `pdac-v5-ratchet.json` strictly for frozen legacy IDs, and surface `AISDLC005` in `packages/cli/src/commands/verify.ts` and `gherkin.ts` using `repoRoot`-relative POSIX paths only.
+- **Scope**: Implement `packages/core/src/verifiers/gherkin-step-verifier.ts` (`isSafeStepRegex` using a **linear single-pass parenthesis-stack scanner** rejecting nested group quantifiers at any depth, unbounded or `n > 32` `{m,n}` quantifiers, backreferences `\1`–`\9`/`\k<`, lookarounds `(?=`, `(?!`, `(?<=`, `(?<!`, and `> 2` adjacent overlapping unbounded quantifiers, emitting explicit blocking `AISDLC005` on rejected patterns; `parsePolyglotStepDefinitions` classifying empty/comment-only/no-op bodies and language-aware pending markers without matching bare `'PENDING'`; `verifyFeatureStepBindings` enforcing 1:1 paired step-file lookup `tests/features/<sub?>/<stem>.feature` -> `tests/steps/<stem>.steps.ts` or polyglot equivalent across `typescript`, `python`, `go`, `rust`, and `csharp`). Wire `AISDLC005` into `checkGherkinInSync` (`gherkin.ts`) with blanket fail-open `catch {}` blocks removed/narrowed, enforcing `AISDLC005` on all compiled `SB-*`/`LC-*` and non-ratcheted `*-084-*`+ features (honoring `LEGACY_PDAC_V5_COMPILED_IDS` and shrink-only `LEGACY_PRE_084_FENCED_STEP_IDS`), and surface `AISDLC005` in `packages/cli/src/commands/verify.ts` using `repoRoot`-relative POSIX paths only.
 - **files-touched**:
   - `packages/core/src/verifiers/gherkin-step-verifier.ts`
   - `packages/core/src/verifiers/gherkin.ts`
   - `packages/core/src/types/index.ts`
-  - `packages/cli/src/commands/gherkin.ts`
   - `packages/cli/src/commands/verify.ts`
 - **Verification**: `pnpm --filter @aisdlc/core test -- gherkin-step-verifier gherkin`
 
-### `TSK-084-03`: Tamper-Evident `pdac-verification-evidence/v1alpha1` Emission in `bdd-runner.ts`
+### `TSK-084-03`: Tamper-Evident Atomic `pdac-verification-evidence/v1alpha1` Emission in `bdd-runner.ts`
 - **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`
-- **Scope**: Add `buildVerificationEvidence`, `writeVerificationEvidence`, and `appendVerificationEvidenceResults` in `packages/core/src/verifiers/bdd-runner.ts` emitting `reports/verification-evidence.json` strictly conforming to `schemas/product/verification-evidence.schema.json` using `execFileSync('git', ['rev-parse', 'HEAD'], { shell: false })`, `contentDigestFile` raw-LF SHA-256 citation digests, `lstat` no-symlink confinement inside `repoRoot`, deterministic `test-id` ordering, and zero PII/host paths.
+- **Scope**: Add escape-aware `parseTableRowCells` (unescaping `\|`, `\\`, `\n`) plus `buildVerificationEvidence`, `writeVerificationEvidence`, and `appendVerificationEvidenceResults` in `packages/core/src/verifiers/bdd-runner.ts` emitting `reports/verification-evidence.json` strictly conforming to `schemas/product/verification-evidence.schema.json` using deterministic single-writer atomic replacement (temp file + `fs.renameSync` and fresh reset/truncation at suite start), `execFileSync('git', ['rev-parse', 'HEAD'], { shell: false })`, `contentDigestFile` raw-LF SHA-256 citation digests, `lstat` no-symlink confinement inside `repoRoot`, deterministic `test-id` ordering, and zero PII/host paths.
 - **files-touched**:
   - `packages/core/src/verifiers/bdd-runner.ts`
   - `packages/core/src/types/index.ts`
   - `packages/core/src/index.ts`
 - **Verification**: `pnpm --filter @aisdlc/core test -- bdd-runner`
 
-### `TSK-084-04`: `AISDLC006` & `PRODUCT080`–`PRODUCT081` Freshness & Schema Gate in `verify testing`
+### `TSK-084-04`: `AISDLC006` & `PRODUCT080`–`PRODUCT081` Freshness, Revision & Completeness Gate in `verify testing`
 - **Mode**: `HUMAN_REVIEW_PLAN` 🟡 | **Owner**: `agent-developer` | **Components**: `CMP-083-PDAC-V03-ENGINE`, `CMP-CORE`, `CMP-CLI`
-- **Scope**: Implement `verifyVerificationEvidenceFile` in `packages/core/src/pdac/validators-citations-evidence.ts` enforcing `lstat` no-symlink confinement, $\le 5$ MiB byte cap, prototype-pollution key rejection, closed `verification-evidence.schema.json` validation (`PRODUCT080`, RFC 6901 pointer, zero raw scalar echo), duplicate `test-id` / disallowed target kind checks (`PRODUCT081`), and live RFC 0038 raw-LF SHA-256 freshness + `passed`-only checks (`AISDLC006`). Wire into `testing-coverage.ts` and `packages/cli/src/commands/verify.ts`.
+- **Scope**: Implement `verifyVerificationEvidenceFile` in `packages/core/src/pdac/validators-citations-evidence.ts` enforcing `lstat` no-symlink confinement, $\le 5$ MiB byte cap, prototype-pollution key rejection, closed `verification-evidence.schema.json` validation (`PRODUCT080`, RFC 6901 pointer, zero raw scalar echo), replacing legacy `external-test-id`/`target` checks with canonical `results[].test-id` duplicate detection and `results[].citations[].id` validation against `EVIDENCE_ALLOWED_TARGET_KINDS` (`functional-requirement`, `quality-requirement`, `constraint`, `structured-behaviour`, `domain-lifecycle`, `security-requirement`, `privacy-requirement`) (`PRODUCT081`), `evidence.revision === currentHeadSha` inside Git repos (`0000...` allowed only in non-Git fixtures), workspace completeness invariant requiring every non-ratcheted active `SB-*` to have at least one `passed` citation in `results[]`, and live RFC 0038 raw-LF SHA-256 freshness + `passed`-only checks (`AISDLC006`). Wire into `testing-coverage.ts` and `packages/cli/src/commands/verify.ts`.
 - **files-touched**:
   - `packages/core/src/pdac/validators-citations-evidence.ts`
   - `packages/core/src/verifiers/testing-coverage.ts`
   - `packages/cli/src/commands/verify.ts`
 - **Verification**: `pnpm test -- validators-citations-evidence testing-coverage verify`
 
-### `TSK-084-05`: Executable Root & Example BDD Step Runners Emitting Fresh Verification Evidence
+### `TSK-084-05`: Executable Root & Example BDD Step Runners Covering All Non-Ratcheted `SB-*`, Active `LC-*`, and `*-084-*` Features
 - **Mode**: `AUTONOMOUS` 🟢 | **Owner**: `agent-developer` | **Components**: `CMP-CORE`, `CMP-CLI`
-- **Scope**: Extract/compile `SB-084-*` and `LC-084-*` `.feature` files into `tests/features/`, implement executable Vitest/BDD step runners in `tests/steps/` executing all `CHG-084` features with real assertions against `@aisdlc/core` and emitting fresh root `reports/verification-evidence.json`, and update `examples/sentinel-core/tests/steps/telemetry.steps.spec.ts` to emit `examples/sentinel-core/reports/verification-evidence.json` without touching root evidence.
+- **Scope**: Extract/compile ALL non-ratcheted `SB-*` (`SB-083-*`, `SB-084-*`), active `LC-*` (`LC-083-PDAC-LIFECYCLE`, `LC-084-VERIFICATION-EVIDENCE-LIFECYCLE`), and `*-084-*` (`FR-084-*`, `UC-084-*`, `SPEC-CHG-084-*`, `SEC-REQ-084-*`, `PRIV-REQ-084-*`) `.feature` files into `tests/features/`, implement 1:1 paired executable step modules (`tests/steps/<stem>.steps.ts` exporting `registerSteps(registry)`) and Vitest BDD runner(s) (`tests/steps/*.spec.ts`) executing all of them with real assertions against `@aisdlc/core` and atomically emitting fresh root `reports/verification-evidence.json` (clearing stale evidence at suite start) citing every active `SB-*`, `LC-*`, and `FR-084-*`, guaranteeing `aisdlc verify gherkin` exits `0` with ZERO `AISDLC005` violations on this repository. Update `examples/sentinel-core/tests/steps/telemetry.steps.spec.ts` to emit `examples/sentinel-core/reports/verification-evidence.json` atomically without touching root evidence.
 - **files-touched**:
   - `tests/features`
   - `tests/steps`
   - `examples/sentinel-core/tests/steps/telemetry.steps.spec.ts`
-- **Verification**: `pnpm run test:bdd && pnpm run verify:testing`
+- **Verification**: `pnpm run test:bdd && pnpm run verify:gherkin && pnpm run verify:testing`
 
 ### `TSK-084-06`: Root BDD Suite & CI Pipeline Wiring (`vitest.config.ts`, `package.json`, `.github/workflows/ci.yml`)
 - **Mode**: `AUTONOMOUS` 🟢 | **Owner**: `agent-devops` | **Components**: `CMP-CLI`
-- **Scope**: Add `'tests/steps/**/*.spec.ts'` to `vitest.config.ts`, update root `package.json` `"test:bdd": "vitest run tests/steps && vitest run examples/sentinel-core/tests/steps"` with fail-fast `&&` (no `|| true`), verify `.github/workflows/ci.yml` executes `pnpm run test:bdd` strictly before `node packages/cli/bin/aisdlc.js verify all` without `continue-on-error: true`, and verify zero PII/env leakage in CI logs.
+- **Scope**: Add `'tests/steps/**/*.spec.ts'` to `vitest.config.ts`, update root `package.json` `"test:bdd": "vitest run tests/steps --no-file-parallelism && vitest run examples/sentinel-core/tests/steps --no-file-parallelism"` with deterministic single-writer execution and fail-fast `&&` (no `|| true`), verify `.github/workflows/ci.yml` executes `pnpm run test:bdd` strictly before `node packages/cli/bin/aisdlc.js verify all` without `continue-on-error: true`, and verify zero PII/env leakage in CI logs.
 - **files-touched**:
   - `vitest.config.ts`
   - `package.json`
