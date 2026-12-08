@@ -53,8 +53,16 @@ const GENERIC_BDD_TAGS = new Set([
   'integration',
 ]);
 
-const REQ_PREFIXES = ['FR-', 'QR-', 'CON-', 'SEC-REQ-', 'SAF-REQ-'];
-const REQ_TYPES = new Set(['requirement', 'security-requirement', 'safety-requirement']);
+const REQ_PREFIXES = ['FR-', 'QR-', 'CON-', 'SEC-REQ-', 'PRIV-REQ-', 'SAF-REQ-'];
+const REQ_TYPES = new Set([
+  'requirement',
+  'functional-requirement',
+  'quality-requirement',
+  'constraint',
+  'security-requirement',
+  'privacy-requirement',
+  'safety-requirement',
+]);
 const REQ_CATEGORIES = new Set(['functional', 'quality', 'constraint', 'security', 'safety']);
 
 export interface ScannedRequirement {
@@ -105,7 +113,7 @@ export function calculateJaccardSimilarity(setA: Set<string>, setB: Set<string>)
 
 export function extractNormativeText(body: string): string {
   const withoutGherkin = body.replace(/```[\s\S]*?```/g, ' ');
-  const secMatch = withoutGherkin.match(/##\s+1\.\s+([^\n]+)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##\s+2\.|\r?\n##|$)/);
+  const secMatch = withoutGherkin.match(/##\s+(?:1\.\s+)?(Requirement|Requisito|[^\n]+)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##\s+2\.|\r?\n##|$)/);
   if (secMatch) {
     return secMatch[2].trim().toLowerCase().replace(/\s+/g, ' ');
   }

@@ -13,6 +13,7 @@ import {
   GherkinSyncCheckResult,
 } from '../types/index.js';
 import { canonicalSort, walkMdFiles } from '../utils/fs.js';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import { resolveFeatureTargetLanguages } from './gherkin-language-resolver.js';
 import { GHERKIN_GENERATOR_SPECS } from './gherkin-scaffold.js';
 
@@ -29,24 +30,16 @@ export function parseMarkdownFrontmatter(content: string): {
 } {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return { frontmatter: {}, body: content };
-
-  const yamlLines = match[1].split('\n');
+  const parsed = parseSafeYamlFrontmatter(content);
   const frontmatter: MarkdownFrontmatter = {};
-
-  for (const line of yamlLines) {
-    const parts = line.split(':');
-    if (parts.length >= 2) {
-      const key = parts[0].trim();
-      let val = parts.slice(1).join(':').trim();
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        val = val.substring(1, val.length - 1);
+  if (parsed.ok && parsed.data) {
+    for (const [key, val] of Object.entries(parsed.data)) {
+      if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+        frontmatter[key] = String(val);
       }
-      frontmatter[key] = val;
     }
   }
-
-  const body = content.substring(match[0].length);
-  return { frontmatter, body };
+  return { frontmatter, body: content.substring(match[0].length) };
 }
 
 export function extractGherkinBlock(body: string): string[] {

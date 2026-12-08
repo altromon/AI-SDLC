@@ -434,6 +434,13 @@ export * from './pdac/diagnostics.js';
 export * from './pdac/yaml-frontmatter.js';
 export * from './pdac/bilingual-sections.js';
 export * from './pdac/digest.js';
+export * from './pdac/validators-baseline.js';
+export * from './pdac/validators-changes-config.js';
+export * from './pdac/validators-citations-evidence.js';
+export * from './pdac/verify-model.js';
+export * from './pdac/validators-aisdlc-policy.js';
+export * from './pdac/v5-ratchet.js';
+export * from './migrate/pdac-v5-artifact-migrator.js';
 export {
   TYPE_TO_SCHEMA_MAP,
   extractFrontmatter,

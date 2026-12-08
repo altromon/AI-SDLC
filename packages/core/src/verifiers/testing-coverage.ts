@@ -241,15 +241,9 @@ export function scanAllTestArtifacts(rootDir: string, customPatterns?: readonly 
   return reqToTestsMap;
 }
 
-const NOMINAL_KEYWORDS = /\b(nominal|happy|valid|exitoso|normal|standard|flujo principal)\b/i;
-const BOUNDARY_KEYWORDS = /\b(boundary|limit|edge|min|max|l[ií]mite|borde|extremo|rango)\b/i;
-const INVALID_KEYWORDS =
-  /\b(invalid|out[- ]of[- ]range|error|null|empty|reject|fail|unauthorized|exception|inv[aá]lido|fuera de rango|rechaz|excepci[oó]n|fallo)\b/i;
-
 export interface ScenarioChunk {
   tags: string;
   header: string;
-  isOutline: boolean;
 }
 
 export function extractScenariosForReq(gherkinText: string, reqId: string): ScenarioChunk[] {
@@ -263,8 +257,7 @@ export function extractScenariosForReq(gherkinText: string, reqId: string): Scen
     if (line.startsWith('@')) {
       pendingTags += ' ' + line;
     } else if (/^(Scenario|Escenario|Scenario Outline|Esquema del escenario):/i.test(line)) {
-      const isOutline = /^(Scenario Outline|Esquema del escenario):/i.test(line);
-      chunks.push({ tags: pendingTags.toLowerCase(), header: line, isOutline });
+      chunks.push({ tags: pendingTags.toLowerCase(), header: line });
       pendingTags = '';
     }
   }
@@ -273,20 +266,18 @@ export function extractScenariosForReq(gherkinText: string, reqId: string): Scen
 
 const INVALID_TAG_RE = /@(invalid|error|out-of-range)\b/i;
 
-export function isInvalidScenario(chunk: ScenarioChunk, combined: string): boolean {
-  return INVALID_TAG_RE.test(chunk.tags) || INVALID_KEYWORDS.test(combined);
+export function isInvalidScenario(chunk: ScenarioChunk, _combined = ''): boolean {
+  return INVALID_TAG_RE.test(chunk.tags);
 }
 
-export function isBoundaryScenario(chunk: ScenarioChunk, combined: string, isInvalid: boolean): boolean {
-  if (chunk.tags.includes('@boundary') || BOUNDARY_KEYWORDS.test(combined)) return true;
-  return chunk.isOutline && !isInvalid;
+export function isBoundaryScenario(chunk: ScenarioChunk, _combined = '', _isInvalid = false): boolean {
+  return chunk.tags.includes('@boundary');
 }
 
 export function classifyScenarioChunk(chunk: ScenarioChunk, cov: BddVariantCoverage): void {
-  const combined = `${chunk.tags} ${chunk.header}`;
-  const isInvalid = isInvalidScenario(chunk, combined);
-  const isBoundary = isBoundaryScenario(chunk, combined, isInvalid);
-  const isNominal = chunk.tags.includes('@nominal') || NOMINAL_KEYWORDS.test(combined) || (!isInvalid && !isBoundary);
+  const isInvalid = isInvalidScenario(chunk);
+  const isBoundary = isBoundaryScenario(chunk);
+  const isNominal = chunk.tags.includes('@nominal');
 
   if (isNominal) cov.nominal = true;
   if (isBoundary) cov.boundary = true;

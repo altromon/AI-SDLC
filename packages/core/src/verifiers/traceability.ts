@@ -457,8 +457,16 @@ function resolveProductTraces(
   associatedHandoff: ProductHandoff | undefined,
   artifactMap: Map<string, ArtifactEntry>
 ): { traces: string[]; isConforme: boolean } {
+  const verificationRefs = Array.isArray(fm.verification)
+    ? (fm.verification as Array<Record<string, unknown>>)
+        .map((v) => (typeof v?.['scenario-ref'] === 'string' ? v['scenario-ref'] : ''))
+        .filter(Boolean)
+    : [];
   const traces: string[] = [
     ...extractArrayOrSingle(fm['derives-from']),
+    ...extractArrayOrSingle(fm['derived-from']),
+    ...extractArrayOrSingle(fm['applies-to']),
+    ...verificationRefs,
     ...extractArrayOrSingle(fm['mitigates-abuse-case']),
     ...extractArrayOrSingle(fm['governs-ropa']),
     ...extractArrayOrSingle(fm['protects-data-assets']),

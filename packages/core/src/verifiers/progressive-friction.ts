@@ -31,6 +31,8 @@ export const PROTECTED_BYPASS_PATTERNS: RegExp[] = [
   /08_security_concept\.md$/i,
   /09_decisions[\\/]/i,
   /migrations?[\\/]/i,
+  // Protect pdac-v5-ratchet.json from unauthorized modifications
+  /pdac-v5-ratchet\.json$/i,
   /^\.github[\\/]CODEOWNERS$/i,
 ];
 
