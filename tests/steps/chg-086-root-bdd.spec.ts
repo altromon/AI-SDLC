@@ -56,8 +56,6 @@ const CHG_086_BDD_SPECS: readonly BddSuiteSpec[] = [
   {
     id: 'SEC-REQ-086-01-SAFE-MUTATION-EXECUTION-AND-PATH-CONFINEMENT',
     featureRel: 'tests/features/security/sec-req-086-01-safe-mutation-execution-and-path-confinement.feature',
-    specRel: 'specs/security/requirements/sec-req-086-01-safe-mutation-execution-and-path-confinement.md',
-    citationId: 'SEC-REQ-086-01-SAFE-MUTATION-EXECUTION-AND-PATH-CONFINEMENT',
     register: registerSec08601,
   },
   {

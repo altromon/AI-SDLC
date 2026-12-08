@@ -9,6 +9,7 @@ import * as readline from 'node:readline/promises';
 import {
   writeReportFileIfChanged,
   checkGherkinInSync,
+  confineWorkspacePath,
   parseQualityPolicy,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
@@ -1807,24 +1808,27 @@ export function runVerifyMutation(options: MutationVerifyOptions = {}): boolean 
 }
 
 export function resolveMutationReportCandidate(root: string, policyPath?: string): string {
-  const policyFile = policyPath ? path.resolve(root, policyPath) : path.join(root, 'quality-policy.yaml');
+  const policyFile = confineWorkspacePath(policyPath || 'quality-policy.yaml', root, {
+    mustExist: Boolean(policyPath),
+  });
   let relReport = 'reports/mutation/mutation.json';
   if (fs.existsSync(policyFile)) {
-    try {
-      const policy = parseQualityPolicy(fs.readFileSync(policyFile, 'utf-8'));
-      if (policy.mutation_testing?.report_path) relReport = policy.mutation_testing.report_path;
-    } catch {
-      // Fallback to default report path; verifyMutationGate enforces policy confinement
-    }
+    const policy = parseQualityPolicy(fs.readFileSync(policyFile, 'utf-8'));
+    if (policy.mutation_testing?.report_path) relReport = policy.mutation_testing.report_path;
   }
-  return path.isAbsolute(relReport) ? relReport : path.resolve(root, relReport);
+  return confineWorkspacePath(relReport, root);
 }
 
 export function evaluateConditionalMutationGate(
   options: QualityVerifyOptions,
   root: string
 ): { success: boolean; state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED' } {
-  const reportCandidate = resolveMutationReportCandidate(root, options.policy);
+  let reportCandidate: string;
+  try {
+    reportCandidate = resolveMutationReportCandidate(root, options.policy);
+  } catch {
+    return { success: false, state: 'GATE-BLOCKED' };
+  }
   const reportExists = fs.existsSync(reportCandidate);
   if (!options.withMutation && !reportExists) {
     return { success: true, state: 'SKIPPED' };

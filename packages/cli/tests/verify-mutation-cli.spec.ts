@@ -1,6 +1,6 @@
 /**
- * Cites: FR-086-02-CLI-VERIFY-MUTATION-AND-VERIFY-ALL, SEC-REQ-086-01-SAFE-MUTATION-EXECUTION-AND-PATH-CONFINEMENT
- * Tags: @CHG-086 @FR-086-02-CLI-VERIFY-MUTATION-AND-VERIFY-ALL
+ * Cites: FR-086-02-CLI-VERIFY-MUTATION-AND-VERIFY-ALL, FR-086-03-STRYKER-CONFIG-LICENSES-AND-CI-CACHE, SEC-REQ-086-01-SAFE-MUTATION-EXECUTION-AND-PATH-CONFINEMENT
+ * Tags: @CHG-086 @FR-086-02-CLI-VERIFY-MUTATION-AND-VERIFY-ALL @FR-086-03-STRYKER-CONFIG-LICENSES-AND-CI-CACHE
  */
 import * as fs from 'node:fs';
 import * as os from 'node:os';
@@ -257,5 +257,90 @@ describe('@aisdlc/cli runVerifyMutation & runVerifyAll AISDLC007 Integration (FR
     expect(JSON.parse(jsonOut).score).toBe(85);
     const textOut = captureConsoleLog(() => printMutationGateText(sampleResult));
     expect(textOut).toContain('AISDLC007');
+  });
+
+  it('@security runVerifyAll fails closed (GATE-BLOCKED) on unconfined policy or report_path traversal', () => {
+    const { rootDir, policyPath } = createCliWorkspace();
+    // 1. Policy path escaping workspace root -> GATE-BLOCKED (not SKIPPED)
+    const outBadPolicy = captureConsoleLog(() => {
+      const ok = runVerifyAll({ root: rootDir, policy: '../../outside-policy.yaml', json: true });
+      expect(ok).toBe(false);
+    });
+    const parsedBadPolicy = JSON.parse(outBadPolicy);
+    expect(parsedBadPolicy.gates?.mutation?.success).toBe(false);
+    expect(parsedBadPolicy.gates?.mutation?.state).toBe('GATE-BLOCKED');
+
+    // 2. report_path inside policy escaping workspace root -> GATE-BLOCKED (not SKIPPED)
+    fs.writeFileSync(
+      policyPath,
+      [
+        'version: "1.0"',
+        'project: "TraversalReport"',
+        'enforcement_mode: "STRICT"',
+        'ratchet_mode: true',
+        'thresholds:',
+        '  mutation_testing:',
+        '    min_mutation_score: 50',
+        '    report_path: "../../outside-mutation.json"',
+        '',
+      ].join('\n'),
+      'utf-8'
+    );
+    const outBadReport = captureConsoleLog(() => {
+      const ok = runVerifyAll({ root: rootDir, policy: policyPath, json: true });
+      expect(ok).toBe(false);
+    });
+    const parsedBadReport = JSON.parse(outBadReport);
+    expect(parsedBadReport.gates?.mutation?.success).toBe(false);
+    expect(parsedBadReport.gates?.mutation?.state).toBe('GATE-BLOCKED');
+  });
+});
+
+describe('FR-086-03-STRYKER-CONFIG-LICENSES-AND-CI-CACHE', () => {
+  const repoRoot = path.resolve(__dirname, '../../..');
+
+  it('@nominal verifies stryker.config.mjs, quality-policy.yaml, THIRD_PARTY_NOTICES.md, and ci.yml wiring', () => {
+    const strykerConfig = fs.readFileSync(path.join(repoRoot, 'stryker.config.mjs'), 'utf-8');
+    expect(strykerConfig).toContain("testRunner: 'vitest'");
+    expect(strykerConfig).toContain("coverageAnalysis: 'perTest'");
+    expect(strykerConfig).toContain('packages/core/src/**/*.ts');
+    expect(strykerConfig).toContain('packages/cli/src/**/*.ts');
+    expect(strykerConfig).toContain('packages/mcp/src/**/*.ts');
+    expect(strykerConfig).toContain('reports/mutation/mutation.json');
+    expect(strykerConfig).toContain('reports/mutation/stryker-incremental.json');
+
+    const policyYaml = fs.readFileSync(path.join(repoRoot, 'quality-policy.yaml'), 'utf-8');
+    expect(policyYaml).toContain('mutation_testing:');
+    expect(policyYaml).toContain('min_mutation_score:');
+    expect(policyYaml).toContain('break_on_regression: true');
+
+    const notices = fs.readFileSync(path.join(repoRoot, 'THIRD_PARTY_NOTICES.md'), 'utf-8');
+    expect(notices).toContain('@stryker-mutator/core');
+    expect(notices).toContain('@stryker-mutator/vitest-runner');
+
+    const ciYml = fs.readFileSync(path.join(repoRoot, '.github/workflows/ci.yml'), 'utf-8');
+    expect(ciYml).toContain('mutation-testing');
+    expect(ciYml).toContain('stryker-incremental');
+    expect(ciYml).toContain('--incremental');
+    expect(ciYml).toContain('release/*');
+  });
+
+  it('@boundary verifies incremental cache restore-keys pin OS and lockfile/config hashes in ci.yml', () => {
+    const ciYml = fs.readFileSync(path.join(repoRoot, '.github/workflows/ci.yml'), 'utf-8');
+    expect(ciYml).toContain("hashFiles('pnpm-lock.yaml', 'stryker.config.mjs', 'vitest.config.*')");
+    expect(ciYml).toContain('actions/cache@v4');
+    expect(ciYml).toContain('verify:mutation');
+  });
+
+  it('@invalid rejects .git report_path confinement inside evaluateConditionalMutationGate', () => {
+    const { rootDir, policyPath } = createCliWorkspace();
+    fs.writeFileSync(
+      policyPath,
+      'version: "1.0"\nthresholds:\n  mutation_testing:\n    report_path: ".git/config"\n',
+      'utf-8'
+    );
+    const verdict = evaluateConditionalMutationGate({ root: rootDir, policy: policyPath }, rootDir);
+    expect(verdict.success).toBe(false);
+    expect(verdict.state).toBe('GATE-BLOCKED');
   });
 });

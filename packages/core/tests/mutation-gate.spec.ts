@@ -466,6 +466,9 @@ describe('SEC-REQ-086-01 Security Mitigations (@security)', () => {
       '../../outside/**/*.ts',
       'packages/core/src/**/*.ts,,packages/cli/src/**/*.ts',
       'packages/core/src/**/*.ts,',
+      '{..}/{..}/outside.ts',
+      'src/.git/config',
+      'src/{.GIT}/hooks/pre-commit',
       '',
     ];
 
@@ -590,5 +593,39 @@ describe('Mutation Gate Internal Helpers Unit Coverage (TSK-086-01)', () => {
       score: 72, killed: 72, survived: 28, timeout: 0, noCoverage: 0, totalMutants: 100, updatedAt: '2026-12-08T00:00:00.000Z',
     });
     expect(qg.readPreservedMutationBlock(baseFile)?.score).toBe(72);
+  });
+
+  it('@security fails closed with AISDLC007 on invalid min_mutation_score (NaN, Infinity, -1, 101, null)', () => {
+    const rootDir = makeTempWorkspace();
+    const reportPath = path.join(rootDir, 'reports/mutation/mutation.json');
+    fs.writeFileSync(
+      reportPath,
+      buildMultiPackageReport({ core: ['Killed'], cli: ['Killed'], mcp: ['Killed'] }),
+      'utf-8'
+    );
+
+    const invalidYamlValues = ['.nan', '.inf', '-1', '101', 'null'];
+    for (const badVal of invalidYamlValues) {
+      const policyPath = path.join(rootDir, `bad-policy-${badVal.replace(/[^a-z0-9]/gi, '_')}.yaml`);
+      fs.writeFileSync(
+        policyPath,
+        [
+          'version: "1.0"',
+          'project: "InvalidMinScore"',
+          'enforcement_mode: "STRICT"',
+          'ratchet_mode: false',
+          'thresholds:',
+          '  mutation_testing:',
+          `    min_mutation_score: ${badVal}`,
+          '    report_path: "reports/mutation/mutation.json"',
+          '',
+        ].join('\n'),
+        'utf-8'
+      );
+      const res = verifyMutationGate({ rootDir, policyPath, reportPath, ratchet: false });
+      expect(res.success).toBe(false);
+      expect(res.state).toBe('GATE-BLOCKED');
+      expect(res.diagnostics.some((d) => d.code === 'AISDLC007' && /min_mutation_score/i.test(d.message))).toBe(true);
+    }
   });
 });

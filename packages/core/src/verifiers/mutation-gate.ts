@@ -125,18 +125,15 @@ export function confineWorkspacePath(
 }
 
 export function validateMutatePatterns(mutate: string): string[] {
-  if (typeof mutate !== 'string' || mutate.length === 0 || !MUTATE_ALLOWLIST_RE.test(mutate)) {
+  if (typeof mutate !== 'string' || !MUTATE_ALLOWLIST_RE.test(mutate)) {
     throw new Error('AISDLC007: Invalid --mutate pattern (disallowed characters or empty value)');
   }
   const segments = mutate.split(',');
   for (const rawSegment of segments) {
-    const pattern = rawSegment.startsWith('!') ? rawSegment.slice(1) : rawSegment;
-    const isInvalid =
-      pattern.length === 0 ||
-      pattern.startsWith('-') ||
-      pattern.startsWith('/') ||
-      pattern.split('/').includes('..');
-    if (isInvalid) {
+    const pattern = rawSegment.replace(/^!/, '');
+    const normalizedSegments = pattern.replace(/[{}]/g, '').split('/');
+    const hasUnsafeSegment = normalizedSegments.some((seg) => /^(?:\.\.|\.git)$/i.test(seg));
+    if (/^(?:$|-|\/)/.test(pattern) || hasUnsafeSegment) {
       throw new Error(`AISDLC007: Unsafe --mutate segment rejected: "${rawSegment}"`);
     }
   }
@@ -322,19 +319,16 @@ export function evaluateMutationThresholds(
   baselineScore?: number,
   minScore?: number
 ): MutationDiagnostic[] {
+  if (minScore !== undefined && !isValidMutationScore(minScore)) {
+    throw new Error(`AISDLC007: Invalid min_mutation_score: ${String(minScore)}`);
+  }
   const diags: MutationDiagnostic[] = [];
   const s = summary.score;
-  if (typeof minScore === 'number' && Number.isFinite(minScore) && s < minScore) {
-    diags.push({
-      code: 'AISDLC007', severity: 'error', currentScore: s, minScore, delta: s - minScore,
-      message: `Mutation score ${s.toFixed(2)}% below min_mutation_score ${minScore.toFixed(2)}%`,
-    });
+  if (minScore !== undefined && s < minScore) {
+    diags.push({ code: 'AISDLC007', severity: 'error', currentScore: s, minScore, delta: s - minScore, message: `Score ${s.toFixed(2)}% < min ${minScore.toFixed(2)}%` });
   }
   if (ratchetActive && baselineScore !== undefined && s < baselineScore) {
-    diags.push({
-      code: 'AISDLC007', severity: 'error', currentScore: s, baselineScore, delta: s - baselineScore,
-      message: `Mutation score regressed from ${baselineScore.toFixed(2)}% to ${s.toFixed(2)}%`,
-    });
+    diags.push({ code: 'AISDLC007', severity: 'error', currentScore: s, baselineScore, delta: s - baselineScore, message: `Score regressed ${baselineScore.toFixed(2)}% -> ${s.toFixed(2)}%` });
   }
   return diags;
 }

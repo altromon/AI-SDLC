@@ -21,7 +21,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- mutation-gate quality-gate && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
     implements-contracts:
@@ -42,7 +42,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- verify && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CLI
       - CMP-CORE
@@ -61,7 +61,7 @@ tasks:
       method: quality-gate
       command-or-criteria: pnpm run verify:licenses && pnpm run verify:mutation -- --report reports/mutation/mutation.json --ratchet
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -79,7 +79,7 @@ tasks:
       method: cucumber-bdd
       command-or-criteria: pnpm test && pnpm run test:bdd && pnpm run verify:all && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI

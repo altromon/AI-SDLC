@@ -160,7 +160,9 @@ export function applyMutationTestingThresholds(policy: QualityPolicy, raw: unkno
   if (!raw || typeof raw !== 'object') return;
   const mt = raw as Record<string, unknown>;
   const next: MutationTestingPolicy = { ...(policy.mutation_testing ?? {}) };
-  if (mt.min_mutation_score !== undefined) next.min_mutation_score = Number(mt.min_mutation_score);
+  if (mt.min_mutation_score !== undefined) {
+    next.min_mutation_score = typeof mt.min_mutation_score === 'number' ? mt.min_mutation_score : Number.NaN;
+  }
   if (typeof mt.break_on_regression === 'boolean') next.break_on_regression = mt.break_on_regression;
   if (typeof mt.report_path === 'string') next.report_path = mt.report_path;
   if (typeof mt.incremental === 'boolean') next.incremental = mt.incremental;
