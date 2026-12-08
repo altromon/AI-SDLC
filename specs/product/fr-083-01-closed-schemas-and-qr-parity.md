@@ -2,16 +2,17 @@
 id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
 type: functional-requirement
 title: Closed PDaC v1alpha2 JSON Schemas and Security-Privacy QR Structural Alignment
-status: draft
+status: active
 derived-from:
   - UC-083-PDAC-V03-CORE
 verification:
   - scenario-ref: SB-083-PDAC-VALIDATION
 ---
+
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
 -->
 ## Requirement
 
@@ -77,3 +78,10 @@ Feature: Closed PDaC v1alpha2 JSON Schemas and Security-Privacy QR Structural Al
 ## Rationale
 
 Enforces deterministic PDaC v0.3 core governance.
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Implementación verificada (TSK-083-01, TSK-083-02, TSK-083-03, TSK-083-04, TSK-083-05, TSK-083-06, TSK-083-07, TSK-083-08) | chg-083-pdac-v03-core |

@@ -2,7 +2,7 @@
 id: UC-083-PDAC-V03-CORE
 type: use-case
 title: Enforce Deterministic PDaC v0.3 Core Validation, Bilingual Contracts, and QR Security-Privacy Parity
-status: draft
+status: active
 primary-actor: ACT-HUMAN-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
@@ -13,6 +13,7 @@ governed-by:
   - BR-083-01-DETERMINISTIC-PDAC-CONTRACT
   - BR-083-02-MONOTONIC-RATCHET-INVARIANT
 ---
+
 
 # UC-083-PDAC-V03-CORE: Enforce Deterministic PDaC v0.3 Core Validation, Bilingual Contracts, and QR Security-Privacy Parity
 
@@ -86,3 +87,10 @@ Feature: Deterministic PDaC v0.3 Core Validation, Bilingual Contracts, and QR Se
     Then deterministic diagnostics are emitted in Unicode code-point order with RFC 6901 JSON Pointers where applicable
     And the command exits with non-zero status "1"
 ```
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Implementación verificada (TSK-083-01, TSK-083-02, TSK-083-03, TSK-083-04, TSK-083-05, TSK-083-06, TSK-083-07, TSK-083-08) | chg-083-pdac-v03-core |

@@ -21,7 +21,7 @@ superseded-by: null
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
   - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
     digest: sha256:123746357326070006a5dfd7b35d1587e15c777bddc40d54c8e0e262a7b7fdeb
   - id: ACT-THREAT-ROGUE-AGENT

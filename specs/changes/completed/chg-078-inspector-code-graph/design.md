@@ -25,10 +25,10 @@ citations:
     digest: sha256:9f51e4fdc641f3272a523277a72418b86166aa63bc89c54b03666caf39a61e53
     comment: Componente arquitectónico central (@aisdlc/core)
   - id: CMP-CLI
-    digest: sha256:f729554cf4c1ec0e604ac3c9404e1e468d2a0cc89d702be6fb3944e222a56d63
+    digest: sha256:8ba55b7ee72f65c013d20ff81495569ad8661138de0d97779b000a4c040a13c1
     comment: Adaptador primario CLI (@aisdlc/cli)
   - id: CMP-MCP-SERVER
-    digest: sha256:7fad8fef4279bdaee009b41528cb4b3a003529962f6e4e91f932ed13c3c9ab1d
+    digest: sha256:5698cefea1476393f925c76491d710958e4be968d79428f1569438f58d19d33a
     comment: Adaptador primario MCP (@aisdlc/mcp)
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "@aisdlc/core",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "Deterministic domain verification, compliance, and reporting engine for AI-SDLC",
   "license": "Apache-2.0",
   "author": "Alfonso Troyano Montes",

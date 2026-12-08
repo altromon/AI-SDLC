@@ -21,7 +21,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- schema-registry schemas
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
     implements-contracts:
@@ -38,7 +38,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- yaml-frontmatter bilingual-sections
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
     implements-contracts:
@@ -66,7 +66,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- digest pdac-recite check mcp
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
       - CMP-CLI
@@ -92,7 +92,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- pdac-validators
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
     implements-contracts:
@@ -110,7 +110,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- aisdlc-policy v5-ratchet testing-coverage gherkin traceability duplicates progressive-friction
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
     implements-contracts:
@@ -129,7 +129,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- pdac-v5-artifact-migrator fs-jail migrate integration
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-053-MIGRATE-ENGINE
       - CMP-CLI
@@ -148,7 +148,7 @@ tasks:
       method: quality-gate
       command-or-criteria: npx aisdlc verify schemas && npx aisdlc verify pdac && npx aisdlc verify privacy && pnpm run verify:example
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
       - CMP-053-MIGRATE-ENGINE
@@ -176,7 +176,7 @@ tasks:
       method: cucumber-bdd
       command-or-criteria: pnpm run verify:all && pnpm run verify:example
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
       - CMP-053-MIGRATE-ENGINE

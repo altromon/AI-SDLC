@@ -2,16 +2,17 @@
 id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
 type: functional-requirement
 title: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gate
-status: draft
+status: active
 derived-from:
   - UC-083-PDAC-V03-CORE
 verification:
   - scenario-ref: SB-083-PDAC-VALIDATION
 ---
+
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
   - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
     digest: sha256:68e26e990190f46942b3eebd8d0073c394f79c480d4968fe1c359b8f13fe9540
 -->
@@ -76,3 +77,10 @@ Feature: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gat
 ## Rationale
 
 Enforces deterministic PDaC v0.3 core governance.
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Implementación verificada (TSK-083-01, TSK-083-02, TSK-083-03, TSK-083-04, TSK-083-05, TSK-083-06, TSK-083-07, TSK-083-08) | chg-083-pdac-v03-core |

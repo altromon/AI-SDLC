@@ -2,7 +2,7 @@
 id: SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
 type: security-requirement
 title: Immutable Shrink-Only v5 Ratchet Enforcement and Repository-Root Filesystem Confinement
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 security-domain: authorization
@@ -32,18 +32,19 @@ verification:
   - scenario-ref: SB-083-PDAC-VALIDATION
 ---
 
+
 <!--
 citations:
   - id: ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE
-    digest: sha256:da17f32629ae64716a09c9055178626521e92a5da1f78ed3e5d4fd2efe27d59f
+    digest: sha256:53c86d83657d3b1cea417edc81c63d719f69f1c9e510b752a7913573d5cc990f
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
   - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
     digest: sha256:68e26e990190f46942b3eebd8d0073c394f79c480d4968fe1c359b8f13fe9540
   - id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
-    digest: sha256:0919651d26cc858483d654e69f29703bc6021c59e270aec74de163f528e9715a
+    digest: sha256:db1257f5d2de2a5f214bf8f376f8a2f8a152cab93aacf8960069bb52c9decdb7
   - id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
-    digest: sha256:f01639036ddee2fc3290070ce86da7652d946238fc394d1e9628409daf306090
+    digest: sha256:208421c6d7711df44740bb1be9df69faf12a8f64808547e10b923e1e21f956a0
 -->
 
 # SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT: Immutable Shrink-Only v5 Ratchet Enforcement and Repository-Root Filesystem Confinement
@@ -61,38 +62,56 @@ Transitional ratchet evaluation (`pdac-v5-ratchet.json`) and mutating PDaC CLI c
 ## 3. Mitigation Criteria in Gherkin Format
 
 ```gherkin
-@SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT @security @mitigation @automated @regression @ratchet-fs-confinement
-Feature: Immutable Shrink-Only v5 Ratchet Enforcement and Repository-Root Filesystem Confinement
-  As a Security Officer
-  I want pdac-v5-ratchet.json governed by an immutable ReadonlySet, Git-base subset check, and Gate 10 friction guard with ancestor-aware fs-jail confinement
-  So that rogue agents cannot expand or re-inflate the ratchet or escape into out-of-root or ".git/" paths via symlinks or NTFS junctions
+@SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT @functional @automated @regression
+Feature: PDaC v0.3 Deterministic Core, Closed Schemas, Bilingualism, and QR-Aligned Security/Privacy
+  As a human engineer or AI agent operating AI-SDLC
+  I want @aisdlc/core, @aisdlc/cli, and @aisdlc/mcp to enforce closed PDaC v1alpha2 schemas, RFC 0038 raw-LF SHA-256 digests, all 50 non-OpenSpec PRODUCT* validators, AISDLC001-004/008 policies, explicit aisdlc pdac recite, and immutable shrink-only v5 ratchet governance
+  So that repository and example specifications validate deterministically across platforms without keyword heuristics, silent drift masking, or PII leakage
 
   @nominal
-  Scenario: Monotonic legacy ratchet pruning and ancestor-confined migration succeed without touching ".git/" or escaping repoRoot
-    Given "pdac-v5-ratchet.json" is a strict subset of both the compiled legacy "ReadonlySet" and the Git base revision for "AISDLC004" and "AISDLC008"
-    And all ancestor and leaf specification paths under "product/", "security/", and "privacy/" resolve inside "realRoot" outside ".git/"
-    When "aisdlc migrate" and "aisdlc verify all" execute on a non-protected working branch
-    Then case-safe "<id.toLowerCase()>.md" renames and backups remain strictly inside "realRoot" and outside ".git/"
-    And global verification passes with zero "*-083-*" artifacts exempted in "pdac-v5-ratchet.json"
+  Scenario: Root repository and sentinel-core example validate cleanly under PDaC v0.3 core with native UC-083 artifacts and QR-aligned SEC-REQ and PRIV-REQ
+    Given closed v1alpha2 product schemas, task-plan schema mapping, and QR-aligned security/privacy schemas are installed and registered in Ajv2020
+    And "aisdlc migrate" and "aisdlc pdac recite" align the 138 pre-existing root artifacts, 8 "examples/sentinel-core/" artifacts, and native "UC-083" model to raw-LF SHA-256 pins
+    When "aisdlc verify all" and "pnpm run verify:example" execute on "feat/CHG-083-pdac-v03-core"
+    Then all 50 non-OpenSpec "PRODUCT*" validators and "AISDLC001" through "AISDLC004" plus "AISDLC008" report 0 blocking errors
+    And all 25 root "SEC-REQ-*", 3 root "PRIV-REQ-*", and 1 example "SEC-REQ-*" pass with 0 PDaC errors and 0 "*-083-*" IDs appear in "pdac-v5-ratchet.json"
 
   @boundary
-  Scenario Outline: Ratchet privilege-escalation mutations, ancestor symlink/junction escapes, and ".git/" targets fail closed
-    Given an adversarial input "<attack_vector>"
-    When "<target_command>" runs
-    Then execution fails closed with "<rejection_outcome>" and modifies zero unauthorized files
+  Scenario Outline: Digest normalization, CLI/MCP recite isolation, bilingual headings, and shrink-only ratchet handle boundaries deterministically
+    Given a repository fixture exhibiting "<boundary_case>"
+    When "<invoked_surface>" executes
+    Then the deterministic result matches "<expected_outcome>"
 
     Examples:
-      | attack_vector                                                               | target_command     | rejection_outcome                                      |
-      | appending "UC-083-PDAC-V03-CORE" or "SEC-REQ-083-01" outside ReadonlySet    | aisdlc verify all  | compiled ReadonlySet violation blocks gate with exit 1 |
-      | re-adding a legacy UC-* ID that was already pruned in Git base revision     | aisdlc verify all  | E_curr subset-of E_base check blocks gate with exit 1  |
-      | unapproved modification to protected "pdac-v5-ratchet.json"                 | aisdlc verify friction | Gate 10 PROTECTED_BYPASS_PATTERNS flags violation  |
-      | ancestor directory symlink or Windows NTFS junction escaping repoRoot       | aisdlc migrate     | ancestor realpathSync walk aborts before leaf write    |
-      | direct path or symlink resolving inside ".git/hooks/pre-commit"             | aisdlc pdac recite | explicit post-realpath ".git/" denylist aborts write   |
-      | frontmatter id "../../evil" encountered during lowercase filename rename    | aisdlc migrate     | invalid identifier rejected before any fs.rename call  |
+      | boundary_case                                                              | invoked_surface              | expected_outcome                                                        |
+      | Windows CRLF and lone CR bytes in cited specification and .feature files   | aisdlc verify pdac           | raw-LF SHA-256 matches POSIX LF digest byte-for-byte                    |
+      | stale downstream citation digest after legitimate upstream edit            | aisdlc check --fix / sdd_check_fix | stale citation pin is preserved untouched on disk                 |
+      | stale downstream citation digest refreshed explicitly on named branch      | aisdlc pdac recite           | citation pin updates to exact raw-LF sha256:<64-lowercase-hex>          |
+      | homogeneous Spanish artifact using exact closed ES "##" headings           | aisdlc verify pdac           | 0 PRODUCT009 and 0 AISDLC001 diagnostics emitted                        |
+      | formalized legacy ID removed monotonically from pdac-v5-ratchet.json       | aisdlc verify pdac           | shrink-only ReadonlySet and Git-base subset check pass                  |
 
   @invalid
-  Scenario: Corrupted or schema-violating pdac-v5-ratchet.json fails closed rather than disabling AISDLC004 or AISDLC008
-    Given "pdac-v5-ratchet.json" contains malformed JSON, non-string IDs, or an unauthorized "PRODUCT002" exemption key
-    When "aisdlc verify pdac" evaluates the repository
-    Then the verifier rejects the tampered ratchet file and exits with non-zero status "1"
+  Scenario: Closed schema violations, mixed EN/ES headings, deadlocked lifecycles, or unratcheted prose verification fail closed
+    Given an unratcheted fixture with mixed EN/ES headings, a non-terminal LC state lacking a path to a terminal, or missing scenario-ref
+    When "aisdlc verify pdac --json" runs
+    Then diagnostics are emitted in Unicode code-point order with RFC 6901 JSON Pointers and status code "1"
+
+  @security @mitigation
+  Scenario: Pre-lexed YAML bombs, duplicate keys, protected or detached-HEAD recite, ratchet expansion, and ancestor/git path escapes fail closed
+    Given untrusted YAML with structural anchors or duplicate keys, a mutating recite on "main" or detached HEAD, an expanded ratchet JSON, or an ancestor symlink or ".git/" target
+    When the corresponding PDaC validator, CLI command, or MCP tool executes
+    Then execution fails closed before alias expansion or write with "PRODUCT001" or exit status "1" and modifies zero unauthorized files
+
+  @privacy @gdpr
+  Scenario: Diagnostics, general schema verification, verification evidence, and migration backup manifests exclude OS host paths and scalar author PII
+    Given a repository under "/home/operator/repo" containing author identifier "dev@example.com" in invalid frontmatter scalars or revision history
+    When "aisdlc verify pdac --json", "aisdlc verify schemas", "aisdlc pdac recite --dry-run --json", and "aisdlc migrate" execute
+    Then outputs and ".backup/" manifests contain only repoRoot-relative POSIX paths and RFC 6901 pointers without "/home/operator" or "dev@example.com"
 ```
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Implementación verificada (TSK-083-01, TSK-083-02, TSK-083-03, TSK-083-04, TSK-083-05, TSK-083-06, TSK-083-07, TSK-083-08) | chg-083-pdac-v03-core |

@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/changes/active/chg-083-pdac-v03-core/spec.md
+# Origen: specs/changes/completed/chg-083-pdac-v03-core/spec.md
 # ID Requerimiento: SPEC-CHG-083-PDAC-V03-CORE
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

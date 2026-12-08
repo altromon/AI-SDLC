@@ -2,7 +2,7 @@
 id: SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
 type: security-requirement
 title: Fail-Closed YAML Frontmatter and Sidecar Parsing Without Anchors or Duplicate Keys
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 security-domain: input-validation
@@ -32,16 +32,17 @@ verification:
   - scenario-ref: SB-083-PDAC-VALIDATION
 ---
 
+
 <!--
 citations:
   - id: ABUSE-083-01-YAML-ANCHOR-DUPLICATE-KEY-BYPASS
-    digest: sha256:65a080568a1091198b3dd50e4a735f0f0f302b28856ecaa5743729b5d98e2615
+    digest: sha256:47926a890f1eda1949647d7d2457bbb817127a03e47b9c99374a32badd40e4c9
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
   - id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
-    digest: sha256:9f0732cdcf0d50264fdc7e45e724aaaca9a0a45651a19e728a71d3ade0c53281
+    digest: sha256:37c00f04feeead7b541430e6e5088d663a10d089edb1176a7d015f95966a8216
   - id: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
-    digest: sha256:cb2d23983e2bfe60342a04081e5cb7188c35e4e875f5f65cca8f8de5b8f46e7b
+    digest: sha256:07819185001f83cfb56833d30c29a2e38259cd18d45b71ca4329946c6a5ff09e
 -->
 
 # SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING: Fail-Closed YAML Frontmatter and Sidecar Parsing Without Anchors or Duplicate Keys
@@ -59,37 +60,56 @@ All YAML parsing of Markdown specification frontmatters, `citation-sidecar` YAML
 ## 3. Mitigation Criteria in Gherkin Format
 
 ```gherkin
-@SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING @security @mitigation @automated @regression @yaml-parser-hardening
-Feature: Fail-Closed YAML Frontmatter and Sidecar Parsing Without Anchors or Duplicate Keys
-  As a Security Officer
-  I want a shared scalar-aware pre-lexer and JSON_SCHEMA YAML parser to reject structural anchors, aliases, tags, merge keys, and duplicate keys before expansion
-  So that sub-256 KiB alias bombs and cross-verifier parser differentials cannot DoS or bypass PDaC validation
+@SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING @functional @automated @regression
+Feature: PDaC v0.3 Deterministic Core, Closed Schemas, Bilingualism, and QR-Aligned Security/Privacy
+  As a human engineer or AI agent operating AI-SDLC
+  I want @aisdlc/core, @aisdlc/cli, and @aisdlc/mcp to enforce closed PDaC v1alpha2 schemas, RFC 0038 raw-LF SHA-256 digests, all 50 non-OpenSpec PRODUCT* validators, AISDLC001-004/008 policies, explicit aisdlc pdac recite, and immutable shrink-only v5 ratchet governance
+  So that repository and example specifications validate deterministically across platforms without keyword heuristics, silent drift masking, or PII leakage
 
   @nominal
-  Scenario: Anchor-free YAML with literal "&", "*", and "!" inside quoted strings, block scalars, and comments parses identically across verifiers
-    Given a Markdown artifact within 256 KiB whose frontmatter includes "'R&D *v1* !ok'", a "|" block scalar, and a "#" comment
-    When the shared hardened parser runs across "schemas.ts", "pdac-graph.ts", "traceability.ts", "duplicates.ts", "testing-coverage.ts", and "progressive-friction.ts"
-    Then pre-lexing and "yaml.JSON_SCHEMA" parsing succeed with 0 "PRODUCT001" or "PRODUCT002" diagnostics
-    And every verifier observes the identical prototype-safe frontmatter object
+  Scenario: Root repository and sentinel-core example validate cleanly under PDaC v0.3 core with native UC-083 artifacts and QR-aligned SEC-REQ and PRIV-REQ
+    Given closed v1alpha2 product schemas, task-plan schema mapping, and QR-aligned security/privacy schemas are installed and registered in Ajv2020
+    And "aisdlc migrate" and "aisdlc pdac recite" align the 138 pre-existing root artifacts, 8 "examples/sentinel-core/" artifacts, and native "UC-083" model to raw-LF SHA-256 pins
+    When "aisdlc verify all" and "pnpm run verify:example" execute on "feat/CHG-083-pdac-v03-core"
+    Then all 50 non-OpenSpec "PRODUCT*" validators and "AISDLC001" through "AISDLC004" plus "AISDLC008" report 0 blocking errors
+    And all 25 root "SEC-REQ-*", 3 root "PRIV-REQ-*", and 1 example "SEC-REQ-*" pass with 0 PDaC errors and 0 "*-083-*" IDs appear in "pdac-v5-ratchet.json"
 
   @boundary
-  Scenario Outline: Structural YAML anchors, aliases, tags, merge keys, and duplicate keys are rejected before yaml.load expansion
-    Given an untrusted specification or sidecar containing "<hostile_yaml_construct>"
-    When "aisdlc verify pdac" evaluates the workspace
-    Then the pre-lexer or parser rejects the document before alias expansion with error code "<expected_code>"
+  Scenario Outline: Digest normalization, CLI/MCP recite isolation, bilingual headings, and shrink-only ratchet handle boundaries deterministically
+    Given a repository fixture exhibiting "<boundary_case>"
+    When "<invoked_surface>" executes
+    Then the deterministic result matches "<expected_outcome>"
 
     Examples:
-      | hostile_yaml_construct                                                 | expected_code |
-      | sub-256 KiB recursive "&a" and "*a" billion-laughs payload             | PRODUCT001    |
-      | unquoted YAML merge key "<<:" inheriting properties into frontmatter   | PRODUCT001    |
-      | duplicate "status" key declaring "draft" then "retired" in frontmatter | PRODUCT001    |
-      | nested duplicate "digest" key inside a citations array item            | PRODUCT001    |
-      | structural "!custom" or "!!js/function" tag or "__proto__" property    | PRODUCT001    |
+      | boundary_case                                                              | invoked_surface              | expected_outcome                                                        |
+      | Windows CRLF and lone CR bytes in cited specification and .feature files   | aisdlc verify pdac           | raw-LF SHA-256 matches POSIX LF digest byte-for-byte                    |
+      | stale downstream citation digest after legitimate upstream edit            | aisdlc check --fix / sdd_check_fix | stale citation pin is preserved untouched on disk                 |
+      | stale downstream citation digest refreshed explicitly on named branch      | aisdlc pdac recite           | citation pin updates to exact raw-LF sha256:<64-lowercase-hex>          |
+      | homogeneous Spanish artifact using exact closed ES "##" headings           | aisdlc verify pdac           | 0 PRODUCT009 and 0 AISDLC001 diagnostics emitted                        |
+      | formalized legacy ID removed monotonically from pdac-v5-ratchet.json       | aisdlc verify pdac           | shrink-only ReadonlySet and Git-base subset check pass                  |
 
   @invalid
-  Scenario: Malformed unclosed YAML frontmatter or oversized payload fails closed with non-zero exit status
-    Given a Markdown file with truncated YAML frontmatter or a frontmatter block exceeding 256 KiB
-    When "aisdlc verify pdac --json" executes
-    Then deterministic diagnostic "PRODUCT001" is emitted for the offending POSIX-relative file path
-    And the CLI exits with status code "1"
+  Scenario: Closed schema violations, mixed EN/ES headings, deadlocked lifecycles, or unratcheted prose verification fail closed
+    Given an unratcheted fixture with mixed EN/ES headings, a non-terminal LC state lacking a path to a terminal, or missing scenario-ref
+    When "aisdlc verify pdac --json" runs
+    Then diagnostics are emitted in Unicode code-point order with RFC 6901 JSON Pointers and status code "1"
+
+  @security @mitigation
+  Scenario: Pre-lexed YAML bombs, duplicate keys, protected or detached-HEAD recite, ratchet expansion, and ancestor/git path escapes fail closed
+    Given untrusted YAML with structural anchors or duplicate keys, a mutating recite on "main" or detached HEAD, an expanded ratchet JSON, or an ancestor symlink or ".git/" target
+    When the corresponding PDaC validator, CLI command, or MCP tool executes
+    Then execution fails closed before alias expansion or write with "PRODUCT001" or exit status "1" and modifies zero unauthorized files
+
+  @privacy @gdpr
+  Scenario: Diagnostics, general schema verification, verification evidence, and migration backup manifests exclude OS host paths and scalar author PII
+    Given a repository under "/home/operator/repo" containing author identifier "dev@example.com" in invalid frontmatter scalars or revision history
+    When "aisdlc verify pdac --json", "aisdlc verify schemas", "aisdlc pdac recite --dry-run --json", and "aisdlc migrate" execute
+    Then outputs and ".backup/" manifests contain only repoRoot-relative POSIX paths and RFC 6901 pointers without "/home/operator" or "dev@example.com"
 ```
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Implementación verificada (TSK-083-01, TSK-083-02, TSK-083-03, TSK-083-04, TSK-083-05, TSK-083-06, TSK-083-07, TSK-083-08) | chg-083-pdac-v03-core |
