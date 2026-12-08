@@ -1,0 +1,140 @@
+---
+id: PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
+type: privacy-requirement
+title: Data Minimization for Verification Evidence JSON, Gherkin Compiler Outputs, Diagnostics, and BDD Execution Logs
+status: draft
+version: 0.1.0
+schema-version: '1.0'
+privacy-principle: data-minimization
+linddun-category: disclosure-of-information
+governs-ropa:
+  - PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION
+protects-data-assets:
+  - DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS
+compliance-references:
+  - GDPR-Art-5-1-c-Data-Minimization
+  - GDPR-Art-25-Privacy-by-Design-and-Default
+  - GDPR-Art-30-ROPA
+  - LOPDGDD-Title-V-Privacy-by-Design
+  - ISO-27701-A.7.4
+acceptance-format: gherkin
+cucumber-tags:
+  - '@PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION'
+  - '@privacy'
+  - '@gdpr'
+  - '@automated'
+  - '@regression'
+  - '@gherkin-evidence-pii-minimization'
+supersedes: null
+superseded-by: null
+quality-attribute: privacy
+applies-to:
+  - UC-084-GHERKIN-SB-LC-COMPILER
+  - LC-084-VERIFICATION-EVIDENCE-LIFECYCLE
+verification:
+  - scenario-ref: SB-084-COMPILE-AND-VERIFY-EVIDENCE
+  - scenario-ref: SB-084-EMIT-VERIFICATION-EVIDENCE
+  - scenario-ref: SB-084-FAIL-2-UNDEFINED-STEP-AISDLC005
+  - scenario-ref: SB-084-FAIL-3-STALE-OR-MISSING-EVIDENCE-AISDLC006
+uses-terms:
+  - TERM-084-VERIFICATION-EVIDENCE
+  - TERM-084-SNEAK-PATH
+---
+
+<!--
+citations:
+  - id: UC-084-GHERKIN-SB-LC-COMPILER
+    digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
+  - id: FR-084-01-SB-LC-GHERKIN-COMPILER
+    digest: sha256:5ec84f09f898c160a172ddccbb9a958f835214ae2993248d282ba64adf4b67fd
+  - id: FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
+    digest: sha256:02cb11f3f399c4cbbc937e0447be4ac0ca07432520f02223b8b10893f44dd612
+  - id: FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
+    digest: sha256:5d9afc41e084dd177998205bffc24421728dfd5679b27015eb370ba7bb0ad13f
+  - id: FR-084-04-ROOT-BDD-CI-WIRING
+    digest: sha256:5db2020c78aedd83104454fe5dad3680c3ff8120196a78334cda7a1b5e8fb14b
+  - id: LC-084-VERIFICATION-EVIDENCE-LIFECYCLE
+    digest: sha256:01c078040b292341cc4b1aa308786f04e9eef5a3ef65eecbc69fdf3c62a1a431
+  - id: SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
+    digest: sha256:f229e24fcb6dd43d7545f14c941296e50253b800ef704373dfb75947c07984cd
+  - id: SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
+    digest: sha256:03664abbb82264bc72ca857e1a10f10c100c447a7e64b831ba1ac4a59f3b9cee
+  - id: SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
+    digest: sha256:65a9bc001709f507fe103dd72d283bd03dfe866f7740b8d98feac8e4bdc039e9
+  - id: DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS
+    digest: sha256:6122624739b5ae949d73b3d4044da9cfc2db5912658d309f1d02974d1ef1645d
+  - id: PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION
+    digest: sha256:2ce4ba82e9464c3808e3bce00c451697e7f20cff33b6f72a54433ab04aae1876
+-->
+
+# PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION: Data Minimization for Verification Evidence JSON, Gherkin Compiler Outputs, Diagnostics, and BDD Execution Logs
+
+## 1. Technical Privacy Control Statement
+`@aisdlc/core` (`gherkin.ts`, `gherkin-scaffold.ts`, `gherkin-auto-scaffold.ts`, `bdd-runner.ts`, `verify testing`, `verify gherkin`), `@aisdlc/cli`, and CI BDD workflows MUST enforce GDPR Art. 5(1)(c) / Art. 25 and `privacy-policy.yaml` (`CONFIDENTIAL_PII`: `allow_in_logs: false`, `allow_in_llm_prompts: false`) for `DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS` across every surface introduced by `UC-084-GHERKIN-SB-LC-COMPILER`:
+1. **Strict Data Minimization in `reports/verification-evidence.json` (`bdd-runner.ts`, `PRODUCT080`–`PRODUCT081`)**:
+   - `reports/verification-evidence.json` MUST contain ONLY the closed-schema fields declared in `schemas/product/verification-evidence.schema.json` (`format`, `provider`, `run-id`, `revision`, `results[].{test-id, level, outcome, citations[].{id, digest}}`).
+   - Absolute local filesystem paths containing OS usernames (`/Users/<name>`, `/home/<name>`, `C:\Users\<name>`), Git author/committer names or emails, machine hostnames, environment variables (`process.env`), tokens/secrets, or any raw PII MUST NEVER be written into `reports/verification-evidence.json` (including inside `provider`, `run-id`, or `test-id`).
+2. **Host-Path Redaction and PII-Free Diagnostics (`AISDLC005`, `AISDLC006`, `PRODUCT080`–`PRODUCT081`)**:
+   - All text and `--json` diagnostic messages emitted by `aisdlc gherkin extract`, `aisdlc verify gherkin` (`AISDLC005`), and `aisdlc verify testing` (`AISDLC006`, `PRODUCT080`–`PRODUCT081`) MUST normalize every file path to a `repoRoot`-relative POSIX path.
+   - Diagnostics MUST NOT expose absolute host prefixes (`/Users/<name>/`, `/home/<name>/`, `C:\Users\<name>\`), Git author emails, environment variables/secrets, or raw scalar PII values from malformed JSON/YAML inputs (report RFC 6901 JSON Pointers and structural expectations only).
+3. **Zero PII or Host Metadata in Compiled `.feature` Headers, Comments, and Polyglot Scaffolds**:
+   - Compiled `.feature` files and scaffolded polyglot step definitions (`typescript`, `python`, `go`, `rust`, `csharp`) MUST emit only deterministic `# language: en|es` headers, canonical artifact tags, and structured `SB-*`/`LC-*` clauses—never operator usernames, absolute host paths, Git author emails, hostnames, or environment variables in headers, comments, or docstrings.
+4. **Sanitized BDD Runner & CI Execution Outputs (`bdd-runner.ts`, `pnpm run test:bdd`, `.github/workflows/ci.yml`)**:
+   - BDD execution stdout/stderr summaries and CI job logs MUST NOT dump `process.env`, tokens, secrets, Git author emails, or local home-directory paths.
+
+## 2. LINDDUN Assessment, GDPR Art. 30 / DPIA Determination & Upstream Traceability
+- **LINDDUN Threat Disposition**:
+  - **Disclosure of Information (Mitigated)**: Controls 1–4 prevent OS usernames, Git author emails, and environment secrets from leaking into `reports/verification-evidence.json`, compiled `.feature` files, diagnostic payloads, CI logs, or LLM prompt contexts.
+  - **Identifiability (Mitigated)**: Normalizing all paths to `repoRoot`-relative POSIX strings and excluding Git author metadata ensures shared CI artifacts and evidence reports cannot be attributed to a workstation user's local account or personal email.
+  - **Linkability, Non-Repudiation, Detectability, Unawareness, Non-Compliance (Not Applicable)**: Processing is transient and local, with zero user tracking, profiling, or cross-border transfer, documented in `PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION`.
+- **GDPR Art. 30 / Art. 35 Determination**:
+  - **Personal Data Asset**: `DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS` (`confidential-pii`, `session-only`, `hard-delete`).
+  - **Record of Processing**: `PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION` (`legitimate-interests`, `cross-border-transfer: false`, `subprocessors: []`).
+  - **Special Category / High Risk**: Zero GDPR Art. 9 special categories, zero `RESTRICTED_SENSITIVE_PII`, zero profiling -> `dpia-required: false`.
+- **Upstream Traceability (Canonical IDs; Cryptographic Digests Maintained Strictly in `<!-- citations: ... -->`)**:
+  - `UC-084-GHERKIN-SB-LC-COMPILER`, `FR-084-01-SB-LC-GHERKIN-COMPILER`, `FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION`, `FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE`, `FR-084-04-ROOT-BDD-CI-WIRING`, `LC-084-VERIFICATION-EVIDENCE-LIFECYCLE`, `SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING`, `SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD`, `SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY`, `DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS`, and `PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION`.
+
+## 3. Privacy Verification Criteria in Gherkin Format
+
+```gherkin
+@PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION @privacy @gdpr @automated @regression
+Feature: Data Minimization for Verification Evidence JSON, Gherkin Compiler Outputs, Diagnostics, and BDD Execution Logs
+  As a Data Protection Officer governing AI-SDLC
+  I want compiled .feature files, AISDLC005/AISDLC006/PRODUCT080-081 diagnostics, BDD execution outputs, and reports/verification-evidence.json to exclude OS usernames, Git author emails, and environment secrets
+  So that repository specifications, CI logs, and evidence artifacts satisfy GDPR Art. 5(1)(c) and Art. 25 data minimization
+
+  @privacy @gdpr @nominal
+  Scenario: Verification evidence JSON and compiled feature files exclude OS home paths, Git emails, and environment secrets
+    Given a repository located under "/Users/operator/workspace" with Git author email "dev@example.com" and secret environment variables set
+    When "aisdlc gherkin extract" and "pnpm run test:bdd" execute to compile ".feature" files and emit "reports/verification-evidence.json"
+    Then compiled ".feature" headers and comments contain only deterministic "# language: en|es" directives, tags, and structured SB/LC clauses
+    And "reports/verification-evidence.json" contains only closed-schema fields with zero occurrences of "/Users/operator", "dev@example.com", or environment secrets
+
+  @privacy @gdpr @boundary
+  Scenario Outline: Compiler and verifier diagnostics normalize paths to repo-relative POSIX format without echoing PII
+    Given a workspace under "<host_path_prefix>" triggering diagnostic "<diagnostic_code>"
+    When "<command>" executes with JSON and text output
+    Then every emitted file path is normalized relative to "repoRoot" using POSIX separators
+    And the diagnostic output contains zero occurrences of "<host_path_prefix>", Git author emails, or environment secrets
+
+    Examples:
+      | host_path_prefix          | diagnostic_code | command               |
+      | /Users/operator/repo      | AISDLC005       | aisdlc verify gherkin |
+      | C:\Users\operator\repo    | AISDLC006       | aisdlc verify testing |
+      | /home/operator/repo       | PRODUCT080      | aisdlc verify testing |
+
+  @privacy @gdpr @invalid
+  Scenario: Undeclared operator or PII fields injected into reports/verification-evidence.json are rejected fail-closed
+    Given "reports/verification-evidence.json" contains an undeclared field such as "operator-email" or "host-path"
+    When "aisdlc verify testing" validates the evidence file against "verification-evidence.schema.json"
+    Then diagnostic "PRODUCT080" rejects the undeclared field using its RFC 6901 JSON Pointer without echoing raw PII values
+    And the command exits with status "1"
+```
+
+---
+
+## 4. Revision History and Version Control
+
+| Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | Privacy Officer (`agent-privacy-officer`) | Initial data-minimization control for CHG-084 Gherkin compiler, diagnostics, BDD outputs, and verification evidence | CHG-084 |

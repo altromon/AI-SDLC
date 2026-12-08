@@ -1,0 +1,104 @@
+id: HOF-CHG-084-GHERKIN-SB-LC-COMPILER
+type: handoff
+title: Canonical Architecture and Product Handoff for Gherkin SB/LC Compiler, Sneak Paths, Verification Evidence and Root BDD CI
+changeId: CHG-084-GHERKIN-SB-LC-COMPILER
+version: 1.0.0
+createdAt: '2026-12-08T12:40:00.000Z'
+subgraph:
+  useCases:
+    - UC-084-GHERKIN-SB-LC-COMPILER
+  businessRules:
+    - BR-084-01-DETERMINISTIC-GHERKIN-AND-EVIDENCE-CONTRACT
+  requirements:
+    - FR-084-01-SB-LC-GHERKIN-COMPILER
+    - FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
+    - FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
+    - FR-084-04-ROOT-BDD-CI-WIRING
+  abuseCases:
+    - ABUSE-084-01-GHERKIN-INJECTION-PATH-ESCAPE-AND-REDOS
+    - ABUSE-084-02-VERIFICATION-EVIDENCE-FORGERY-AND-STALE-REPLAY
+    - ABUSE-084-03-BDD-RUNNER-SHELL-INJECTION-AND-CI-BYPASS
+  securityRequirements:
+    - SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
+    - SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
+    - SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
+  dataAssets:
+    - DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS
+  privacyRopa:
+    - PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION
+  privacyRequirements:
+    - PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
+  components:
+    - CMP-CORE
+    - CMP-083-PDAC-V03-ENGINE
+    - CMP-CLI
+  decisions:
+    - ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE
+  tasks:
+    - TSK-084-01
+    - TSK-084-02
+    - TSK-084-03
+    - TSK-084-04
+    - TSK-084-05
+    - TSK-084-06
+citations:
+  - id: UC-084-GHERKIN-SB-LC-COMPILER
+    digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
+    comment: Primary Use Case for CHG-084 (1 UC = 1 CHG)
+  - id: BR-084-01-DETERMINISTIC-GHERKIN-AND-EVIDENCE-CONTRACT
+    digest: sha256:c112270d9fa246bdf723ac504f7e4c3f3ff3ffecea35e383d0294e005119ebe2
+    comment: Business rule governing deterministic SB/LC compilation, AISDLC005, and AISDLC006
+  - id: LC-084-VERIFICATION-EVIDENCE-LIFECYCLE
+    digest: sha256:01c078040b292341cc4b1aa308786f04e9eef5a3ef65eecbc69fdf3c62a1a431
+    comment: Domain lifecycle of reports/verification-evidence.json
+  - id: FR-084-01-SB-LC-GHERKIN-COMPILER
+    digest: sha256:5ec84f09f898c160a172ddccbb9a958f835214ae2993248d282ba64adf4b67fd
+    comment: Deterministic SB-* and active LC-* sneak-path Gherkin compiler with 5-language scaffolding
+  - id: FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
+    digest: sha256:02cb11f3f399c4cbbc937e0447be4ac0ca07432520f02223b8b10893f44dd612
+    comment: Strict AISDLC005 polyglot step verification blocking undefined, ambiguous, and pending steps
+  - id: FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
+    digest: sha256:5d9afc41e084dd177998205bffc24421728dfd5679b27015eb370ba7bb0ad13f
+    comment: Verification evidence emission in bdd-runner and AISDLC006/PRODUCT080-081 gate in verify testing
+  - id: FR-084-04-ROOT-BDD-CI-WIRING
+    digest: sha256:5db2020c78aedd83104454fe5dad3680c3ff8120196a78334cda7a1b5e8fb14b
+    comment: Root tests/steps and examples/sentinel-core BDD wiring in package.json and CI
+  - id: ABUSE-084-01-GHERKIN-INJECTION-PATH-ESCAPE-AND-REDOS
+    digest: sha256:1187399a7ae57737c73c1ee95a4c4b35453f0a371645e1d64e462f40fbdc4eee
+    comment: STRIDE abuse case for Gherkin injection, path traversal, and ReDoS
+  - id: ABUSE-084-02-VERIFICATION-EVIDENCE-FORGERY-AND-STALE-REPLAY
+    digest: sha256:e7ffd8cb00b08097bb1b3a8e4a7750c6a93a10609d10cd763bd9b1094a38d778
+    comment: STRIDE abuse case for verification-evidence forgery, symlink escape, and stale replay
+  - id: ABUSE-084-03-BDD-RUNNER-SHELL-INJECTION-AND-CI-BYPASS
+    digest: sha256:e1a86edbf09a5a20d940549903604f1464501e0333234d9110fb9c576b7f0061
+    comment: STRIDE abuse case for BDD runner shell injection and CI gate bypass
+  - id: SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
+    digest: sha256:f229e24fcb6dd43d7545f14c941296e50253b800ef704373dfb75947c07984cd
+    comment: Security control for Gherkin escaping, lstat path confinement, and ReDoS-safe step matching
+  - id: SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
+    digest: sha256:03664abbb82264bc72ca857e1a10f10c100c447a7e64b831ba1ac4a59f3b9cee
+    comment: Security control for closed-schema evidence parsing, raw-LF freshness, and no-symlink confinement
+  - id: SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
+    digest: sha256:65a9bc001709f507fe103dd72d283bd03dfe866f7740b8d98feac8e4bdc039e9
+    comment: Security control for shell-free BDD execution and fail-fast CI gate ordering
+  - id: DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS
+    digest: sha256:6122624739b5ae949d73b3d4044da9cfc2db5912658d309f1d02974d1ef1645d
+    comment: Personal data asset inventory for incidental operator identifiers
+  - id: PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION
+    digest: sha256:2ce4ba82e9464c3808e3bce00c451697e7f20cff33b6f72a54433ab04aae1876
+    comment: GDPR Art. 30 ROPA record for Gherkin compiler and verification evidence minimization
+  - id: PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
+    digest: sha256:1947a2a7957e18420ffab419f5da5dcda2bbc39b2ef0b0c4142814ed118ef52f
+    comment: Privacy control for POSIX-relative paths, closed-schema evidence, and zero PII leakage
+  - id: CMP-CORE
+    digest: sha256:9f51e4fdc641f3272a523277a72418b86166aa63bc89c54b03666caf39a61e53
+    comment: Core engine component owning Gherkin compiler, polyglot step verifier, and BDD runner
+  - id: CMP-083-PDAC-V03-ENGINE
+    digest: sha256:09b7aa049377b0323cb544dc376d6807b19bbdefeeb9e7565e4962787a2a4d35
+    comment: PDaC v0.3 engine component owning raw-LF digests, ratchet, and verification-evidence validation
+  - id: CMP-CLI
+    digest: sha256:f729554cf4c1ec0e604ac3c9404e1e468d2a0cc89d702be6fb3944e222a56d63
+    comment: CLI adapter component exposing gherkin extract, verify gherkin, and verify testing
+  - id: ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE
+    digest: sha256:9b3288ca00f31ee0df9b56a08f71bdb03e1dd17bee84dbac684cc385e558ac30
+    comment: Architecture Decision Record governing CHG-084 compiler, AISDLC005, evidence, and CI wiring
