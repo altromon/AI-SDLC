@@ -79,7 +79,6 @@ export function checkProductFilename(
   legacyIds?: ReadonlySet<string>
 ): PdacDiagnostic | null {
   if (!id || legacyIds?.has(id)) return null;
-  if (legacyIds && legacyIds.size > 0 && !id.includes('-083')) return null;
   const expected = `${id.toLowerCase()}.md`;
   return path.basename(fullPath) !== expected ? diag('PRODUCT101', 'warning', relFile, `Filename should be '${expected}'`) : null;
 }
@@ -117,10 +116,7 @@ export function checkSchemaAndBilingual(
   if (legacyIds?.has(meta.id)) return [];
   const diags = registry.validate(meta.type, data).errors.map((e) => diag('PRODUCT002', 'error', relFile, e.message, e.path));
   diags.push(...checkVerificationIds(data, relFile));
-  const isLegacyNonReq = Boolean(legacyIds && legacyIds.size > 0 && !meta.id.includes('-083'));
-  if (!isLegacyNonReq) {
-    diags.push(...validateBilingualSections(meta.type, body, relFile).filter((d) => d.code === 'PRODUCT009'));
-  }
+  diags.push(...validateBilingualSections(meta.type, body, relFile).filter((d) => d.code === 'PRODUCT009'));
   const prov = data.provenance as Record<string, unknown> | undefined;
   if (meta.status === 'draft' && prov?.confidence === 'low') {
     diags.push(diag('PRODUCT111', 'warning', relFile, 'Draft artifact has low provenance confidence', '/provenance/confidence'));

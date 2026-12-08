@@ -70,7 +70,8 @@ export function validateAnchorExistence(targetContent: string, anchor: string): 
   const clean = anchor.replace(/^#/, '').trim().toLowerCase();
   if (!clean || targetContent.toLowerCase().includes(clean)) return true;
   if (matchesHeading(targetContent, clean)) return true;
-  const anchorRegex = new RegExp(`(?:id|name)=["']${clean}["']|\\{#${clean}\\}`, 'i');
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const anchorRegex = new RegExp(`(?:id|name)=["']${escaped}["']|\\{#${escaped}\\}`, 'i');
   return anchorRegex.test(targetContent);
 }
 
@@ -652,9 +653,7 @@ export function resolveJailedReciteTarget(rootDir: string, targetPath?: string):
   const resolvedTarget = path.resolve(resolvedRoot, targetPath);
   checkSiblingAndEscape(resolvedRoot, resolvedTarget);
   const realRoot = resolveRealRoot(resolvedRoot);
-  if (fs.existsSync(resolvedTarget)) {
-    checkSymlinkEscapesRealRoot(realRoot, resolvedTarget);
-  }
+  checkSymlinkEscapesRealRoot(realRoot, resolvedTarget);
   return resolvedTarget;
 }
 

@@ -8,6 +8,7 @@ schema-version: "1.0"
 date: "2026-12-01"
 author: "agent-system-architect"
 handoff: "HOF-CHG-083-PDAC-V03-CORE"
+pdac-scope: cited
 citations:
   - id: UC-083-PDAC-V03-CORE
     digest: sha256:01752f3e183b8498da37f0501768f07ac34308654641a425c7cc7b891a8edd22

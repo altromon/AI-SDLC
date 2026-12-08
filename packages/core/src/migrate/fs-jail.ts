@@ -68,26 +68,43 @@ export function resolveRealRoot(resolvedRoot: string): string {
 export function assertNoGitSegment(rootReal: string, candidateReal: string): void {
   const rel = path.relative(rootReal, candidateReal);
   const parts = rel.split(/[\\/]/).filter(Boolean);
-  if (parts.includes('.git')) {
+  if (parts.some((p) => p.toLowerCase() === '.git')) {
     throw new Error('ERR_GIT_DIR_DENIED: Access to .git directory is strictly forbidden');
   }
 }
 
+export function assertRealTargetInsideRoot(rootReal: string, candidate: string): string {
+  const target = fs.existsSync(candidate) ? fs.realpathSync(candidate) : candidate;
+  const rel = path.relative(rootReal, target);
+  const isEscaping = rel.startsWith('..') || path.isAbsolute(rel) || (target !== rootReal && !target.startsWith(rootReal + path.sep));
+  if (isEscaping) {
+    throw new Error('ERR_SYMLINK_ESCAPE_DETECTED: Symlink targets path outside repository root');
+  }
+  assertNoGitSegment(rootReal, target);
+  return target;
+}
+
 export function checkSymlinkEscapesRealRoot(rootReal: string, absoluteTarget: string): void {
   assertNoGitSegment(rootReal, absoluteTarget);
-  let cursor = absoluteTarget;
-  while (cursor && cursor !== path.dirname(cursor)) {
-    if (fs.existsSync(cursor)) {
-      const real = fs.realpathSync(cursor);
-      const rel = path.relative(rootReal, real);
-      const isEscaping = rel.startsWith('..') || path.isAbsolute(rel) || (real !== rootReal && !real.startsWith(rootReal + path.sep));
-      if (isEscaping) {
-        throw new Error('ERR_SYMLINK_ESCAPE_DETECTED: Symlink targets path outside repository root');
-      }
-      assertNoGitSegment(rootReal, real);
+  const rel = path.relative(rootReal, absoluteTarget);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error('ERR_SYMLINK_ESCAPE_DETECTED: Symlink targets path outside repository root');
+  }
+  let current = rootReal;
+  for (const seg of rel.split(/[\\/]/).filter(Boolean)) {
+    const nextPath = path.join(current, seg);
+    let stat: fs.Stats;
+    try {
+      stat = fs.lstatSync(nextPath);
+    } catch {
       break;
     }
-    cursor = path.dirname(cursor);
+    if (stat.isSymbolicLink()) {
+      const resolvedLink = path.resolve(current, fs.readlinkSync(nextPath));
+      current = assertRealTargetInsideRoot(rootReal, resolvedLink);
+    } else {
+      current = nextPath;
+    }
   }
 }
 
@@ -150,6 +167,7 @@ export class FileSystemJailAdapter implements IFileSystemJail {
 
   public async ensureDirectorySafe(repoRoot: string, relativeDir: string): Promise<void> {
     const safePath = this.resolveSafe(repoRoot, relativeDir);
+    await this.verifySymlinkSafe(repoRoot, safePath);
     if (!fs.existsSync(safePath)) {
       fs.mkdirSync(safePath, { recursive: true });
     }

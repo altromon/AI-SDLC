@@ -51,7 +51,42 @@ export const LEGACY_PDAC_V5_COMPILED_IDS: ReadonlySet<string> = new Set([
   'UC-077-POLYGLOT-VERIFY-PARITY', 'UC-078-INSPECTOR-CODE-GRAPH', 'UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS',
   'UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS', 'UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS', 'UC-OBS-001',
   'UC-STREAM-TELEMETRY', 'FR-TELEMETRY-STREAM-001', 'QR-LATENCY-REALTIME', 'SEC-REQ-MTLS-STREAM',
+  'ACT-AI-AGENT', 'ACT-HUMAN-ENGINEER', 'ACT-PRODUCT-OWNER', 'ACT-TECH-LEAD',
+  'BC-AGENT-INTERFACE', 'BC-AI-SDLC-GOVERNANCE', 'BC-OPERATOR-INTERFACE',
+  'BR-SCA-EXTERNAL-CLI-SAFE-EXECUTION', 'BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY', 'BR-SPEC-TRACEABILITY-INVARIANT',
+  'JRN-AI-ASSISTED-SDLC',
+  'ACT-AUTONOMOUS-UAV', 'ACT-DRONE-OPERATOR', 'BR-TELEMETRY-VALIDITY', 'JRN-UAV-SURVEILLANCE',
 ]);
+
+export const LEGACY_PDAC_V5_SDD_CHANGE_DIRS: ReadonlySet<string> = new Set([
+  'chg-001-telemetry-ingestion', 'chg-002-fast-patch', 'chg-009-runtime-observability',
+  'chg-025-structured-json-verify', 'chg-026-agent-native-configs', 'chg-027-env-output-json',
+  'chg-027-normalize-ide-rulesets', 'chg-028-native-mcp-server', 'chg-029-expert-user-agent',
+  'chg-030-init-agent-scaffolding', 'chg-031-workflow-agent-handoff', 'chg-033-architecture-templates',
+  'chg-034-optimize-qa-agent-with-mandatory-e2e-and-ui-testing', 'chg-036-quality-baseline-ratchet',
+  'chg-037-sdd-integrate-concurrency', 'chg-038-security-suppression-audit', 'chg-039-sca-vulnerability-detection',
+  'chg-040-release-supply-chain-provenance', 'chg-041-bounded-context-template', 'chg-042-bounded-contexts-and-docs',
+  'chg-043-sarif-security-reporting', 'chg-044-reproducibility-canonical-ordering', 'chg-045-pdac-schema-fail-closed',
+  'chg-046-native-sdk-cli-ast', 'chg-047-mcp-server-hardening-dlp', 'chg-049-node-lts-runtime-and-ci',
+  'chg-050-ide-agent-tools-mcp', 'chg-051-gherkin-polyglot-scaffold', 'chg-051-regulatory-compliance-bundle',
+  'chg-052-cli-doctor', 'chg-053-cli-migrate', 'chg-054-sca-maven-license-and-purl-fix',
+  'chg-055-sca-offline-license-resolution', 'chg-056-sca-sbom-ingestion', 'chg-057-sarif-sast-ingestion',
+  'chg-058-polyglot-pii-logging', 'chg-059-polyglot-cli-orchestration', 'chg-060-doctor-security-tools',
+  'chg-061-increment-profile-and-semver-guard', 'chg-062-strict-coverage-gate', 'chg-063-ui-e2e-modality-gate',
+  'chg-064-reasoning-effort-trailer', 'chg-065-code-graph-task-context', 'chg-066-context-budget-and-rules-consistency',
+  'chg-066-multilang-code-graph-resolution', 'chg-067-semver-friction-profiles', 'chg-068-language-agnostic-test-stack',
+  'chg-069-language-agnostic-coding-rules', 'chg-070-bdd-step-language-sync', 'chg-071-gherkin-scaffold-polyglot-fix',
+  'chg-072-polyglot-registry-bdd-jvm-cpp', 'chg-073-executable-strict-coding-rules', 'chg-074-polyglot-linter-verify-all',
+  'chg-075-polyglot-coding-rules-antibypass', 'chg-076-gherkin-resolver-mcp-parity', 'chg-077-polyglot-verify-parity',
+  'chg-078-inspector-code-graph', 'chg-079-sca-recursive-doctor-toolchains', 'chg-080-align-skills-agent-templates-prose-digests',
+  'chg-081-unify-yaml-frontmatter-citations',
+]);
+
+export function isLegacySddChangeRel(relPath: string, legacyIds: ReadonlySet<string>): boolean {
+  if (legacyIds.size === 0) return false;
+  const match = relPath.replace(/\\/g, '/').match(/^specs\/changes\/(?:active|completed)\/([^/]+)\//);
+  return Boolean(match && LEGACY_PDAC_V5_SDD_CHANGE_DIRS.has(match[1]));
+}
 
 export interface RatchetViolation {
   code: string;
@@ -65,18 +100,35 @@ export interface PdacV5RatchetResult {
   exemptCount: number;
 }
 
-export function readGitBaseRatchetIds(rootDir: string): Set<string> | null {
-  for (const ref of ['origin/main:specs/product/pdac-v5-ratchet.json', 'HEAD:specs/product/pdac-v5-ratchet.json']) {
+export function resolveGitBaseRef(rootDir: string): string | null {
+  for (const branch of ['origin/main', 'main']) {
     try {
-      const raw = execFileSync('git', ['show', ref], {
-        cwd: rootDir,
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-      });
-      const parsed = JSON.parse(raw) as { exemptions?: string[] };
-      if (Array.isArray(parsed.exemptions)) return new Set(parsed.exemptions);
+      execFileSync('git', ['rev-parse', '--verify', '--quiet', branch], { cwd: rootDir, stdio: 'ignore' });
+      return branch;
     } catch {
-      // Base ref not available; continue
+      // Base ref not present
+    }
+  }
+  return null;
+}
+
+export function readGitBaseRatchetIds(rootDir: string): Set<string> | null {
+  const baseRef = resolveGitBaseRef(rootDir);
+  const refs = baseRef
+    ? [`${baseRef}:pdac-v5-ratchet.json`, `${baseRef}:specs/product/pdac-v5-ratchet.json`]
+    : ['HEAD:pdac-v5-ratchet.json', 'HEAD:specs/product/pdac-v5-ratchet.json'];
+  for (const ref of refs) {
+    let raw: string;
+    try {
+      raw = execFileSync('git', ['show', ref], { cwd: rootDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    } catch {
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(raw) as { exemptions?: unknown };
+      return Array.isArray(parsed.exemptions) ? new Set(parsed.exemptions.map(String)) : new Set();
+    } catch {
+      return new Set();
     }
   }
   return null;

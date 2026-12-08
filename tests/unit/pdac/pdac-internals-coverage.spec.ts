@@ -6,7 +6,9 @@
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import * as gherkin from '../../../packages/core/src/verifiers/gherkin.js';
 import * as integration from '../../../packages/core/src/adapters/sdd/integration.js';
 import * as fsJail from '../../../packages/core/src/migrate/fs-jail.js';
 import * as migrator from '../../../packages/core/src/migrate/pdac-v5-artifact-migrator.js';
@@ -157,5 +159,71 @@ describe('PDaC v0.3 & Migration 1:1 Internal Helpers', () => {
     expect(citEv.checkEvidenceTargetAndTestId('e.json', {}, new Map(), new Set())).toEqual([]);
     expect(citEv.checkSingleEvidence(path.join(tmpDir, 'x.md'), tmpDir, reg, new Map(), new Set()).length).toBe(1);
     citEv.validateVerificationEvidence(tmpDir, reg, new Map(), []);
+
+    expect(ratchet.resolveGitBaseRef(tmpDir)).toBeNull();
+    expect(ratchet.isLegacySddChangeRel('specs/changes/active/chg-084-new/proposal.md', new Set(['FR-001']))).toBe(false);
+    expect(ratchet.isLegacySddChangeRel('specs/changes/active/chg-009-runtime-observability/proposal.md', new Set(['FR-001']))).toBe(true);
+    expect(fsJail.assertRealTargetInsideRoot(tmpDir, path.join(tmpDir, 'specs'))).toContain('specs');
+    expect(gherkin.isSafeWithinRoot(tmpDir, path.join(tmpDir, 'tests', 'features', 'a.feature'))).toBe(true);
+    expect(gherkin.isSafeWithinRoot(tmpDir, path.join(tmpDir, '..', 'outside.feature'))).toBe(false);
+    expect(gherkin.resolveCustomFeatureTarget(tmpDir, 'tests/features/ok.feature')).toContain('ok.feature');
+    expect(citEv.isExemptLegacyCitation('specs/changes/active/chg-084-new/proposal.md', tmpDir, new Set(['FR-001']))).toBe(false);
+  });
+
+  it('ADV-083-01..06 regressions: rejects &.0/*.0, enforces RATCHET003, blocks FR-084/chg-084 bypasses, blocks dangling/.GIT symlinks & gherkin escape', () => {
+    // ADV-083-01: non-alphanumeric YAML anchors/aliases (&.0 / *.0) rejected before yaml.load
+    const anchorRes = yamlFm.parseSafeYamlFrontmatter('---\nid: FR-084-01\na: &.0 1\nb: *.0\n---\n', 'fr.md');
+    expect(anchorRes.ok).toBe(false);
+    expect(anchorRes.diagnostics.some((d) => d.code === 'PRODUCT001')).toBe(true);
+
+    // ADV-083-02: RATCHET003 against main/origin/main & fail-closed on unparseable base ratchet
+    const gitRepo = path.join(tmpDir, 'ratchet-repo');
+    fs.mkdirSync(gitRepo, { recursive: true });
+    execFileSync('git', ['init', '-b', 'main'], { cwd: gitRepo, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: gitRepo, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: gitRepo, stdio: 'ignore' });
+    fs.writeFileSync(path.join(gitRepo, 'pdac-v5-ratchet.json'), JSON.stringify({ exemptions: ['FR-001'] }), 'utf8');
+    execFileSync('git', ['add', 'pdac-v5-ratchet.json'], { cwd: gitRepo, stdio: 'ignore' });
+    execFileSync('git', ['commit', '-m', 'base'], { cwd: gitRepo, stdio: 'ignore' });
+    execFileSync('git', ['checkout', '-b', 'feat/expand'], { cwd: gitRepo, stdio: 'ignore' });
+    fs.writeFileSync(path.join(gitRepo, 'pdac-v5-ratchet.json'), JSON.stringify({ exemptions: ['FR-001', 'UC-025-STRUCTURED-JSON-VERIFY'] }), 'utf8');
+    const r3 = ratchet.evaluatePdacV5Ratchet({ rootDir: gitRepo });
+    expect(r3.valid).toBe(false);
+    expect(r3.ratchetViolations.some((v) => v.code === 'RATCHET003')).toBe(true);
+
+    // ADV-083-03: FR-084 and chg-084-* are NOT exempted when ratchet is active
+    const reg = registry.createPdacSchemaRegistry(process.cwd());
+    const legacy = new Set(['FR-001']);
+    expect(baseline.checkProductFilename(path.join(tmpDir, 'WrongName.md'), 'WrongName.md', 'FR-084-01', legacy)?.code).toBe('PRODUCT101');
+    const fr84Bilingual = baseline.checkSchemaAndBilingual(
+      { id: 'FR-084-01', type: 'functional-requirement', status: 'draft' },
+      'fr-084-01.md',
+      { id: 'FR-084-01', type: 'functional-requirement', title: 'T', status: 'draft', 'derived-from': ['UC-084-01'], verification: [{ scenario: 's' }] },
+      '## OnlyOneSection\nmissing rationale\n',
+      reg,
+      legacy
+    );
+    expect(fr84Bilingual.some((d) => d.code === 'PRODUCT009')).toBe(true);
+    expect(citEv.checkSddScope('specs/changes/active/chg-084-new/proposal.md', {}, 0, legacy).some((d) => d.code === 'PRODUCT064')).toBe(true);
+
+    // ADV-083-04: .GIT case-insensitive block + dangling symlink escape detection
+    expect(() => fsJail.assertNoGitSegment(tmpDir, path.join(tmpDir, '.GIT', 'config'))).toThrow(/ERR_GIT_DIR_DENIED/);
+    const jailDir = path.join(tmpDir, 'jail');
+    fs.mkdirSync(jailDir, { recursive: true });
+    const danglingLink = path.join(jailDir, 'dangling-out');
+    let symlinkCreated = false;
+    try {
+      fs.symlinkSync(path.join(tmpDir, 'nonexistent-outside'), danglingLink);
+      symlinkCreated = true;
+    } catch {
+      // Symlink creation may require elevated privileges on some Windows setups
+    }
+    if (symlinkCreated) {
+      expect(() => pdacGraph.resolveJailedReciteTarget(jailDir, 'dangling-out')).toThrow(/ERR_SYMLINK_ESCAPE_DETECTED/);
+    }
+
+    // ADV-083-05 & ADV-083-06: gherkin traversal block & regex metacharacter anchor safety
+    expect(() => gherkin.resolveFeatureFilePath(tmpDir, 'specs/fr.md', 'FR-1', '../../outside.feature')).toThrow(/ERR_PATH_TRAVERSAL_DETECTED/);
+    expect(pdacGraph.validateAnchorExistence('## Section\n<a id="a(b)+c"></a>', 'a(b)+c')).toBe(true);
   });
 });

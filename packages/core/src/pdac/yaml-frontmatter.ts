@@ -53,10 +53,10 @@ export function detectStructuralHazards(unquoted: string, file: string, lineNum:
   if (MERGE_KEY_RE.test(unquoted)) {
     diags.push(makeYamlDiag(file, 'Disallowed YAML merge key "<<:"', lineNum));
   }
-  if (/(?:^|[\s:,\-[{])&[A-Za-z0-9_-]+/.test(unquoted)) {
+  if (/(?:^|[\s:,\-[{])&[^\s,[\]{}]+/.test(unquoted)) {
     diags.push(makeYamlDiag(file, 'Disallowed YAML anchor "&"', lineNum));
   }
-  if (/(?:^|[\s:,\-[{])\*[A-Za-z0-9_-]+/.test(unquoted)) {
+  if (/(?:^|[\s:,\-[{])\*[^\s,[\]{}]+/.test(unquoted)) {
     diags.push(makeYamlDiag(file, 'Disallowed YAML alias "*"', lineNum));
   }
   if (/(?:^|[\s:,\-[{])!{1,2}[A-Za-z0-9_<>:-]+/.test(unquoted)) {

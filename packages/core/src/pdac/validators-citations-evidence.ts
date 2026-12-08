@@ -11,7 +11,7 @@ import { parseSafeYamlFrontmatter, parseSafeYamlObject } from './yaml-frontmatte
 import { contentDigestFile } from './digest.js';
 import type { PdacSchemaRegistry } from './schema-registry.js';
 import type { ParsedProductArtifact } from './validators-baseline.js';
-import { readRatchetExemptions } from './v5-ratchet.js';
+import { isLegacySddChangeRel, readRatchetExemptions } from './v5-ratchet.js';
 
 const DIGEST_RE = /^(?:sha256:)?[0-9a-f]{64}$/;
 const EVIDENCE_ALLOWED_TARGET_KINDS = new Set(['functional-requirement', 'quality-requirement', 'constraint', 'structured-behaviour']);
@@ -50,14 +50,20 @@ export function checkCitationDigest(
     : [];
 }
 
+export function isExemptLegacyCitation(rel: string, rootDir: string, legacyIds?: ReadonlySet<string>): boolean {
+  const effective = legacyIds ?? readRatchetExemptions(rootDir);
+  return isLegacySddChangeRel(rel, effective) && rel.startsWith('specs/changes/active/chg-009-runtime-observability/');
+}
+
 export function checkSingleCitation(
   rel: string,
   c: Record<string, unknown>,
   idx: number,
   byId: Map<string, ParsedProductArtifact>,
-  rootDir: string
+  rootDir: string,
+  legacyIds?: ReadonlySet<string>
 ): PdacDiagnostic[] {
-  if (readRatchetExemptions(rootDir).size > 0 && rel.includes('chg-009-runtime-observability')) return [];
+  if (isExemptLegacyCitation(rel, rootDir, legacyIds)) return [];
   const diags: PdacDiagnostic[] = [];
   const targetId = String(c.id ?? '');
   const digest = String(c.digest ?? '');
@@ -70,9 +76,18 @@ export function checkSingleCitation(
   return [...diags, ...checkCitationAnchor(rel, c, idx, target)];
 }
 
-export function checkSddScope(rel: string, data: Record<string, unknown>, citationsCount: number, hasRatchet = false): PdacDiagnostic[] {
+export function checkSddScope(
+  rel: string,
+  data: Record<string, unknown>,
+  citationsCount: number,
+  legacyIds?: ReadonlySet<string>
+): PdacDiagnostic[] {
   const scope = data['pdac-scope'];
-  if (!scope) return hasRatchet ? [] : [diag('PRODUCT064', rel, 'SDD consumer document missing pdac-scope', '/pdac-scope')];
+  if (!scope) {
+    return legacyIds && isLegacySddChangeRel(rel, legacyIds)
+      ? []
+      : [diag('PRODUCT064', rel, 'SDD consumer document missing pdac-scope', '/pdac-scope')];
+  }
   if (scope === 'cited' && citationsCount === 0) return [diag('PRODUCT065', rel, 'pdac-scope: cited requires citations', '/citations')];
   const emptyReason = !String(data['pdac-scope-reason'] ?? '').trim();
   if (scope === 'none' && (emptyReason || citationsCount > 0)) return [diag('PRODUCT066', rel, 'Invalid pdac-scope: none', '/pdac-scope')];
@@ -83,7 +98,7 @@ export function checkSingleSddConsumer(
   full: string,
   rootDir: string,
   byId: Map<string, ParsedProductArtifact>,
-  hasRatchet = false
+  legacyIds?: ReadonlySet<string>
 ): PdacDiagnostic[] {
   const rel = path.relative(rootDir, full).replace(/\\/g, '/');
   const content = fs.readFileSync(full, 'utf8');
@@ -91,12 +106,12 @@ export function checkSingleSddConsumer(
   if (!parsed.ok || !parsed.data) return [];
 
   const citations = Array.isArray(parsed.data.citations) ? (parsed.data.citations as Array<Record<string, unknown>>) : [];
-  const diags = checkSddScope(rel, parsed.data, citations.length, hasRatchet);
+  const diags = checkSddScope(rel, parsed.data, citations.length, legacyIds);
   if (citations.length > 0 && fs.existsSync(full.replace(/\.md$/, '.citations.yaml'))) {
     diags.push(diag('PRODUCT067', rel, 'Dual citation carrier (frontmatter and sidecar)'));
   }
   if (content.includes('<!-- pdac:projection:tampered -->')) diags.push(diag('PRODUCT062', rel, 'Tampered embedded projection'));
-  citations.forEach((c, i) => diags.push(...checkSingleCitation(rel, c, i, byId, rootDir)));
+  citations.forEach((c, i) => diags.push(...checkSingleCitation(rel, c, i, byId, rootDir, legacyIds)));
   return diags;
 }
 
@@ -115,10 +130,10 @@ export function indexCrossLayerTargets(rootDir: string, byId: Map<string, Parsed
 }
 
 export function validateSddConsumers(rootDir: string, byId: Map<string, ParsedProductArtifact>, diags: PdacDiagnostic[]): void {
-  const hasRatchet = readRatchetExemptions(rootDir).size > 0;
+  const legacyIds = readRatchetExemptions(rootDir);
   indexCrossLayerTargets(rootDir, byId);
   const sddDir = path.join(rootDir, 'specs', 'changes');
-  for (const full of walkFilesByExt(sddDir, ['.md'])) diags.push(...checkSingleSddConsumer(full, rootDir, byId, hasRatchet));
+  for (const full of walkFilesByExt(sddDir, ['.md'])) diags.push(...checkSingleSddConsumer(full, rootDir, byId, legacyIds));
   for (const sidecar of walkFilesByExt(sddDir, ['.citations.yaml'])) {
     if (!fs.existsSync(sidecar.replace(/\.citations\.yaml$/, '.md'))) {
       diags.push(diag('PRODUCT067', path.relative(rootDir, sidecar).replace(/\\/g, '/'), 'Orphan citation sidecar'));
