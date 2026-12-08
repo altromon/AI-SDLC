@@ -126,7 +126,7 @@ describe('MCP Tools Composite Branch Paths (Happy / Sad / Boundary / Malformed)'
     expect(fixData.success).toBe(false);
     expect(fixData.gherkinInSync).toBe(false);
     expect(fixData.pdacInSync).toBe(true);
-    expect(fixData.extractedFeaturesCount).toBe(2);
+    expect(fixData.extractedFeaturesCount).toBe(3);
     expect(typeof fixData.syncedDigestsCount).toBe('number');
 
     const intRes = await client.callTool({

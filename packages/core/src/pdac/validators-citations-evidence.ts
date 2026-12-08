@@ -198,6 +198,30 @@ export function checkSingleEvidenceEntryTarget(
   return diags;
 }
 
+export function checkLegacyEvidenceTargetAndTestId(
+  rel: string,
+  data: Record<string, unknown>,
+  byId: Map<string, ParsedProductArtifact>,
+  seenTestIds: Set<string>
+): PdacDiagnostic[] {
+  const diags: PdacDiagnostic[] = [];
+  const legacyTestId = typeof data['external-test-id'] === 'string' ? data['external-test-id'] : '';
+  if (legacyTestId) {
+    if (seenTestIds.has(legacyTestId)) {
+      diags.push(diag('PRODUCT081', rel, `Duplicate external-test-id '${legacyTestId}'`, '/external-test-id'));
+    }
+    seenTestIds.add(legacyTestId);
+  }
+  const legacyTargetId = typeof data.target === 'string' ? data.target : '';
+  if (legacyTargetId) {
+    const target = byId.get(legacyTargetId);
+    if (target && !EVIDENCE_ALLOWED_TARGET_KINDS.has(target.type)) {
+      diags.push(diag('PRODUCT081', rel, `Disallowed evidence target kind '${target.type}'`, '/target'));
+    }
+  }
+  return diags;
+}
+
 export function checkEvidenceTargetAndTestId(
   rel: string,
   data: Record<string, unknown>,
@@ -205,7 +229,7 @@ export function checkEvidenceTargetAndTestId(
   seenTestIds: Set<string>
 ): PdacDiagnostic[] {
   const results = Array.isArray(data.results) ? (data.results as Array<Record<string, unknown>>) : [];
-  const diags: PdacDiagnostic[] = [];
+  const diags: PdacDiagnostic[] = checkLegacyEvidenceTargetAndTestId(rel, data, byId, seenTestIds);
   results.forEach((entry, idx) => {
     if (entry && typeof entry === 'object') {
       diags.push(...checkSingleEvidenceEntryTarget(rel, entry, idx, byId, seenTestIds));

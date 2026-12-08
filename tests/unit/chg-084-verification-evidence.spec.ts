@@ -295,4 +295,29 @@ describe('@FR-084-03 @TSK-084-03 @TSK-084-04: Verification Evidence Emission & A
     expect(cov.success).toBe(false);
     expect(sb1).toBeTruthy();
   });
+
+  it('checkLegacyEvidenceTargetAndTestId flags duplicate legacy external-test-id and disallowed target', () => {
+    const byId = new Map([
+      [
+        'ACT-1',
+        {
+          id: 'ACT-1',
+          type: 'actor',
+          status: 'active',
+          relFile: 'specs/product/act-1.md',
+          file: path.join(tmpDir, 'specs/product/act-1.md'),
+          digest: '0'.repeat(64),
+          data: {},
+        },
+      ],
+    ]) as unknown as Parameters<typeof validatorsEvidence.checkLegacyEvidenceTargetAndTestId>[2];
+    const seen = new Set<string>(['T-1']);
+    const diags = validatorsEvidence.checkLegacyEvidenceTargetAndTestId(
+      'specs/product/evidence/ev-1.json',
+      { 'external-test-id': 'T-1', target: 'ACT-1' },
+      byId,
+      seen
+    );
+    expect(diags.filter((d) => d.code === 'PRODUCT081')).toHaveLength(2);
+  });
 });

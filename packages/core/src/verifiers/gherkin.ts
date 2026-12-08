@@ -249,13 +249,14 @@ export function resolveFeatureSpecFromFile(rootDir: string, filePath: string): R
 }
 
 export function writeExtractedFeatureFile(rootDir: string, filePath: string, resolved: ResolvedFeatureSpec): ExtractedFeature {
+  const resolvedRoot = path.resolve(rootDir);
   const rawTarget = resolveFeatureFilePath(rootDir, filePath, resolved.id, resolved.customTarget);
-  const targetPath = assertConfinedOutputPath(rootDir, rawTarget);
+  const targetPath = assertConfinedOutputPath(resolvedRoot, path.resolve(rawTarget));
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   fs.writeFileSync(targetPath, resolved.content, 'utf-8');
   return {
-    sourceFile: path.relative(rootDir, filePath).replace(/\\/g, '/'),
-    outputFile: path.relative(rootDir, targetPath).replace(/\\/g, '/'),
+    sourceFile: path.relative(resolvedRoot, path.resolve(filePath)).replace(/\\/g, '/'),
+    outputFile: path.relative(resolvedRoot, targetPath).replace(/\\/g, '/'),
     featureName: resolved.id,
     scenarioCount: resolved.scenarioCount,
   };
@@ -444,9 +445,10 @@ export function checkSingleMarkdownFeatureSync(rootDir: string, filePath: string
   if (!resolved) return;
 
   state.totalFeatures++;
+  const resolvedRoot = path.resolve(rootDir);
   const rawTarget = resolveFeatureFilePath(rootDir, filePath, resolved.id, resolved.customTarget);
-  const targetPath = assertConfinedOutputPath(rootDir, rawTarget);
-  const relTarget = path.relative(rootDir, targetPath).replace(/\\/g, '/');
+  const targetPath = assertConfinedOutputPath(resolvedRoot, path.resolve(rawTarget));
+  const relTarget = path.relative(resolvedRoot, targetPath).replace(/\\/g, '/');
   state.expectedRelPaths.add(relTarget);
 
   if (!fs.existsSync(targetPath)) {

@@ -6,6 +6,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildVerificationEvidence, contentDigestFile, writeVerificationEvidence } from '@aisdlc/core';
 import { runGherkinExtract } from '../src/commands/gherkin.js';
 import {
   runVerifyAll,
@@ -72,7 +73,63 @@ describe('Standalone Unknown Project End-to-End Suite', () => {
     fs.mkdirSync(path.dirname(activeSpecsDest), { recursive: true });
     fs.cpSync(path.join(examplesDir, 'specs', 'changes', 'completed', 'chg-001-telemetry-ingestion'), activeSpecsDest, { recursive: true });
 
-    // 5. Regenerate .feature files from the standalone's own Markdown: the copied banners embed
+    // 5. Seed compliant structured-behaviour + step bindings + verification-evidence.json for STRICT gates
+    const sbPath = path.join(tempProjectDir, 'product', 'SB-TELEMETRY-001.md');
+    fs.writeFileSync(
+      sbPath,
+      [
+        '---',
+        'id: SB-TELEMETRY-001',
+        'type: structured-behaviour',
+        'title: Telemetry Stream Nominal',
+        'status: active',
+        'illustrates: [UC-STREAM-TELEMETRY]',
+        'given:',
+        '  - telemetry stream is connected',
+        'when: telemetry packet arrives',
+        'then:',
+        '  - packet is ingested',
+        '---',
+        '## Intent',
+        '[COVERS: NOMINAL]',
+        '',
+        '## Boundaries',
+        'Nominal.',
+        '',
+      ].join('\n'),
+      'utf-8'
+    );
+    fs.mkdirSync(path.join(tempProjectDir, 'tests', 'steps'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tempProjectDir, 'tests', 'steps', 'sb-telemetry-001.steps.ts'),
+      [
+        "import { BddStepRegistry } from '@aisdlc/core';",
+        'export function registerSteps(registry: BddStepRegistry): void {',
+        "  registry.given('telemetry stream is connected', () => { expect(true).toBe(true); });",
+        "  registry.when('telemetry packet arrives', () => { expect(true).toBe(true); });",
+        "  registry.then('packet is ingested', () => { expect(true).toBe(true); });",
+        '}',
+        '',
+      ].join('\n'),
+      'utf-8'
+    );
+    const sbDigest = contentDigestFile(sbPath);
+    const evidenceDoc = buildVerificationEvidence({
+      rootDir: tempProjectDir,
+      results: [
+        {
+          'test-id': 'standalone-sb-001',
+          level: 'integration',
+          outcome: 'passed',
+          citations: [{ id: 'SB-TELEMETRY-001', digest: sbDigest }],
+        },
+      ],
+    });
+    writeVerificationEvidence(evidenceDoc, path.join(tempProjectDir, 'reports', 'verification-evidence.json'), {
+      rootDir: tempProjectDir,
+    });
+
+    // 6. Regenerate .feature files from the standalone's own Markdown: the copied banners embed
     //    the 'examples/...' origin path, which no longer exists in a standalone project.
     runGherkinExtract({ root: tempProjectDir, silent: true });
   });

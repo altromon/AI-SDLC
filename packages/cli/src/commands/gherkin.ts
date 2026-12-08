@@ -58,14 +58,16 @@ export function printGherkinResult(result: ReturnType<typeof extractGherkinFeatu
 }
 
 export function emitGherkinJson(result: ReturnType<typeof extractGherkinFeatures>): void {
-  const payload = {
+  const payload: Record<string, unknown> = {
     command: 'gherkin:extract',
     success: result.success,
     exitCode: result.success ? 0 : 1,
     totalScenarios: result.totalScenarios,
     features: result.features,
-    compilerErrors: result.compilerErrors ?? [],
   };
+  if (result.compilerErrors && result.compilerErrors.length > 0) {
+    payload.compilerErrors = result.compilerErrors;
+  }
   console.log(JSON.stringify(payload, null, 2));
 }
 

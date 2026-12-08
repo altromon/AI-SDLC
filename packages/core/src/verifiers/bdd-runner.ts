@@ -95,6 +95,7 @@ export function readEscapedTableChar(text: string, idx: number): { ch: string; s
 
 export function parseTableRowCells(line: string): string[] {
   const trimmed = line.trim();
+  if (trimmed.length === 0) return [''];
   const cells: string[] = [];
   let current = '';
   let lastWasPipe = false;

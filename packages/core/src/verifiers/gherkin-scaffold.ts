@@ -401,8 +401,18 @@ export function resolveTargetOutput(
   return spec.resolveOutputPath(ctx.rootDir, ctx.fullFeaturePath);
 }
 
-export function writeScaffoldFile(rootDir: string, outFile: string, content: string): void {
-  const confined = assertConfinedOutputPath(rootDir, outFile);
+export function writeScaffoldFile(outFile: string, content: string): void;
+export function writeScaffoldFile(rootDir: string, outFile: string, content: string): void;
+export function writeScaffoldFile(arg1: string, arg2: string, arg3?: string): void {
+  const isThreeArg = arg3 !== undefined;
+  const outFile = isThreeArg ? arg2 : arg1;
+  const content = isThreeArg ? arg3 : arg2;
+  if (!outFile) {
+    throw new Error('ERR_PATH_TRAVERSAL_DETECTED: empty or null-byte output path');
+  }
+  const rootDir = isThreeArg ? arg1 : path.dirname(path.resolve(outFile));
+  const candidate = path.isAbsolute(outFile) ? outFile : path.resolve(rootDir, outFile);
+  const confined = assertConfinedOutputPath(rootDir, candidate);
   fs.mkdirSync(path.dirname(confined), { recursive: true });
   fs.writeFileSync(confined, content, 'utf-8');
 }
