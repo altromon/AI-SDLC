@@ -544,6 +544,20 @@ export interface GherkinExtractionResult {
   success: boolean;
   features: ExtractedFeature[];
   totalScenarios: number;
+  compilerErrors?: string[];
+}
+
+export type StepVerifierLanguage = 'typescript' | 'python' | 'go' | 'rust' | 'csharp';
+export type StepBindingDefectKind = 'undefined' | 'ambiguous' | 'pending' | 'unsafe-regex';
+
+export interface StepBindingDiagnostic {
+  code: 'AISDLC005';
+  severity: 'error';
+  file: string;
+  step: string;
+  language: StepVerifierLanguage;
+  classification: StepBindingDefectKind;
+  message: string;
 }
 
 export interface GherkinStepLanguageMismatch {
@@ -560,6 +574,8 @@ export interface GherkinSyncCheckResult {
   orphanFeatureFiles?: string[];
   missingStepFiles?: string[];
   stepLanguageMismatches?: GherkinStepLanguageMismatch[];
+  compilerErrors?: string[];
+  stepBindingIssues?: StepBindingDiagnostic[];
   totalFeatures: number;
 }
 

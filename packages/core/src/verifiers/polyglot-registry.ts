@@ -65,7 +65,7 @@ export interface PolyglotLanguageSpec {
 export const POLYGLOT_LANGUAGE_REGISTRY: Readonly<Record<GherkinScaffoldLanguage, PolyglotLanguageSpec>> = {
   ts: {
     lang: 'ts',
-    aliases: [],
+    aliases: ['typescript'],
     sourceExtensions: ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'],
     codingRuleStacks: ['typescript', 'javascript', 'angular'],
     primaryManifests: ['tsconfig.json', 'package.json'],
@@ -96,7 +96,7 @@ export const POLYGLOT_LANGUAGE_REGISTRY: Readonly<Record<GherkinScaffoldLanguage
   },
   py: {
     lang: 'py',
-    aliases: [],
+    aliases: ['python'],
     sourceExtensions: ['.py'],
     codingRuleStacks: [],
     primaryManifests: ['pyproject.toml'],
@@ -118,7 +118,7 @@ export const POLYGLOT_LANGUAGE_REGISTRY: Readonly<Record<GherkinScaffoldLanguage
   },
   go: {
     lang: 'go',
-    aliases: [],
+    aliases: ['golang'],
     sourceExtensions: ['.go'],
     codingRuleStacks: ['go'],
     primaryManifests: ['go.mod'],
@@ -140,7 +140,7 @@ export const POLYGLOT_LANGUAGE_REGISTRY: Readonly<Record<GherkinScaffoldLanguage
   },
   rs: {
     lang: 'rs',
-    aliases: [],
+    aliases: ['rust'],
     sourceExtensions: ['.rs'],
     codingRuleStacks: ['rust'],
     primaryManifests: ['Cargo.toml'],
@@ -163,7 +163,7 @@ export const POLYGLOT_LANGUAGE_REGISTRY: Readonly<Record<GherkinScaffoldLanguage
   },
   cs: {
     lang: 'cs',
-    aliases: [],
+    aliases: ['csharp', 'c#', 'dotnet'],
     sourceExtensions: ['.cs'],
     codingRuleStacks: ['dotnet'],
     primaryManifests: ['.csproj', '.sln', '.slnx'],
@@ -299,6 +299,12 @@ export function normalizeScaffoldLanguage(raw: unknown): GherkinScaffoldLanguage
   if (typeof raw !== 'string') return null;
   const norm = raw.trim().toLowerCase();
   return LANGUAGE_ALIAS_MAP.get(norm) ?? null;
+}
+
+/** Resolves a polyglot language specification by canonical code or alias. */
+export function resolvePolyglotLanguage(lang: string): PolyglotLanguageSpec | undefined {
+  const normalized = normalizeScaffoldLanguage(lang);
+  return normalized ? POLYGLOT_LANGUAGE_REGISTRY[normalized] : undefined;
 }
 
 export function buildExtToLangMap(): Readonly<Record<string, GherkinScaffoldLanguage>> {

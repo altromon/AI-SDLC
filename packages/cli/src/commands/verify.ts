@@ -1473,10 +1473,26 @@ export function mapLanguageMismatchViolation(m: NonNullable<ReturnType<typeof ch
   };
 }
 
+export function mapStepBindingViolation(d: NonNullable<ReturnType<typeof checkGherkinInSync>['stepBindingIssues']>[number]) {
+  return {
+    type: 'STEP_BINDING_DEFECT',
+    code: d.code,
+    rule: d.code,
+    severity: d.severity,
+    file: d.file,
+    language: d.language,
+    classification: d.classification,
+    step: d.step,
+    message: d.message,
+  };
+}
+
 export function buildGherkinViolations(result: ReturnType<typeof checkGherkinInSync>) {
   const orphans = result.orphanFeatureFiles ?? [];
   const missingSteps = result.missingStepFiles ?? [];
   const mismatches = result.stepLanguageMismatches ?? [];
+  const compilerErrors = result.compilerErrors ?? [];
+  const stepIssues = result.stepBindingIssues ?? [];
   return [
     ...result.missingFiles.map((f) => ({ type: 'MISSING_FEATURE', file: f, message: `Missing .feature file: ${f}` })),
     ...result.outOfSyncFiles.map((f) => ({ type: 'OUT_OF_SYNC_FEATURE', file: f, message: `Out-of-sync .feature file: ${f}` })),
@@ -1487,6 +1503,8 @@ export function buildGherkinViolations(result: ReturnType<typeof checkGherkinInS
       message: `Missing deterministic step definition file in tests/steps/ for: ${f}. Run 'aisdlc gherkin scaffold ${f} [--lang <lang>] --fallback'.`,
     })),
     ...mismatches.map(mapLanguageMismatchViolation),
+    ...compilerErrors.map((msg) => ({ type: 'COMPILER_ERROR', code: 'COMPILER_ERROR', message: msg })),
+    ...stepIssues.map(mapStepBindingViolation),
   ];
 }
 
@@ -1494,6 +1512,8 @@ export function emitGherkinVerifyJson(result: ReturnType<typeof checkGherkinInSy
   const orphans = result.orphanFeatureFiles ?? [];
   const missingSteps = result.missingStepFiles ?? [];
   const mismatches = result.stepLanguageMismatches ?? [];
+  const compilerErrors = result.compilerErrors ?? [];
+  const stepIssues = result.stepBindingIssues ?? [];
   const payload: VerifyJsonPayload = {
     gate: 'gherkin',
     success: result.inSync,
@@ -1505,6 +1525,8 @@ export function emitGherkinVerifyJson(result: ReturnType<typeof checkGherkinInSy
       orphanFeatureCount: orphans.length,
       missingStepFileCount: missingSteps.length,
       stepLanguageMismatchCount: mismatches.length,
+      compilerErrorCount: compilerErrors.length,
+      stepBindingIssueCount: stepIssues.length,
     },
     violations: buildGherkinViolations(result),
   };
@@ -1528,23 +1550,37 @@ export function printLanguageMismatchList(
   }
 }
 
-export function printGherkinVerifyConsole(result: ReturnType<typeof checkGherkinInSync>): void {
-  const orphans = result.orphanFeatureFiles ?? [];
-  const missingSteps = result.missingStepFiles ?? [];
-  const mismatches = result.stepLanguageMismatches ?? [];
-  const totalOut =
+export function printStepBindingIssues(
+  stepIssues: NonNullable<ReturnType<typeof checkGherkinInSync>['stepBindingIssues']>
+): void {
+  for (const d of stepIssues) {
+    console.log(`    ${pc.red('✖')} [${d.code}:${d.classification}] ${d.file}: ${d.message}`);
+  }
+}
+
+export function countTotalGherkinIssues(result: ReturnType<typeof checkGherkinInSync>): number {
+  return (
     result.missingFiles.length +
     result.outOfSyncFiles.length +
-    orphans.length +
-    missingSteps.length +
-    mismatches.length;
+    (result.orphanFeatureFiles ?? []).length +
+    (result.missingStepFiles ?? []).length +
+    (result.stepLanguageMismatches ?? []).length +
+    (result.compilerErrors ?? []).length +
+    (result.stepBindingIssues ?? []).length
+  );
+}
+
+export function printGherkinVerifyConsole(result: ReturnType<typeof checkGherkinInSync>): void {
+  const totalOut = countTotalGherkinIssues(result);
   console.log(`  Evaluated features:      ${pc.bold(String(result.totalFeatures))}`);
   console.log(`  Violations / missing:    ${totalOut > 0 ? pc.red(String(totalOut)) : pc.green('0')}`);
   printGherkinIssueList(result.missingFiles, 'MISSING');
   printGherkinIssueList(result.outOfSyncFiles, 'OUT_OF_SYNC');
-  printGherkinIssueList(orphans, 'ORPHAN_FEATURE');
-  printGherkinIssueList(missingSteps, 'MISSING_STEP_FILE', ' (run: aisdlc gherkin scaffold {file} [--lang <lang>] --fallback)');
-  printLanguageMismatchList(mismatches);
+  printGherkinIssueList(result.orphanFeatureFiles ?? [], 'ORPHAN_FEATURE');
+  printGherkinIssueList(result.missingStepFiles ?? [], 'MISSING_STEP_FILE', ' (run: aisdlc gherkin scaffold {file} [--lang <lang>] --fallback)');
+  printLanguageMismatchList(result.stepLanguageMismatches ?? []);
+  printGherkinIssueList(result.compilerErrors ?? [], 'COMPILER_ERROR');
+  printStepBindingIssues(result.stepBindingIssues ?? []);
   console.log(result.inSync ? pc.green('\n✔ BDD Synchronization COMPLIANT\n') : pc.red('\n✖ BDD Synchronization BLOCKED\n'));
 }
 
