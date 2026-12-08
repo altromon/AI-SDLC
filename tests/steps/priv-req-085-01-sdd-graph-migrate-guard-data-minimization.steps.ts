@@ -4,6 +4,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { BddStepRegistry, MigrationService } from '../../packages/core/src/index.js';
+import { registerSteps as registerSpec085 } from './spec-chg-085-sdd-graph-mcp-migrate-agents.steps.js';
 
 function runExportScript(rootDir: string): string {
   const repoRoot = path.resolve(__dirname, '../..');
@@ -15,6 +16,7 @@ function runExportScript(rootDir: string): string {
 }
 
 export function registerSteps(registry: BddStepRegistry): void {
+  registerSpec085(registry);
   let tmpDir = '';
   let migrateReportJson = '';
   let exportedText = '';

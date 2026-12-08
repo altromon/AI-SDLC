@@ -4,8 +4,10 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { BddStepRegistry, generateDashboardReport } from '../../packages/core/src/index.js';
+import { registerSteps as registerSpec085 } from './spec-chg-085-sdd-graph-mcp-migrate-agents.steps.js';
 
 export function registerSteps(registry: BddStepRegistry): void {
+  registerSpec085(registry);
   let tmpDir = '';
   let rejectedBadId = false;
   let dashboardHtml = '';
