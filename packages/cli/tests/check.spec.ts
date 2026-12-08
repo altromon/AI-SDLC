@@ -6,7 +6,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { executePreflightCheck, runCheck } from '../src/commands/check.js';
+import { auditGherkinGate, countGherkinSyncIssues, executePreflightCheck, runCheck } from '../src/commands/check.js';
 import { computeCanonicalSha256 } from '@aisdlc/core';
 
 describe('@aisdlc/cli check command and auto-fix suite', () => {
@@ -127,6 +127,20 @@ describe('@aisdlc/cli check command and auto-fix suite', () => {
     ].join('\n');
     fs.writeFileSync(specFile, specContent, 'utf-8');
 
+    // Pre-create implemented step definitions so check --fix only needs to extract .feature
+    const stepsDir = path.join(tempDir, 'tests', 'steps');
+    fs.mkdirSync(stepsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(stepsDir, 'fr-check-test-002.steps.ts'),
+      [
+        'export function registerSteps(registry: { given: Function; then: Function }) {',
+        "  registry.given('requerimiento valido', async () => { void 'ok'; });",
+        "  registry.then('sincroniza disco', async () => { void 'ok'; });",
+        '}',
+      ].join('\n'),
+      'utf-8'
+    );
+
     // Run with --fix
     const result = executePreflightCheck({ root: tempDir, fix: true, silent: true });
 
@@ -156,5 +170,55 @@ describe('@aisdlc/cli check command and auto-fix suite', () => {
     const passed = runCheck({ root: tempDir, silent: true });
     expect(typeof passed).toBe('boolean');
     expect(passed).toBe(true);
+  });
+
+  it('countGherkinSyncIssues should sum sync, scaffold, compiler, and stepBindingIssues counts', () => {
+    expect(
+      countGherkinSyncIssues({
+        inSync: false,
+        outOfSyncFiles: ['a.feature'],
+        missingFiles: ['b.feature'],
+        orphanFeatureFiles: [],
+        missingStepFiles: ['c.feature'],
+        stepLanguageMismatches: [],
+        compilerErrors: [],
+        stepBindingIssues: [{ code: 'AISDLC005', severity: 'error', file: 'a.steps.ts', step: 'x', language: 'typescript', classification: 'pending', message: 'stub' }],
+        totalFeatures: 2,
+      })
+    ).toBe(4);
+  });
+
+  it('auditGherkinGate should fail with AISDLC005 remediation when stepBindingIssues exist', () => {
+    const productDir = path.join(tempDir, 'product');
+    const stepsDir = path.join(tempDir, 'tests', 'steps');
+    fs.mkdirSync(productDir, { recursive: true });
+    fs.mkdirSync(stepsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(productDir, 'FR-CHECK-AISDLC005.md'),
+      [
+        '---',
+        'id: FR-CHECK-AISDLC005',
+        'title: Step Binding Failure Test',
+        'type: requirement',
+        'version: "1.0.0"',
+        '---',
+        '',
+        '```gherkin',
+        'Feature: Step Binding Check',
+        '  Scenario: Pending stub fails gate',
+        '    Given a pending step stub',
+        '```',
+      ].join('\n'),
+      'utf-8'
+    );
+    executePreflightCheck({ root: tempDir, fix: true, silent: true });
+    fs.writeFileSync(
+      path.join(stepsDir, 'fr-check-aisdlc005.steps.ts'),
+      'export function registerSteps(registry: any) {\n  registry.given("a pending step stub", () => {});\n}\n',
+      'utf-8'
+    );
+    const gate = auditGherkinGate(tempDir, false);
+    expect(gate.status).toBe('FAILED');
+    expect(gate.remediation).toContain('AISDLC005');
   });
 });

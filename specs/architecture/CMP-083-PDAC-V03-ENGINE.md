@@ -12,6 +12,7 @@ implementation-type: dll
 hosted-in-enclave: SEC-ENC-DMZ
 implements-use-cases:
   - UC-083-PDAC-V03-CORE
+  - UC-084-GHERKIN-SB-LC-COMPILER
 satisfies-requirements:
   - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
   - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
@@ -22,6 +23,14 @@ satisfies-requirements:
   - SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
   - SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
   - PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
+  - FR-084-01-SB-LC-GHERKIN-COMPILER
+  - FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
+  - FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
+  - FR-084-04-ROOT-BDD-CI-WIRING
+  - SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
+  - SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
+  - SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
+  - PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
 interfaces:
   - name: PDaC v0.3 Schema Registry & 50 Non-OpenSpec PRODUCT* Diagnostic Validation API
     protocol: In-Process API
@@ -60,6 +69,7 @@ citations:
   - id: PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
     digest: sha256:5cd9ad7f81110fe1706a25b51f40e97eb145eaba4fba4ac9d2343e210ea12474
 ---
+
 
 
 # CMP-083-PDAC-V03-ENGINE: Deterministic PDaC v0.3 Core Validation, Digest, and Policy Engine
@@ -116,4 +126,5 @@ flowchart TD
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-084-gherkin-sb-lc-compiler | chg-084-gherkin-sb-lc-compiler |
 | **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |

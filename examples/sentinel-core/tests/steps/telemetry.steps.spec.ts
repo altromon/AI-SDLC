@@ -7,7 +7,13 @@
 
 import * as path from 'path';
 import { describe, expect, it } from 'vitest';
-import { BddStepRegistry, executeBddFeature } from '../../../../packages/core/src/verifiers/bdd-runner.js';
+import {
+  appendVerificationEvidenceResults,
+  BddStepRegistry,
+  contentDigestFile,
+  executeBddFeature,
+  resetVerificationEvidence,
+} from '../../../../packages/core/src/index.js';
 import { ClientCertificateInfo, IngestResponse, TelemetryGateway } from '../../src/telemetry/gateway.js';
 import { TelemetryFrame } from '../../src/telemetry/kinematics.js';
 
@@ -127,13 +133,37 @@ describe('BDD Feature Execution: FR-TELEMETRY-STREAM-001', () => {
       '../../reports/cucumber-report.json'
     );
 
+    const sentinelRoot = path.resolve(__dirname, '../..');
+    const evidenceOutput = path.resolve(sentinelRoot, 'reports/verification-evidence.json');
+    resetVerificationEvidence(evidenceOutput, { rootDir: sentinelRoot });
+
     const report = await executeBddFeature(featureFile, registry, {
-      rootDir: path.resolve(__dirname, '../..'),
+      rootDir: sentinelRoot,
       writeReportPath: reportOutput,
     });
 
     expect(report.passed).toBe(true);
     expect(report.scenarios).toHaveLength(3);
     expect(report.scenarios.every((s) => s.status === 'passed')).toBe(true);
+
+    appendVerificationEvidenceResults({
+      rootDir: sentinelRoot,
+      outputPath: evidenceOutput,
+      provider: 'vitest-bdd',
+      runId: 'sentinel-core-bdd',
+      results: [
+        {
+          'test-id': 'BDD-FR-TELEMETRY-STREAM-001',
+          level: 'integration',
+          outcome: 'passed',
+          citations: [
+            {
+              id: 'FR-TELEMETRY-STREAM-001',
+              digest: contentDigestFile(path.resolve(sentinelRoot, 'product/FR-TELEMETRY-STREAM-001.md')),
+            },
+          ],
+        },
+      ],
+    });
   });
 });

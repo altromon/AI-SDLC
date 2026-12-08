@@ -6,6 +6,7 @@ export default defineConfig({
     include: [
       'packages/*/tests/**/*.spec.ts',
       'tests/unit/**/*.spec.ts',
+      'tests/steps/**/*.spec.ts',
       'examples/sentinel-core/tests/**/*.spec.ts',
     ],
     coverage: {

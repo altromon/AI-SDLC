@@ -9,12 +9,24 @@ import * as path from 'node:path';
 import type { PdacDiagnostic } from './diagnostics.js';
 import { parseSafeYamlFrontmatter, parseSafeYamlObject } from './yaml-frontmatter.js';
 import { contentDigestFile } from './digest.js';
-import type { PdacSchemaRegistry } from './schema-registry.js';
-import type { ParsedProductArtifact } from './validators-baseline.js';
+import { createPdacSchemaRegistry, type PdacSchemaRegistry } from './schema-registry.js';
+import { validateBaselineArtifacts, type ParsedProductArtifact } from './validators-baseline.js';
 import { isLegacySddChangeRel, readRatchetExemptions } from './v5-ratchet.js';
+import { assertConfinedOutputPath } from '../verifiers/gherkin-compiler.js';
+import { resolveCurrentGitCommit } from '../verifiers/bdd-runner.js';
 
 const DIGEST_RE = /^(?:sha256:)?[0-9a-f]{64}$/;
-const EVIDENCE_ALLOWED_TARGET_KINDS = new Set(['functional-requirement', 'quality-requirement', 'constraint', 'structured-behaviour']);
+const MAX_EVIDENCE_BYTES = 5 * 1024 * 1024;
+const PROTO_POLLUTION_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+export const EVIDENCE_ALLOWED_TARGET_KINDS = new Set([
+  'functional-requirement',
+  'quality-requirement',
+  'constraint',
+  'structured-behaviour',
+  'domain-lifecycle',
+  'security-requirement',
+  'privacy-requirement',
+]);
 
 export function diag(code: string, file: string, message: string, field?: string): PdacDiagnostic {
   return { code, severity: 'error', file, message, field };
@@ -142,12 +154,72 @@ export function validateSddConsumers(rootDir: string, byId: Map<string, ParsedPr
 }
 
 export function parseEvidenceFile(full: string, rel: string): Record<string, unknown> | null {
-  const raw = fs.readFileSync(full, 'utf8');
   if (full.endsWith('.json')) {
-    try { return JSON.parse(raw) as Record<string, unknown>; } catch { return null; }
+    return parseBoundedEvidenceJson(full, rel).data ?? null;
   }
+  const raw = fs.readFileSync(full, 'utf8');
   const parsed = parseSafeYamlObject(raw, rel);
-  return parsed.ok && parsed.data ? parsed.data : null;
+  return parsed.ok && parsed.data && !hasPrototypePollutionKey(parsed.data) ? parsed.data : null;
+}
+
+export function checkEvidenceCitationTargetKind(
+  rel: string,
+  idx: number,
+  cIdx: number,
+  targetId: string,
+  byId: Map<string, ParsedProductArtifact>
+): PdacDiagnostic[] {
+  const target = byId.get(targetId);
+  if (target && !EVIDENCE_ALLOWED_TARGET_KINDS.has(target.type)) {
+    return [diag('PRODUCT081', rel, `Disallowed evidence target kind '${target.type}'`, `/results/${idx}/citations/${cIdx}/id`)];
+  }
+  return [];
+}
+
+export function checkSingleEvidenceEntryTarget(
+  rel: string,
+  entry: Record<string, unknown>,
+  idx: number,
+  byId: Map<string, ParsedProductArtifact>,
+  seenTestIds: Set<string>
+): PdacDiagnostic[] {
+  const diags: PdacDiagnostic[] = [];
+  const testId = typeof entry['test-id'] === 'string' ? entry['test-id'] : '';
+  if (testId) {
+    if (seenTestIds.has(testId)) {
+      diags.push(diag('PRODUCT081', rel, `Duplicate test-id '${testId}'`, `/results/${idx}/test-id`));
+    }
+    seenTestIds.add(testId);
+  }
+  const citations = Array.isArray(entry.citations) ? (entry.citations as Array<Record<string, unknown>>) : [];
+  citations.forEach((cit, cIdx) => {
+    diags.push(...checkEvidenceCitationTargetKind(rel, idx, cIdx, String(cit?.id ?? ''), byId));
+  });
+  return diags;
+}
+
+export function checkLegacyEvidenceTargetAndTestId(
+  rel: string,
+  data: Record<string, unknown>,
+  byId: Map<string, ParsedProductArtifact>,
+  seenTestIds: Set<string>
+): PdacDiagnostic[] {
+  const diags: PdacDiagnostic[] = [];
+  const legacyTestId = typeof data['external-test-id'] === 'string' ? data['external-test-id'] : '';
+  if (legacyTestId) {
+    if (seenTestIds.has(legacyTestId)) {
+      diags.push(diag('PRODUCT081', rel, `Duplicate external-test-id '${legacyTestId}'`, '/external-test-id'));
+    }
+    seenTestIds.add(legacyTestId);
+  }
+  const legacyTargetId = typeof data.target === 'string' ? data.target : '';
+  if (legacyTargetId) {
+    const target = byId.get(legacyTargetId);
+    if (target && !EVIDENCE_ALLOWED_TARGET_KINDS.has(target.type)) {
+      diags.push(diag('PRODUCT081', rel, `Disallowed evidence target kind '${target.type}'`, '/target'));
+    }
+  }
+  return diags;
 }
 
 export function checkEvidenceTargetAndTestId(
@@ -156,16 +228,13 @@ export function checkEvidenceTargetAndTestId(
   byId: Map<string, ParsedProductArtifact>,
   seenTestIds: Set<string>
 ): PdacDiagnostic[] {
-  const diags: PdacDiagnostic[] = [];
-  const extId = typeof data['external-test-id'] === 'string' ? data['external-test-id'] : '';
-  if (extId) {
-    if (seenTestIds.has(extId)) diags.push(diag('PRODUCT081', rel, `Duplicate external-test-id '${extId}'`, '/external-test-id'));
-    seenTestIds.add(extId);
-  }
-  const target = byId.get(String(data.target ?? ''));
-  if (target && !EVIDENCE_ALLOWED_TARGET_KINDS.has(target.type)) {
-    diags.push(diag('PRODUCT081', rel, `Disallowed evidence target kind '${target.type}'`, '/target'));
-  }
+  const results = Array.isArray(data.results) ? (data.results as Array<Record<string, unknown>>) : [];
+  const diags: PdacDiagnostic[] = checkLegacyEvidenceTargetAndTestId(rel, data, byId, seenTestIds);
+  results.forEach((entry, idx) => {
+    if (entry && typeof entry === 'object') {
+      diags.push(...checkSingleEvidenceEntryTarget(rel, entry, idx, byId, seenTestIds));
+    }
+  });
   return diags;
 }
 
@@ -207,5 +276,132 @@ export function validateCitationsAndEvidence(
   const byId = new Map(baselineArtifacts.map((a) => [a.id, a]));
   validateSddConsumers(rootDir, byId, diags);
   validateVerificationEvidence(rootDir, registry, byId, diags);
+  return diags;
+}
+
+export function hasPrototypePollutionKey(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false;
+  if (Array.isArray(value)) return value.some((item) => hasPrototypePollutionKey(item));
+  const rec = value as Record<string, unknown>;
+  for (const key of Object.keys(rec)) {
+    if (PROTO_POLLUTION_KEYS.has(key) || hasPrototypePollutionKey(rec[key])) return true;
+  }
+  return false;
+}
+
+export function parseBoundedEvidenceJson(
+  confinedPath: string,
+  rel: string
+): { data?: Record<string, unknown>; diagnostics: PdacDiagnostic[] } {
+  if (fs.statSync(confinedPath).size > MAX_EVIDENCE_BYTES) {
+    return { diagnostics: [diag('PRODUCT080', rel, 'Verification evidence exceeds 5 MiB size limit', '/')] };
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(fs.readFileSync(confinedPath, 'utf8'));
+  } catch {
+    return { diagnostics: [diag('PRODUCT080', rel, 'Malformed JSON in verification-evidence', '/')] };
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || hasPrototypePollutionKey(parsed)) {
+    return { diagnostics: [diag('PRODUCT080', rel, 'Invalid or unsafe JSON structure in verification-evidence', '/')] };
+  }
+  return { data: parsed as Record<string, unknown>, diagnostics: [] };
+}
+
+export function checkSingleCitationFreshness(
+  rootDir: string,
+  rel: string,
+  idx: number,
+  cIdx: number,
+  cit: Record<string, unknown>,
+  outcome: string,
+  byId: Map<string, ParsedProductArtifact>,
+  passedSbIds: Set<string>
+): PdacDiagnostic[] {
+  const id = String(cit?.id ?? '');
+  const target = byId.get(id);
+  if (!target) return [diag('AISDLC006', rel, `Unresolvable evidence citation '${id}'`, `/results/${idx}/citations/${cIdx}/id`)];
+  const live = contentDigestFile(path.join(rootDir, target.relFile));
+  if (String(cit?.digest ?? '') !== live) {
+    return [diag('AISDLC006', rel, `Stale evidence citation digest for '${id}'`, `/results/${idx}/citations/${cIdx}/digest`)];
+  }
+  if (outcome === 'passed' && target.type === 'structured-behaviour') passedSbIds.add(id);
+  return [];
+}
+
+export function checkEvidenceEntryFreshness(
+  rootDir: string,
+  rel: string,
+  entry: Record<string, unknown>,
+  idx: number,
+  byId: Map<string, ParsedProductArtifact>,
+  passedSbIds: Set<string>
+): PdacDiagnostic[] {
+  const diags: PdacDiagnostic[] = [];
+  const outcome = String(entry.outcome ?? '');
+  if (outcome !== 'passed') {
+    diags.push(diag('AISDLC006', rel, `Non-passed verification outcome '${outcome}' for '${String(entry['test-id'] ?? '')}'`, `/results/${idx}/outcome`));
+  }
+  const citations = Array.isArray(entry.citations) ? (entry.citations as Array<Record<string, unknown>>) : [];
+  citations.forEach((cit, cIdx) => {
+    diags.push(...checkSingleCitationFreshness(rootDir, rel, idx, cIdx, cit, outcome, byId, passedSbIds));
+  });
+  return diags;
+}
+
+export function checkActiveSbCompleteness(
+  rootDir: string,
+  byId: Map<string, ParsedProductArtifact>,
+  passedSbIds: Set<string>
+): PdacDiagnostic[] {
+  const legacyIds = readRatchetExemptions(rootDir);
+  const diags: PdacDiagnostic[] = [];
+  for (const artifact of byId.values()) {
+    if (artifact.type === 'structured-behaviour' && artifact.status === 'active' && !legacyIds.has(artifact.id) && !passedSbIds.has(artifact.id)) {
+      diags.push(diag('AISDLC006', artifact.relFile, `Active structured-behaviour '${artifact.id}' lacks a passing verification-evidence citation`));
+    }
+  }
+  return diags;
+}
+
+/**
+ * Verifies `reports/verification-evidence.json` for confinement, schema (PRODUCT080),
+ * target/test-id integrity (PRODUCT081), Git HEAD revision, digest freshness, and SB-* completeness (AISDLC006).
+ */
+export function verifyVerificationEvidenceFile(
+  rootDir: string,
+  evidenceRelPath = 'reports/verification-evidence.json'
+): PdacDiagnostic[] {
+  const rel = (path.isAbsolute(evidenceRelPath) ? path.relative(rootDir, evidenceRelPath) : evidenceRelPath).replace(/\\/g, '/');
+  let confinedPath: string;
+  try {
+    confinedPath = assertConfinedOutputPath(rootDir, evidenceRelPath);
+  } catch (err: unknown) {
+    return [diag('AISDLC006', rel, err instanceof Error ? err.message : String(err))];
+  }
+  if (!fs.existsSync(confinedPath)) {
+    return [diag('AISDLC006', rel, 'Missing verification-evidence.json')];
+  }
+  const parsed = parseBoundedEvidenceJson(confinedPath, rel);
+  if (!parsed.data) return parsed.diagnostics;
+
+  const registry = createPdacSchemaRegistry(rootDir);
+  const schemaRes = registry.validate('verification-evidence', parsed.data);
+  if (!schemaRes.valid) {
+    return schemaRes.errors.map((e) => diag('PRODUCT080', rel, e.message, e.path));
+  }
+
+  const byId = new Map(validateBaselineArtifacts(rootDir, registry).artifacts.map((a) => [a.id, a]));
+  indexCrossLayerTargets(rootDir, byId);
+  const diags = checkEvidenceTargetAndTestId(rel, parsed.data, byId, new Set<string>());
+  const headSha = resolveCurrentGitCommit(rootDir);
+  if (headSha && parsed.data.revision !== headSha) {
+    diags.push(diag('AISDLC006', rel, 'Verification evidence revision does not match current Git HEAD', '/revision'));
+  }
+
+  const passedSbIds = new Set<string>();
+  const results = Array.isArray(parsed.data.results) ? (parsed.data.results as Array<Record<string, unknown>>) : [];
+  results.forEach((entry, idx) => diags.push(...checkEvidenceEntryFreshness(rootDir, rel, entry, idx, byId, passedSbIds)));
+  diags.push(...checkActiveSbCompleteness(rootDir, byId, passedSbIds));
   return diags;
 }

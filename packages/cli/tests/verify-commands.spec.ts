@@ -37,11 +37,11 @@ describe('CLI Verify Commands Text & JSON Coverage Suite', () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
 
-    // Text mode executions (quality fails without coverage report on default policy; remaining 9 pass)
+    // Text mode executions (quality fails without coverage report & testing fails without verification-evidence.json; remaining 8 pass)
     expect(runVerifyQuality({ root: tempDir })).toBe(false);
     expect(runVerifyTraceability({ root: tempDir })).toBe(true);
     expect(runVerifyGovernance({ root: tempDir })).toBe(true);
-    expect(runVerifyTesting({ root: tempDir })).toBe(true);
+    expect(runVerifyTesting({ root: tempDir })).toBe(false);
     expect(runVerifyPdac({ root: tempDir })).toBe(true);
     expect(runVerifySchemas({ root: tempDir })).toBe(true);
     expect(runVerifyFriction({ root: tempDir })).toBe(true);
@@ -63,7 +63,7 @@ describe('CLI Verify Commands Text & JSON Coverage Suite', () => {
     expectJsonGate(() => runVerifyQuality({ root: tempDir, json: true }), 'quality', false);
     expectJsonGate(() => runVerifyTraceability({ root: tempDir, json: true }), 'traceability', true);
     expectJsonGate(() => runVerifyGovernance({ root: tempDir, json: true }), 'governance', true);
-    expectJsonGate(() => runVerifyTesting({ root: tempDir, json: true }), 'testing', true);
+    expectJsonGate(() => runVerifyTesting({ root: tempDir, json: true }), 'testing', false);
     expectJsonGate(() => runVerifyPdac({ root: tempDir, json: true }), 'pdac', true);
     expectJsonGate(() => runVerifySchemas({ root: tempDir, json: true }), 'schemas', true);
     expectJsonGate(() => runVerifyFriction({ root: tempDir, json: true }), 'friction', true);

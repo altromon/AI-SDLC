@@ -5,6 +5,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { parseSafeYamlFrontmatter, parseSafeYamlObject } from '../pdac/yaml-frontmatter.js';
+import { verifyVerificationEvidenceFile } from '../pdac/validators-citations-evidence.js';
 import {
   BddVariantCoverage,
   RequirementAuditItem,
@@ -597,6 +598,22 @@ export function resolveCucumberReport(
   return undefined;
 }
 
+export function evaluateEvidenceEnforcement(
+  rootDir: string,
+  options: TestingCoverageOptions
+): TestingCoverageResult['verificationEvidenceDiagnostics'] {
+  if (!options.enforceVerificationEvidence) return undefined;
+  return verifyVerificationEvidenceFile(rootDir, options.verificationEvidencePath);
+}
+
+export function resolveExecutionGates(rootDir: string, options: TestingCoverageOptions) {
+  const cucumberExecution = resolveCucumberReport(rootDir, options);
+  const verificationEvidenceDiagnostics = evaluateEvidenceEnforcement(rootDir, options);
+  const gatesPassed = (!cucumberExecution || cucumberExecution.passed)
+    && (!verificationEvidenceDiagnostics || verificationEvidenceDiagnostics.length === 0);
+  return { cucumberExecution, verificationEvidenceDiagnostics, gatesPassed };
+}
+
 export function assembleCoverageResult(
   reqAudit: RequirementAuditItem[],
   taskAudit: TaskAuditItem[],
@@ -605,9 +622,9 @@ export function assembleCoverageResult(
   taskErrors: number,
   ucErrors: number, rootDir: string, options: TestingCoverageOptions
 ): TestingCoverageResult {
-  const cucumberExecution = resolveCucumberReport(rootDir, options);
+  const { cucumberExecution, verificationEvidenceDiagnostics, gatesPassed } = resolveExecutionGates(rootDir, options);
   return {
-    success: reqErrors === 0 && taskErrors === 0 && ucErrors === 0 && (!cucumberExecution || cucumberExecution.passed),
+    success: reqErrors === 0 && taskErrors === 0 && ucErrors === 0 && gatesPassed,
     totalRequirements: reqAudit.length,
     passedRequirements: reqAudit.length - reqErrors,
     failedRequirements: reqErrors,
@@ -619,6 +636,7 @@ export function assembleCoverageResult(
     useCaseFlows,
     failedUseCaseFlows: ucErrors,
     ...(cucumberExecution ? { cucumberExecution } : {}),
+    ...(verificationEvidenceDiagnostics ? { verificationEvidenceDiagnostics } : {}),
     reportMarkdown: generateTestingCoverageReportMarkdown(reqAudit, taskAudit, reqErrors, taskErrors),
   };
 }

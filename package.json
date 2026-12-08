@@ -8,7 +8,7 @@
   "scripts": {
     "build": "pnpm --filter \"@aisdlc/*\" build",
     "test": "vitest run packages tests/unit",
-    "test:bdd": "vitest run examples/sentinel-core/tests/steps",
+    "test:bdd": "vitest run tests/steps --no-file-parallelism && vitest run examples/sentinel-core/tests/steps --no-file-parallelism",
     "test:example": "vitest run examples",
     "test:all": "vitest run",
     "test:coverage": "vitest run packages tests/unit --coverage",
