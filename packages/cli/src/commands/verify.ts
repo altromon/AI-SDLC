@@ -416,7 +416,9 @@ export function runVerifyGovernance(options: GovernanceVerifyOptions = {}): bool
   return result.success;
 }
 
-export type TestingVerifyOptions = VerifyBaseOptions;
+export interface TestingVerifyOptions extends VerifyBaseOptions {
+  enforceVerificationEvidence?: boolean;
+}
 
 export function formatReqTestingViolationMsg(r: ReturnType<typeof verifyTestingCoverage>['requirements'][number]): string {
   if (r.missingVariants && r.missingVariants.length > 0) {
@@ -450,8 +452,8 @@ export function mapTaskViolations(tasks: ReturnType<typeof verifyTestingCoverage
     }));
 }
 
-export function buildTestingViolations(result: ReturnType<typeof verifyTestingCoverage>) {
-  const flowViolations = (result.useCaseFlows || [])
+export function mapFlowViolations(flows: ReturnType<typeof verifyTestingCoverage>['useCaseFlows']) {
+  return (flows || [])
     .filter((u) => u.status !== 'VERIFICADO_CON_PRUEBA')
     .map((u) => ({
       type: 'USE_CASE_FLOW',
@@ -460,6 +462,20 @@ export function buildTestingViolations(result: ReturnType<typeof verifyTestingCo
       missingFlows: u.missingFlows,
       message: `Use Case [${u.id}] missing tests for flows: ${u.missingFlows.join(', ')}`,
     }));
+}
+
+export function mapEvidenceViolations(diags: ReturnType<typeof verifyTestingCoverage>['verificationEvidenceDiagnostics']) {
+  return (diags || []).map((d) => ({
+    type: 'VERIFICATION_EVIDENCE',
+    code: d.code,
+    severity: d.severity,
+    file: d.file,
+    ...(d.field ? { field: d.field } : {}),
+    message: d.message,
+  }));
+}
+
+export function buildTestingViolations(result: ReturnType<typeof verifyTestingCoverage>) {
   const cucumber = result.cucumberExecution;
   const cucumberViolations = cucumber && !cucumber.passed
     ? [{
@@ -472,7 +488,13 @@ export function buildTestingViolations(result: ReturnType<typeof verifyTestingCo
       }]
     : [];
 
-  return [...mapReqViolations(result.requirements), ...mapTaskViolations(result.tasks), ...flowViolations, ...cucumberViolations];
+  return [
+    ...mapReqViolations(result.requirements),
+    ...mapTaskViolations(result.tasks),
+    ...mapFlowViolations(result.useCaseFlows),
+    ...cucumberViolations,
+    ...mapEvidenceViolations(result.verificationEvidenceDiagnostics),
+  ];
 }
 
 export function emitTestingJson(result: ReturnType<typeof verifyTestingCoverage>): void {
@@ -488,10 +510,20 @@ export function emitTestingJson(result: ReturnType<typeof verifyTestingCoverage>
       passedTasks: result.passedTasks,
       failedTasks: result.failedTasks,
       failedUseCaseFlows: result.failedUseCaseFlows || 0,
+      verificationEvidenceViolations: result.verificationEvidenceDiagnostics?.length || 0,
     },
     violations: buildTestingViolations(result),
   };
   console.log(JSON.stringify(payload, null, 2));
+}
+
+export function printVerificationEvidenceFailures(
+  diags: ReturnType<typeof verifyTestingCoverage>['verificationEvidenceDiagnostics']
+): void {
+  for (const d of diags || []) {
+    const fieldSuffix = d.field ? ` (${d.field})` : '';
+    console.log(`    ${pc.red('✖')} [${d.code}] ${d.file}${fieldSuffix}: ${d.message}`);
+  }
 }
 
 export function printTestingFailures(result: ReturnType<typeof verifyTestingCoverage>): void {
@@ -510,6 +542,7 @@ export function printTestingFailures(result: ReturnType<typeof verifyTestingCove
     const detail = errs ? ` (${errs})` : ` (${result.cucumberExecution.failedScenarios} failed scenarios)`;
     console.log(`    ${pc.red('✖')} [Cucumber Execution] BDD execution failed${detail}`);
   }
+  printVerificationEvidenceFailures(result.verificationEvidenceDiagnostics);
 }
 
 export function printTestingConsole(result: ReturnType<typeof verifyTestingCoverage>): void {
@@ -517,7 +550,8 @@ export function printTestingConsole(result: ReturnType<typeof verifyTestingCover
   console.log(`  Verified tasks:         ${pc.green(`${result.passedTasks}/${result.totalTasks}`)}`);
 
   const cucumberFailed = Boolean(result.cucumberExecution && !result.cucumberExecution.passed);
-  if (result.failedRequirements > 0 || result.failedTasks > 0 || (result.failedUseCaseFlows || 0) > 0 || cucumberFailed) {
+  const evidenceFailed = Boolean(result.verificationEvidenceDiagnostics && result.verificationEvidenceDiagnostics.length > 0);
+  if (result.failedRequirements > 0 || result.failedTasks > 0 || (result.failedUseCaseFlows || 0) > 0 || cucumberFailed || evidenceFailed) {
     console.log(pc.red('\n  Items lacking executable tests:'));
     printTestingFailures(result);
   }
@@ -532,7 +566,10 @@ export function runVerifyTesting(options: TestingVerifyOptions = {}): boolean {
     console.log(pc.bold(pc.cyan('\n🔍 [AI-SDLC] Verifying Test Coverage in Requirements and Tasks...')));
   }
 
-  const result = verifyTestingCoverage({ rootDir });
+  const result = verifyTestingCoverage({
+    rootDir,
+    enforceVerificationEvidence: options.enforceVerificationEvidence ?? true,
+  });
 
   if (useJson) {
     emitTestingJson(result);

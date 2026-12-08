@@ -27,6 +27,7 @@ export type { IndexedSpecDocument, SparseVector } from './verifiers/semantic-sim
 export type {
   ActiveTaskMatch,
   AnalysisResult,
+  AppendVerificationEvidenceOptions,
   ArtifactFrontmatter,
   ArtifactSchemaOptions,
   ArtifactSchemaResult,
@@ -45,6 +46,7 @@ export type {
   BranchHierarchyPlan,
   BranchValidationError,
   BranchValidationSuccess,
+  BuildVerificationEvidenceOptions,
   CategoryReport,
   CategoryResult,
   ChangeDetectionOptions,
@@ -233,6 +235,11 @@ export type {
   UntestedFunctionItem,
   UntestedUiComponentItem,
   UseCaseFlowAuditItem,
+  VerificationEvidenceCitation,
+  VerificationEvidenceDocument,
+  VerificationEvidenceLevel,
+  VerificationEvidenceOutcome,
+  VerificationEvidenceResultEntry,
   VexAnalysisJustification,
   VexAnalysisState,
   VexStatement,
@@ -316,12 +323,18 @@ export {
 } from './verifiers/testing-coverage.js';
 export {
   BddStepRegistry,
+  appendVerificationEvidenceResults,
+  buildVerificationEvidence,
   computeLfSha256,
   executeBddFeature,
   parseFeatureDocument,
+  parseTableRowCells,
+  resetVerificationEvidence,
   resolveCurrentGitCommit,
+  resolveGitRevision,
   verifyBddReportAttestation,
   writeCucumberJsonReport,
+  writeVerificationEvidence,
 } from './verifiers/bdd-runner.js';
 export type {
   ParsedFeatureDocument,
@@ -461,7 +474,11 @@ export * from './pdac/digest.js';
 export { PRODUCT_PREFIX_BY_KIND, validateBaselineArtifacts } from './pdac/validators-baseline.js';
 export type { ParsedProductArtifact } from './pdac/validators-baseline.js';
 export { validateChangesAndConfig } from './pdac/validators-changes-config.js';
-export { validateCitationsAndEvidence } from './pdac/validators-citations-evidence.js';
+export {
+  EVIDENCE_ALLOWED_TARGET_KINDS,
+  validateCitationsAndEvidence,
+  verifyVerificationEvidenceFile,
+} from './pdac/validators-citations-evidence.js';
 export * from './pdac/verify-model.js';
 export { validateAisdlcPolicies, validatePdacPolicies } from './pdac/validators-aisdlc-policy.js';
 export * from './pdac/v5-ratchet.js';

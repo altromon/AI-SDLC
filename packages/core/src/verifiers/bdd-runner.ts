@@ -7,13 +7,19 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { contentDigestBytes } from '../pdac/digest.js';
 import {
+  AppendVerificationEvidenceOptions,
   BddAttestationRecord,
   BddAttestationVerificationResult,
   BddFeatureExecutionReport,
   BddScenarioExecution,
   BddStepExecution,
+  BuildVerificationEvidenceOptions,
+  VerificationEvidenceDocument,
+  VerificationEvidenceResultEntry,
 } from '../types/index.js';
+import { canonicalSort } from '../utils/fs.js';
 import { resolveDeterministicDate } from '../utils/time.js';
+import { assertConfinedOutputPath } from './gherkin-compiler.js';
 
 export type StepDataTable = Record<string, string>;
 export type StepHandler = (args: string[], table?: StepDataTable) => Promise<void> | void;
@@ -72,13 +78,46 @@ export class BddStepRegistry {
 const STEP_PREFIX_RE = /^(Given|When|Then|And|But|Dado|Cuando|Entonces|Y|Pero)\s+(.+)$/i;
 const SCENARIO_HEADER_RE = /^(Scenario|Escenario|Scenario Outline|Esquema del escenario):\s*(.+)$/i;
 
+const TABLE_ESCAPE_MAP: Record<string, string> = {
+  '|': '|',
+  '\\': '\\',
+  n: '\n',
+};
+
+export function readEscapedTableChar(text: string, idx: number): { ch: string; step: number } {
+  const ch = text[idx];
+  const next = text[idx + 1];
+  if (ch === '\\' && next !== undefined && next in TABLE_ESCAPE_MAP) {
+    return { ch: TABLE_ESCAPE_MAP[next], step: 2 };
+  }
+  return { ch, step: 1 };
+}
+
 export function parseTableRowCells(line: string): string[] {
-  return line
-    .trim()
-    .replace(/^\|/, '')
-    .replace(/\|$/, '')
-    .split('|')
-    .map((c) => c.trim());
+  const trimmed = line.trim();
+  const cells: string[] = [];
+  let current = '';
+  let lastWasPipe = false;
+  let i = trimmed.startsWith('|') ? 1 : 0;
+
+  while (i < trimmed.length) {
+    if (trimmed[i] === '|') {
+      cells.push(current.trim());
+      current = '';
+      lastWasPipe = true;
+      i += 1;
+      continue;
+    }
+    const token = readEscapedTableChar(trimmed, i);
+    current += token.ch;
+    i += token.step;
+    lastWasPipe = false;
+  }
+
+  if (!lastWasPipe && (cells.length > 0 || current.trim().length > 0)) {
+    cells.push(current.trim());
+  }
+  return cells;
 }
 
 export function attachStepTableRow(lastStep: ParsedStepItem | undefined, cells: string[]): void {
@@ -343,6 +382,7 @@ export function resolveCurrentGitCommit(rootDir: string): string | null {
     const sha = execFileSync('git', ['rev-parse', 'HEAD'], {
       cwd: rootDir,
       encoding: 'utf-8',
+      shell: false,
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
     return sha || null;
@@ -571,4 +611,107 @@ export function verifyBddReportAttestation(
 
   const allAttested = !requireAtt || attestedCount === loaded.entries.length;
   return { valid: errors.length === 0 && allAttested, hasAttestation: attestedCount > 0, errors, verifiedFeatures: attestedCount };
+}
+
+const VALID_GIT_SHA_RE = /^[0-9a-f]{40}([0-9a-f]{24})?$/;
+
+/** Resolves the current Git HEAD SHA or returns a 40-char zero SHA in non-Git fixtures. */
+export function resolveGitRevision(rootDir: string): string {
+  const sha = resolveCurrentGitCommit(rootDir);
+  return sha && VALID_GIT_SHA_RE.test(sha) ? sha : '0'.repeat(40);
+}
+
+/** Builds a deterministic, schema-compliant `pdac-verification-evidence/v1alpha1` document. */
+export function buildVerificationEvidence(
+  options: BuildVerificationEvidenceOptions
+): VerificationEvidenceDocument {
+  const rootDir = options.rootDir || process.cwd();
+  const provider = options.provider?.trim() || 'vitest-bdd';
+  const runId = options.runId?.trim() || 'local-run';
+  const revision = options.revision?.trim() || resolveGitRevision(rootDir);
+  const results = [...options.results]
+    .map((r) => ({
+      'test-id': r['test-id'],
+      level: r.level,
+      outcome: r.outcome,
+      citations: [...r.citations].sort((a, b) => canonicalSort(a.id, b.id)),
+    }))
+    .sort((a, b) => canonicalSort(a['test-id'], b['test-id']));
+
+  return {
+    format: 'pdac-verification-evidence/v1alpha1',
+    provider,
+    'run-id': runId,
+    revision,
+    results,
+  };
+}
+
+/** Atomically writes verification evidence inside `rootDir` after enforcing no-symlink confinement. */
+export function writeVerificationEvidence(
+  doc: VerificationEvidenceDocument,
+  outputPath: string,
+  options: { rootDir?: string } = {}
+): string {
+  const rootDir = options.rootDir || process.cwd();
+  const confinedPath = assertConfinedOutputPath(rootDir, outputPath);
+  const dir = path.dirname(confinedPath);
+  fs.mkdirSync(dir, { recursive: true });
+  assertConfinedOutputPath(rootDir, confinedPath);
+
+  const tmpPath = path.join(dir, `.${path.basename(confinedPath)}.tmp-${process.pid}`);
+  fs.writeFileSync(tmpPath, `${JSON.stringify(doc, null, 2)}\n`, 'utf-8');
+  fs.renameSync(tmpPath, confinedPath);
+  return confinedPath;
+}
+
+/** Removes an existing verification evidence file inside `rootDir` if present. */
+export function resetVerificationEvidence(
+  outputPath: string,
+  options: { rootDir?: string } = {}
+): void {
+  const rootDir = options.rootDir || process.cwd();
+  const confinedPath = assertConfinedOutputPath(rootDir, outputPath);
+  if (fs.existsSync(confinedPath)) {
+    fs.unlinkSync(confinedPath);
+  }
+}
+
+export function loadExistingEvidenceDocument(confinedPath: string): Partial<VerificationEvidenceDocument> | null {
+  if (!fs.existsSync(confinedPath)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(confinedPath, 'utf-8')) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return parsed as Partial<VerificationEvidenceDocument>;
+  } catch {
+    return null;
+  }
+}
+
+/** Merges new verification results into an existing evidence file and atomically replaces it. */
+export function appendVerificationEvidenceResults(
+  options: AppendVerificationEvidenceOptions
+): string {
+  const rootDir = options.rootDir || process.cwd();
+  const targetPath = options.outputPath || path.join(rootDir, 'reports', 'verification-evidence.json');
+  const confinedPath = assertConfinedOutputPath(rootDir, targetPath);
+  const existing = loadExistingEvidenceDocument(confinedPath);
+
+  const byTestId = new Map<string, VerificationEvidenceResultEntry>();
+  if (Array.isArray(existing?.results)) {
+    for (const entry of existing.results) {
+      if (entry && typeof entry['test-id'] === 'string') byTestId.set(entry['test-id'], entry);
+    }
+  }
+  for (const entry of options.results) {
+    byTestId.set(entry['test-id'], entry);
+  }
+
+  const doc = buildVerificationEvidence({
+    rootDir,
+    provider: options.provider ?? existing?.provider,
+    runId: options.runId ?? existing?.['run-id'],
+    results: Array.from(byTestId.values()),
+  });
+  return writeVerificationEvidence(doc, confinedPath, { rootDir });
 }

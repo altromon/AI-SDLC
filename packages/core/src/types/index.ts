@@ -500,6 +500,8 @@ export interface TestingCoverageOptions {
   cucumberReportPath?: string;
   enforceCucumberExecution?: boolean;
   enforceBddAttestation?: boolean;
+  enforceVerificationEvidence?: boolean;
+  verificationEvidencePath?: string;
 }
 
 export interface TestingCoverageResult {
@@ -522,7 +524,60 @@ export interface TestingCoverageResult {
     attestationValid?: boolean;
     attestationErrors?: string[];
   };
+  verificationEvidenceDiagnostics?: Array<{
+    code: string;
+    severity: string;
+    file: string;
+    message: string;
+    field?: string;
+  }>;
   reportMarkdown: string;
+}
+
+export type VerificationEvidenceLevel =
+  | 'domain'
+  | 'component'
+  | 'integration'
+  | 'end-to-end'
+  | 'manual'
+  | 'exploratory';
+
+export type VerificationEvidenceOutcome = 'passed' | 'failed' | 'inconclusive';
+
+export interface VerificationEvidenceCitation {
+  id: string;
+  digest: string;
+}
+
+export interface VerificationEvidenceResultEntry {
+  'test-id': string;
+  level: VerificationEvidenceLevel;
+  outcome: VerificationEvidenceOutcome;
+  citations: VerificationEvidenceCitation[];
+}
+
+export interface VerificationEvidenceDocument {
+  format: 'pdac-verification-evidence/v1alpha1';
+  provider: string;
+  'run-id': string;
+  revision: string;
+  results: VerificationEvidenceResultEntry[];
+}
+
+export interface BuildVerificationEvidenceOptions {
+  rootDir?: string;
+  provider?: string;
+  runId?: string;
+  revision?: string;
+  results: VerificationEvidenceResultEntry[];
+}
+
+export interface AppendVerificationEvidenceOptions {
+  rootDir?: string;
+  outputPath?: string;
+  provider?: string;
+  runId?: string;
+  results: VerificationEvidenceResultEntry[];
 }
 
 // --- Gherkin Extraction Types ---
