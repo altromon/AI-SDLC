@@ -46,8 +46,8 @@ citations:
     digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
     comment: Componente arquitectónico hexagonal del motor de Code Graph
   - id: CMP-MCP-SERVER
-    digest: sha256:5698cefea1476393f925c76491d710958e4be968d79428f1569438f58d19d33a
+    digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
     comment: Puerto de entrada MCP para query_code_graph y get_task_context
   - id: CMP-CLI
-    digest: sha256:a27159909220e17a2e964a7154f1f1b0692049b098d2c010f7aae1ae3fbf59ba
+    digest: sha256:080533a2010bc8415f776cf375adeee10aec240d90810b505ae1f00575821b03
     comment: Puerto de entrada CLI para graph query y context pack

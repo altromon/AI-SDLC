@@ -32,7 +32,7 @@ import {
 } from '../code-graph/types.js';
 
 const CITATION_REGEX =
-  /\b(ARCH-INTRO|JRN|ACT-THREAT|ACT|UC|BR|BC|ABUSE|DATA-ASSET|PRIV-ROPA|HAZ|SEC-ENC|CMP|ADR|SEC-REQ|PRIV-REQ|FR|QR|CHG|TSK|HOF)-[A-Z0-9_-]+/g;
+  /\b(ARCH-INTRO|JRN|ACT-THREAT|ACT|UC|TERM|LC|SB|BR|BC|ABUSE|DATA-ASSET|PRIV-ROPA|HAZ|SEC-ENC|CMP|ADR|CON|SEC-REQ|PRIV-REQ|FR|QR|CHG|TSK|HOF)-[A-Z0-9_-]+/g;
 
 interface DiscoveredTask {
   task: TaskItem;
@@ -122,7 +122,7 @@ function collectTextParagraphs(body: string): string[] {
 }
 
 function extractNormativeWithIncrements(body: string): string | null {
-  const secRegex = /##\s+1\.\s+(?:Enunciado(?:\s+Normativo)?|Normative\s+Statement|Intenci[oó]n\s+y\s+Resultado|Intention\s+and\s+Outcome[^\n]*)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##\s|$)/i;
+  const secRegex = /##\s+(?:1\.\s+)?(?:Enunciado(?:\s+Normativo)?|Normative\s+Statement|Intenci[oó]n(?:\s+y\s+Resultado)?|Intention(?:\s+and\s+Outcome[^\n]*)?|Requirement|Requisito|Purpose|Prop[oó]sito|Definition|Definici[oó]n|Intent|Rule|Regla)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##\s|$)/i;
   const match = body.match(secRegex);
   if (!match) return null;
   const paras = collectTextParagraphs(match[1]);
@@ -149,13 +149,24 @@ function extractTechnicalSummary(body: string, fallbackTitle?: string): string {
   return paras[0] || fallbackTitle || 'Sin resumen disponible.';
 }
 
+const CITATION_PREFIX_TYPES: ReadonlyArray<readonly [string, string]> = [
+  ['CMP-', 'component'],
+  ['FR-', 'requirement'],
+  ['QR-', 'requirement'],
+  ['CON-', 'constraint'],
+  ['TERM-', 'domain-term'],
+  ['LC-', 'domain-lifecycle'],
+  ['SB-', 'structured-behaviour'],
+  ['SEC-REQ-', 'security-requirement'],
+  ['PRIV-REQ-', 'privacy-requirement'],
+  ['UC-', 'use-case'],
+  ['ADR-', 'adr'],
+];
+
 function resolveCitationType(cit: string): string {
-  if (cit.startsWith('CMP-')) return 'component';
-  if (cit.startsWith('FR-') || cit.startsWith('QR-')) return 'requirement';
-  if (cit.startsWith('SEC-REQ-')) return 'security-requirement';
-  if (cit.startsWith('PRIV-REQ-')) return 'privacy-requirement';
-  if (cit.startsWith('UC-')) return 'use-case';
-  if (cit.startsWith('ADR-')) return 'adr';
+  for (const [prefix, type] of CITATION_PREFIX_TYPES) {
+    if (cit.startsWith(prefix)) return type;
+  }
   return 'artifact';
 }
 

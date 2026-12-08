@@ -370,6 +370,7 @@ function indexRequirementsToHandoff(handoffList: ProductHandoff[]): Map<string, 
   for (const hof of handoffList) {
     if (!hof.subgraph) continue;
     indexSubgraphIds(hof.subgraph.requirements, hof, reqToHandoffMap);
+    indexSubgraphIds(hof.subgraph.constraints, hof, reqToHandoffMap);
     indexSubgraphIds(hof.subgraph.securityRequirements, hof, reqToHandoffMap);
     indexSubgraphIds(hof.subgraph.privacyRequirements, hof, reqToHandoffMap);
   }
@@ -384,6 +385,9 @@ function isRequirementToVerify(data: ArtifactEntry, id: string): boolean {
   }
   if (
     data.type === 'requirement' ||
+    data.type === 'functional-requirement' ||
+    data.type === 'quality-requirement' ||
+    data.type === 'constraint' ||
     data.type === 'security-requirement' ||
     data.type === 'privacy-requirement'
   ) {
@@ -427,14 +431,25 @@ function extractArrayOrSingle(val: unknown): string[] {
   return [];
 }
 
+const SUBGRAPH_TRACE_KEYS: ReadonlyArray<keyof ProductHandoffSubgraph> = [
+  'useCases',
+  'businessRules',
+  'domainTerms',
+  'domainLifecycles',
+  'structuredBehaviours',
+  'constraints',
+  'abuseCases',
+  'privacyRopa',
+  'dataAssets',
+];
+
 function collectHandoffSubgraphTraces(subgraph: ProductHandoffSubgraph | undefined): string[] {
   if (!subgraph) return [];
   const traces: string[] = [];
-  if (subgraph.useCases) traces.push(...subgraph.useCases);
-  if (subgraph.businessRules) traces.push(...subgraph.businessRules);
-  if (subgraph.abuseCases) traces.push(...subgraph.abuseCases);
-  if (subgraph.privacyRopa) traces.push(...subgraph.privacyRopa);
-  if (subgraph.dataAssets) traces.push(...subgraph.dataAssets);
+  for (const key of SUBGRAPH_TRACE_KEYS) {
+    const entries = subgraph[key];
+    if (Array.isArray(entries)) traces.push(...entries);
+  }
   return traces;
 }
 
@@ -467,6 +482,7 @@ function resolveProductTraces(
   const traces: string[] = [
     ...extractArrayOrSingle(fm['derives-from']),
     ...extractArrayOrSingle(fm['derived-from']),
+    ...extractArrayOrSingle(fm['uses-terms']),
     ...extractArrayOrSingle(fm['applies-to']),
     ...extractVerificationScenarioRefs(fm),
     ...extractArrayOrSingle(fm['mitigates-abuse-case']),

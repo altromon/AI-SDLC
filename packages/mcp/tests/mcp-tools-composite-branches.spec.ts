@@ -81,11 +81,11 @@ describe('MCP Tools Composite Branch Paths (Happy / Sad / Boundary / Malformed)'
     const prodDir = path.join(tmpDir, 'specs', 'product');
     fs.writeFileSync(path.join(prodDir, 'act-001.md'), '---\nid: ACT-001\ntype: actor\ntitle: User\nstatus: draft\nactor-kind: human\n---\n## Role\nUser\n\n## Responsibilities\n- Use system\n', 'utf-8');
     fs.writeFileSync(path.join(prodDir, 'uc-001.md'), '---\nid: UC-001\ntype: use-case\ntitle: Branch Test\nstatus: draft\nprimary-actor: ACT-001\n---\n## Summary\nSummary\n\n## Main Flow\n1. Step\n', 'utf-8');
-    const frFiles = fs.existsSync(prodDir) ? fs.readdirSync(prodDir).filter((f) => f.startsWith('FR-')) : [];
+    const frFiles = fs.existsSync(prodDir) ? fs.readdirSync(prodDir).filter((f) => f.toUpperCase().startsWith('FR-')) : [];
     const { contentDigestBytes } = await import('@aisdlc/core');
     const frDigests = new Map<string, string>();
     for (const f of frFiles) {
-      const frId = f.replace(/\.md$/, '');
+      const frId = f.replace(/\.md$/, '').toUpperCase();
       const raw = fs.readFileSync(path.join(prodDir, f), 'utf-8');
       const gherkinMatch = raw.match(/```gherkin[\s\S]*?```/);
       const gherkinBlock = gherkinMatch ? `\n\n${gherkinMatch[0]}\n` : '';
@@ -126,7 +126,7 @@ describe('MCP Tools Composite Branch Paths (Happy / Sad / Boundary / Malformed)'
     expect(fixData.success).toBe(false);
     expect(fixData.gherkinInSync).toBe(false);
     expect(fixData.pdacInSync).toBe(true);
-    expect(fixData.extractedFeaturesCount).toBe(3);
+    expect(fixData.extractedFeaturesCount).toBe(2);
     expect(typeof fixData.syncedDigestsCount).toBe('number');
 
     const intRes = await client.callTool({

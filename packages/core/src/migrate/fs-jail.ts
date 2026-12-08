@@ -100,12 +100,11 @@ export function checkSymlinkEscapesRealRoot(rootReal: string, absoluteTarget: st
       break;
     }
     if (stat.isSymbolicLink()) {
-      const resolvedLink = path.resolve(current, fs.readlinkSync(nextPath));
-      current = assertRealTargetInsideRoot(rootReal, resolvedLink);
-    } else {
-      current = nextPath;
+      throw new Error('ERR_SYMLINK_ESCAPE_DETECTED: Symbolic link or junction is forbidden inside governed workspace');
     }
+    current = nextPath;
   }
+  assertRealTargetInsideRoot(rootReal, current);
 }
 
 const VALID_ARTIFACT_ID_RE = /^[A-Z0-9]+(-[A-Z0-9]+)*$/;
@@ -119,6 +118,9 @@ export class FileSystemJailAdapter implements IFileSystemJail {
       throw new Error(`ERR_INVALID_ARTIFACT_ID: '${id}' contains disallowed characters`);
     }
     const safePath = this.resolveSafe(root, relPath);
+    if (relPath.split(/[\\/]/).includes('..')) {
+      throw new Error('ERR_PATH_TRAVERSAL_DETECTED: Parent directory traversal ".." is forbidden');
+    }
     const rootReal = resolveRealRoot(path.resolve(root));
     checkSymlinkEscapesRealRoot(rootReal, safePath);
     return safePath;

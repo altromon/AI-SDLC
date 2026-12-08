@@ -44,6 +44,7 @@ pnpm run git:hook:install
 ## 3. Essential Pre-Flight Commands
 
 - **Context Budget Rule (MCP-First)**: Hydrate task context via `get_task_context` (`npx aisdlc context pack <TSK-ID>`), explore code with `query_code_graph`, and search specs with `search_specs` first. Treat `process/*.md` as on-demand reference only — never bulk-read them upfront.
+- **PDaC v0.3 (`v1alpha2`) Domain Model**: Author product specifications in `UC -> TERM -> LC -> SB` (`derived-from`, closed `v1alpha2` schemas, lowercase `PRODUCT101` filenames; compile `SB-*`/`LC-*` into `.feature` via `npx aisdlc gherkin extract`, recite via `npx aisdlc pdac recite`, and emit `reports/verification-evidence.json`).
 
 ```bash
 # 1. Pre-flight auto-fix for Gherkin and citation digests

@@ -9,7 +9,7 @@ Canonical Reference: [`process/06_spec_driven_development.md`](../../process/06_
 
 ## Purpose & Trigger
 Use this skill whenever a user or agent requests to **inspect, search semantically, explain, trace, or navigate** any element or concept of the system:
-- **Requirements & Product:** `UC-*`, `FR-*`, `QR-*`, `BR-*`, `BC-*`, `ABUSE-*`, `DATA-ASSET-*`, `PRIV-ROPA-*`, `ARCH-INTRO-*`.
+- **Requirements & Product:** `UC-*`, `TERM-*`, `LC-*`, `SB-*`, `CON-*`, `FR-*`, `QR-*`, `BR-*`, `BC-*`, `ABUSE-*`, `DATA-ASSET-*`, `PRIV-ROPA-*`, `ARCH-INTRO-*`.
 - **Architecture & Decisions:** `CMP-*`, `ADR-*`, `SEC-ENC-*`.
 - **SDD & Tasks:** `TSK-*`, `CHG-*`, `HOF-*`.
 - **Source Code Files & AST Symbols:** `src/**/*.ts`, `packages/**/*.ts`, or exported function/class/interface names (e.g., `sanitizeDlpText`, `verifyQualityGate`).
@@ -85,9 +85,9 @@ Once the technical report is fully constructed:
 - `DRIFT`: Upstream SHA-256 citation digest no longer matches the referenced artifact.
 
 ## Query Modes Supported by `inspect_element` / `aisdlc inspect`
-- **Exact ID / Path**: `FR-001`, `CMP-CORE`, `TSK-001`, `packages/core/src/inspector/index.ts`.
+- **Exact ID / Path**: `TERM-001`, `LC-001`, `SB-001`, `CON-001`, `FR-001`, `CMP-CORE`, `TSK-001`, `packages/core/src/inspector/index.ts`.
 - **AST Code Symbol**: Exported function, class, type, or interface name (e.g., `sanitizeDlpText`, `verifyQualityGate`).
-- **Semantic Concept Query**: Multi-word query ranked across AST symbols, file paths, and PDaC specification nodes (e.g., `"dlp sanitization"`, `"cyclomatic ratchet"`).
+- **Semantic Concept Query**: Multi-word query ranked across AST symbols, file paths, and PDaC v0.3 (`UC -> TERM -> LC -> SB`) specification nodes (e.g., `"dlp sanitization"`, `"cyclomatic ratchet"`).
 
 ## UX Rule (Report First, Question After)
 Always render the full technical report (Header, File Location, Summary, Semantic Ranking when applicable, Upstream ↗️, Downstream ↘️, Numbered Items) before prompting for the next navigation step.

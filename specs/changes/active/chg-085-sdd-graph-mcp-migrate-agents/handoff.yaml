@@ -1,0 +1,131 @@
+id: HOF-CHG-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
+type: handoff
+title: Canonical Architecture and Product Handoff for PDaC v0.3 Transversal Integration Across SDD, Graph, Inspector, Traceability, MCP, v5.0.0 Migration, and Agents/Skills Sync
+changeId: CHG-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
+version: 1.0.0
+createdAt: '2026-12-08T15:35:00.000Z'
+subgraph:
+  useCases:
+    - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
+  businessRules:
+    - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
+  domainTerms:
+    - TERM-085-PDAC-ARTIFACT-GRAPH
+    - TERM-085-V5-MIGRATION-BACKUP
+  domainLifecycles:
+    - LC-085-PDAC-V5-MIGRATION-LIFECYCLE
+  structuredBehaviours:
+    - SB-085-NOMINAL-SDD-GRAPH-MIGRATE-SYNC
+    - SB-085-FAIL-1-SDD-PROMOTION-AND-GHERKIN-GUARD
+    - SB-085-FAIL-2-GRAPH-TRACEABILITY-AND-EXPORT-GAPS
+    - SB-085-FAIL-3-MIGRATE-V5-BACKUP-AND-RENAME-FAILURE
+    - SB-085-FAIL-4-AGENT-SKILL-DRIFT-AND-GUARD-FAILURE
+  requirements:
+    - FR-085-01-SDD-INTEGRATION-SCAFFOLD-MCP-V1ALPHA2
+    - FR-085-02-GRAPH-INSPECTOR-TRACEABILITY-CONTEXT-EXPORT
+    - FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
+    - FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
+  abuseCases:
+    - ABUSE-085-01-MIGRATE-V5-SYMLINK-TRAVERSAL-AND-BACKUP-CORRUPTION
+    - ABUSE-085-02-SDD-MCP-GRAPH-INJECTION-AND-GUARD-BYPASS
+  securityRequirements:
+    - SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
+    - SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
+  dataAssets:
+    - DATA-ASSET-085-01-SDD-GRAPH-MIGRATE-OPERATOR-IDENTIFIERS
+  privacyRopa:
+    - PRIV-ROPA-085-01-SDD-GRAPH-MIGRATE-MINIMIZATION
+  privacyRequirements:
+    - PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
+  components:
+    - CMP-CORE
+    - CMP-083-PDAC-V03-ENGINE
+    - CMP-CLI
+    - CMP-MCP-SERVER
+  decisions:
+    - ADR-085-01-SDD-GRAPH-MCP-MIGRATE-V5-AND-AGENTS-SYNC
+  tasks:
+    - TSK-085-01
+    - TSK-085-02
+    - TSK-085-03
+    - TSK-085-04
+    - TSK-085-05
+citations:
+  - id: UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
+    digest: sha256:b1e784e4be1bff3e5896d37c6ef05517a88bee8cee71f34f0d4c05623ed9fefa
+    comment: Primary Use Case for CHG-085 (1 UC = 1 CHG)
+  - id: BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
+    digest: sha256:c932e46c54024d98b5200cc4dd4cdb391f984cf0185b95b8c209651da9031df8
+    comment: Business rule governing PDaC v0.3 transversal subsystem integration, safe v5.0.0 migration, and agent/skill sync parity
+  - id: LC-085-PDAC-V5-MIGRATION-LIFECYCLE
+    digest: sha256:1639254e55bb6f228853a81042bee7e4935b480ee2f3c3a73b4effe70f761a93
+    comment: Active domain lifecycle for v5.0.0 workspace migration
+  - id: TERM-085-PDAC-ARTIFACT-GRAPH
+    digest: sha256:df4652b146519628fddc3ef69038fc30ae73bf9162ed80f8505835d109d82624
+    comment: Domain term defining the complete PDaC v0.3 artifact graph
+  - id: TERM-085-V5-MIGRATION-BACKUP
+    digest: sha256:bf58a311508406d0ff70f0248a766db04568e1e153bcdf24a8825afebfdf8ea5
+    comment: Domain term defining the confined pre-migration backup snapshot
+  - id: FR-085-01-SDD-INTEGRATION-SCAFFOLD-MCP-V1ALPHA2
+    digest: sha256:7477bd4e2a91a43ab1047553c3617a22a0889a2ca732ad4962751dfebdce04d6
+    comment: SDD integration, scaffolding, handoff schema, and MCP tools alignment with PDaC v0.3
+  - id: FR-085-02-GRAPH-INSPECTOR-TRACEABILITY-CONTEXT-EXPORT
+    digest: sha256:f13356f78f861c42dae51b6a8cbe752de021a92fbb4aeb9cd1876a64f520ab87
+    comment: Complete PDaC v0.3 dashboard graph, inspector, traceability, task context packer, and bilingual requirements export
+  - id: FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
+    digest: sha256:0531a5cddfd30d018bdb46e9876015e2d1a5cdf50f1f7e11b4b79f04cbc3f182
+    comment: Safe aisdlc migrate v5.0.0 engine with backup, two-step lowercase rename, v1alpha2 normalization, and updated test fixtures
+  - id: FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
+    digest: sha256:787b69936f58589fd67dd8bc78adfa64d1d680733ce9d0b9c043677fe4f41618
+    comment: PDaC v0.3 alignment of all 10 agents, 8 skills, IDE rules, post-edit guard, and zero-drift aisdlc sync
+  - id: SB-085-NOMINAL-SDD-GRAPH-MIGRATE-SYNC
+    digest: sha256:a8fecf74c5532fe1cbf6e512f6ca5fd25476440df8b16f012e31f06bbd576da8
+    comment: Nominal structured behaviour covering SDD, graph, migration v5, and agent/skill sync
+  - id: SB-085-FAIL-1-SDD-PROMOTION-AND-GHERKIN-GUARD
+    digest: sha256:bd82cdb55588080c5820fc7e92a34e36b1877dcbf6acfcabe82820c3eeea85f7
+    comment: Failure scenario for SDD promotion Gherkin guard and missing PDaC references
+  - id: SB-085-FAIL-2-GRAPH-TRACEABILITY-AND-EXPORT-GAPS
+    digest: sha256:b655088c723f17a0ef4e8736514c97bfb03db30c46d1356ad15c3dd349475b8d
+    comment: Failure scenario for graph, traceability, and bilingual export gaps
+  - id: SB-085-FAIL-3-MIGRATE-V5-BACKUP-AND-RENAME-FAILURE
+    digest: sha256:92bac37d447ed6e92c92395ac0a029d86cd711274755ded0018160e735e66a3c
+    comment: Failure scenario for migrate v5 backup failure and two-step rename collision
+  - id: SB-085-FAIL-4-AGENT-SKILL-DRIFT-AND-GUARD-FAILURE
+    digest: sha256:71b03bc755814adb4b0d1825bf0823f339f5259b9ce7bf59f4615c4a4920def9
+    comment: Failure scenario for agent/skill drift and post-edit guard bypass
+  - id: ABUSE-085-01-MIGRATE-V5-SYMLINK-TRAVERSAL-AND-BACKUP-CORRUPTION
+    digest: sha256:6040d61493644b4fd0e9897130fe597a246041e5f754c39be69e427e2147045a
+    comment: STRIDE abuse case for migrate v5 symlink traversal and backup corruption
+  - id: ABUSE-085-02-SDD-MCP-GRAPH-INJECTION-AND-GUARD-BYPASS
+    digest: sha256:1e52082437f2ab78dc2c514d882caa643fbef4f1a4340cfe0dafbeea129f4ba3
+    comment: STRIDE abuse case for SDD/MCP ID/YAML injection, dashboard XSS, and guard bypass
+  - id: SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
+    digest: sha256:f76f82027c2e2476e3743583e9881724bbc0a93d5e72203355415770ca4bf9e8
+    comment: Security control for symlink-safe backup confinement, fail-closed abort, and collision-safe two-step rename
+  - id: SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
+    digest: sha256:f4e663bd985b965ed1bf061c1564440fc8674839b6a273c0443e003d4436281e
+    comment: Security control for SDD/MCP canonical ID validation, XSS-safe graph serialization, and confined post-edit guard
+  - id: DATA-ASSET-085-01-SDD-GRAPH-MIGRATE-OPERATOR-IDENTIFIERS
+    digest: sha256:06a08b04c510d108d28e0537bf968a62cad730ef25e76ec0a5e93799cd952e80
+    comment: Personal data asset inventory for incidental operator identifiers
+  - id: PRIV-ROPA-085-01-SDD-GRAPH-MIGRATE-MINIMIZATION
+    digest: sha256:1adb0e9a7e4273657c5de3bbb757a65831b26bee495edb61496db228a92603e6
+    comment: GDPR Art. 30 ROPA record for CHG-085 data minimization
+  - id: PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
+    digest: sha256:9808f2e89e52f8a71f7f1089f2270ea9bb1eebc8e678621e5bb83b4108201a4f
+    comment: Privacy control for repoRoot-relative POSIX paths and zero PII leakage across migration, graph, MCP, and guard
+  - id: CMP-CORE
+    digest: sha256:9b465ca2298476607f1e28bb76f78940a965d6d6a9b4968725465e4726ce4921
+    comment: Core engine component owning SDD adapters, dashboard graph, inspector, traceability, context packer, migration, and init templates
+  - id: CMP-083-PDAC-V03-ENGINE
+    digest: sha256:1ccbfb95b45a9b42cf7a7050a68ba7151eb57cc9d19459f54f60ef35a98fee3a
+    comment: PDaC v0.3 engine component owning closed v1alpha2 schemas, safe YAML parsing, and bilingual section rules
+  - id: CMP-CLI
+    digest: sha256:080533a2010bc8415f776cf375adeee10aec240d90810b505ae1f00575821b03
+    comment: CLI adapter component exposing migrate, sync, inspect, report dashboard, and verify commands
+  - id: CMP-MCP-SERVER
+    digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
+    comment: MCP server adapter component exposing sdd_deposit, sdd_change_new, sdd_integrate, and verification tools
+  - id: ADR-085-01-SDD-GRAPH-MCP-MIGRATE-V5-AND-AGENTS-SYNC
+    digest: sha256:5836e30391a7c3ad52d1e2f365ff39082bf3dc792343a5cb542fd4076aef04d6
+    comment: Architecture Decision Record governing CHG-085 transversal PDaC v0.3 integration

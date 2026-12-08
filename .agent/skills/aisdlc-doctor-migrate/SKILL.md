@@ -21,8 +21,9 @@ Use this skill whenever the user asks to **diagnose the AI-SDLC setup, repair gi
 ### Step 2: Safe Framework Migration (`aisdlc migrate`)
 1. **Protected Branch Guard**: Never run mutating migrations on `main`, `master`, or `release/*`. Switch to a working branch first.
 2. **Preview First**: Always run MCP tool `migrate` with `dryRun: true` (`npx aisdlc migrate --dry-run --json`) to inspect `upToDate`, `cleanUpdated`, `overridesPreserved`, and `conflicts`.
-3. **Execute Migration**: Run `npx aisdlc migrate` (creates `.backup/migration-<timestamp>/` automatically). Local customizations are preserved (`LOCAL_OVERRIDE_PRESERVED`, exit code `1`) unless `--force` is explicitly requested.
+3. **Execute Migration (`aisdlc migrate` v5.0.0)**: Run `npx aisdlc migrate` (creates gitignored `.backup/migration-<timestamp>-<rand>/` automatically, executes `LC-085` lifecycle `LEGACY-V4 -> BACKED-UP -> MIGRATED-V5`, two-step lowercase `PRODUCT101` rename, and closed `v1alpha2` rewrite). Local customizations are preserved (`LOCAL_OVERRIDE_PRESERVED`, exit code `1`) unless `--force` is explicitly requested.
 4. **Policy Ratchet Guard**: `migrate` blocks relaxing stricter local thresholds in `quality-policy.yaml` / `privacy-policy.yaml` unless `--allow-policy-downgrade` is explicitly authorized by a human Tech Lead.
+5. **PDaC Recite**: Run `npx aisdlc pdac recite` and `npx aisdlc verify pdac` after migration to verify the `UC -> TERM -> LC -> SB` model.
 
 ### Step 3: IDE Agent Config Synchronization (`aisdlc sync`)
 1. To refresh `.agent/`, `.claude/`, `.cursor/`, `.github/agents/`, and MCP configs without touching `specs/` or `src/`, run `npx aisdlc sync` (or `npx aisdlc sync --agents antigravity,cursor`).

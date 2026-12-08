@@ -1114,10 +1114,9 @@ citations:
       const updatedFr = fs.readFileSync(frPath, 'utf-8');
       // Normative statement replaced boilerplate
       expect(updatedFr).toContain('El sistema DEBE bloquear la cuenta durante 15 minutos tras 3 intentos fallidos consecutivos.');
-      // Gherkin scenarios synced with @FR-099-LOGIN-001 tag and without @CHG-* tag
-      expect(updatedFr).toContain('Cuenta bloqueada al tercer intento fallido');
-      expect(updatedFr).toContain('@FR-099-LOGIN-001');
-      expect(updatedFr).not.toContain('@CHG-099-LOGIN-LOCKOUT');
+      // PDaC v0.3: FR-* must NOT receive fenced Gherkin delta or acceptance-format: gherkin from spec.md
+      expect(updatedFr).not.toContain('Cuenta bloqueada al tercer intento fallido');
+      expect(updatedFr).not.toContain('acceptance-format: gherkin');
       // SemVer bumped from 1.0.0 to 1.1.0 because it was already active
       expect(updatedFr).toContain('version: 1.1.0');
 

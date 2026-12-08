@@ -175,7 +175,23 @@ const CANONICAL_TYPE_MAP: Record<string, string> = {
   'architecture/': 'component',
 };
 
-const ID_PREFIX_TYPE_PAIRS: ReadonlyArray< readonly [string, string]> = [
+const CANONICAL_ARTIFACT_ID_PATTERN =
+  /^(LC|SB|TERM|CON|FR|QR|UC|BR|ACT|JRN|BC|ABUSE|SEC-REQ|PRIV-REQ|DATA-ASSET|PRIV-ROPA|CMP|ADR|SEC-ENC)-[A-Z0-9]+(-[A-Z0-9]+)*$/;
+
+export function validateCanonicalArtifactId(id: string): void {
+  if (
+    typeof id !== 'string' ||
+    id.includes('..') ||
+    id.includes('/') ||
+    id.includes('\\') ||
+    /[\r\n\0]/.test(id) ||
+    !CANONICAL_ARTIFACT_ID_PATTERN.test(id)
+  ) {
+    throw new Error(`Invalid canonical artifact ID: '${String(id).replace(/[\r\n\0]/g, '')}'`);
+  }
+}
+
+const ID_PREFIX_TYPE_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ['PRIV-REQ-', 'privacy-requirement'],
   ['DATA-ASSET-', 'data-asset'],
   ['PRIV-ROPA-', 'privacy-ropa'],
@@ -183,7 +199,10 @@ const ID_PREFIX_TYPE_PAIRS: ReadonlyArray< readonly [string, string]> = [
   ['SEC-REQ-', 'security-requirement'],
   ['FR-', 'requirement'],
   ['QR-', 'requirement'],
-  ['CON-', 'requirement'],
+  ['CON-', 'constraint'],
+  ['LC-', 'domain-lifecycle'],
+  ['SB-', 'structured-behaviour'],
+  ['TERM-', 'domain-term'],
   ['UC-', 'use-case'],
   ['ACT-', 'actor'],
   ['BR-', 'business-rule'],
@@ -213,7 +232,13 @@ function materializeCanonicalArtifact(
   author: string,
   date: string
 ): string {
-  const targetPath = path.join(rootDir, item.targetDir, `${item.id}.md`);
+  validateCanonicalArtifactId(item.id);
+  const resolvedRoot = path.resolve(rootDir);
+  const targetPath = path.resolve(resolvedRoot, item.targetDir, `${item.id}.md`);
+  const rel = path.relative(resolvedRoot, targetPath);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel) || item.targetDir.includes('..')) {
+    throw new Error(`Invalid targetDir outside workspace root: '${item.targetDir}'`);
+  }
   if (fs.existsSync(targetPath)) return targetPath;
 
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
@@ -259,19 +284,26 @@ function isProposalRequirementId(id: string): boolean {
   return id.startsWith('FR-') || id.startsWith('QR-') || id.startsWith('CON-') || id.startsWith('SEC-REQ-');
 }
 
+const SUBGRAPH_PREFIX_MAP: ReadonlyArray<readonly [string, keyof ProductHandoff['subgraph']]> = [
+  ['UC-', 'useCases'],
+  ['LC-', 'domainLifecycles'],
+  ['SB-', 'structuredBehaviours'],
+  ['TERM-', 'domainTerms'],
+  ['CON-', 'constraints'],
+  ['BR-', 'businessRules'],
+  ['PRIV-REQ-', 'privacyRequirements'],
+  ['DATA-ASSET-', 'dataAssets'],
+];
+
 function buildSubgraphFromProposalIds(ids: string[]): ProductHandoff['subgraph'] {
-  const reqs = ids.filter(isProposalRequirementId);
-  const ucs = ids.filter((id) => id.startsWith('UC-'));
-  const privReqs = ids.filter((id) => id.startsWith('PRIV-REQ-'));
-  const dataAssets = ids.filter((id) => id.startsWith('DATA-ASSET-'));
+  const subgraph: ProductHandoff['subgraph'] = { requirements: ids.filter(isProposalRequirementId) };
+  for (const [prefix, key] of SUBGRAPH_PREFIX_MAP) {
+    const matched = ids.filter((id) => id.startsWith(prefix));
+    if (matched.length > 0) subgraph[key] = matched;
+  }
   const ropaEntries = ids.filter((id) => id.startsWith('PRIV-ROPA-'));
-  return {
-    requirements: reqs,
-    ...(ucs.length > 0 ? { useCases: ucs } : {}),
-    ...(privReqs.length > 0 ? { privacyRequirements: privReqs } : {}),
-    ...(dataAssets.length > 0 ? { dataAssets } : {}),
-    ...(ropaEntries.length > 0 ? { ropaEntries } : {}),
-  };
+  if (ropaEntries.length > 0) subgraph.ropaEntries = ropaEntries;
+  return subgraph;
 }
 
 function resolveChangeHandoff(changeDir: string, changeId: string): ProductHandoff | null {
@@ -332,7 +364,7 @@ function loadCanonicalArtifacts(rootDir: string): CanonicalMap {
 }
 
 function writeUpdatedArtifact(file: string, frontmatter: Record<string, unknown>, body: string): void {
-  const yamlHeader = `---\n${yaml.dump(frontmatter, { indent: 2, lineWidth: -1, noRefs: true }).trim()}\n---\n`;
+  const yamlHeader = `---\n${yaml.dump(frontmatter, { schema: yaml.JSON_SCHEMA, indent: 2, lineWidth: -1, noRefs: true }).trim()}\n---\n`;
   fs.writeFileSync(file, yamlHeader + body, 'utf-8');
 }
 
@@ -481,32 +513,31 @@ function bumpMinorSemver(versionStr: string): string {
   return `${major}.${minor}.0`;
 }
 
+export function syncGherkinIfApplicable(
+  body: string,
+  specContent: ChangeSpecContent,
+  reqId: string,
+  totalReqsInChange: number,
+  isClosedV1Alpha2: boolean
+): { body: string; changed: boolean } {
+  if (reqId.startsWith('FR-') || isClosedV1Alpha2) return { body, changed: false };
+  const gherkinBlock = selectRelevantGherkinForArtifact(specContent.gherkinBlocks, reqId, totalReqsInChange);
+  return gherkinBlock ? replaceGherkinBlockIfApplicable(body, gherkinBlock) : { body, changed: false };
+}
+
 function syncBodyFromSpecContent(
   body: string,
   reqId: string,
   changeId: string,
   specContent: ChangeSpecContent | undefined,
-  totalReqsInChange: number
+  totalReqsInChange: number,
+  isClosedV1Alpha2 = false
 ): { body: string; contentSynced: boolean } {
   if (!specContent) return { body, contentSynced: false };
-  let updatedBody = body;
-  let contentSynced = false;
-
   const deltaText = extractBestNormativeDelta(specContent, reqId);
-  if (deltaText) {
-    const normRes = replaceNormativeSectionIfBoilerplate(updatedBody, deltaText, changeId);
-    updatedBody = normRes.body;
-    if (normRes.changed) contentSynced = true;
-  }
-
-  const gherkinBlock = selectRelevantGherkinForArtifact(specContent.gherkinBlocks, reqId, totalReqsInChange);
-  if (gherkinBlock) {
-    const gherkinRes = replaceGherkinBlockIfApplicable(updatedBody, gherkinBlock);
-    updatedBody = gherkinRes.body;
-    if (gherkinRes.changed) contentSynced = true;
-  }
-
-  return { body: updatedBody, contentSynced };
+  const normRes = deltaText ? replaceNormativeSectionIfBoilerplate(body, deltaText, changeId) : { body, changed: false };
+  const gherkinRes = syncGherkinIfApplicable(normRes.body, specContent, reqId, totalReqsInChange, isClosedV1Alpha2);
+  return { body: gherkinRes.body, contentSynced: normRes.changed || gherkinRes.changed };
 }
 
 interface ReqUpdateParams {
@@ -562,9 +593,10 @@ function updateSingleCanonicalRequirement(
   params: ReqUpdateParams
 ): { updated: boolean; contentSynced: boolean } {
   const fm = canonical.frontmatter;
-  const syncRes = syncBodyFromSpecContent(canonical.body, params.reqId, params.changeId, params.specContent, params.totalReqsInChange);
+  const closed = isClosedV1Alpha2Artifact(fm);
+  const syncRes = syncBodyFromSpecContent(canonical.body, params.reqId, params.changeId, params.specContent, params.totalReqsInChange, closed);
   const statusPromoted = promoteRequirementMetadata(fm, syncRes.contentSynced);
-  const updatedBody = isClosedV1Alpha2Artifact(fm)
+  const updatedBody = closed
     ? syncRes.body
     : appendRevisionHistoryRow(syncRes.body, {
         version: String(fm.version || '1.0.0'),
@@ -573,9 +605,7 @@ function updateSingleCanonicalRequirement(
         description: formatTaskHistoryDescription(params.completedTasks),
         reference: params.changeId,
       });
-  if (updatedBody === canonical.body && !statusPromoted && !syncRes.contentSynced) {
-    return { updated: false, contentSynced: false };
-  }
+  if (updatedBody === canonical.body && !statusPromoted && !syncRes.contentSynced) return { updated: false, contentSynced: false };
   writeUpdatedArtifact(canonical.file, fm, updatedBody);
   return { updated: true, contentSynced: syncRes.contentSynced };
 }
@@ -902,19 +932,24 @@ function buildIntegrationSuccessPayload(
   };
 }
 
+const SUBGRAPH_PROMOTABLE_KEYS = [
+  'requirements',
+  'domainLifecycles',
+  'structuredBehaviours',
+  'domainTerms',
+  'constraints',
+  'businessRules',
+  'securityRequirements',
+  'privacyRequirements',
+  'dataAssets',
+  'ropaEntries',
+  'privacyRopa',
+] as const;
+
 function collectSubgraphPromotableIds(subgraph?: ProductHandoff['subgraph']): string[] {
   if (!subgraph) return [];
   const rawSub = subgraph as Record<string, unknown>;
-  const ropaAlias = Array.isArray(rawSub.ropaEntries) ? (rawSub.ropaEntries as string[]) : [];
-  const privacyRopa = Array.isArray(rawSub.privacyRopa) ? (rawSub.privacyRopa as string[]) : [];
-  const combined = [
-    ...(subgraph.requirements || []),
-    ...(subgraph.securityRequirements || []),
-    ...(subgraph.privacyRequirements || []),
-    ...(subgraph.dataAssets || []),
-    ...ropaAlias,
-    ...privacyRopa,
-  ];
+  const combined = SUBGRAPH_PROMOTABLE_KEYS.flatMap((k) => (Array.isArray(rawSub[k]) ? (rawSub[k] as string[]) : []));
   return Array.from(new Set(combined));
 }
 
@@ -946,9 +981,13 @@ function resolveIntegrationOptions(options: SddIntegrationOptions): ExecutionCon
 }
 
 function resolveTargetRequirements(handoff: ProductHandoff, changeDir: string): string[] {
+  const citedPdac = (handoff.citations || [])
+    .map((c) => c.targetId || c.id)
+    .filter((id): id is string => typeof id === 'string' && /^(LC|SB|TERM|CON|BR)-/.test(id));
   return Array.from(
     new Set([
       ...collectSubgraphPromotableIds(handoff.subgraph),
+      ...citedPdac,
       ...collectSpecAffectedNonArchIds(changeDir),
     ])
   );

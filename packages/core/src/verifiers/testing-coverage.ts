@@ -325,12 +325,19 @@ export function resolveRequirementMethod(declaredMethod: unknown, matchingTests:
   return matchingTests.some((t) => t.endsWith('.feature')) ? 'BDD_CUCUMBER' : 'TEST_EXECUTION';
 }
 
+export function hasPdacV03ScenarioRefs(frontmatter: GenericFrontmatter): boolean {
+  if (frontmatter.type !== 'functional-requirement' || !Array.isArray(frontmatter.verification)) return false;
+  return frontmatter.verification.some(
+    (v) => v && typeof v === 'object' && typeof (v as Record<string, unknown>)['scenario-ref'] === 'string'
+  );
+}
+
 export function shouldEnforceVariantsForReq(
   id: string,
   frontmatter: GenericFrontmatter,
   options: TestingCoverageOptions
 ): boolean {
-  if (!id.startsWith('FR-')) return false;
+  if (!id.startsWith('FR-') || hasPdacV03ScenarioRefs(frontmatter)) return false;
   return Boolean(options.enforceBddVariants || frontmatter['enforce-bdd-variants'] === true);
 }
 
