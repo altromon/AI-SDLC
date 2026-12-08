@@ -2,7 +2,7 @@
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
 # Origen: specs/product/UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD.md
 # ID Requerimiento: UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
-# Versión: 0.2.0
+# Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.
 # ==============================================================================
 

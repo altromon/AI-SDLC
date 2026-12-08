@@ -1,13 +1,8 @@
 ---
 id: BR-SCA-EXTERNAL-CLI-SAFE-EXECUTION
 type: business-rule
-version: "1.1.0"
-schema-version: "1.0"
 title: Ejecución Segura de CLIs Externos de Gestores de Paquetes
 status: draft
-enforcement-level: strict-invariant
-supersedes: null
-superseded-by: null
 ---
 
 # BR-SCA-EXTERNAL-CLI-SAFE-EXECUTION: Ejecución Segura de CLIs Externos

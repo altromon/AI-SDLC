@@ -20,13 +20,13 @@ contracts:
   - autoScaffoldMissingSteps
 citations:
   - id: UC-070-BDD-STEP-LANGUAGE-SYNC
-    digest: sha256:92e6ec3d32d7d28c75b23c12bf1428cc7bf667790254cc13e94fbadb7b88ec20
+    digest: sha256:1f7f29f8b8520ccf9b4bcf5fe5d1f088cc8263547f6dc96ce6d5104ce9961807
     comment: Citación de use-case (Separación BDD declarativo vs ejecutable e inferencia estricta de lenguaje de step definitions por feature)
   - id: FR-070-BDD-STEP-LANGUAGE-SYNC-001
-    digest: sha256:f3eb65c5f3a33b501b0b761e10ce2455503c2b9a2736cc78615d21cf99be0b90
+    digest: sha256:221e26e6f888b89b1ca5017e0494c220706f44763b14dd6221c3dbce93a4be60
     comment: Requerimiento derivado de UC-070-BDD-STEP-LANGUAGE-SYNC
   - id: CMP-070-BDD-STEP-LANGUAGE-SYNC
-    digest: sha256:c753b8576df4159e0bdc7129efdf7be97e406b51dbf9d206ffd83f4555f880c7
+    digest: sha256:25067d07d3afe0bf32956b5af92856324ba9053066309cad56bb8e0a86a6f354
     comment: Componente arquitectónico de separación BDD declarativo/ejecutable e inferencia de lenguaje por feature
 ---
 

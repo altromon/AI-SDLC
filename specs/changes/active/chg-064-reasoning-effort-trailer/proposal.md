@@ -6,10 +6,10 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-064-REASONING-EFFORT-TRAILER
-    digest: sha256:312057f2e4585bab504bb4fba3eb978f9b52ea1bc974323f714e33d1820acfa6
+    digest: sha256:d3f00730c3a88e1b2d00797cb9d0f4578565822a6eebe522f30cf14f0b0285b1
     comment: Caso de uso para el registro del nivel de esfuerzo de razonamiento (AI-Reasoning-Effort) en trailers Git y su desglose en el Dashboard
   - id: FR-064-REASONING-EFFORT-TRAILER-001
-    digest: sha256:3ee1e3789dc244ed63c0acafa10b736806a2e9027c3f967823bdc3adb3d75506
+    digest: sha256:38ec5ebac9477bb5b2a22f99b0c725d5e695f4f817868a31b61d466bfb94683f
     comment: Requisito funcional para parsing/formateo de AI-Reasoning-Effort, detección en hooks y desglose en dashboard.html
 ---
 

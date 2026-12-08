@@ -3,16 +3,12 @@ id: UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
 type: use-case
 title: Corrección de generación determinista, unicidad de símbolos, expresiones regulares Go y compatibilidad Rust en scaffolding BDD políglota
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-QA-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX: Corrección de generación determinista, unicidad de símbolos, expresiones regulares Go y compatibilidad Rust en scaffolding BDD políglota

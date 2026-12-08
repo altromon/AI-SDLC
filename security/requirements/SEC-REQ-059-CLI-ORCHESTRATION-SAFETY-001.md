@@ -22,6 +22,11 @@ cucumber-tags:
   - '@cli-orchestration'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-059-CLI-ORCHESTRATION-SAFETY-001
 ---
 
 

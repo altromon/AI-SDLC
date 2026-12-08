@@ -3,15 +3,11 @@ id: UC-059-POLYGLOT-CLI-ORCHESTRATION
 type: use-case
 title: Orquestación políglota de CLIs SAST nativos vía SARIF v2.1.0 e instalador interactivo de herramientas
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
 governed-by:
   - BR-SECURITY-GATE-INTEGRITY
-supersedes: null
-superseded-by: null
 ---
 
 

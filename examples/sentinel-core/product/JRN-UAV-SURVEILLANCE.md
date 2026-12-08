@@ -3,25 +3,9 @@ id: JRN-UAV-SURVEILLANCE
 type: journey
 title: Vigilancia y Monitoreo Telemétrico Continuo de Flota UAV
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-persona: ACT-DRONE-OPERATOR
-stages:
-  - "Autenticación mTLS y Conexión de Enlace"
-  - "Ingestión Continua y Validación Cinemática"
-  - "Proyección Telemétrica en Tiempo Real"
-  - "Finalización de Misión y Desconexión Segura"
-touchpoints:
-  - "Gateway de Telemetría WSS/mTLS"
-  - "Consola de Supervisión del Operador de Vuelo"
-  - "Panel de Alertas Cinemáticas y Deriva de Posición"
-related-use-cases:
-  - UC-STREAM-TELEMETRY
-pain-points:
-  - "Pérdida transitoria de señal de enlace satelital/4G durante el vuelo"
-  - "Ráfagas cinemáticas con aceleración espuria por fallas en sensores barométricos"
-supersedes: null
-superseded-by: null
+primary-actor: ACT-HUMAN-USER
+steps:
+  - use-case: UC-001
 ---
 
 # JRN-UAV-SURVEILLANCE: Vigilancia y Monitoreo Telemétrico Continuo de Flota UAV

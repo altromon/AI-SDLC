@@ -1,13 +1,8 @@
 ---
 id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
 type: business-rule
-version: "1.1.0"
-schema-version: "1.0"
 title: Integridad de Atribución de Licencias y Referencias PURL en SCA
 status: draft
-enforcement-level: strict-invariant
-supersedes: null
-superseded-by: null
 ---
 
 # BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY: Integridad de Atribución de Licencias y PURL

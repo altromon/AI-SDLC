@@ -16,19 +16,19 @@ contracts:
   - "runInspect"
 citations:
   - id: UC-078-INSPECTOR-CODE-GRAPH
-    digest: sha256:1ecb59635d11c47b34e941f0bc4adbf2f7c862052e305c143098408437b4c3fa
+    digest: sha256:8dff75701f4c39126b3902556bf50571bf86b1f888526f91a2bf3d853702b8e1
     comment: Citación de use-case (Element Inspector Integration with CodeGraphService for Code-Level Traceability)
   - id: FR-078-INSPECTOR-CODE-GRAPH-001
-    digest: sha256:d568ee507b111011cd155775de430c7a82bfdd702d4138f1f4bc5be8665e98e5
+    digest: sha256:0efd3c12ec565f0151907cd5a79ba522d910ec9f5f29b3dade2236e07fb2b91d
     comment: Requerimiento derivado de UC-078-INSPECTOR-CODE-GRAPH
   - id: CMP-CORE
-    digest: sha256:8f8f9ac9a4fd1d1262d0bc32451926fdc5034206ef2a489ec09bb3e1261e9814
+    digest: sha256:9f51e4fdc641f3272a523277a72418b86166aa63bc89c54b03666caf39a61e53
     comment: Componente arquitectónico central (@aisdlc/core)
   - id: CMP-CLI
-    digest: sha256:8dc7d58394a3e413a15f06b2eaa6517964e41c351171bd68e6fa405c3fe538a7
+    digest: sha256:8ba55b7ee72f65c013d20ff81495569ad8661138de0d97779b000a4c040a13c1
     comment: Adaptador primario CLI (@aisdlc/cli)
   - id: CMP-MCP-SERVER
-    digest: sha256:30d517313e7f48087d5178f61e716ca72bc489eb4ed6599fc342e004e9723dd9
+    digest: sha256:5698cefea1476393f925c76491d710958e4be968d79428f1569438f58d19d33a
     comment: Adaptador primario MCP (@aisdlc/mcp)
 ---
 

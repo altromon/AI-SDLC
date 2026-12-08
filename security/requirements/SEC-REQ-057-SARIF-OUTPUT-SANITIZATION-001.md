@@ -21,6 +21,11 @@ cucumber-tags:
   - '@sarif-sanitization'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-057-SARIF-OUTPUT-SANITIZATION-001
 ---
 
 

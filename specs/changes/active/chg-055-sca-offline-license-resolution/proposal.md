@@ -6,16 +6,16 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-055-SCA-OFFLINE-LICENSE-RESOLUTION
-    digest: sha256:38d5b5d3b076f939ac06ff8b7c9970f46cfea53e343282b37da8783978dfc5e9
+    digest: sha256:31949bb5b3ea001b5b436f54d4faeb47d224b5108375c665fce766db44e56971
     comment: Citación upstream
   - id: FR-055-SCA-OFFLINE-LICENSE-RESOLUTION-001
-    digest: sha256:3c5d2e59cbeec0bac5bd87a94595bff7a3c5c3789943fd2b582b836997942562
+    digest: sha256:6262cdf6b4fbd51b3e2d66551f28182154312f44112ea9df987fc95a67aae92d
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-    digest: sha256:b967c3e510f66024ee48be54ae3c0175a02055fa7a4a5dd265e313e3672f4a94
+    digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb
     comment: Citación upstream
   - id: BR-SCA-EXTERNAL-CLI-SAFE-EXECUTION
-    digest: sha256:c1c9b92393daa5056a0721c8ee1b54213ee78d140646d38c953ccbc762e76c13
+    digest: sha256:9a3382d1757d7c51cc6a55d9a1c61bea97768376fdc2cf00005e7cd038c85774
     comment: Citación upstream
 ---
 

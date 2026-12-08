@@ -1,0 +1,115 @@
+id: HOF-CHG-083-PDAC-V03-CORE
+type: handoff
+title: Canonical Architecture and Product Handoff for PDaC v0.3 Deterministic Core, Closed Schemas, Bilingualism, and QR-Aligned Security/Privacy
+changeId: CHG-083-PDAC-V03-CORE
+version: 1.0.0
+createdAt: '2026-12-01T20:34:09.824Z'
+subgraph:
+  useCases:
+    - UC-083-PDAC-V03-CORE
+  businessRules:
+    - BR-083-01-DETERMINISTIC-PDAC-CONTRACT
+    - BR-083-02-MONOTONIC-RATCHET-INVARIANT
+  requirements:
+    - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
+    - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
+    - FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
+    - FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
+    - FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
+  abuseCases:
+    - ABUSE-083-01-YAML-ANCHOR-DUPLICATE-KEY-BYPASS
+    - ABUSE-083-02-SILENT-DIGEST-REFRESH-AND-DRIFT-MASKING
+    - ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE
+  securityRequirements:
+    - SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
+    - SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
+    - SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
+  dataAssets:
+    - DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS
+  privacyRopa:
+    - PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION
+  privacyRequirements:
+    - PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
+  components:
+    - CMP-083-PDAC-V03-ENGINE
+    - CMP-053-MIGRATE-ENGINE
+    - CMP-CLI
+    - CMP-MCP-SERVER
+  decisions:
+    - ADR-083-PDAC-V03-DETERMINISTIC-CORE
+  tasks:
+    - TSK-083-01
+    - TSK-083-02
+    - TSK-083-03
+    - TSK-083-04
+    - TSK-083-05
+    - TSK-083-06
+    - TSK-083-07
+    - TSK-083-08
+citations:
+  - id: UC-083-PDAC-V03-CORE
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
+    comment: Primary Use Case for PDaC v0.3 Deterministic Core (1 UC = 1 CHG)
+  - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
+    digest: sha256:123746357326070006a5dfd7b35d1587e15c777bddc40d54c8e0e262a7b7fdeb
+    comment: Governing Business Rule for deterministic PDaC validation and zero heuristics
+  - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
+    digest: sha256:68e26e990190f46942b3eebd8d0073c394f79c480d4968fe1c359b8f13fe9540
+    comment: Governing Business Rule for monotonic shrink-only v5 ratchet
+  - id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
+    digest: sha256:37c00f04feeead7b541430e6e5088d663a10d089edb1176a7d015f95966a8216
+    comment: Closed PDaC v1alpha2 schemas and QR-aligned SEC-REQ/PRIV-REQ parity
+  - id: FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
+    digest: sha256:2d182f09e89ea600a55ae2bdb42859e1fe4bf91cf6ce079d6f090cfac7194e47
+    comment: RFC 0038 raw-LF SHA-256 digest unification and explicit aisdlc pdac recite
+  - id: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
+    digest: sha256:07819185001f83cfb56833d30c29a2e38259cd18d45b71ca4329946c6a5ff09e
+    comment: Deterministic 50 non-OpenSpec PRODUCT* validators with RFC 6901 pointers and EN/ES headings
+  - id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
+    digest: sha256:db1257f5d2de2a5f214bf8f376f8a2f8a152cab93aacf8960069bb52c9decdb7
+    comment: Single-polarity lifecycle topology, 1:1 COVERS failure coverage, and heuristic removal
+  - id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
+    digest: sha256:208421c6d7711df44740bb1be9df69faf12a8f64808547e10b923e1e21f956a0
+    comment: Mechanical v5 repository and example migration, shrink-only ratchet, and native UC-083 model
+  - id: ABUSE-083-01-YAML-ANCHOR-DUPLICATE-KEY-BYPASS
+    digest: sha256:47926a890f1eda1949647d7d2457bbb817127a03e47b9c99374a32badd40e4c9
+    comment: STRIDE Tampering abuse case on YAML anchors and duplicate keys
+  - id: ABUSE-083-02-SILENT-DIGEST-REFRESH-AND-DRIFT-MASKING
+    digest: sha256:9c6ee7a6b60a307148157ba0ac6dd0d572a135d2f8f689788a67b7342c97dc23
+    comment: STRIDE Repudiation abuse case on silent CLI/MCP digest refresh and section stripping
+  - id: ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE
+    digest: sha256:53c86d83657d3b1cea417edc81c63d719f69f1c9e510b752a7913573d5cc990f
+    comment: STRIDE Elevation-of-Privilege abuse case on ratchet tampering and ancestor/git escape
+  - id: SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
+    digest: sha256:15aa0da8791c89db9a0303d7af91d2eba6bc949360804ed317a2413dba072b7f
+    comment: Security control for scalar-aware pre-lexer and single shared JSON_SCHEMA YAML parser
+  - id: SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
+    digest: sha256:c435968d110d89ccfa7d8a52570619bc5d4de9c32ac589eec2cb7c8b636b2fcc
+    comment: Security control for CLI/MCP anti-silent-recite parity and fail-closed symbolic-ref guard
+  - id: SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
+    digest: sha256:2e8d0cd8c91f67f42899d4f9104b83992bdd2355e1d939532c9a68c3eb3e95f1
+    comment: Security control for immutable ReadonlySet ratchet, Git-base subset, and ancestor/.git fs-jail
+  - id: DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS
+    digest: sha256:7afdac3501e805ed2a9d850888158eb8593dfca165b7020c5db3119138754cf1
+    comment: Personal data asset inventory for incidental operator identifiers
+  - id: PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION
+    digest: sha256:bf65d6d5f7ca6795357a82eb811128ee9821848e971f707e2ce2b82e6123feaf
+    comment: GDPR Art. 30 ROPA record for PDaC v0.3 verify, recite, and migrate
+  - id: PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
+    digest: sha256:5cd9ad7f81110fe1706a25b51f40e97eb145eaba4fba4ac9d2343e210ea12474
+    comment: Privacy control for POSIX-relative paths, zero err.data scalar echo, and gitignored backups
+  - id: CMP-083-PDAC-V03-ENGINE
+    digest: sha256:09b7aa049377b0323cb544dc376d6807b19bbdefeeb9e7565e4962787a2a4d35
+    comment: Architecture component for PDaC v0.3 Domain and Validation Core
+  - id: CMP-053-MIGRATE-ENGINE
+    digest: sha256:7d41fafdf3cecc1d315c9f0c8788ef023c4daee05d3284227e201273c745305d
+    comment: Architecture component for deterministic schema and PDaC v5 artifact migration
+  - id: CMP-CLI
+    digest: sha256:8ba55b7ee72f65c013d20ff81495569ad8661138de0d97779b000a4c040a13c1
+    comment: Driving CLI component for aisdlc pdac recite, verify, check, and migrate
+  - id: CMP-MCP-SERVER
+    digest: sha256:5698cefea1476393f925c76491d710958e4be968d79428f1569438f58d19d33a
+    comment: Driving MCP server component enforcing sdd_check_fix and verify_pdac anti-silent-recite parity
+  - id: ADR-083-PDAC-V03-DETERMINISTIC-CORE
+    digest: sha256:6518469164e54fd3879dd21de21274d5595d54bf399a683a69fccdbf41c897e5
+    comment: Architecture Decision Record governing PDaC v0.3 deterministic core

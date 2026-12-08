@@ -2,7 +2,7 @@
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
 # Origen: specs/product/UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS.md
 # ID Requerimiento: UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
-# Versión: 0.1.0
+# Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.
 # ==============================================================================
 

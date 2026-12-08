@@ -3,16 +3,12 @@ id: UC-076-GHERKIN-RESOLVER-MCP-PARITY
 type: use-case
 title: Gherkin Resolver Hardening and MCP Tool Parity for BDD Sync Verification
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-QA-ENGINEER
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

@@ -20,7 +20,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY
-    digest: sha256:6f4c25f337494bd642897dd0c1728d84cdbfae86bd7d4900847806e4fa05815b
+    digest: sha256:2303dd357597c10ee8a5f90613eaf9199e82bce677ac545d45b6b255bd0b3a75
 ---
 
 # FR-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY-001: context-budget-rule-and-rules-skills-consistency

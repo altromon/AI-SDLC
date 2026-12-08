@@ -13,11 +13,11 @@ subgraph:
     - CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
 citations:
   - id: UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:62eb51c0d1be1e83dff467acc98e0a3f0f65f5992f68f1ca5c9e1419971d834b
+    digest: sha256:936e575182e3f747d8bc51cdb4c9d800d3ec1ee23c88bcee5c0e71bac9bfff45
     comment: Citación de use-case (Registro políglota unificado y soporte BDD para JVM (Java/Kotlin) y C/C++)
   - id: FR-072-POLYGLOT-REGISTRY-BDD-JVM-CPP-001
-    digest: sha256:eeb3c48e0c8fc93472df8085f12ce9113853975432db25fcfb28253bccb65341
+    digest: sha256:eb75986971faa8f87bf62d66a76fee9d556d42306fb43d35d71f83f51462e22f
     comment: Requerimiento derivado de UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
   - id: CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:567916992ce77aea52dcc8f0f9d5a439a8242ccfd1efe387bc7eccd73d8753a2
+    digest: sha256:fc63bbd771c0d4a2c5bd770b24a45e73a7d4b6642d4dd7ec59e274122100b954
     comment: Componente arquitectónico que materializa el registro políglota unificado y el soporte BDD para Java, Kotlin, C y C++

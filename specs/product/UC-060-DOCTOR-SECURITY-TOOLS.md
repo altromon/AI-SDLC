@@ -3,8 +3,6 @@ id: UC-060-DOCTOR-SECURITY-TOOLS
 type: use-case
 title: Diagnóstico de herramientas opcionales de seguridad (semgrep, trivy, gitleaks) en aisdlc doctor
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
@@ -12,8 +10,6 @@ supporting-actors:
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
   - BR-SECURITY-GATE-INTEGRITY
-supersedes: null
-superseded-by: null
 ---
 
 

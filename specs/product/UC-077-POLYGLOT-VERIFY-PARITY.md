@@ -3,16 +3,12 @@ id: UC-077-POLYGLOT-VERIFY-PARITY
 type: use-case
 title: Polyglot Parity for Traceability, Quality Gate, and Test Discovery Verifiers
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-QA-ENGINEER
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

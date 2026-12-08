@@ -21,6 +21,11 @@ cucumber-tags:
   - '@ratchet-preservation'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-053-POLICY-RATCHET-PRESERVATION-001
 ---
 
 

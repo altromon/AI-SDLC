@@ -20,13 +20,13 @@ contracts:
   - renderRsFallback
 citations:
   - id: UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
-    digest: sha256:3ee3b8320082cb6ef6ed8f7ef6388efd72275231cbf17c16ddfc0d37c7336fa4
+    digest: sha256:7edeac95e2a3285daa434342c7ef6e6560bd64e59dab1926ed3d3f379572f44f
     comment: Citación de use-case (Corrección de generación determinista, unicidad de símbolos, expresiones regulares Go y compatibilidad Rust en scaffolding BDD políglota)
   - id: FR-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX-001
-    digest: sha256:5d0eb0975c072ac826cb5307188e21ec96229ecf28c03188d7b64969f3450fca
+    digest: sha256:8a01d2142dbc3e4e8514507c6187f302d5786d64742ffec47e3ce04713e3dc3d
     comment: Requerimiento derivado de UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
   - id: CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
-    digest: sha256:1dd7ef7d70d1036da01991329263df96c47310b830ce276fcce4b77383ffce14
+    digest: sha256:4a20ecee30a36309a3133bedee81751cbdead8b933db621d4c666f305175e0c0
     comment: Componente arquitectónico que materializa las correcciones de scaffolding políglota en C#, Go y Rust
 ---
 

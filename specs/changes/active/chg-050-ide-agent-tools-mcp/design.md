@@ -12,7 +12,7 @@ status: draft
 contracts: []
 citations:
   - id: FR-050-IDE-AGENT-TOOLS-MCP-001
-    digest: sha256:3a27646e4a338ccc7da3f5766e9f818bf2262637634d930f6bb07e97d368f4c6
+    digest: sha256:78d498362ede9c3aeab52fd9f3dfec15b9c90961658ad9ee4352309c6bff8334
     comment: Requerimiento funcional canónico asociado (Génesis CHG-050-IDE-AGENT-TOOLS-MCP)
 ---
 

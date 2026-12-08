@@ -10,7 +10,7 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: FR-037-SDD-INTEGRATE-CONCURRENCY-001
-    digest: sha256:9d911427648338aaddee162b00aac4b010b1cb593d732eb98a0ac9a1b8d61d8e
+    digest: sha256:e5cd54d0c334099698ad5442b8867ffc756840beddbf51c81a5cab5d77dce825
     comment: Citación de requirement (sdd-integrate-concurrency-and-retry)
 verification:
   method: automated-test

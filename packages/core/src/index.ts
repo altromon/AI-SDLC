@@ -422,11 +422,26 @@ export {
   extractSemanticContent,
   generatePdacReportMarkdown,
   parseFrontmatterId,
+  recitePdacCitations,
   syncPdacDigests,
   updateCitationsInContent,
   validateAnchorExistence,
   verifyPdacGraph,
 } from './verifiers/pdac-graph.js';
+export type { PdacReciteOptions, PdacReciteResult } from './verifiers/pdac-graph.js';
+export * from './pdac/schema-registry.js';
+export * from './pdac/diagnostics.js';
+export * from './pdac/yaml-frontmatter.js';
+export * from './pdac/bilingual-sections.js';
+export * from './pdac/digest.js';
+export { PRODUCT_PREFIX_BY_KIND, validateBaselineArtifacts } from './pdac/validators-baseline.js';
+export type { ParsedProductArtifact } from './pdac/validators-baseline.js';
+export { validateChangesAndConfig } from './pdac/validators-changes-config.js';
+export { validateCitationsAndEvidence } from './pdac/validators-citations-evidence.js';
+export * from './pdac/verify-model.js';
+export { validateAisdlcPolicies, validatePdacPolicies } from './pdac/validators-aisdlc-policy.js';
+export * from './pdac/v5-ratchet.js';
+export * from './migrate/pdac-v5-artifact-migrator.js';
 export {
   TYPE_TO_SCHEMA_MAP,
   extractFrontmatter,

@@ -3,15 +3,11 @@ id: UC-037-SDD-INTEGRATE-CONCURRENCY
 type: use-case
 title: Concurrency Control and Exponential Backoff Retries in SDD Merge Integration Workflow
 status: active
-version: "1.0.0"
-schema-version: "1.0"
 primary-actor: ACT-DEVOPS-AGENT
 supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-037-SDD-INTEGRATE-CONCURRENCY: Concurrency Control and Exponential Backoff Retries in SDD Merge Integration Workflow

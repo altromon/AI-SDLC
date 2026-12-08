@@ -38,6 +38,8 @@
       "type": "string",
       "enum": [
         "draft",
+        "proposed",
+        "active",
         "approved",
         "in-progress",
         "completed",
@@ -83,7 +85,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^TSK-[0-9]{3,}$"
+            "pattern": "^TSK-[0-9]{3,}(-[A-Z0-9]+)*$"
           },
           "title": {
             "type": "string",
@@ -127,12 +129,17 @@
                 "type": "string",
                 "enum": [
                   "automated-unit-test",
+                  "unit-test",
+                  "integration-test",
                   "cucumber-bdd",
                   "quality-gate",
                   "license-audit",
                   "sast-scan",
                   "privacy-audit",
                   "manual-inspection",
+                  "manual-review",
+                  "command-verification",
+                  "file-inspection",
                   "smoke-test"
                 ]
               },
@@ -167,6 +174,13 @@
           "blocking-reason": {
             "type": "string"
           },
+          "blocked-by": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^TSK-[0-9]{3,}(-[A-Z0-9]+)*$"
+            }
+          },
           "implements-components": {
             "type": "array",
             "items": {
@@ -179,7 +193,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^(FR|QR|CON|SEC-REQ|SAF-REQ|PRIV-REQ)-[A-Z0-9]+(-[A-Z0-9]+)*$"
+              "pattern": "^(FR|QR|CON|SEC-REQ|SAF-REQ|PRIV-REQ|UC|BR)-[A-Z0-9]+(-[A-Z0-9]+)*$"
             },
             "description": "Requirements satisfied by this atomic task."
           },

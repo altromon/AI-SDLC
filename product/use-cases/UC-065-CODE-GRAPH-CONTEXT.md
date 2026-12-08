@@ -1,9 +1,7 @@
 ---
 id: UC-065-CODE-GRAPH-CONTEXT
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
-title: "Code Graph Repo-Map & Task Context Packer"
+title: Code Graph Repo-Map & Task Context Packer
 status: draft
 primary-actor: ACT-AI-AGENT
 supporting-actors:
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-TECH-LEAD
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-065-CODE-GRAPH-CONTEXT: Code Graph Repo-Map & Task Context Packer

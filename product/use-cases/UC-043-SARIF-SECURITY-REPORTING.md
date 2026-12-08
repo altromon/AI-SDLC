@@ -1,8 +1,6 @@
 ---
 id: UC-043-SARIF-SECURITY-REPORTING
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Generación de Reportes de Seguridad SAST y Secretos en Estándar OASIS SARIF 2.1.0
 status: active
 primary-actor: ACT-TECH-LEAD
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-043-SARIF-SECURITY-REPORTING: Generación de Reportes de Seguridad en Estándar SARIF 2.1.0

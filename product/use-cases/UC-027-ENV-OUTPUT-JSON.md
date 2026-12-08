@@ -1,15 +1,11 @@
 ---
 id: UC-027-ENV-OUTPUT-JSON
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Control de Formato JSON por Variables de Entorno
 status: active
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-HUMAN-ENGINEER
-supersedes: null
-superseded-by: null
 ---
 
 # UC-027-ENV-OUTPUT-JSON: Formato JSON por Variables de Entorno

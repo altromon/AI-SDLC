@@ -3,21 +3,26 @@ id: SEC-REQ-MTLS-STREAM
 type: security-requirement
 title: Autenticación Criptográfica Mutua (mTLS) en Ingesta
 status: active
-version: "1.0.0"
-schema-version: "1.0"
+version: 1.0.0
+schema-version: '1.0'
 security-domain: authentication
 mitigates-abuse-case:
   - ABUSE-TELEMETRY-SPOOFING
 enforced-in-enclave: SEC-ENC-DMZ-INGEST
 compliance-references:
-  - "NIST-SP-800-207-ZeroTrust"
+  - NIST-SP-800-207-ZeroTrust
 acceptance-format: gherkin
 cucumber-tags:
-  - "@SEC-REQ-MTLS-STREAM"
-  - "@security"
-  - "@mtls"
+  - '@SEC-REQ-MTLS-STREAM'
+  - '@security'
+  - '@mtls'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-MTLS-STREAM
 ---
 
 # SEC-REQ-MTLS-STREAM: Autenticación Mutua mTLS en Ingesta

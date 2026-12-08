@@ -3,16 +3,12 @@ id: UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
 type: use-case
 title: Polyglot Coding Rules Anti-Bypass Detection and Protected Path Alignment in Verify Friction
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-QA-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

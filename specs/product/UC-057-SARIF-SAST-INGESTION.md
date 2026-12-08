@@ -3,15 +3,11 @@ id: UC-057-SARIF-SAST-INGESTION
 type: use-case
 title: Ingesta de reportes OASIS SARIF v2.1.0 externos para evaluación SAST determinista
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVSECOPS-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
 governed-by:
   - BR-SECURITY-GATE-INTEGRITY
-supersedes: null
-superseded-by: null
 ---
 
 

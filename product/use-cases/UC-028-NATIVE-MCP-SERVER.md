@@ -1,8 +1,6 @@
 ---
 id: UC-028-NATIVE-MCP-SERVER
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Servidor Nativo Model Context Protocol (MCP)
 status: active
 primary-actor: ACT-AI-AGENT
@@ -10,8 +8,6 @@ supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-028-NATIVE-MCP-SERVER: Servidor Nativo MCP

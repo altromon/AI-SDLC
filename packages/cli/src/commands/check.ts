@@ -29,7 +29,6 @@ import {
   readYamlPolicyLanguage,
   scaffoldLanguageMismatches,
   scaffoldMissingStepFiles,
-  syncPdacDigests,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -76,7 +75,6 @@ export interface CheckCommandOptions extends PreflightCheckOptions {
 export function runAutoFix(rootDir: string, silent?: boolean): { gherkinCount: number; digestsCount: number } {
   const gherkinRes = extractGherkinFeatures({ rootDir });
   const scaffoldedCount = autoScaffoldMissingSteps(rootDir);
-  const pdacRes = syncPdacDigests({ rootDir });
 
   if (!silent) {
     if (gherkinRes.features.length > 0) {
@@ -85,12 +83,9 @@ export function runAutoFix(rootDir: string, silent?: boolean): { gherkinCount: n
     if (scaffoldedCount > 0) {
       console.log(`  ${pc.cyan('🔧 [AUTO-FIX]')} Scaffolded ${pc.bold(String(scaffoldedCount))} deterministic step files in tests/steps/.`);
     }
-    if (pdacRes.syncedCount > 0) {
-      console.log(`  ${pc.cyan('🔧 [AUTO-FIX]')} Synchronized ${pc.bold(String(pdacRes.syncedCount))} SHA-256 digests across ${pdacRes.updatedFiles.length} files.`);
-    }
   }
 
-  return { gherkinCount: gherkinRes.features.length, digestsCount: pdacRes.syncedCount };
+  return { gherkinCount: gherkinRes.features.length, digestsCount: 0 };
 }
 
 export function buildGherkinFailedGate(

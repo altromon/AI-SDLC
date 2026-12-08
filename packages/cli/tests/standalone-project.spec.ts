@@ -44,6 +44,10 @@ describe('Standalone Unknown Project End-to-End Suite', () => {
       path.join(examplesDir, 'mypy.ini'),
       path.join(tempProjectDir, 'mypy.ini')
     );
+    fs.copyFileSync(
+      path.join(examplesDir, 'pdac-v5-ratchet.json'),
+      path.join(tempProjectDir, 'pdac-v5-ratchet.json')
+    );
 
     // 2. Copy product, security, architecture, compliance to root of temp project
     fs.cpSync(path.join(examplesDir, 'product'), path.join(tempProjectDir, 'product'), { recursive: true });

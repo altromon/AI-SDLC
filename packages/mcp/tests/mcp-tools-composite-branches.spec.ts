@@ -77,6 +77,47 @@ describe('MCP Tools Composite Branch Paths (Happy / Sad / Boundary / Malformed)'
     });
     expect(depRes.isError).toBeFalsy();
 
+    // Ensure scaffolded product & SDD consumer docs conform to PDaC v0.3
+    const prodDir = path.join(tmpDir, 'specs', 'product');
+    fs.writeFileSync(path.join(prodDir, 'act-001.md'), '---\nid: ACT-001\ntype: actor\ntitle: User\nstatus: draft\nactor-kind: human\n---\n## Role\nUser\n\n## Responsibilities\n- Use system\n', 'utf-8');
+    fs.writeFileSync(path.join(prodDir, 'uc-001.md'), '---\nid: UC-001\ntype: use-case\ntitle: Branch Test\nstatus: draft\nprimary-actor: ACT-001\n---\n## Summary\nSummary\n\n## Main Flow\n1. Step\n', 'utf-8');
+    const frFiles = fs.existsSync(prodDir) ? fs.readdirSync(prodDir).filter((f) => f.startsWith('FR-')) : [];
+    const { contentDigestBytes } = await import('@aisdlc/core');
+    const frDigests = new Map<string, string>();
+    for (const f of frFiles) {
+      const frId = f.replace(/\.md$/, '');
+      const raw = fs.readFileSync(path.join(prodDir, f), 'utf-8');
+      const gherkinMatch = raw.match(/```gherkin[\s\S]*?```/);
+      const gherkinBlock = gherkinMatch ? `\n\n${gherkinMatch[0]}\n` : '';
+      const updated = `---\nid: ${frId}\ntype: functional-requirement\ntitle: "${frId}"\nstatus: draft\nderived-from: [UC-001]\nverification:\n  - scenario-ref: SB-001\n---\n## Requirement\nThe system MUST support ${frId}.\n\n## Rationale\nRequired for MCP branch test.${gherkinBlock}`;
+      fs.writeFileSync(path.join(prodDir, f), updated, 'utf-8');
+      frDigests.set(frId, contentDigestBytes(Buffer.from(updated.replace(/\r\n/g, '\n'), 'utf-8')));
+      fs.writeFileSync(path.join(prodDir, 'sb-001.md'), `---\nid: SB-001\ntype: structured-behaviour\ntitle: Nominal\nstatus: draft\nillustrates: [UC-001]\ngiven:\n  - active state\nwhen: action runs\nthen:\n  - succeeds\n---\n## Intent\n[COVERS: NOMINAL]\n\n## Boundaries\nNominal.\n`, 'utf-8');
+    }
+
+    const chgDir = path.join(tmpDir, 'specs', 'changes', 'active', newChgData.changeId);
+    const patchScope = (dir: string): void => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) { patchScope(full); continue; }
+        if (!entry.name.endsWith('.md')) continue;
+        let raw = fs.readFileSync(full, 'utf-8');
+        for (const [frId, digest] of frDigests) {
+          if (raw.includes(frId)) {
+            raw = raw.replace(new RegExp(`(id:\\s*${frId}\\s*\\r?\\n\\s*digest:\\s*)(?:sha256:)?[0-9a-f]+`, 'g'), `$1${digest}`);
+          }
+        }
+        if (raw.startsWith('---') && !raw.includes('pdac-scope:')) {
+          const scopeBlock = raw.includes('citations:')
+            ? 'pdac-scope: cited\n'
+            : 'pdac-scope: none\npdac-scope-reason: "Synthetic MCP branch test"\n';
+          raw = raw.replace(/^---\r?\n/, `---\n${scopeBlock}`);
+        }
+        fs.writeFileSync(full, raw, 'utf-8');
+      }
+    };
+    patchScope(chgDir);
+
     const fixRes = await client.callTool({ name: 'sdd_check_fix', arguments: { root: tmpDir } });
     // Scaffolded change generates .feature files without step defs -> gherkinInSync: false, pdacInSync: true
     expect(fixRes.isError).toBe(true);

@@ -1,28 +1,8 @@
 ---
 id: BC-NAME-001
 type: bounded-context
-title: "Bounded Context Name"
+title: Bounded Context Name
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-domain-type: core
-strategic-classification:
-  evolutionary-stage: custom-built
-  business-model-role: differentiator
-responsibilities:
-  - "Primary domain capability or boundary responsibility"
-ubiquitous-language-terms:
-  - TERM-NAME-001
-context-mapping:
-  upstream-dependencies: []
-  downstream-dependents: []
-  integration-patterns:
-    - pattern: Open Host Service / Published Language
-      related-context: BC-ANOTHER-001
-components-involved:
-  - CMP-NAME-001
-supersedes: null
-superseded-by: null
 ---
 
 # BC-NAME-001: Bounded Context Name

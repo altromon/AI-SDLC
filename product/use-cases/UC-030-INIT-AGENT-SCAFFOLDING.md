@@ -1,15 +1,11 @@
 ---
 id: UC-030-INIT-AGENT-SCAFFOLDING
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Scaffolding de Reglas de Agente en Inicialización de Proyecto
 status: active
 primary-actor: ACT-HUMAN-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-030-INIT-AGENT-SCAFFOLDING: Scaffolding de Reglas de Agente

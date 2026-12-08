@@ -14,7 +14,7 @@ citations:
     digest: "sha256:cc642276f282fc911986b14beaa3e535d06d97e2f94978ce9fbc9329699e3bae"
     comment: "Requerimiento funcional de ingesta continua."
   - id: "SEC-REQ-MTLS-STREAM"
-    digest: "sha256:77b27bf76db7846b7163b4b61d70fa0bac7e236be29092ebfeea3d664ffeb6ea"
+    digest: "sha256:ed2dcdc7bfb5f9e585837d6b03e92168e9b3de5d89ebe8e104e67de269c16a0a"
     comment: "Autenticación mTLS obligatoria en enclave perimetral."
   - id: "CMP-TELEMETRY-INGEST"
     digest: "sha256:47392488b8bacab46e832c3d68b130e3115f49d87f7830e663933ea53072fcc6"

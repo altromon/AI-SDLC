@@ -3,14 +3,8 @@ id: BR-DOMAIN-001
 type: business-rule
 title: Business Rule Name
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-enforcement-level: strict-invariant # strict-invariant, override-with-approval, guideline
-defined-in: BC-CONTEXT-001
 uses-terms:
   - TERM-TERM-001
-supersedes: null
-superseded-by: null
 ---
 
 # BR-DOMAIN-001: Business Rule Name

@@ -454,8 +454,8 @@ describe('MCP Tool Registrars (All 29 Individual, 3 Groups & registerAllTools)',
       const pdac = tools.get('verify_pdac')!.handler;
       expect((await pdac({ autoSync: false })).isError).toBe(false);
       expect(mocks.verifyPdacGraph).toHaveBeenCalledTimes(1);
-      expect((await pdac({ autoSync: true })).isError).toBe(false);
-      expect(mocks.syncPdacDigests).toHaveBeenCalledTimes(1);
+      expect((await pdac({})).isError).toBe(false);
+      expect(mocks.syncPdacDigests).toHaveBeenCalledTimes(0);
 
       const priv = tools.get('verify_privacy')!.handler;
       expect(

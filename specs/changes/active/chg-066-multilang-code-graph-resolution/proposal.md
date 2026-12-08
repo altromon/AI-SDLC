@@ -6,13 +6,13 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
-    digest: sha256:5e8cd400de85f554ab7e27d7b10adc38a7c265261cddc65a143eb348a6280476
+    digest: sha256:95d8aac27c59a0252663f7e707374274ebd1863b836c4c00d2ad64175725601b
     comment: Citación de use-case (Multi-Language Code Graph Symbol & Edge Resolution)
   - id: FR-066-MULTILANG-GRAPH-RESOLUTION-001
-    digest: sha256:625f779c860559642cb441ef972becec2571aa7203710428a53b002436b15ce0
+    digest: sha256:f49fb257bb502d5027797dc02424e029fb62d17e6451aefa7b3bf6c377aaaf9c
     comment: Requerimiento derivado de UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
-    digest: sha256:5cf40306721e5451b974cffc5cf8cc9a1a440da2292c8ff9a3b91311d923372c
+    digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
     comment: Componente de arquitectura hexagonal extendido para resolución multi-lenguaje
 ---
 

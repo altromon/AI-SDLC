@@ -1,8 +1,6 @@
 ---
 id: UC-036-QUALITY-BASELINE-RATCHET
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Mecanismo de Baseline y Modo Trinquete en Quality Gate para Código Heredado
 status: active
 primary-actor: ACT-TECH-LEAD
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-036-QUALITY-BASELINE-RATCHET: Mecanismo de Baseline y Modo Trinquete en Quality Gate

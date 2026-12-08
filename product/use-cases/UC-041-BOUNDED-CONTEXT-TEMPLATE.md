@@ -1,8 +1,6 @@
 ---
 id: UC-041-BOUNDED-CONTEXT-TEMPLATE
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Plantilla Canónica de Bounded Context para Modelado DDD en Capa de Producto
 status: active
 primary-actor: ACT-TECH-LEAD
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-041-BOUNDED-CONTEXT-TEMPLATE: Plantilla Canónica de Bounded Context en Producto

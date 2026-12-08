@@ -10,6 +10,11 @@ import type { IFileSystemJail } from '../types/migrate.js';
 const GOVERNED_DIR_PREFIXES = [
   'schemas' + path.sep,
   'templates' + path.sep,
+  'product' + path.sep,
+  'specs' + path.sep,
+  'security' + path.sep,
+  'privacy' + path.sep,
+  'examples' + path.sep,
   '.backup' + path.sep,
   '.agent' + path.sep,
   '.claude' + path.sep,
@@ -60,27 +65,65 @@ export function resolveRealRoot(resolvedRoot: string): string {
   }
 }
 
-export function checkSymlinkEscapesRealRoot(rootReal: string, absoluteTarget: string): void {
-  if (!fs.existsSync(absoluteTarget)) return;
-  try {
-    const lstat = fs.lstatSync(absoluteTarget);
-    if (!lstat.isSymbolicLink()) return;
+export function assertNoGitSegment(rootReal: string, candidateReal: string): void {
+  const rel = path.relative(rootReal, candidateReal);
+  const parts = rel.split(/[\\/]/).filter(Boolean);
+  if (parts.some((p) => p.toLowerCase() === '.git')) {
+    throw new Error('ERR_GIT_DIR_DENIED: Access to .git directory is strictly forbidden');
+  }
+}
 
-    const real = fs.realpathSync(absoluteTarget);
-    const rel = path.relative(rootReal, real);
-    const isEscaping = rel.startsWith('..') || path.isAbsolute(rel) || (real !== rootReal && !real.startsWith(rootReal + path.sep));
-    if (isEscaping) {
-      throw new Error('ERR_SYMLINK_ESCAPE_DETECTED: Symlink targets path outside repository root');
+export function assertRealTargetInsideRoot(rootReal: string, candidate: string): string {
+  const target = fs.existsSync(candidate) ? fs.realpathSync(candidate) : candidate;
+  const rel = path.relative(rootReal, target);
+  const isEscaping = rel.startsWith('..') || path.isAbsolute(rel) || (target !== rootReal && !target.startsWith(rootReal + path.sep));
+  if (isEscaping) {
+    throw new Error('ERR_SYMLINK_ESCAPE_DETECTED: Symlink targets path outside repository root');
+  }
+  assertNoGitSegment(rootReal, target);
+  return target;
+}
+
+export function checkSymlinkEscapesRealRoot(rootReal: string, absoluteTarget: string): void {
+  assertNoGitSegment(rootReal, absoluteTarget);
+  const rel = path.relative(rootReal, absoluteTarget);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error('ERR_SYMLINK_ESCAPE_DETECTED: Symlink targets path outside repository root');
+  }
+  let current = rootReal;
+  for (const seg of rel.split(/[\\/]/).filter(Boolean)) {
+    const nextPath = path.join(current, seg);
+    let stat: fs.Stats;
+    try {
+      stat = fs.lstatSync(nextPath);
+    } catch {
+      break;
     }
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    if (errorMsg.includes('ERR_SYMLINK_ESCAPE_DETECTED')) {
-      throw err;
+    if (stat.isSymbolicLink()) {
+      const resolvedLink = path.resolve(current, fs.readlinkSync(nextPath));
+      current = assertRealTargetInsideRoot(rootReal, resolvedLink);
+    } else {
+      current = nextPath;
     }
   }
 }
 
+const VALID_ARTIFACT_ID_RE = /^[A-Z0-9]+(-[A-Z0-9]+)*$/;
+
 export class FileSystemJailAdapter implements IFileSystemJail {
+  constructor(private readonly defaultRoot?: string) {}
+
+  public resolveSafeTarget(relPath: string, id?: string): string {
+    const root = this.defaultRoot || process.cwd();
+    if (id !== undefined && !VALID_ARTIFACT_ID_RE.test(id)) {
+      throw new Error(`ERR_INVALID_ARTIFACT_ID: '${id}' contains disallowed characters`);
+    }
+    const safePath = this.resolveSafe(root, relPath);
+    const rootReal = resolveRealRoot(path.resolve(root));
+    checkSymlinkEscapesRealRoot(rootReal, safePath);
+    return safePath;
+  }
+
   public resolveSafe(repoRoot: string, targetPath: string): string {
     validateRawInputs(repoRoot, targetPath);
     const resolvedRoot = path.resolve(repoRoot);
@@ -124,6 +167,7 @@ export class FileSystemJailAdapter implements IFileSystemJail {
 
   public async ensureDirectorySafe(repoRoot: string, relativeDir: string): Promise<void> {
     const safePath = this.resolveSafe(repoRoot, relativeDir);
+    await this.verifySymlinkSafe(repoRoot, safePath);
     if (!fs.existsSync(safePath)) {
       fs.mkdirSync(safePath, { recursive: true });
     }

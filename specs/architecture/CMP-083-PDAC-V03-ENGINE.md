@@ -1,0 +1,119 @@
+---
+id: CMP-083-PDAC-V03-ENGINE
+type: component
+title: Deterministic PDaC v0.3 Core Validation, Digest, and Policy Engine
+status: proposed
+version: 0.1.0
+schema-version: '1.0'
+level: 2
+bounded-context: BC-AI-SDLC-GOVERNANCE
+parent-component: CMP-CORE
+implementation-type: dll
+hosted-in-enclave: SEC-ENC-DMZ
+implements-use-cases:
+  - UC-083-PDAC-V03-CORE
+satisfies-requirements:
+  - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
+  - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
+  - FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
+  - FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
+  - FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
+  - SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
+  - SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
+  - SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
+  - PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
+interfaces:
+  - name: PDaC v0.3 Schema Registry & 50 Non-OpenSpec PRODUCT* Diagnostic Validation API
+    protocol: In-Process API
+    contract-spec: specs/changes/active/chg-083-pdac-v03-core/design.md
+  - name: RFC 0038 Raw-LF Byte Digest & Branch-Guarded Explicit Recite API
+    protocol: In-Process API
+    contract-spec: specs/changes/active/chg-083-pdac-v03-core/design.md
+  - name: AI-SDLC v5 Policy & Immutable Shrink-Only Ratchet Verifier API
+    protocol: In-Process API
+    contract-spec: specs/changes/active/chg-083-pdac-v03-core/design.md
+supersedes: null
+superseded-by: null
+citations:
+  - id: UC-083-PDAC-V03-CORE
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
+  - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
+    digest: sha256:123746357326070006a5dfd7b35d1587e15c777bddc40d54c8e0e262a7b7fdeb
+  - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
+    digest: sha256:68e26e990190f46942b3eebd8d0073c394f79c480d4968fe1c359b8f13fe9540
+  - id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
+    digest: sha256:37c00f04feeead7b541430e6e5088d663a10d089edb1176a7d015f95966a8216
+  - id: FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
+    digest: sha256:2d182f09e89ea600a55ae2bdb42859e1fe4bf91cf6ce079d6f090cfac7194e47
+  - id: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
+    digest: sha256:07819185001f83cfb56833d30c29a2e38259cd18d45b71ca4329946c6a5ff09e
+  - id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
+    digest: sha256:db1257f5d2de2a5f214bf8f376f8a2f8a152cab93aacf8960069bb52c9decdb7
+  - id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
+    digest: sha256:208421c6d7711df44740bb1be9df69faf12a8f64808547e10b923e1e21f956a0
+  - id: SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
+    digest: sha256:15aa0da8791c89db9a0303d7af91d2eba6bc949360804ed317a2413dba072b7f
+  - id: SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
+    digest: sha256:c435968d110d89ccfa7d8a52570619bc5d4de9c32ac589eec2cb7c8b636b2fcc
+  - id: SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
+    digest: sha256:2e8d0cd8c91f67f42899d4f9104b83992bdd2355e1d939532c9a68c3eb3e95f1
+  - id: PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
+    digest: sha256:5cd9ad7f81110fe1706a25b51f40e97eb145eaba4fba4ac9d2343e210ea12474
+---
+
+
+# CMP-083-PDAC-V03-ENGINE: Deterministic PDaC v0.3 Core Validation, Digest, and Policy Engine
+
+## 1. Responsibility and Hexagonal Boundaries (Ports & Adapters)
+`CMP-083-PDAC-V03-ENGINE` is the Level 2 subsystem inside `CMP-CORE` (`packages/core/src/pdac/` and `packages/core/src/verifiers/{schemas,pdac-graph,bdd-runner,gherkin,testing-coverage,traceability,duplicates,progressive-friction}.ts`) that implements the closed PDaC v0.3 (`v1alpha2`) deterministic validation core (all 50 non-OpenSpec `PRODUCT*` validators), RFC 0038 raw-LF SHA-256 digests, `QR`-aligned `SEC-REQ-*`/`PRIV-REQ-*` governance, AI-SDLC v5 semantic policies (`AISDLC001`–`004`, `AISDLC008`), and the immutable shrink-only `pdac-v5-ratchet.json` gate.
+
+Following **Modular & Hexagonal Architecture (Ports & Adapters)** and **Simplicity First (YAGNI)**:
+- **Pure Domain / Validation Core (`packages/core/src/pdac/`)**: Zero filesystem or subprocess I/O; single-responsibility pure modules (`digest.ts`, `diagnostics.ts`, `yaml-frontmatter.ts` with scalar/comment-aware pre-lexer, `bilingual-sections.ts` with code-fence/HTML-comment stripper, `schema-registry.ts`, `validators-baseline.ts`, `validators-changes-config.ts`, `validators-citations-evidence.ts`, `validators-aisdlc-policy.ts`, `v5-ratchet.ts`) constrained strictly to Cyclomatic Complexity $\le 10$, Cognitive Complexity $\le 15$, Maintainability Index $\ge 50$, and Function Length $\le 40$ lines.
+- **Inbound / Driving Adapters (`CMP-CLI` & `CMP-MCP-SERVER`)**: `aisdlc verify pdac | schemas | all`, `aisdlc pdac recite [target]`, `aisdlc check --fix`, and MCP tools `sdd_check_fix` / `verify_pdac` invoke `CMP-083-PDAC-V03-ENGINE` with full anti-silent-recite parity (`check --fix` and `sdd_check_fix` never rewrite digests; `verify_pdac` removes unguarded `autoSync`).
+- **Outbound / Driven Adapters (`verifiers/pdac-graph.ts`, `adapters/sdd/integration.ts`, & `CMP-053-MIGRATE-ENGINE`)**: All-ancestor `fs.realpathSync` `repoRoot` confinement with explicit post-`realpathSync` `.git/` denylist, fail-closed Git symbolic-ref inspection (rejecting `main`, `master`, `release/*`, and detached/unknown `HEAD` with zero `branchOverride`), `v1alpha2`-safe SDD promotion, and POSIX-relative path projection stripping OS host usernames and scalar `err.data` echoes (`PRIV-REQ-083-01`).
+
+## 2. Internal Component Structure (Mermaid)
+
+```mermaid
+flowchart TD
+    subgraph Driving["Driving Adapters (CMP-CLI & CMP-MCP-SERVER)"]
+        CLI_VERIFY["aisdlc verify pdac | schemas | all & MCP verify_pdac (0 autoSync)"]
+        CLI_RECITE["aisdlc pdac recite [target]"]
+        CLI_CHECK["aisdlc check --fix & MCP sdd_check_fix (0 silent recite)"]
+    end
+
+    subgraph Core["CMP-083-PDAC-V03-ENGINE (@aisdlc/core/src/pdac & verifiers)"]
+        YAML_SAFE["yaml-frontmatter.ts (Scalar/Comment Pre-Lexer + JSON_SCHEMA <=256 KiB)"]
+        SCHEMA_REG["schema-registry.ts & schemas.ts (Ajv2020 v1alpha2 + QR + task-plan, 0 err.data echo)"]
+        SECTIONS["bilingual-sections.ts (Fence/Comment Stripper + Closed EN/ES ## Table)"]
+        DIGEST["digest.ts (RFC 0038 raw-LF bytes SHA-256)"]
+        PROD_VAL["validators-*.ts (50 non-OpenSpec PRODUCT001-113 + RFC 6901)"]
+        AISDLC_VAL["validators-aisdlc-policy.ts (AISDLC002-004, AISDLC008 + downstream verifiers)"]
+        RATCHET["v5-ratchet.ts (Immutable ReadonlySet + Git-base subset + Gate 10 guard)"]
+    end
+
+    subgraph Driven["Driven FS & Git Adapters"]
+        FS_JAIL["All-Ancestor realpathSync Jail + .git/ Denylist + POSIX Relative Paths"]
+        GIT_GUARD["Symbolic-Ref Guard (rejects main | master | release/* | detached HEAD)"]
+    end
+
+    CLI_VERIFY --> PROD_VAL
+    CLI_VERIFY --> AISDLC_VAL
+    CLI_VERIFY --> RATCHET
+    CLI_RECITE --> DIGEST
+    CLI_RECITE --> FS_JAIL
+    CLI_RECITE --> GIT_GUARD
+    CLI_CHECK --> SCHEMA_REG
+    YAML_SAFE --> SCHEMA_REG
+    SCHEMA_REG --> PROD_VAL
+    SECTIONS --> PROD_VAL
+    SECTIONS --> AISDLC_VAL
+    DIGEST --> PROD_VAL
+```
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |

@@ -12,13 +12,13 @@ status: draft
 contracts: []
 citations:
   - id: UC-056-SCA-SBOM-INGESTION
-    digest: sha256:55a3930202cf6a2b189d314ece3855bcf9dce4dd747894482ee0f917b128a63f
+    digest: sha256:8638138c511f282163a708bc0079aa88d0e43f53664fbbe8e8be9ff5fdd746c4
     comment: Citación upstream
   - id: FR-056-SCA-SBOM-INGESTION-001
-    digest: sha256:798419682a1d8b413f2c8e3d72fd16f4905b74832abcdceb2eb1d7a51b2dfc4a
+    digest: sha256:471c4bc2953ce894b0bbd016126d0ab7f16ace326fbddf5b197a634520b638d3
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-    digest: sha256:b967c3e510f66024ee48be54ae3c0175a02055fa7a4a5dd265e313e3672f4a94
+    digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb
     comment: Citación upstream
   - id: CMP-054-SCA-LICENSE-RESOLUTION
     digest: sha256:6415b7c4495732b493b658c9046e4a579564a708b99e7edd9bd65283d97a7996

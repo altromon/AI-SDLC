@@ -6,10 +6,10 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-076-GHERKIN-RESOLVER-MCP-PARITY
-    digest: sha256:69c4c6eaf8a05a35586e6dc2e18865f7fc82e0502593103dbb9fd3c6d6243db6
+    digest: sha256:e3e04574f246a53380fa5381e757a3c2d7d6edaa5a8f2c811bb9cfd06b430949
     comment: Citación de use-case (Gherkin Resolver Hardening and MCP Tool Parity for BDD Sync Verification)
   - id: FR-076-GHERKIN-RESOLVER-MCP-PARITY-001
-    digest: sha256:214cc480cd2ff8d90c78d91e3d45490c518da07924f43320362c912d3cb362d1
+    digest: sha256:e1e63566cac6982bd3d27636af902bf75bca72a32007f6bd8998580b1882e434
     comment: Requerimiento derivado de UC-076-GHERKIN-RESOLVER-MCP-PARITY
 ---
 

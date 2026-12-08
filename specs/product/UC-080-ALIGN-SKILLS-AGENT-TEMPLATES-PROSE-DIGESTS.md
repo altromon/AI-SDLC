@@ -3,16 +3,12 @@ id: UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
 type: use-case
 title: Align Skills, Agent Templates, CLI Remediation, Prose Citation Digests, and CHG-070 Integration
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-DEVELOPER
 supporting-actors:
   - ACT-AI-AGENT
   - ACT-DEVOPS
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

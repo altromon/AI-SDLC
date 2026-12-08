@@ -1,8 +1,6 @@
 ---
 id: UC-042-BOUNDED-CONTEXTS-AND-DOCS
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Instanciación de Bounded Contexts Activos y Actualización de Documentación
 status: active
 primary-actor: ACT-TECH-LEAD
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-042-BOUNDED-CONTEXTS-AND-DOCS: Instanciación de Bounded Contexts Activos y Documentación

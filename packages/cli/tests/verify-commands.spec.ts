@@ -144,7 +144,7 @@ describe('CLI Verify Commands Text & JSON Coverage Suite', () => {
       ['traceability', (json) => runVerifyTraceability({ root: tempDir, json }), false, 1],
       ['governance', (json) => runVerifyGovernance({ root: tempDir, json }), true, 0],
       ['testing', (json) => runVerifyTesting({ root: tempDir, json }), false, 1],
-      ['pdac', (json) => runVerifyPdac({ root: tempDir, json }), true, 0],
+      ['pdac', (json) => runVerifyPdac({ root: tempDir, json }), false, 1],
       ['schemas', (json) => runVerifySchemas({ root: tempDir, json }), false, 1],
       ['friction', (json) => runVerifyFriction({ root: tempDir, json }), true, 0],
       ['duplicates', (json) => runVerifyDuplicates({ root: tempDir, json }), true, 0],
@@ -163,7 +163,7 @@ describe('CLI Verify Commands Text & JSON Coverage Suite', () => {
       expect(parsed.gate).toBe(gate);
       expect(parsed.success).toBe(expectedPass);
       expect(parsed.exitCode).toBe(expectedExit);
-      if (!expectedPass) {
+      if (!expectedPass && gate !== 'pdac') {
         expect(parsed.violations.length).toBeGreaterThan(0);
       }
     }

@@ -16,13 +16,13 @@ contracts:
   - "SafeProcessRunnerAdapter"
 citations:
   - id: UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
-    digest: sha256:649c1a9846278be031474280ca4ad664c0eb799ad548e453ba372ce0fbea485c
+    digest: sha256:ddff54d986e9de64f084afbcf26a3ef67f05ca843b64245b628314038c772168
     comment: Citación de use-case (Recursive Multi-Ecosystem SCA Scanning and Stack-Aware Doctor Toolchains)
   - id: FR-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS-001
-    digest: sha256:2452fb97d9c3e8654f1f1ae98269e0fb97f25c805728091e0cbc0a3994ba0a0c
+    digest: sha256:47659c4e47976fd5950d07cd4f49b1663c28786a4ddeb7c681a268d7e873589e
     comment: Requerimiento derivado de UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
   - id: CMP-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
-    digest: sha256:b69ffcd78d3041e8ece6fc208a2c5ea931ae12ecf056df520bb41ea7d432667f
+    digest: sha256:215a78817f21541ef6c8ed26693b1f47bf3b870dec7503d1aa07f22adfafc5d2
     comment: Subcomponente arquitectónico en CMP-CORE para SCA recursivo y Doctor Toolchains
 ---
 

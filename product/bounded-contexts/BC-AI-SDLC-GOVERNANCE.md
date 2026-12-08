@@ -1,35 +1,8 @@
 ---
 id: BC-AI-SDLC-GOVERNANCE
 type: bounded-context
-title: "AI-SDLC Governance Bounded Context"
+title: AI-SDLC Governance Bounded Context
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-domain-type: core
-strategic-classification:
-  evolutionary-stage: custom-built
-  business-model-role: differentiator
-responsibilities:
-  - "Motor central de verificación determinista de calidad de software y complejidad AST"
-  - "Gobernanza de trazabilidad 360° entre Producto (PDaC), Arquitectura y Pruebas BDD"
-  - "Auditoría de cumplimiento de licencias OSS, secretos estáticos y análisis SAST shift-left"
-  - "Evaluación de modos de autonomía de tareas y gestión de handoffs canónicos SDD"
-ubiquitous-language-terms: []
-context-mapping:
-  upstream-dependencies: []
-  downstream-dependents:
-    - BC-OPERATOR-INTERFACE
-    - BC-AGENT-INTERFACE
-  integration-patterns:
-    - pattern: Open Host Service / Published Language
-      related-context: BC-OPERATOR-INTERFACE
-    - pattern: Open Host Service / Published Language
-      related-context: BC-AGENT-INTERFACE
-components-involved:
-  - CMP-CORE
-  - CMP-OBSERVABILITY
-supersedes: null
-superseded-by: null
 ---
 
 # BC-AI-SDLC-GOVERNANCE: AI-SDLC Governance Bounded Context

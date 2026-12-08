@@ -9,7 +9,7 @@ import { resolveDeterministicDate } from '../utils/time.js';
 
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import { scanAllProductHandoffs } from '../adapters/sdd/index.js';
 import {
   ArtifactFrontmatter,
@@ -45,13 +45,9 @@ export function parseFrontmatter(content: string): { frontmatter: ArtifactFrontm
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return { frontmatter: {}, body: content };
 
-  try {
-    const parsed = yaml.load(match[1]);
-    const frontmatter = parsed && typeof parsed === 'object' ? (parsed as ArtifactFrontmatter) : {};
-    return { frontmatter, body: content.substring(match[0].length) };
-  } catch {
-    return { frontmatter: {}, body: content.substring(match[0].length) };
-  }
+  const res = parseSafeYamlFrontmatter(content);
+  const frontmatter = res.ok && res.data ? (res.data as unknown as ArtifactFrontmatter) : {};
+  return { frontmatter, body: content.substring(match[0].length) };
 }
 
 export function extractFeatureTags(featureContent: string): string[] {
@@ -455,6 +451,13 @@ function collectArchIntroTraces(reqId: string, artifactMap: Map<string, Artifact
   return traces;
 }
 
+export function extractVerificationScenarioRefs(fm: ArtifactFrontmatter): string[] {
+  if (!Array.isArray(fm.verification)) return [];
+  return (fm.verification as Array<Record<string, unknown>>)
+    .map((v) => (typeof v?.['scenario-ref'] === 'string' ? v['scenario-ref'] : ''))
+    .filter(Boolean);
+}
+
 function resolveProductTraces(
   fm: ArtifactFrontmatter,
   reqId: string,
@@ -463,6 +466,9 @@ function resolveProductTraces(
 ): { traces: string[]; isConforme: boolean } {
   const traces: string[] = [
     ...extractArrayOrSingle(fm['derives-from']),
+    ...extractArrayOrSingle(fm['derived-from']),
+    ...extractArrayOrSingle(fm['applies-to']),
+    ...extractVerificationScenarioRefs(fm),
     ...extractArrayOrSingle(fm['mitigates-abuse-case']),
     ...extractArrayOrSingle(fm['governs-ropa']),
     ...extractArrayOrSingle(fm['protects-data-assets']),

@@ -21,6 +21,11 @@ cucumber-tags:
   - '@keyless-oidc'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-051-KEYLESS-IDENTITY-VERIFICATION-001
 ---
 
 

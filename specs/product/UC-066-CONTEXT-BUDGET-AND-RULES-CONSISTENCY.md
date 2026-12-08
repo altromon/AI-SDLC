@@ -3,16 +3,12 @@ id: UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY
 type: use-case
 title: Regla de presupuesto de contexto cross-IDE y consistencia de reglas y skills
 status: draft
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-SYSTEM-ARCHITECT
   - ACT-QA-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY: Regla de presupuesto de contexto cross-IDE y consistencia de reglas y skills

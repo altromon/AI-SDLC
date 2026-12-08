@@ -3,15 +3,11 @@ id: UC-047-MCP-SERVER-HARDENING-DLP
 type: use-case
 title: Hardening de seguridad del servidor MCP y DLP universal
 status: active
-version: "1.0.0"
-schema-version: "1.0"
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-047-MCP-SERVER-HARDENING-DLP: Hardening de seguridad del servidor MCP y DLP universal

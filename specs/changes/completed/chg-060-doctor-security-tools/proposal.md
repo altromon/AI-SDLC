@@ -6,10 +6,10 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-060-DOCTOR-SECURITY-TOOLS
-    digest: sha256:220cb398fe11050f672ae05a16b9a7a8d8fd804b337983a1918b2304e0f92b83
+    digest: sha256:c627fe81cf4254ad4d3003184562ae3562299eed31c18df0714214eb115ee14f
     comment: Caso de uso para diagnóstico de herramientas opcionales de seguridad en aisdlc doctor
   - id: FR-060-DOCTOR-SECURITY-TOOLS-001
-    digest: sha256:139b76c9d23414b6a301368225bf1093c5de32933a22a9052140f835e5b16fb7
+    digest: sha256:ca200aa936e45f0a65f5aa39fdf74d0ea15df26cc740285d08617f01c5c136b3
     comment: Requerimiento funcional de diagnóstico no bloqueante para semgrep, trivy y gitleaks
 ---
 

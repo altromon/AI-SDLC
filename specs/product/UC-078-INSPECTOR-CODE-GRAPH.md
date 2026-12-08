@@ -3,16 +3,12 @@ id: UC-078-INSPECTOR-CODE-GRAPH
 type: use-case
 title: Element Inspector Integration with CodeGraphService for Code-Level Traceability
 status: active
-version: 0.1.0
-schema-version: '1.0'
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-DEVELOPER
   - ACT-SYSTEM-ARCHITECT
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 

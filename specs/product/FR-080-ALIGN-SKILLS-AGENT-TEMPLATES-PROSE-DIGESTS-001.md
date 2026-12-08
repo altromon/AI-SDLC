@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
-    digest: sha256:d316c33ebfd70736dce71bf7e0e574aec86bd2385170b8c1a488549e342729fd
+    digest: sha256:ff0c11abea6cde1230f2faf647df3207a29c551b11bf3ea74be69d1f59c82dd7
 ---
 
 

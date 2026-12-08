@@ -6,7 +6,7 @@ status: draft
 author: "agent-product-analyst"
 citations:
   - id: FR-051-GHERKIN-POLYGLOT-SCAFFOLD-001
-    digest: sha256:a4701a3efdc59d67f2970945db8969727a3f6c1969d08663518d46bc962b38a5
+    digest: sha256:675a404747c055f761f118cf9e0e11de1f28831aa950d111798a2ce901aa765c
     comment: Requerimiento funcional canónico para el subcomando aisdlc gherkin scaffold en 5 lenguajes (ts, py, go, rs, cs)
 ---
 

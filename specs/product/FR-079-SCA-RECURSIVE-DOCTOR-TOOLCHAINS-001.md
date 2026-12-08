@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
-    digest: sha256:649c1a9846278be031474280ca4ad664c0eb799ad548e453ba372ce0fbea485c
+    digest: sha256:ddff54d986e9de64f084afbcf26a3ef67f05ca843b64245b628314038c772168
 ---
 
 

@@ -18,22 +18,22 @@ date: "2026-11-11"
 contracts: []
 citations:
   - id: UC-052-CLI-DOCTOR
-    digest: sha256:107f844b17bafbe09dd9435cc433b50a4fed2f2347ca2a99387c682125b2b809
+    digest: sha256:df7a4c624b1049b6771bca481bbaac163a3cb2fd74775f79c3b56323fc2a6b0d
     comment: Artefacto citado en CHG-052-CLI-DOCTOR
   - id: FR-052-CLI-DOCTOR-001
-    digest: sha256:9471921357e990c129b29d191c3d62cd24ff29e8fbce9420eba5210d4e19c289
+    digest: sha256:23714826845e27eda5a0fa417c8f976fb8342a5bcd5e77707337dd0fc29b4ff4
     comment: Citación de requirement (cli-doctor-health-check)
   - id: SEC-REQ-052-TAMPER-RESISTANT-HOOK-VERIFICATION-001
-    digest: sha256:e1360a2149f2f6165d8a741f3fcc734d562efecbd368fa1a2b7f772928b84a66
+    digest: sha256:a0a429a8d90fa1e70ed597482e64e81d271474b0a94993ea80a6b1824aa5af9c
     comment: Citación de security-requirement (Verificación de Integridad y Detección de Suplantación en Git Hooks)
   - id: SEC-REQ-052-SAFE-TOOLCHAIN-PROBE-001
-    digest: sha256:071d798369088029c5679fced4771619021add2f2df2e5a6622c25377d4015d5
+    digest: sha256:413fff0c55ec7d9b8eb379ea6d4c8eeb966373cf3aea52bba312487c39e554e9
     comment: Citación de security-requirement (Invocación Segura de Procesos de Sondeo de Toolchains sin Shell Intermedio)
   - id: SEC-REQ-052-NO-SECRET-LEAK-DIAGNOSTICS-001
-    digest: sha256:78050fc8169f48ce48441309b9e63b65d40c3675afab28b67a84c6b516222b02
+    digest: sha256:b46a90b639210f1891df9f17222fce750353d7f23acd2825f0de37dfc0563a87
     comment: Citación de security-requirement (Prevención de Fuga de Secretos y Enmascaramiento de Tokens en Diagnósticos)
   - id: SEC-REQ-052-RESILIENT-DIAGNOSTIC-TIMEOUTS-001
-    digest: sha256:decc6061ef3dbc1a7ca64fbaf0643dc7b0c4ccd55988935559fb6dd5c9588332
+    digest: sha256:eae5bb9894b9681d454630b54f115502778becba4bb2887e75388757bfb8aa4f
     comment: Citación de security-requirement (Delimitación Estricta de Timeouts en Sondas de Red y Resiliencia Anti-DoS)
 ---
 

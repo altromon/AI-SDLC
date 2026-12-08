@@ -1,9 +1,9 @@
 ---
 id: SEC-REQ-065-CODE-GRAPH-SAFE-EXEC-001
 type: security-requirement
-version: "1.0.0"
-schema-version: "1.0"
-title: "Safe Native Toolchain Invocation & Polyglot Fallback for Code Graph Indexing"
+version: 1.0.0
+schema-version: '1.0'
+title: Safe Native Toolchain Invocation & Polyglot Fallback for Code Graph Indexing
 status: draft
 security-domain: input-validation
 mitigates-abuse-case:
@@ -15,13 +15,18 @@ compliance-references:
   - CWE-426-Untrusted-Search-Path
 acceptance-format: gherkin
 cucumber-tags:
-  - "@SEC-REQ-065-CODE-GRAPH-SAFE-EXEC-001"
-  - "@security"
-  - "@mitigation"
-  - "@code-graph"
-  - "@safe-exec"
+  - '@SEC-REQ-065-CODE-GRAPH-SAFE-EXEC-001'
+  - '@security'
+  - '@mitigation'
+  - '@code-graph'
+  - '@safe-exec'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-065-CODE-GRAPH-SAFE-EXEC-001
 ---
 
 # SEC-REQ-065-CODE-GRAPH-SAFE-EXEC-001: Safe Native Toolchain Invocation & Polyglot Fallback for Code Graph Indexing

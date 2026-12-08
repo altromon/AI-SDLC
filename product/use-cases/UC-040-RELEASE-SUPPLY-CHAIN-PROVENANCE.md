@@ -1,8 +1,6 @@
 ---
 id: UC-040-RELEASE-SUPPLY-CHAIN-PROVENANCE
 type: use-case
-version: "1.0.0"
-schema-version: "1.0"
 title: Firma Criptográfica con Sigstore/Cosign y Procedencia SLSA en Publicación de Release
 status: active
 primary-actor: ACT-TECH-LEAD
@@ -11,8 +9,6 @@ supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
-supersedes: null
-superseded-by: null
 ---
 
 # UC-040-RELEASE-SUPPLY-CHAIN-PROVENANCE: Firma Criptográfica y Procedencia SLSA en Release

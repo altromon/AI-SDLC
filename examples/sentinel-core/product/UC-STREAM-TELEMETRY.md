@@ -3,18 +3,11 @@ id: UC-STREAM-TELEMETRY
 type: use-case
 title: Transmisión y Procesamiento de Telemetría en Tiempo Real
 status: active
-version: "1.0.0"
-schema-version: "1.0"
 primary-actor: ACT-AUTONOMOUS-UAV
 supporting-actors:
   - ACT-DRONE-OPERATOR
 governed-by:
   - BR-TELEMETRY-VALIDITY
-uses-terms:
-  - TERM-TELEMETRY-BURST
-in-context: BC-AIRSPACE-SURVEILLANCE
-supersedes: null
-superseded-by: null
 ---
 
 # UC-STREAM-TELEMETRY: Transmisión y Procesamiento de Telemetría

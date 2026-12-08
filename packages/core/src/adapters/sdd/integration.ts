@@ -332,7 +332,7 @@ function loadCanonicalArtifacts(rootDir: string): CanonicalMap {
 }
 
 function writeUpdatedArtifact(file: string, frontmatter: Record<string, unknown>, body: string): void {
-  const yamlHeader = `---\n${yaml.dump(frontmatter, { indent: 2, lineWidth: -1 }).trim()}\n---\n`;
+  const yamlHeader = `---\n${yaml.dump(frontmatter, { indent: 2, lineWidth: -1, noRefs: true }).trim()}\n---\n`;
   fs.writeFileSync(file, yamlHeader + body, 'utf-8');
 }
 
@@ -525,13 +525,33 @@ function formatTaskHistoryDescription(completedTasks: string[]): string {
     : 'Integración de especificación';
 }
 
+// Preserve closed v1alpha2 product artifacts without injecting legacy version or Historial
+const V1ALPHA2_CLOSED_TYPES = new Set([
+  'actor',
+  'journey',
+  'use-case',
+  'business-rule',
+  'domain-term',
+  'bounded-context',
+  'functional-requirement',
+  'quality-requirement',
+  'constraint',
+  'structured-behaviour',
+  'domain-lifecycle',
+]);
+
+export function isClosedV1Alpha2Artifact(fm: Record<string, unknown>): boolean {
+  const type = String(fm.type ?? '');
+  return V1ALPHA2_CLOSED_TYPES.has(type) && fm.version === undefined;
+}
+
 function promoteRequirementMetadata(
   fm: Record<string, unknown>,
   contentSynced: boolean
 ): boolean {
   const wasActive = fm.status === 'active';
   if (!wasActive) fm.status = 'active';
-  if (contentSynced && wasActive) {
+  if (contentSynced && wasActive && !isClosedV1Alpha2Artifact(fm)) {
     fm.version = bumpMinorSemver(String(fm.version || '1.0.0'));
   }
   return !wasActive;
@@ -544,13 +564,15 @@ function updateSingleCanonicalRequirement(
   const fm = canonical.frontmatter;
   const syncRes = syncBodyFromSpecContent(canonical.body, params.reqId, params.changeId, params.specContent, params.totalReqsInChange);
   const statusPromoted = promoteRequirementMetadata(fm, syncRes.contentSynced);
-  const updatedBody = appendRevisionHistoryRow(syncRes.body, {
-    version: String(fm.version || '1.0.0'),
-    date: params.date,
-    author: params.author,
-    description: formatTaskHistoryDescription(params.completedTasks),
-    reference: params.changeId,
-  });
+  const updatedBody = isClosedV1Alpha2Artifact(fm)
+    ? syncRes.body
+    : appendRevisionHistoryRow(syncRes.body, {
+        version: String(fm.version || '1.0.0'),
+        date: params.date,
+        author: params.author,
+        description: formatTaskHistoryDescription(params.completedTasks),
+        reference: params.changeId,
+      });
   if (updatedBody === canonical.body && !statusPromoted && !syncRes.contentSynced) {
     return { updated: false, contentSynced: false };
   }

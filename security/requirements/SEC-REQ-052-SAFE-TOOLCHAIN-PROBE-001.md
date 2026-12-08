@@ -21,6 +21,11 @@ cucumber-tags:
   - '@process-isolation'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-052-SAFE-TOOLCHAIN-PROBE-001
 ---
 
 

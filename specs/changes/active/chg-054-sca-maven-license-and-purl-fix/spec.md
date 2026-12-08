@@ -9,13 +9,13 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-054-SCA-MAVEN-LICENSE-PURL-FIX
-    digest: sha256:205354315e6f9b6ea28aeccf32526218d5d92fef63fb56fedb6fff839abb37d7
+    digest: sha256:bbacf993381675f71f87c9228b4989b0a0805d5a763c2fbdc96317a8da165740
     comment: Citación upstream
   - id: FR-054-SCA-MAVEN-LICENSE-PURL-FIX-001
-    digest: sha256:2a69ed39684f961e72d8400bdbb695a643828319866c77006e8860f4e95c4a52
+    digest: sha256:4bb13d26dbb44c338bb9e2b16b70c124c3335ec29bb5c8d9d77d40456d0eae95
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-    digest: sha256:b967c3e510f66024ee48be54ae3c0175a02055fa7a4a5dd265e313e3672f4a94
+    digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb
     comment: Citación upstream
   - id: CMP-054-SCA-LICENSE-RESOLUTION
     digest: sha256:6415b7c4495732b493b658c9046e4a579564a708b99e7edd9bd65283d97a7996

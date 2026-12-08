@@ -12,16 +12,16 @@ status: draft
 contracts: []
 citations:
   - id: UC-058-POLYGLOT-PII-LOGGING
-    digest: sha256:799bb26276d50559326b60f66f2eeb7575a2a7a11efcfb37668855a319bc68a1
+    digest: sha256:dc8615cf35d681405b0d994fce37dd6f1347e9e3626d8ca7ffe95ee8a8e20b9d
     comment: Citación de use-case (Inspección políglota de PII-SAST en logs cruzada con DATA-ASSET-* y privacy-policy.yaml)
   - id: FR-058-POLYGLOT-PII-LOGGING-001
-    digest: sha256:d882c7a17d7ab9ee36953af1d3ad131f6ededd82c459b77d474a91aaf01a1212
+    digest: sha256:5dde39744b85769c977508578562948bc5a3b41b17f0f14006562daa36899e91
     comment: Requerimiento derivado de UC-058-POLYGLOT-PII-LOGGING
   - id: PRIV-REQ-058-POLYGLOT-LOG-MASKING-001
-    digest: sha256:7b4195c7755c0d013b6c7fbb7907a782bc562b2ce0608a9ccab2c753d63fb15a
+    digest: sha256:06b97612a9da870c04166fe9f29a109fb2d8dbd616464a30aae577c24dc27648
     comment: Control de privacidad PDaC para enmascaramiento de logs políglotas y redacción de diagnósticos
   - id: CMP-058-POLYGLOT-PII-LOGGING
-    digest: sha256:46f56ad1cf9f9b7c58d8819d0c27e10994f29d20c4d089fe32145847e9f54f07
+    digest: sha256:1df2a1c2cbe7e763fc2ef019ea980386e75c6e70c40c601364c3d4a3d620fdf1
     comment: Componente arquitectónico de inspección políglota de PII-SAST en logs
 ---
 

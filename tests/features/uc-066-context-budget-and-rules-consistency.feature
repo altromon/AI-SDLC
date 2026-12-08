@@ -2,7 +2,7 @@
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
 # Origen: specs/product/UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY.md
 # ID Requerimiento: UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY
-# Versión: 0.1.0
+# Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.
 # ==============================================================================
 

@@ -3,14 +3,6 @@ id: BR-TELEMETRY-VALIDITY
 type: business-rule
 title: Invariante de Coherencia Cinemática de Telemetría
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-enforcement-level: strict-invariant
-defined-in: BC-AIRSPACE-SURVEILLANCE
-uses-terms:
-  - TERM-TELEMETRY-BURST
-supersedes: null
-superseded-by: null
 ---
 
 # BR-TELEMETRY-VALIDITY: Invariante de Coherencia Cinemática

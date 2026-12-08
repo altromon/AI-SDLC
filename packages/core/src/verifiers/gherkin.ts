@@ -13,6 +13,7 @@ import {
   GherkinSyncCheckResult,
 } from '../types/index.js';
 import { canonicalSort, walkMdFiles } from '../utils/fs.js';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import { resolveFeatureTargetLanguages } from './gherkin-language-resolver.js';
 import { GHERKIN_GENERATOR_SPECS } from './gherkin-scaffold.js';
 
@@ -29,24 +30,16 @@ export function parseMarkdownFrontmatter(content: string): {
 } {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return { frontmatter: {}, body: content };
-
-  const yamlLines = match[1].split('\n');
+  const parsed = parseSafeYamlFrontmatter(content);
   const frontmatter: MarkdownFrontmatter = {};
-
-  for (const line of yamlLines) {
-    const parts = line.split(':');
-    if (parts.length >= 2) {
-      const key = parts[0].trim();
-      let val = parts.slice(1).join(':').trim();
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        val = val.substring(1, val.length - 1);
+  if (parsed.ok && parsed.data) {
+    for (const [key, val] of Object.entries(parsed.data)) {
+      if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+        frontmatter[key] = String(val);
       }
-      frontmatter[key] = val;
     }
   }
-
-  const body = content.substring(match[0].length);
-  return { frontmatter, body };
+  return { frontmatter, body: content.substring(match[0].length) };
 }
 
 export function extractGherkinBlock(body: string): string[] {
@@ -78,26 +71,37 @@ export function resolveTargetFiles(rootDir: string, targetPath?: string): string
   return searchDirs.filter((d) => fs.existsSync(d)).flatMap((d) => walkMdFiles(d));
 }
 
+export function isSafeWithinRoot(rootDir: string, candidate: string): boolean {
+  const resolvedRoot = path.resolve(rootDir);
+  const resolved = path.resolve(candidate);
+  const rel = path.relative(resolvedRoot, resolved);
+  return !rel.startsWith('..') && !path.isAbsolute(rel) && (resolved === resolvedRoot || resolved.startsWith(resolvedRoot + path.sep));
+}
+
+export function resolveCustomFeatureTarget(rootDir: string, customTarget: string): string {
+  const resolved = path.resolve(rootDir, customTarget);
+  if (!isSafeWithinRoot(rootDir, resolved)) {
+    throw new Error(`ERR_PATH_TRAVERSAL_DETECTED: cucumber-feature-file '${customTarget}' escapes rootDir`);
+  }
+  return resolved;
+}
+
 export function resolveFeatureFilePath(
   rootDir: string,
   filePath: string,
   id: string,
   customTarget?: string
 ): string {
-  if (customTarget) {
-    return path.isAbsolute(customTarget) ? customTarget : path.join(rootDir, customTarget);
-  }
+  if (customTarget) return resolveCustomFeatureTarget(rootDir, customTarget);
   const baseDir = path.join(rootDir, 'tests', 'features');
-  const candidateSecurity = path.join(baseDir, 'security', `${id.toLowerCase()}.feature`);
-  const candidatePrivacy = path.join(baseDir, 'privacy', `${id.toLowerCase()}.feature`);
-  const candidateRoot = path.join(baseDir, `${id.toLowerCase()}.feature`);
-  if (fs.existsSync(candidateSecurity)) return candidateSecurity;
-  if (fs.existsSync(candidatePrivacy)) return candidatePrivacy;
-  if (fs.existsSync(candidateRoot)) return candidateRoot;
-  const relCandidate = path.relative(path.resolve(rootDir), path.resolve(filePath)).replace(/\\/g, '/');
-  const relPath = relCandidate.startsWith('..') ? filePath.replace(/\\/g, '/') : relCandidate;
+  const name = `${id.toLowerCase()}.feature`;
+  for (const sub of ['security', 'privacy', '']) {
+    const candidate = path.join(baseDir, sub, name);
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  const relPath = path.relative(path.resolve(rootDir), path.resolve(filePath)).replace(/\\/g, '/');
   const subDir = relPath.includes('security') ? 'security' : relPath.includes('privacy') ? 'privacy' : '';
-  return path.join(baseDir, subDir, `${id.toLowerCase()}.feature`);
+  return path.join(baseDir, subDir, name);
 }
 
 export function buildFeatureFileContent(

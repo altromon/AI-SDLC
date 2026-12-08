@@ -6,7 +6,7 @@ status: draft
 author: "agent-devops / human-dev"
 citations:
   - id: UC-040-RELEASE-SUPPLY-CHAIN-PROVENANCE
-    digest: sha256:a1fc62e93e16fa9fd45cfd09ee70faeef0ca1864f9ebfb6e5b2789c476724f11
+    digest: sha256:42b7c1498f5158a36b4c12ab6b0d922e582584c7b6d8966ed71c21d589a063c4
     comment: Citación de use-case (Firma Criptográfica con Sigstore/Cosign y Procedencia SLSA en Publicación de Release)
   - id: FR-040-RELEASE-SUPPLY-CHAIN-PROVENANCE-001
     digest: sha256:35af146dc483e76559bdba42db0de10b84c475f72df0de17d9900408e9a5544e

@@ -1,14 +1,9 @@
 ---
 id: ACT-HUMAN-ENGINEER
 type: actor
-version: "1.0.0"
-schema-version: "1.0"
 title: Ingeniero de Software Humano
 status: active
-role-type: human-user
-description: Desarrollador o ingeniero de software humano responsable del diseño, supervisión, revisión y aprobación final de especificaciones y código.
-supersedes: null
-superseded-by: null
+actor-kind: human
 ---
 
 # ACT-HUMAN-ENGINEER: Ingeniero de Software Humano

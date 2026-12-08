@@ -132,7 +132,7 @@ describe('@aisdlc/cli check command and auto-fix suite', () => {
 
     expect(result.autoFixExecuted).toBe(true);
     expect(result.gherkinSynced).toBeGreaterThanOrEqual(1);
-    expect(result.digestsSynced).toBeGreaterThanOrEqual(1);
+    expect(result.digestsSynced).toBe(0);
 
     // Check disk: feature file was extracted
     const featureFile = path.join(tempDir, 'tests', 'features', 'fr-check-test-002.feature');
@@ -140,16 +140,16 @@ describe('@aisdlc/cli check command and auto-fix suite', () => {
     const featureContent = fs.readFileSync(featureFile, 'utf-8');
     expect(featureContent).toContain('Feature: Auto Fix Sincronizado');
 
-    // Check disk: spec.md digest was updated
+    // Check disk: spec.md stale digest is NOT silently refreshed by check --fix (TSK-083-03)
     const updatedSpec = fs.readFileSync(specFile, 'utf-8');
-    expect(updatedSpec).toContain(expectedDigest);
+    expect(updatedSpec).not.toContain(expectedDigest);
 
     // Verify gates reflect the fix
     const bddGate = result.gates.find((g) => g.name.includes('BDD Synchronization') || g.name.includes('Sincronización BDD'));
     expect(bddGate?.status).toBe('FIXED');
 
     const pdacGate = result.gates.find((g) => g.name.includes('PDaC Integrity') || g.name.includes('Integridad PDaC'));
-    expect(pdacGate?.status).toBe('FIXED');
+    expect(pdacGate?.status).toBe('FAILED');
   });
 
   it('should return boolean exit status via runCheck', () => {
