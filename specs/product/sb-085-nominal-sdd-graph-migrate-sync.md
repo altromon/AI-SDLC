@@ -2,7 +2,7 @@
 id: SB-085-NOMINAL-SDD-GRAPH-MIGRATE-SYNC
 type: structured-behaviour
 title: End-to-End PDaC v0.3 SDD Promotion, Graph/Traceability/Export, v5.0.0 Migration, and Agent/Skill Sync Succeed
-status: draft
+status: active
 illustrates:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -22,6 +22,7 @@ uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
   - TERM-085-V5-MIGRATION-BACKUP
 ---
+
 
 ## Intent
 

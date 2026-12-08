@@ -2,7 +2,7 @@
 id: SB-085-FAIL-1-SDD-PROMOTION-AND-GHERKIN-GUARD
 type: structured-behaviour
 title: Reject SDD Integration Gherkin Injection into FR-* or Dropped PDaC v0.3 Handoff References
-status: draft
+status: active
 illustrates:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -15,6 +15,7 @@ then:
 uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
 ---
+
 
 ## Intent
 

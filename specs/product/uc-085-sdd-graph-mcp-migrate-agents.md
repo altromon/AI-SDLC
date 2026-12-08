@@ -2,7 +2,7 @@
 id: UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
 type: use-case
 title: Integrate PDaC v0.3 Across SDD, Graph, Inspector, Traceability, MCP, v5.0.0 Migration, and Agent/Skill Ecosystem
-status: draft
+status: active
 primary-actor: ACT-HUMAN-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
@@ -14,6 +14,7 @@ uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
   - TERM-085-V5-MIGRATION-BACKUP
 ---
+
 
 # UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS: Integrate PDaC v0.3 Across SDD, Graph, Inspector, Traceability, MCP, v5.0.0 Migration, and Agent/Skill Ecosystem
 

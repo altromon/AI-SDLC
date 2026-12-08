@@ -2,7 +2,7 @@
 id: FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
 type: functional-requirement
 title: PDaC v0.3 Alignment of All 10 Agents, 8 Skills, IDE Rules, Post-Edit Guard, and Zero-Drift Sync
-status: draft
+status: active
 derived-from:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -12,6 +12,7 @@ verification:
 uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
 ---
+
 
 ## Requirement
 

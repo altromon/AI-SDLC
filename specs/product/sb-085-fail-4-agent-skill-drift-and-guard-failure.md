@@ -2,7 +2,7 @@
 id: SB-085-FAIL-4-AGENT-SKILL-DRIFT-AND-GUARD-FAILURE
 type: structured-behaviour
 title: Block Unsynced Agent/Skill Configs or Outdated Post-Edit Guard Directives
-status: draft
+status: active
 illustrates:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -15,6 +15,7 @@ then:
 uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
 ---
+
 
 ## Intent
 

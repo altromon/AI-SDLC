@@ -2,7 +2,7 @@
 id: FR-085-02-GRAPH-INSPECTOR-TRACEABILITY-CONTEXT-EXPORT
 type: functional-requirement
 title: Complete PDaC v0.3 Graph, Inspector, Traceability, Task Context Packer, and Bilingual Active Requirements Export
-status: draft
+status: active
 derived-from:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -12,6 +12,7 @@ verification:
 uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
 ---
+
 
 ## Requirement
 

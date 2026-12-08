@@ -2,7 +2,7 @@
 id: PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
 type: privacy-requirement
 title: Data Minimization and Zero Host-Path or PII Leakage Across v5.0.0 Migration, PDaC Artifact Graph, MCP sdd_deposit, and Post-Edit Guard
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 privacy-principle: data-minimization
@@ -42,28 +42,29 @@ uses-terms:
   - TERM-085-V5-MIGRATION-BACKUP
 ---
 
+
 <!--
 citations:
   - id: UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
-    digest: sha256:9ab42b2729ff460716ff575a6bc8cce3497bde69b7a64e62dbd841a5ec18fba0
+    digest: sha256:b1e784e4be1bff3e5896d37c6ef05517a88bee8cee71f34f0d4c05623ed9fefa
   - id: LC-085-PDAC-V5-MIGRATION-LIFECYCLE
     digest: sha256:1639254e55bb6f228853a81042bee7e4935b480ee2f3c3a73b4effe70f761a93
   - id: FR-085-01-SDD-INTEGRATION-SCAFFOLD-MCP-V1ALPHA2
-    digest: sha256:03d659a567bb22632de671d062130e54b3ae3c8437b84ef30e2bdee6aa9bebc8
+    digest: sha256:7477bd4e2a91a43ab1047553c3617a22a0889a2ca732ad4962751dfebdce04d6
   - id: FR-085-02-GRAPH-INSPECTOR-TRACEABILITY-CONTEXT-EXPORT
-    digest: sha256:d1526b123142fff136464eec33ce70d827777d8a68777717b5bd6b971a1784e9
+    digest: sha256:f13356f78f861c42dae51b6a8cbe752de021a92fbb4aeb9cd1876a64f520ab87
   - id: FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
-    digest: sha256:37f5c410075572bf9980244541cb00920e49e0bda27b8cfdfaa354739b4b75c8
+    digest: sha256:0531a5cddfd30d018bdb46e9876015e2d1a5cdf50f1f7e11b4b79f04cbc3f182
   - id: FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
-    digest: sha256:5058ddbfc438711443f98b2baaecd347cacaa38012d664ae2f487494b4c51c34
+    digest: sha256:787b69936f58589fd67dd8bc78adfa64d1d680733ce9d0b9c043677fe4f41618
   - id: SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
-    digest: sha256:455241dc163dda19bf7da2cd52fe9dc2497ff109370ab2cf8ba88ff24a6139c3
+    digest: sha256:f76f82027c2e2476e3743583e9881724bbc0a93d5e72203355415770ca4bf9e8
   - id: SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
-    digest: sha256:54610e5c1c9e6e862d71dccbc6ae795e9f8a47f3078f88b8fe1e696a84e20aaa
+    digest: sha256:f4e663bd985b965ed1bf061c1564440fc8674839b6a273c0443e003d4436281e
   - id: DATA-ASSET-085-01-SDD-GRAPH-MIGRATE-OPERATOR-IDENTIFIERS
-    digest: sha256:5d225b3ec4dbd36ae594543958e0965e838a69c3a6e556ec5e3af1f346e8e8dc
+    digest: sha256:06a08b04c510d108d28e0537bf968a62cad730ef25e76ec0a5e93799cd952e80
   - id: PRIV-ROPA-085-01-SDD-GRAPH-MIGRATE-MINIMIZATION
-    digest: sha256:eddabe8e2e5624f73dc7dbe6e2d6c90ce41561fe571ba706b835c86fe2fb196b
+    digest: sha256:1adb0e9a7e4273657c5de3bbb757a65831b26bee495edb61496db228a92603e6
 -->
 
 # PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION: Data Minimization and Zero Host-Path or PII Leakage Across v5.0.0 Migration, PDaC Artifact Graph, MCP sdd_deposit, and Post-Edit Guard
@@ -95,37 +96,52 @@ citations:
 ## 3. Privacy Verification Criteria in Gherkin Format
 
 ```gherkin
-@PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION @privacy @gdpr @automated @regression
-Feature: Data Minimization and Zero Host-Path or PII Leakage Across v5.0.0 Migration, PDaC Artifact Graph, MCP sdd_deposit, and Post-Edit Guard
-  As a Data Protection Officer governing AI-SDLC
-  I want v5.0.0 migration backups and reports, PDaC graph/inspector/traceability/context-packer/export outputs, MCP sdd_deposit responses, and guard-post-edit.cjs diagnostics to exclude absolute host paths, OS usernames, Git author emails, and environment secrets
-  So that repository outputs, CI logs, and LLM prompt contexts satisfy GDPR Art. 5(1)(c) and Art. 25 data minimization
+@PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION @functional @automated @regression
+Feature: PDaC v0.3 Transversal Integration Across SDD, Graph, Inspector, Traceability, MCP, v5.0.0 Migration, and Agents/Skills Sync
+  As an AI-SDLC human engineer or AI agent
+  I want SDD integration/scaffolding and MCP tools to handle LC, SB, TERM, and CON cleanly without injecting Gherkin into FR, the artifact graph/inspector/traceability/context-packer/exporter to traverse the complete PDaC v0.3 graph, aisdlc migrate v5.0.0 to safely backup and rename legacy workspaces, and all 10 agents, 8 skills, rules, and post-edit guard to stay synced with zero drift
+  So that every AI-SDLC CLI command, MCP tool, migration path, and AI agent workflow operates consistently on PDaC v0.3
 
-  @privacy @gdpr @nominal
-  Scenario: Migration v5.0.0 backups, migration reports, and PDaC graph/inspector/traceability/context/export outputs emit only repo-relative POSIX paths without PII
-    Given a repository located under "/Users/operator/workspace" with Git author email "dev@example.com" and secret environment variables set
-    When "aisdlc migrate", "aisdlc report dashboard", "aisdlc inspect", "aisdlc verify traceability", "aisdlc context pack", and "scripts/export-active-requirements.ts" execute
-    Then the automatic "TERM-085-V5-MIGRATION-BACKUP" directory is confined inside gitignored ".backup/" within "repoRoot"
-    And all migration reports, backup manifests, graph/inspector/traceability/context-pack outputs, and bilingual active-requirements exports contain only "repoRoot"-relative POSIX paths with zero occurrences of "/Users/operator", "dev@example.com", or environment secrets
+  @nominal
+  Scenario: SDD promotion, complete PDaC v0.3 graph and bilingual export, safe v5.0.0 migration, and zero-drift agent sync succeed end to end
+    Given a PDaC v0.3 workspace with UC, TERM, LC, SB, BR, FR, QR, CON, SEC-REQ, and PRIV-REQ artifacts and a legacy v4 migration fixture
+    When "sdd integrate", "sdd_deposit", "aisdlc report dashboard", "aisdlc inspect", "aisdlc verify traceability", "aisdlc context pack", "scripts/export-active-requirements.ts", "aisdlc migrate", and "aisdlc sync" execute
+    Then "sdd integrate" promotes LC, SB, and TERM to "active" without injecting fenced Gherkin blocks into FR files
+    And "dashboard-graph.ts", "inspector", "traceability", "task-context-packer", and bilingual active-requirements export include TERM, LC, SB, and CON nodes and edges
+    And "aisdlc migrate" creates a confined ".backup/" snapshot, executes two-step lowercase renaming, strips legacy D2 fields, and rewrites artifacts to closed v1alpha2 schemas
+    And "aisdlc verify skills" and "agent-native-configs-drift.spec.ts" pass with zero drift across all 10 agents, 8 skills, IDE rules, and "scripts/guard-post-edit.cjs"
 
-  @privacy @gdpr @boundary
-  Scenario Outline: MCP sdd_deposit responses and guard-post-edit.cjs diagnostics normalize host paths across operating systems without leaking operator PII
-    Given a workspace located under "<host_path_prefix>" processing "<surface>"
-    When "<surface>" emits a response or reminder diagnostic
-    Then every emitted file path is normalized relative to "repoRoot" using POSIX separators
-    And the output contains zero occurrences of "<host_path_prefix>", Git author emails, or environment secrets
+  @boundary
+  Scenario Outline: Transversal PDaC v0.3 subsystems enforce exact boundary contracts
+    Given a fixture workspace configured with "<boundary_case>"
+    When "<surface>" executes
+    Then the deterministic result matches "<expected_outcome>"
 
     Examples:
-      | host_path_prefix       | surface                |
-      | /Users/operator/repo   | sdd_deposit            |
-      | C:\Users\operator\repo | guard-post-edit.cjs    |
-      | /home/operator/repo    | aisdlc migrate --json  |
+      | boundary_case                                                              | surface                               | expected_outcome                                                               |
+      | completed CHG citing FR, LC, SB, TERM, and CON                             | sdd integrate                         | promotes all cited PDaC v0.3 artifacts to active with zero Gherkin in FR       |
+      | Spanish PDaC v0.3 FR with "## Requisito" and derived-from                  | scripts/export-active-requirements.ts | exports normative text with repoRoot-relative POSIX path and zero file:/// URI |
+      | legacy v4 FR with uppercase filename and legacy D2 fields                  | aisdlc migrate                        | writes .backup/, performs two-step lowercase rename, emits closed v1alpha2     |
+      | edit to specs/product/sb-085-nominal-sdd-graph-migrate-sync.md             | scripts/guard-post-edit.cjs           | emits reminder for gherkin extract, pdac recite, and check --fix               |
 
-  @privacy @gdpr @invalid
-  Scenario: Rejected MCP sdd_deposit requests, failed v5.0.0 migrations, and out-of-workspace guard payloads do not leak host paths or raw PII
-    Given an invalid "sdd_deposit" payload, a "MIGRATION-FAILED" rename collision under "C:\Users\operator\repo", and an out-of-workspace "tool_input.Path" targeting "C:\Users\operator\secret.md"
-    When each handler emits its fail-closed error or ignores the out-of-workspace path
-    Then zero emitted error messages, JSON responses, or hook diagnostics contain "C:\Users\operator", OS usernames, Git emails, or "process.env" values
+  @invalid
+  Scenario: Migration backup failure or case-folding rename collision aborts fail-closed preserving backup integrity
+    Given a legacy v4 workspace where backup creation fails or two distinct files fold to the same lowercase filename
+    When "aisdlc migrate" executes
+    Then migration transitions "LC-085-PDAC-V5-MIGRATION-LIFECYCLE" to "MIGRATION-FAILED" with a non-zero exit code
+    And backup failure leaves zero files mutated while rename collision preserves the backup snapshot intact
+
+  @security @mitigation
+  Scenario: Symlink escapes in migrate v5, crafted SDD/MCP IDs, XSS payloads in dashboard graph, and out-of-workspace guard paths fail closed
+    Given a symlinked target in "specs/", an MCP "sdd_deposit" payload with "../" or newline YAML injection, a TERM title containing "</script><img src=x onerror=alert(1)>", and a guard payload targeting "../outside.md"
+    When each subsystem validates and processes the untrusted input
+    Then symlink escapes and crafted IDs are rejected fail-closed, dashboard HTML/JSON escapes raw "<" and "</script>", and "guard-post-edit.cjs" ignores out-of-workspace paths without reading them
+
+  @privacy @gdpr
+  Scenario: Migration reports, PDaC graph/inspector/context/export outputs, MCP sdd_deposit responses, and guard diagnostics exclude host paths and PII
+    Given a workspace located under "/Users/operator/repo" with Git author email "dev@example.com" and secret environment variables set
+    When "aisdlc migrate --json", "aisdlc report dashboard", "aisdlc inspect", "aisdlc context pack", "scripts/export-active-requirements.ts", "sdd_deposit", and "scripts/guard-post-edit.cjs" run
+    Then every emitted file path is normalized to a "repoRoot"-relative POSIX string with zero occurrences of "/Users/operator", "dev@example.com", or environment secrets
 ```
 
 ---
@@ -135,3 +151,10 @@ Feature: Data Minimization and Zero Host-Path or PII Leakage Across v5.0.0 Migra
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **0.1.0** | 2026-12-08 | Privacy Officer (`agent-privacy-officer`) | Initial data-minimization control for CHG-085 v5.0.0 migration, PDaC artifact graph/export, MCP sdd_deposit, and post-edit guard | CHG-085 |
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de especificación | chg-085-sdd-graph-mcp-migrate-agents |

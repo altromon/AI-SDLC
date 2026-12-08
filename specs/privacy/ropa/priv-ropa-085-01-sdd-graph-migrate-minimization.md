@@ -2,7 +2,7 @@
 id: PRIV-ROPA-085-01-SDD-GRAPH-MIGRATE-MINIMIZATION
 type: privacy-ropa
 title: Record of Processing for Incidental Operator Identifiers in SDD/MCP, PDaC Artifact Graph, v5.0.0 Migration, and Post-Edit Guard
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 lawful-basis: legitimate-interests
@@ -25,12 +25,13 @@ supersedes: null
 superseded-by: null
 ---
 
+
 <!--
 citations:
   - id: UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
-    digest: sha256:9ab42b2729ff460716ff575a6bc8cce3497bde69b7a64e62dbd841a5ec18fba0
+    digest: sha256:b1e784e4be1bff3e5896d37c6ef05517a88bee8cee71f34f0d4c05623ed9fefa
   - id: DATA-ASSET-085-01-SDD-GRAPH-MIGRATE-OPERATOR-IDENTIFIERS
-    digest: sha256:5d225b3ec4dbd36ae594543958e0965e838a69c3a6e556ec5e3af1f346e8e8dc
+    digest: sha256:06a08b04c510d108d28e0537bf968a62cad730ef25e76ec0a5e93799cd952e80
 -->
 
 # PRIV-ROPA-085-01-SDD-GRAPH-MIGRATE-MINIMIZATION: Record of Processing Activity (GDPR Art. 30)
@@ -60,3 +61,10 @@ citations:
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **0.1.0** | 2026-12-08 | Privacy Officer (`agent-privacy-officer`) | Initial GDPR Art. 30 ROPA entry for CHG-085 SDD/MCP, graph/export, v5.0.0 migration, and post-edit guard | CHG-085 |
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de especificación | chg-085-sdd-graph-mcp-migrate-agents |

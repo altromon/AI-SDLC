@@ -2,7 +2,7 @@
 id: FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
 type: functional-requirement
 title: Safe AI-SDLC v5.0.0 Migration Engine with Backup, Two-Step Lowercase Rename, v1alpha2 Normalization, and Updated Test Fixtures
-status: draft
+status: active
 derived-from:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -13,6 +13,7 @@ verification:
 uses-terms:
   - TERM-085-V5-MIGRATION-BACKUP
 ---
+
 
 ## Requirement
 

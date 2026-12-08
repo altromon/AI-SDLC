@@ -2,7 +2,7 @@
 id: SB-085-FAIL-3-MIGRATE-V5-BACKUP-AND-RENAME-FAILURE
 type: structured-behaviour
 title: Abort v5.0.0 Migration Safely on Backup Failure, Case-Insensitive Rename Collision, or Invalid v1alpha2 Output
-status: draft
+status: active
 illustrates:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -18,6 +18,7 @@ then:
 uses-terms:
   - TERM-085-V5-MIGRATION-BACKUP
 ---
+
 
 ## Intent
 

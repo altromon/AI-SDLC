@@ -24,6 +24,7 @@ implements-use-cases:
   - UC-078-INSPECTOR-CODE-GRAPH
   - UC-083-PDAC-V03-CORE
   - UC-084-GHERKIN-SB-LC-COMPILER
+  - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
 satisfies-requirements:
   - FR-025-STRUCTURED-JSON-VERIFY-001
   - FR-027-ENV-OUTPUT-JSON-001
@@ -69,12 +70,20 @@ satisfies-requirements:
   - SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
   - SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
   - PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
+  - FR-085-01-SDD-INTEGRATION-SCAFFOLD-MCP-V1ALPHA2
+  - FR-085-02-GRAPH-INSPECTOR-TRACEABILITY-CONTEXT-EXPORT
+  - FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
+  - FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
+  - SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
+  - SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
+  - PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
 interfaces:
   - name: CLI Command Line Interface
     protocol: CLI
 supersedes: null
 superseded-by: null
 ---
+
 
 
 
@@ -100,6 +109,7 @@ graph LR
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-084-gherkin-sb-lc-compiler | chg-084-gherkin-sb-lc-compiler |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |
 | **1.0.0** | 2026-11-27 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-078-inspector-code-graph | chg-078-inspector-code-graph |

@@ -2,7 +2,7 @@
 id: FR-085-01-SDD-INTEGRATION-SCAFFOLD-MCP-V1ALPHA2
 type: functional-requirement
 title: SDD Integration, Scaffolding, Handoff Schema, and MCP Tools Alignment with PDaC v0.3
-status: draft
+status: active
 derived-from:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -12,6 +12,7 @@ verification:
 uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
 ---
+
 
 ## Requirement
 

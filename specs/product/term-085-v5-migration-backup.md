@@ -2,9 +2,10 @@
 id: TERM-085-V5-MIGRATION-BACKUP
 type: domain-term
 title: AI-SDLC v5.0.0 Migration Backup Snapshot
-status: draft
+status: active
 defined-in: BC-AI-SDLC-GOVERNANCE
 ---
+
 
 ## Definition
 

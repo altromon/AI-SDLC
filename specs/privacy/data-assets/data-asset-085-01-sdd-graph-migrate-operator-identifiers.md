@@ -2,7 +2,7 @@
 id: DATA-ASSET-085-01-SDD-GRAPH-MIGRATE-OPERATOR-IDENTIFIERS
 type: data-asset
 title: Operator Identifiers and Host Metadata Incidentally Handled by SDD/MCP, PDaC Artifact Graph, v5.0.0 Migration, and Post-Edit Guard
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 classification: confidential-pii
@@ -36,10 +36,11 @@ supersedes: null
 superseded-by: null
 ---
 
+
 <!--
 citations:
   - id: UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
-    digest: sha256:9ab42b2729ff460716ff575a6bc8cce3497bde69b7a64e62dbd841a5ec18fba0
+    digest: sha256:b1e784e4be1bff3e5896d37c6ef05517a88bee8cee71f34f0d4c05623ed9fefa
 -->
 
 # DATA-ASSET-085-01-SDD-GRAPH-MIGRATE-OPERATOR-IDENTIFIERS: Operator Identifiers and Host Metadata Incidentally Handled by SDD/MCP, PDaC Artifact Graph, v5.0.0 Migration, and Post-Edit Guard
@@ -74,3 +75,10 @@ No personal data is persisted outside verbatim local gitignored backups. All inc
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **0.1.0** | 2026-12-08 | Privacy Officer (`agent-privacy-officer`) | Initial inventory of incidental operator identifiers and host metadata for CHG-085 | CHG-085 |
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de especificación | chg-085-sdd-graph-mcp-migrate-agents |

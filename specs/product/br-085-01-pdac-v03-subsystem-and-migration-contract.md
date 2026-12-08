@@ -2,13 +2,14 @@
 id: BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
 type: business-rule
 title: PDaC v0.3 Transversal Subsystem, Safe v5.0.0 Migration, and Agent/Skill Sync Parity Contract
-status: draft
+status: active
 applies-to:
   - BC-AI-SDLC-GOVERNANCE
 uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
   - TERM-085-V5-MIGRATION-BACKUP
 ---
+
 
 ## Rule
 

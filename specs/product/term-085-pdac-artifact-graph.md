@@ -2,9 +2,10 @@
 id: TERM-085-PDAC-ARTIFACT-GRAPH
 type: domain-term
 title: PDaC v0.3 Artifact Graph
-status: draft
+status: active
 defined-in: BC-AI-SDLC-GOVERNANCE
 ---
+
 
 ## Definition
 

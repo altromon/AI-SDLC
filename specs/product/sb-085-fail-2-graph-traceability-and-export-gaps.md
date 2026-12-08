@@ -2,7 +2,7 @@
 id: SB-085-FAIL-2-GRAPH-TRACEABILITY-AND-EXPORT-GAPS
 type: structured-behaviour
 title: Detect Missing TERM, LC, SB, or CON Nodes/Edges or Bilingual Export Regressions
-status: draft
+status: active
 illustrates:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
@@ -15,6 +15,7 @@ then:
 uses-terms:
   - TERM-085-PDAC-ARTIFACT-GRAPH
 ---
+
 
 ## Intent
 

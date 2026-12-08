@@ -21,9 +21,9 @@ superseded-by: null
 <!--
 citations:
   - id: UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
-    digest: sha256:9ab42b2729ff460716ff575a6bc8cce3497bde69b7a64e62dbd841a5ec18fba0
+    digest: sha256:b1e784e4be1bff3e5896d37c6ef05517a88bee8cee71f34f0d4c05623ed9fefa
   - id: BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
-    digest: sha256:f5d3c89554185efd5a77b3af7f7fda414965527682401422fe967b477aafccd0
+    digest: sha256:c932e46c54024d98b5200cc4dd4cdb391f984cf0185b95b8c209651da9031df8
   - id: LC-085-PDAC-V5-MIGRATION-LIFECYCLE
     digest: sha256:1639254e55bb6f228853a81042bee7e4935b480ee2f3c3a73b4effe70f761a93
 -->

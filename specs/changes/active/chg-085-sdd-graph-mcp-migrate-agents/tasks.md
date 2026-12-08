@@ -21,7 +21,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- integration scaffold lifecycle sdd
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-MCP-SERVER
@@ -45,7 +45,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- dashboard-graph inspector traceability task-context-packer export-active-requirements
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-083-PDAC-V03-ENGINE
@@ -69,7 +69,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- migrate pdac-v5-artifact-migrator backup-manager fs-jail
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-083-PDAC-V03-ENGINE
@@ -93,7 +93,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- agent-native-configs-drift guard-post-edit && pnpm run verify:skills
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -113,7 +113,7 @@ tasks:
       method: cucumber-bdd
       command-or-criteria: pnpm run test:bdd && pnpm run verify:all && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI

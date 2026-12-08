@@ -8,7 +8,7 @@ schema-version: '1.0'
 deciders:
   - agent-system-architect
   - ACT-TECH-LEAD
-decision-date: '2026-12-08'
+decision-date: 2026-12-08
 affects-components:
   - CMP-CORE
   - CMP-083-PDAC-V03-ENGINE
@@ -18,28 +18,29 @@ supersedes: null
 superseded-by: null
 ---
 
+
 <!--
 citations:
   - id: UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
-    digest: sha256:9ab42b2729ff460716ff575a6bc8cce3497bde69b7a64e62dbd841a5ec18fba0
+    digest: sha256:b1e784e4be1bff3e5896d37c6ef05517a88bee8cee71f34f0d4c05623ed9fefa
   - id: BR-085-01-PDAC-V03-SUBSYSTEM-AND-MIGRATION-CONTRACT
-    digest: sha256:f5d3c89554185efd5a77b3af7f7fda414965527682401422fe967b477aafccd0
+    digest: sha256:c932e46c54024d98b5200cc4dd4cdb391f984cf0185b95b8c209651da9031df8
   - id: LC-085-PDAC-V5-MIGRATION-LIFECYCLE
     digest: sha256:1639254e55bb6f228853a81042bee7e4935b480ee2f3c3a73b4effe70f761a93
   - id: FR-085-01-SDD-INTEGRATION-SCAFFOLD-MCP-V1ALPHA2
-    digest: sha256:03d659a567bb22632de671d062130e54b3ae3c8437b84ef30e2bdee6aa9bebc8
+    digest: sha256:7477bd4e2a91a43ab1047553c3617a22a0889a2ca732ad4962751dfebdce04d6
   - id: FR-085-02-GRAPH-INSPECTOR-TRACEABILITY-CONTEXT-EXPORT
-    digest: sha256:d1526b123142fff136464eec33ce70d827777d8a68777717b5bd6b971a1784e9
+    digest: sha256:f13356f78f861c42dae51b6a8cbe752de021a92fbb4aeb9cd1876a64f520ab87
   - id: FR-085-03-AISDLC-MIGRATE-V5-AND-FIXTURES
-    digest: sha256:37f5c410075572bf9980244541cb00920e49e0bda27b8cfdfaa354739b4b75c8
+    digest: sha256:0531a5cddfd30d018bdb46e9876015e2d1a5cdf50f1f7e11b4b79f04cbc3f182
   - id: FR-085-04-AGENTS-SKILLS-RULES-GUARD-V5-SYNC
-    digest: sha256:5058ddbfc438711443f98b2baaecd347cacaa38012d664ae2f487494b4c51c34
+    digest: sha256:787b69936f58589fd67dd8bc78adfa64d1d680733ce9d0b9c043677fe4f41618
   - id: SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
-    digest: sha256:455241dc163dda19bf7da2cd52fe9dc2497ff109370ab2cf8ba88ff24a6139c3
+    digest: sha256:f76f82027c2e2476e3743583e9881724bbc0a93d5e72203355415770ca4bf9e8
   - id: SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
-    digest: sha256:54610e5c1c9e6e862d71dccbc6ae795e9f8a47f3078f88b8fe1e696a84e20aaa
+    digest: sha256:f4e663bd985b965ed1bf061c1564440fc8674839b6a273c0443e003d4436281e
   - id: PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
-    digest: sha256:1cf4b8b4b7c22b776e7bf676a443acb19f73c3fbaeb628a1470b69fc05208403
+    digest: sha256:9808f2e89e52f8a71f7f1089f2270ea9bb1eebc8e678621e5bb83b4108201a4f
 -->
 
 # ADR-085-01: PDaC v0.3 Transversal Integration Across SDD, MCP, Artifact Graph, Safe v5.0.0 Migration, and Zero-Drift Agent/Skill Sync
@@ -78,3 +79,10 @@ We adopt **Option 3** across `CMP-CORE`, `CMP-083-PDAC-V03-ENGINE`, `CMP-CLI`, a
 ## 4. Consequences
 - **Positive**: Completes end-to-end PDaC v0.3 adoption across SDD, MCP, dashboards, inspector, traceability, context packing, exports, v5.0.0 migrations, and all 10 agents/9 canonical skills with strict security confinement and GDPR data minimization.
 - **Trade-offs**: Legacy v4 repositories must run `aisdlc migrate` (which safely captures `.backup/` and performs two-step lowercase renames) before strict v5.0.0 gates pass; no package version bump is performed in this PR per explicit release-timing scope.
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |
