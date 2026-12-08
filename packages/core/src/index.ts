@@ -141,6 +141,14 @@ export type {
   MigrationResult,
   MigrationStatus,
   MigrationSummary,
+  MutationBaseline,
+  MutationDiagnostic,
+  MutationGateOptions,
+  MutationGateResult,
+  MutationPackageBaseline,
+  MutationPackageScore,
+  MutationReportSummary,
+  MutationTestingPolicy,
   OscalAssessmentResultsDocument,
   OscalFinding,
   OscalResult,
@@ -269,6 +277,14 @@ export {
   walkDir,
   writeQualityBaseline,
 } from './verifiers/quality-gate.js';
+export {
+  confineWorkspacePath,
+  parseStrykerMutationReport,
+  runStrykerMutation,
+  validateMutatePatterns,
+  verifyMutationGate,
+  writeMutationBaseline,
+} from './verifiers/mutation-gate.js';
 export {
   SUPPORTED_COVERAGE_FORMATS_HINT,
   parseCoberturaXmlCoverage,

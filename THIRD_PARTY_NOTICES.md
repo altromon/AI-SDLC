@@ -1,8 +1,8 @@
 # 📜 Third-Party Software Notices and Information
 
 > **Proyecto:** AI-SDLC
-> **Fecha:** 2026-10-30
-> **Total Componentes:** 413
+> **Fecha:** 2026-12-08
+> **Total Componentes:** 526
 
 Este documento contiene los avisos de copyright y términos de licencia aplicables a los componentes de terceros utilizados en este proyecto.
 
@@ -13,12 +13,51 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | Paquete | Versión | Licencia SPDX |
 | :--- | :--- | :---: |
 | **`@ampproject/remapping`** | `2.3.0` | `Apache-2.0` |
-| **`@babel/code-frame`** | `7.29.7` | `MIT` |
+| **`@babel/code-frame`** | `8.1.5` | `MIT` |
+| **`@babel/compat-data`** | `8.1.5` | `MIT` |
+| **`@babel/core`** | `8.0.10` | `MIT` |
+| **`@babel/generator`** | `8.0.10` | `MIT` |
+| **`@babel/generator`** | `8.1.5` | `MIT` |
+| **`@babel/helper-annotate-as-pure`** | `8.1.5` | `MIT` |
+| **`@babel/helper-compilation-targets`** | `8.1.5` | `MIT` |
+| **`@babel/helper-create-class-features-plugin`** | `8.1.5` | `MIT` |
+| **`@babel/helper-globals`** | `8.1.5` | `MIT` |
+| **`@babel/helper-member-expression-to-functions`** | `8.1.5` | `MIT` |
+| **`@babel/helper-module-imports`** | `8.1.5` | `MIT` |
+| **`@babel/helper-module-transforms`** | `8.1.5` | `MIT` |
+| **`@babel/helper-optimise-call-expression`** | `8.1.5` | `MIT` |
+| **`@babel/helper-plugin-utils`** | `8.1.5` | `MIT` |
+| **`@babel/helper-replace-supers`** | `8.1.5` | `MIT` |
+| **`@babel/helper-skip-transparent-expression-wrappers`** | `8.1.5` | `MIT` |
 | **`@babel/helper-string-parser`** | `7.29.7` | `MIT` |
+| **`@babel/helper-string-parser`** | `8.1.5` | `MIT` |
 | **`@babel/helper-validator-identifier`** | `7.29.7` | `MIT` |
+| **`@babel/helper-validator-identifier`** | `8.1.5` | `MIT` |
+| **`@babel/helper-validator-option`** | `8.1.5` | `MIT` |
+| **`@babel/helpers`** | `8.1.5` | `MIT` |
 | **`@babel/parser`** | `7.29.9` | `MIT` |
+| **`@babel/parser`** | `8.0.10` | `MIT` |
+| **`@babel/parser`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-proposal-decorators`** | `8.0.2` | `MIT` |
+| **`@babel/plugin-syntax-decorators`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-syntax-jsx`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-syntax-typescript`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-destructuring`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-explicit-resource-management`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-modules-commonjs`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-react-display-name`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-react-jsx`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-react-jsx-development`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-react-pure-annotations`** | `8.1.5` | `MIT` |
+| **`@babel/plugin-transform-typescript`** | `8.1.5` | `MIT` |
+| **`@babel/preset-react`** | `8.0.1` | `MIT` |
+| **`@babel/preset-typescript`** | `8.0.7` | `MIT` |
 | **`@babel/runtime`** | `7.29.7` | `MIT` |
+| **`@babel/template`** | `8.1.5` | `MIT` |
+| **`@babel/traverse`** | `8.0.10` | `MIT` |
+| **`@babel/traverse`** | `8.1.5` | `MIT` |
 | **`@babel/types`** | `7.29.8` | `MIT` |
+| **`@babel/types`** | `8.1.5` | `MIT` |
 | **`@bcoe/v8-coverage`** | `0.2.3` | `MIT` |
 | **`@changesets/apply-release-plan`** | `7.1.1` | `MIT` |
 | **`@changesets/assemble-release-plan`** | `6.0.10` | `MIT` |
@@ -38,9 +77,9 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`@changesets/types`** | `4.1.0` | `MIT` |
 | **`@changesets/types`** | `6.1.0` | `MIT` |
 | **`@changesets/write`** | `0.4.0` | `MIT` |
-| **`@esbuild/win32-x64`** | `0.28.2` | `MIT` |
 | **`@esbuild/win32-x64`** | `0.21.5` | `MIT` |
 | **`@esbuild/win32-x64`** | `0.27.7` | `MIT` |
+| **`@esbuild/win32-x64`** | `0.28.2` | `MIT` |
 | **`@eslint-community/eslint-utils`** | `4.10.1` | `MIT` |
 | **`@eslint-community/regexpp`** | `4.12.2` | `MIT` |
 | **`@eslint/config-array`** | `0.21.2` | `Apache-2.0` |
@@ -56,16 +95,28 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`@humanfs/types`** | `0.15.0` | `Apache-2.0` |
 | **`@humanwhocodes/module-importer`** | `1.0.1` | `Apache-2.0` |
 | **`@humanwhocodes/retry`** | `0.4.3` | `Apache-2.0` |
+| **`@inquirer/ansi`** | `2.1.2` | `MIT` |
+| **`@inquirer/checkbox`** | `5.3.2` | `MIT` |
+| **`@inquirer/confirm`** | `6.4.2` | `MIT` |
+| **`@inquirer/core`** | `12.1.2` | `MIT` |
+| **`@inquirer/editor`** | `5.5.1` | `MIT` |
+| **`@inquirer/expand`** | `5.2.2` | `MIT` |
 | **`@inquirer/external-editor`** | `1.0.3` | `MIT` |
+| **`@inquirer/external-editor`** | `3.1.2` | `MIT` |
+| **`@inquirer/figures`** | `2.1.1` | `MIT` |
+| **`@inquirer/input`** | `5.2.2` | `MIT` |
+| **`@inquirer/number`** | `4.3.2` | `MIT` |
+| **`@inquirer/password`** | `5.3.2` | `MIT` |
+| **`@inquirer/prompts`** | `8.8.2` | `MIT` |
+| **`@inquirer/rawlist`** | `5.4.2` | `MIT` |
+| **`@inquirer/search`** | `4.4.2` | `MIT` |
+| **`@inquirer/select`** | `5.3.2` | `MIT` |
+| **`@inquirer/type`** | `4.3.2` | `MIT` |
 | **`@isaacs/cliui`** | `8.0.2` | `ISC` |
+| **`@isaacs/nonrecursive-glob-match`** | `1.1.0` | `BlueOak-1.0.0` |
 | **`@istanbuljs/schema`** | `0.1.6` | `MIT` |
-| **`@jest/diff-sequences`** | `30.5.0` | `MIT` |
-| **`@jest/expect-utils`** | `30.5.1` | `MIT` |
-| **`@jest/get-type`** | `30.5.0` | `MIT` |
-| **`@jest/pattern`** | `30.5.0` | `MIT` |
-| **`@jest/schemas`** | `30.5.0` | `MIT` |
-| **`@jest/types`** | `30.5.1` | `MIT` |
 | **`@jridgewell/gen-mapping`** | `0.3.13` | `MIT` |
+| **`@jridgewell/gen-mapping`** | `0.4.0-beta.0` | `MIT` |
 | **`@jridgewell/resolve-uri`** | `3.1.2` | `MIT` |
 | **`@jridgewell/sourcemap-codec`** | `1.6.0` | `MIT` |
 | **`@jridgewell/trace-mapping`** | `0.3.31` | `MIT` |
@@ -78,20 +129,31 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`@pkgjs/parseargs`** | `0.11.0` | `MIT` |
 | **`@rollup/rollup-win32-x64-gnu`** | `4.63.2` | `MIT` |
 | **`@rollup/rollup-win32-x64-msvc`** | `4.63.2` | `MIT` |
-| **`@sinclair/typebox`** | `0.34.52` | `MIT` |
+| **`@sec-ant/readable-stream`** | `0.4.1` | `MIT` |
+| **`@sindresorhus/merge-streams`** | `4.0.0` | `MIT` |
+| **`@stryker-mutator/api`** | `10.1.1` | `Apache-2.0` |
+| **`@stryker-mutator/core`** | `10.1.1` | `Apache-2.0` |
+| **`@stryker-mutator/instrumenter`** | `10.1.1` | `Apache-2.0` |
+| **`@stryker-mutator/util`** | `10.1.1` | `Apache-2.0` |
+| **`@stryker-mutator/vitest-runner`** | `10.1.1` | `Apache-2.0` |
 | **`@ts-morph/common`** | `0.29.0` | `MIT` |
 | **`@types/estree`** | `1.0.9` | `MIT` |
-| **`@types/istanbul-lib-coverage`** | `2.0.6` | `MIT` |
-| **`@types/istanbul-lib-report`** | `3.0.3` | `MIT` |
-| **`@types/istanbul-reports`** | `3.0.4` | `MIT` |
-| **`@types/jest`** | `30.0.0` | `MIT` |
+| **`@types/gensync`** | `1.0.5` | `MIT` |
 | **`@types/js-yaml`** | `4.0.9` | `MIT` |
+| **`@types/jsesc`** | `2.5.1` | `MIT` |
 | **`@types/json-schema`** | `7.0.15` | `MIT` |
-| **`@types/node`** | `22.20.2` | `MIT` |
 | **`@types/node`** | `12.20.55` | `MIT` |
-| **`@types/stack-utils`** | `2.0.3` | `MIT` |
-| **`@types/yargs`** | `17.0.35` | `MIT` |
-| **`@types/yargs-parser`** | `21.0.3` | `MIT` |
+| **`@types/node`** | `22.20.2` | `MIT` |
+| **`@typescript-eslint/eslint-plugin`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/parser`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/project-service`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/scope-manager`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/tsconfig-utils`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/type-utils`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/types`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/typescript-estree`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/utils`** | `8.74.0` | `MIT` |
+| **`@typescript-eslint/visitor-keys`** | `8.74.0` | `MIT` |
 | **`@vitest/coverage-v8`** | `2.1.9` | `MIT` |
 | **`@vitest/expect`** | `2.1.9` | `MIT` |
 | **`@vitest/mocker`** | `2.1.9` | `MIT` |
@@ -106,6 +168,7 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`ajv`** | `6.15.0` | `MIT` |
 | **`ajv`** | `8.20.0` | `MIT` |
 | **`ajv-formats`** | `3.0.1` | `MIT` |
+| **`angular-html-parser`** | `10.11.0` | `MIT` |
 | **`ansi-colors`** | `4.1.3` | `MIT` |
 | **`ansi-regex`** | `5.0.1` | `MIT` |
 | **`ansi-regex`** | `6.3.0` | `MIT` |
@@ -118,28 +181,33 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`assertion-error`** | `2.0.1` | `MIT` |
 | **`balanced-match`** | `1.0.2` | `MIT` |
 | **`balanced-match`** | `4.0.4` | `MIT` |
+| **`baseline-browser-mapping`** | `2.11.42` | `Apache-2.0` |
 | **`better-path-resolve`** | `1.0.0` | `MIT` |
 | **`body-parser`** | `2.3.0` | `MIT` |
 | **`brace-expansion`** | `1.1.18` | `MIT` |
 | **`brace-expansion`** | `2.1.7` | `MIT` |
 | **`brace-expansion`** | `5.0.12` | `MIT` |
 | **`braces`** | `3.0.3` | `MIT` |
+| **`browserslist`** | `4.29.6` | `MIT` |
 | **`bundle-require`** | `5.1.0` | `MIT` |
 | **`bytes`** | `3.1.2` | `MIT` |
 | **`cac`** | `6.7.14` | `MIT` |
 | **`call-bind-apply-helpers`** | `1.0.2` | `MIT` |
 | **`call-bound`** | `1.0.4` | `MIT` |
 | **`callsites`** | `3.1.0` | `MIT` |
+| **`caniuse-lite`** | `1.0.30001832` | `CC-BY-4.0` |
 | **`chai`** | `5.3.3` | `MIT` |
 | **`chalk`** | `4.1.2` | `MIT` |
+| **`chalk`** | `5.6.2` | `MIT` |
 | **`chardet`** | `2.2.0` | `MIT` |
 | **`check-error`** | `2.1.3` | `MIT` |
 | **`chokidar`** | `4.0.3` | `MIT` |
-| **`ci-info`** | `4.4.0` | `MIT` |
+| **`cli-width`** | `4.1.0` | `ISC` |
 | **`code-block-writer`** | `13.0.3` | `MIT` |
 | **`color-convert`** | `2.0.1` | `MIT` |
 | **`color-name`** | `1.1.4` | `MIT` |
 | **`commander`** | `13.1.0` | `MIT` |
+| **`commander`** | `14.0.3` | `MIT` |
 | **`commander`** | `4.1.1` | `MIT` |
 | **`concat-map`** | `0.0.1` | `MIT` |
 | **`confbox`** | `0.1.8` | `MIT` |
@@ -147,6 +215,7 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`content-disposition`** | `1.1.0` | `MIT` |
 | **`content-type`** | `1.0.5` | `MIT` |
 | **`content-type`** | `2.1.0` | `MIT` |
+| **`convert-source-map`** | `2.0.0` | `MIT` |
 | **`cookie`** | `0.7.2` | `MIT` |
 | **`cookie-signature`** | `1.2.2` | `MIT` |
 | **`cors`** | `2.8.6` | `MIT` |
@@ -156,29 +225,35 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`deep-eql`** | `5.0.2` | `MIT` |
 | **`deep-is`** | `0.1.4` | `MIT` |
 | **`depd`** | `2.0.0` | `MIT` |
+| **`des.js`** | `1.1.0` | `MIT` |
 | **`detect-indent`** | `6.1.0` | `MIT` |
+| **`diff-match-patch`** | `1.0.5` | `Apache-2.0` |
 | **`dir-glob`** | `3.0.1` | `MIT` |
 | **`dunder-proto`** | `1.0.1` | `MIT` |
 | **`eastasianwidth`** | `0.2.0` | `MIT` |
 | **`ee-first`** | `1.1.1` | `MIT` |
+| **`electron-to-chromium`** | `1.5.502` | `ISC` |
+| **`emoji-regex`** | `10.6.0` | `MIT` |
 | **`emoji-regex`** | `8.0.0` | `MIT` |
 | **`emoji-regex`** | `9.2.2` | `MIT` |
+| **`empathic`** | `2.1.0` | `MIT` |
 | **`encodeurl`** | `2.0.0` | `MIT` |
 | **`enquirer`** | `2.4.1` | `MIT` |
 | **`es-define-property`** | `1.0.1` | `MIT` |
 | **`es-errors`** | `1.3.0` | `MIT` |
 | **`es-module-lexer`** | `1.7.0` | `MIT` |
 | **`es-object-atoms`** | `1.1.2` | `MIT` |
-| **`esbuild`** | `0.28.2` | `MIT` |
 | **`esbuild`** | `0.21.5` | `MIT` |
 | **`esbuild`** | `0.27.7` | `MIT` |
+| **`esbuild`** | `0.28.2` | `MIT` |
+| **`escalade`** | `3.2.0` | `MIT` |
 | **`escape-html`** | `1.0.3` | `MIT` |
-| **`escape-string-regexp`** | `2.0.0` | `MIT` |
 | **`escape-string-regexp`** | `4.0.0` | `MIT` |
 | **`eslint`** | `9.39.5` | `MIT` |
 | **`eslint-scope`** | `8.4.0` | `BSD-2-Clause` |
 | **`eslint-visitor-keys`** | `3.4.3` | `Apache-2.0` |
 | **`eslint-visitor-keys`** | `4.2.1` | `Apache-2.0` |
+| **`eslint-visitor-keys`** | `5.0.1` | `Apache-2.0` |
 | **`espree`** | `10.4.0` | `BSD-2-Clause` |
 | **`esprima`** | `4.0.1` | `BSD-2-Clause` |
 | **`esquery`** | `1.7.0` | `BSD-3-Clause` |
@@ -189,7 +264,7 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`etag`** | `1.8.1` | `MIT` |
 | **`eventsource`** | `3.0.7` | `MIT` |
 | **`eventsource-parser`** | `3.1.1` | `MIT` |
-| **`expect`** | `30.5.1` | `MIT` |
+| **`execa`** | `9.6.1` | `MIT` |
 | **`expect-type`** | `1.4.0` | `Apache-2.0` |
 | **`express`** | `5.2.1` | `MIT` |
 | **`express-rate-limit`** | `8.7.0` | `MIT` |
@@ -198,9 +273,13 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`fast-glob`** | `3.3.3` | `MIT` |
 | **`fast-json-stable-stringify`** | `2.1.0` | `MIT` |
 | **`fast-levenshtein`** | `2.0.6` | `MIT` |
+| **`fast-string-truncated-width`** | `3.0.3` | `MIT` |
+| **`fast-string-width`** | `3.0.2` | `MIT` |
 | **`fast-uri`** | `3.1.8` | `BSD-3-Clause` |
+| **`fast-wrap-ansi`** | `0.2.4` | `MIT` |
 | **`fastq`** | `1.20.3` | `ISC` |
 | **`fdir`** | `6.5.0` | `MIT` |
+| **`figures`** | `6.1.0` | `MIT` |
 | **`file-entry-cache`** | `8.0.0` | `MIT` |
 | **`fill-range`** | `7.1.1` | `MIT` |
 | **`finalhandler`** | `2.1.1` | `MIT` |
@@ -209,14 +288,17 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`fix-dts-default-cjs-exports`** | `1.0.1` | `MIT` |
 | **`flat-cache`** | `4.0.1` | `MIT` |
 | **`flatted`** | `3.4.4` | `ISC` |
+| **`flru`** | `1.0.2` | `MIT` |
 | **`foreground-child`** | `3.3.1` | `ISC` |
 | **`forwarded`** | `0.2.0` | `MIT` |
 | **`fresh`** | `2.0.0` | `MIT` |
 | **`fs-extra`** | `7.0.1` | `MIT` |
 | **`fs-extra`** | `8.1.0` | `MIT` |
 | **`function-bind`** | `1.1.2` | `MIT` |
+| **`gensync`** | `1.0.0-beta.2` | `MIT` |
 | **`get-intrinsic`** | `1.3.0` | `MIT` |
 | **`get-proto`** | `1.0.1` | `MIT` |
+| **`get-stream`** | `9.0.1` | `MIT` |
 | **`glob`** | `10.5.0` | `ISC` |
 | **`glob-parent`** | `5.1.2` | `ISC` |
 | **`glob-parent`** | `6.0.2` | `ISC` |
@@ -231,9 +313,12 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`html-escaper`** | `2.0.2` | `MIT` |
 | **`http-errors`** | `2.0.1` | `MIT` |
 | **`human-id`** | `4.2.1` | `MIT` |
+| **`human-signals`** | `8.0.1` | `Apache-2.0` |
 | **`iconv-lite`** | `0.7.3` | `MIT` |
 | **`ignore`** | `5.3.2` | `MIT` |
+| **`ignore`** | `7.0.17` | `MIT` |
 | **`import-fresh`** | `3.3.1` | `MIT` |
+| **`import-meta-resolve`** | `4.2.0` | `MIT` |
 | **`imurmurhash`** | `0.1.4` | `MIT` |
 | **`inherits`** | `2.0.4` | `ISC` |
 | **`ip-address`** | `10.7.2` | `MIT` |
@@ -242,8 +327,11 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`is-fullwidth-code-point`** | `3.0.0` | `MIT` |
 | **`is-glob`** | `4.0.3` | `MIT` |
 | **`is-number`** | `7.0.0` | `MIT` |
+| **`is-plain-obj`** | `4.1.0` | `MIT` |
 | **`is-promise`** | `4.0.0` | `MIT` |
+| **`is-stream`** | `4.0.1` | `MIT` |
 | **`is-subdir`** | `1.2.0` | `MIT` |
+| **`is-unicode-supported`** | `2.1.0` | `MIT` |
 | **`is-windows`** | `1.0.2` | `MIT` |
 | **`isexe`** | `2.0.0` | `ISC` |
 | **`istanbul-lib-coverage`** | `3.2.2` | `BSD-3-Clause` |
@@ -251,22 +339,20 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`istanbul-lib-source-maps`** | `5.0.6` | `BSD-3-Clause` |
 | **`istanbul-reports`** | `3.2.0` | `BSD-3-Clause` |
 | **`jackspeak`** | `3.4.3` | `BlueOak-1.0.0` |
-| **`jest-diff`** | `30.5.1` | `MIT` |
-| **`jest-matcher-utils`** | `30.5.1` | `MIT` |
-| **`jest-message-util`** | `30.5.1` | `MIT` |
-| **`jest-mock`** | `30.5.1` | `MIT` |
-| **`jest-regex-util`** | `30.5.0` | `MIT` |
-| **`jest-util`** | `30.5.1` | `MIT` |
 | **`jose`** | `6.2.12` | `MIT` |
 | **`joycon`** | `3.1.1` | `MIT` |
-| **`js-tokens`** | `4.0.0` | `MIT` |
+| **`js-md4`** | `0.3.2` | `MIT` |
+| **`js-tokens`** | `10.0.2` | `MIT` |
 | **`js-yaml`** | `3.15.2` | `MIT` |
 | **`js-yaml`** | `4.3.2` | `MIT` |
+| **`jsesc`** | `3.1.0` | `MIT` |
 | **`json-buffer`** | `3.0.1` | `MIT` |
+| **`json-rpc-2.0`** | `1.8.1` | `MIT` |
 | **`json-schema-traverse`** | `0.4.1` | `MIT` |
 | **`json-schema-traverse`** | `1.0.0` | `MIT` |
 | **`json-schema-typed`** | `8.0.2` | `BSD-2-Clause` |
 | **`json-stable-stringify-without-jsonify`** | `1.0.1` | `MIT` |
+| **`json5`** | `2.2.3` | `MIT` |
 | **`jsonfile`** | `4.0.0` | `MIT` |
 | **`keyv`** | `4.5.4` | `MIT` |
 | **`levn`** | `0.4.1` | `MIT` |
@@ -275,6 +361,7 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`load-tsconfig`** | `0.2.5` | `MIT` |
 | **`locate-path`** | `5.0.0` | `MIT` |
 | **`locate-path`** | `6.0.0` | `MIT` |
+| **`lodash.groupby`** | `4.6.0` | `MIT` |
 | **`lodash.merge`** | `4.6.2` | `MIT` |
 | **`lodash.startcase`** | `4.4.0` | `MIT` |
 | **`loupe`** | `3.2.1` | `MIT` |
@@ -289,19 +376,29 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`micromatch`** | `4.0.8` | `MIT` |
 | **`mime-db`** | `1.54.0` | `MIT` |
 | **`mime-types`** | `3.0.2` | `MIT` |
+| **`minimalistic-assert`** | `1.0.1` | `ISC` |
 | **`minimatch`** | `10.2.6` | `BlueOak-1.0.0` |
+| **`minimatch`** | `11.0.9` | `BlueOak-1.0.0` |
 | **`minimatch`** | `3.1.5` | `ISC` |
 | **`minimatch`** | `9.0.9` | `ISC` |
 | **`minipass`** | `7.1.3` | `BlueOak-1.0.0` |
 | **`mlly`** | `1.8.2` | `MIT` |
 | **`mri`** | `1.2.0` | `MIT` |
 | **`ms`** | `2.1.3` | `MIT` |
+| **`mutation-server-protocol`** | `0.4.1` | `Apache-2.0` |
+| **`mutation-testing-elements`** | `3.8.4` | `Apache-2.0` |
+| **`mutation-testing-metrics`** | `3.8.4` | `Apache-2.0` |
+| **`mutation-testing-report-schema`** | `3.8.4` | `Apache-2.0` |
+| **`mute-stream`** | `3.0.0` | `ISC` |
 | **`mz`** | `2.7.0` | `MIT` |
 | **`nanoid`** | `3.3.19` | `MIT` |
 | **`natural-compare`** | `1.4.0` | `MIT` |
 | **`negotiator`** | `1.1.0` | `MIT` |
+| **`node-releases`** | `2.0.67` | `MIT` |
+| **`npm-run-path`** | `6.0.0` | `MIT` |
 | **`object-assign`** | `4.1.1` | `MIT` |
 | **`object-inspect`** | `1.13.4` | `MIT` |
+| **`obug`** | `3.0.0` | `MIT` |
 | **`on-finished`** | `2.4.1` | `MIT` |
 | **`once`** | `1.4.0` | `ISC` |
 | **`optionator`** | `0.9.4` | `MIT` |
@@ -316,10 +413,12 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`package-json-from-dist`** | `1.0.1` | `BlueOak-1.0.0` |
 | **`package-manager-detector`** | `0.2.11` | `MIT` |
 | **`parent-module`** | `1.0.1` | `MIT` |
+| **`parse-ms`** | `4.0.0` | `MIT` |
 | **`parseurl`** | `1.3.3` | `MIT` |
 | **`path-browserify`** | `1.0.1` | `MIT` |
 | **`path-exists`** | `4.0.0` | `MIT` |
 | **`path-key`** | `3.1.1` | `MIT` |
+| **`path-key`** | `4.0.0` | `MIT` |
 | **`path-scurry`** | `1.11.1` | `BlueOak-1.0.0` |
 | **`path-to-regexp`** | `8.4.2` | `MIT` |
 | **`path-type`** | `4.0.0` | `MIT` |
@@ -327,8 +426,8 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`pathe`** | `2.0.3` | `MIT` |
 | **`pathval`** | `2.0.1` | `MIT` |
 | **`picocolors`** | `1.1.1` | `ISC` |
-| **`picomatch`** | `4.0.7` | `MIT` |
 | **`picomatch`** | `2.3.2` | `MIT` |
+| **`picomatch`** | `4.0.7` | `MIT` |
 | **`pify`** | `4.0.1` | `MIT` |
 | **`pirates`** | `4.0.7` | `MIT` |
 | **`pkce-challenge`** | `5.0.1` | `MIT` |
@@ -338,16 +437,16 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`prelude-ls`** | `1.2.1` | `MIT` |
 | **`prettier`** | `2.8.8` | `MIT` |
 | **`prettier`** | `3.9.6` | `MIT` |
-| **`pretty-format`** | `30.5.1` | `MIT` |
+| **`pretty-ms`** | `9.3.1` | `MIT` |
+| **`progress`** | `2.0.3` | `MIT` |
 | **`proxy-addr`** | `2.0.8` | `MIT` |
 | **`punycode`** | `2.3.1` | `MIT` |
+| **`qs`** | `6.15.1` | `BSD-3-Clause` |
 | **`qs`** | `6.16.0` | `BSD-3-Clause` |
 | **`quansync`** | `0.2.11` | `MIT` |
 | **`queue-microtask`** | `1.2.3` | `MIT` |
 | **`range-parser`** | `1.3.0` | `MIT` |
 | **`raw-body`** | `3.0.2` | `MIT` |
-| **`react-is`** | `18.3.1` | `MIT` |
-| **`react-is`** | `19.3.0` | `MIT` |
 | **`read-yaml-file`** | `1.1.0` | `MIT` |
 | **`readdirp`** | `4.1.2` | `MIT` |
 | **`require-from-string`** | `2.0.2` | `MIT` |
@@ -357,6 +456,7 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`rollup`** | `4.63.2` | `MIT` |
 | **`router`** | `2.2.0` | `MIT` |
 | **`run-parallel`** | `1.2.0` | `MIT` |
+| **`rxjs`** | `7.8.2` | `Apache-2.0` |
 | **`safer-buffer`** | `2.1.2` | `MIT` |
 | **`semver`** | `7.8.5` | `ISC` |
 | **`send`** | `1.2.1` | `MIT` |
@@ -375,7 +475,6 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`source-map-js`** | `1.2.1` | `BSD-3-Clause` |
 | **`spawndamnit`** | `3.0.1` | `MIT` |
 | **`sprintf-js`** | `1.0.3` | `BSD-3-Clause` |
-| **`stack-utils`** | `2.0.6` | `MIT` |
 | **`stackback`** | `0.0.2` | `MIT` |
 | **`statuses`** | `2.0.2` | `MIT` |
 | **`std-env`** | `3.10.0` | `MIT` |
@@ -384,6 +483,7 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`strip-ansi`** | `6.0.1` | `MIT` |
 | **`strip-ansi`** | `7.2.0` | `MIT` |
 | **`strip-bom`** | `3.0.0` | `MIT` |
+| **`strip-final-newline`** | `4.0.0` | `MIT` |
 | **`strip-json-comments`** | `3.1.1` | `MIT` |
 | **`sucrase`** | `3.35.1` | `MIT` |
 | **`supports-color`** | `7.2.0` | `MIT` |
@@ -400,22 +500,33 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`to-regex-range`** | `5.0.1` | `MIT` |
 | **`toidentifier`** | `1.0.1` | `MIT` |
 | **`tree-kill`** | `1.2.2` | `MIT` |
+| **`ts-api-utils`** | `2.5.0` | `MIT` |
 | **`ts-interface-checker`** | `0.1.13` | `Apache-2.0` |
 | **`ts-morph`** | `28.0.0` | `MIT` |
+| **`tslib`** | `2.8.1` | `0BSD` |
 | **`tsup`** | `8.5.1` | `MIT` |
 | **`tsx`** | `4.23.13` | `MIT` |
+| **`tunnel`** | `0.0.6` | `MIT` |
 | **`type-check`** | `0.4.0` | `MIT` |
 | **`type-is`** | `2.1.0` | `MIT` |
+| **`typed-inject`** | `5.0.0` | `Apache-2.0` |
+| **`typed-rest-client`** | `2.3.1` | `MIT` |
 | **`typescript`** | `5.9.3` | `Apache-2.0` |
+| **`typescript-eslint`** | `8.74.0` | `MIT` |
 | **`ufo`** | `1.6.4` | `MIT` |
+| **`underscore`** | `1.13.8` | `MIT` |
 | **`undici-types`** | `6.21.0` | `MIT` |
+| **`unicorn-magic`** | `0.3.0` | `MIT` |
 | **`universalify`** | `0.1.2` | `MIT` |
 | **`unpipe`** | `1.0.0` | `MIT` |
+| **`update-browserslist-db`** | `1.4.0` | `MIT` |
 | **`uri-js`** | `4.4.1` | `BSD-2-Clause` |
 | **`vary`** | `1.1.2` | `MIT` |
+| **`verkit`** | `0.5.0` | `MIT` |
 | **`vite`** | `5.4.21` | `MIT` |
 | **`vite-node`** | `2.1.9` | `MIT` |
 | **`vitest`** | `2.1.9` | `MIT` |
+| **`weapon-regex`** | `2.0.6` | `Apache-2.0` |
 | **`which`** | `2.0.2` | `ISC` |
 | **`why-is-node-running`** | `2.3.0` | `MIT` |
 | **`word-wrap`** | `1.2.5` | `MIT` |
@@ -423,7 +534,9 @@ Este documento contiene los avisos de copyright y términos de licencia aplicabl
 | **`wrap-ansi`** | `8.1.0` | `MIT` |
 | **`wrappy`** | `1.0.2` | `ISC` |
 | **`yocto-queue`** | `0.1.0` | `MIT` |
+| **`yoctocolors`** | `2.2.0` | `MIT` |
 | **`zod`** | `3.25.76` | `MIT` |
+| **`zod`** | `4.6.7` | `MIT` |
 | **`zod-to-json-schema`** | `3.25.2` | `ISC` |
 
 ---
@@ -462,7 +575,457 @@ Apache License
 ... (texto truncado)
 ```
 
-### @babel/code-frame@7.29.7
+### @babel/code-frame@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/compat-data@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/core@8.0.10
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/generator@8.0.10
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/generator@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-annotate-as-pure@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-compilation-targets@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-create-class-features-plugin@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-globals@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-member-expression-to-functions@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-module-imports@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-module-transforms@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-optimise-call-expression@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-plugin-utils@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-replace-supers@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-skip-transparent-expression-wrappers@8.1.5
 - **Licencia:** `MIT`
 - **Autor:** The Babel Team (https://babel.dev/team)
 - **Repositorio:** https://github.com/babel/babel.git
@@ -522,6 +1085,36 @@ OF CONTRACT, TORT OR OTHERWI
 ... (texto truncado)
 ```
 
+### @babel/helper-string-parser@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
 ### @babel/helper-validator-identifier@7.29.7
 - **Licencia:** `MIT`
 - **Autor:** The Babel Team (https://babel.dev/team)
@@ -552,6 +1145,96 @@ OF CONTRACT, TORT OR OTHERWI
 ... (texto truncado)
 ```
 
+### @babel/helper-validator-identifier@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helper-validator-option@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/helpers@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+Copyright (c) 2014-present, Facebook, Inc. (ONLY ./src/helpers/regenerator* files)
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY C
+... (texto truncado)
+```
+
 ### @babel/parser@7.29.9
 - **Licencia:** `MIT`
 - **Autor:** The Babel Team (https://babel.dev/team)
@@ -576,6 +1259,480 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OU
+... (texto truncado)
+```
+
+### @babel/parser@8.0.10
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+Copyright (C) 2012-2014 by various contributors (see AUTHORS)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OU
+... (texto truncado)
+```
+
+### @babel/parser@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+Copyright (C) 2012-2014 by various contributors (see AUTHORS)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OU
+... (texto truncado)
+```
+
+### @babel/plugin-proposal-decorators@8.0.2
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-syntax-decorators@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-syntax-jsx@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-syntax-typescript@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-destructuring@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-explicit-resource-management@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-modules-commonjs@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-react-display-name@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-react-jsx@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-react-jsx-development@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-react-pure-annotations@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/plugin-transform-typescript@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/preset-react@8.0.1
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/preset-typescript@8.0.7
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
 ... (texto truncado)
 ```
 
@@ -609,7 +1766,127 @@ OF CONTRACT, TORT OR OTHERWI
 ... (texto truncado)
 ```
 
+### @babel/template@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/traverse@8.0.10
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/traverse@8.1.5
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
 ### @babel/types@7.29.8
+- **Licencia:** `MIT`
+- **Autor:** The Babel Team (https://babel.dev/team)
+- **Repositorio:** https://github.com/babel/babel.git
+
+```
+MIT License
+
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
+### @babel/types@8.1.5
 - **Licencia:** `MIT`
 - **Autor:** The Babel Team (https://babel.dev/team)
 - **Repositorio:** https://github.com/babel/babel.git
@@ -765,15 +2042,15 @@ OUT OF OR IN CONNECT
 - **Licencia:** `MIT`
 - **Repositorio:** https://github.com/changesets/changesets/tree/main/packages/write
 
-### @esbuild/win32-x64@0.28.2
-- **Licencia:** `MIT`
-- **Repositorio:** git+https://github.com/evanw/esbuild.git
-
 ### @esbuild/win32-x64@0.21.5
 - **Licencia:** `MIT`
 - **Repositorio:** git+https://github.com/evanw/esbuild.git
 
 ### @esbuild/win32-x64@0.27.7
+- **Licencia:** `MIT`
+- **Repositorio:** git+https://github.com/evanw/esbuild.git
+
+### @esbuild/win32-x64@0.28.2
 - **Licencia:** `MIT`
 - **Repositorio:** git+https://github.com/evanw/esbuild.git
 
@@ -1206,7 +2483,487 @@ Apache License
 ... (texto truncado)
 ```
 
+### @inquirer/ansi@2.1.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/checkbox@5.3.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/confirm@6.4.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/core@12.1.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/editor@5.5.1
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/expand@5.2.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
 ### @inquirer/external-editor@1.0.3
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/external-editor@3.1.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/figures@2.1.1
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/input@5.2.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/number@4.3.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/password@5.3.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/prompts@8.8.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/rawlist@5.4.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/search@4.4.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/select@5.3.2
+- **Licencia:** `MIT`
+- **Autor:** Simon Boudrias <admin@simonboudrias.com>
+- **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
+
+```
+Copyright (c) 2025 Simon Boudrias
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH T
+... (texto truncado)
+```
+
+### @inquirer/type@4.3.2
 - **Licencia:** `MIT`
 - **Autor:** Simon Boudrias <admin@simonboudrias.com>
 - **Repositorio:** https://github.com/SBoudrias/Inquirer.js.git
@@ -1258,6 +3015,49 @@ WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
 ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+### @isaacs/nonrecursive-glob-match@1.1.0
+- **Licencia:** `BlueOak-1.0.0`
+
+```
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules.  The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within
+... (texto truncado)
+```
+
 ### @istanbuljs/schema@0.1.6
 - **Licencia:** `MIT`
 - **Autor:** Corey Farrell
@@ -1287,175 +3087,34 @@ OUT OF OR IN CONNECT
 ... (texto truncado)
 ```
 
-### @jest/diff-sequences@30.5.0
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### @jest/expect-utils@30.5.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### @jest/get-type@30.5.0
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### @jest/pattern@30.5.0
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### @jest/schemas@30.5.0
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### @jest/types@30.5.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
 ### @jridgewell/gen-mapping@0.3.13
+- **Licencia:** `MIT`
+- **Autor:** Justin Ridgewell <justin@ridgewell.name>
+- **Repositorio:** git+https://github.com/jridgewell/sourcemaps.git
+
+```
+Copyright 2024 Justin Ridgewell <justin@ridgewell.name>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF O
+... (texto truncado)
+```
+
+### @jridgewell/gen-mapping@0.4.0-beta.0
 - **Licencia:** `MIT`
 - **Autor:** Justin Ridgewell <justin@ridgewell.name>
 - **Repositorio:** git+https://github.com/jridgewell/sourcemaps.git
@@ -1723,19 +3382,15 @@ Apache License
 - **Autor:** Lukas Taegert-Atkinson
 - **Repositorio:** git+https://github.com/rollup/rollup.git
 
-### @sinclair/typebox@0.34.52
+### @sec-ant/readable-stream@0.4.1
 - **Licencia:** `MIT`
-- **Autor:** sinclairzx81
-- **Repositorio:** https://github.com/sinclairzx81/sinclair-typebox
+- **Autor:** Ze-Zheng Wu
+- **Repositorio:** git+https://github.com/Sec-ant/readable-stream.git
 
 ```
-TypeBox
+MIT License
 
-Json Schema Type Builder with Static Type Resolution for TypeScript 
-
-The MIT License (MIT)
-
-Copyright (c) 2017-2026 Haydn Paterson
+Copyright (c) 2022 Ze-Zheng Wu
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1744,14 +3399,192 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-L
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECT
+... (texto truncado)
+```
+
+### @sindresorhus/merge-streams@4.0.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/merge-streams
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
+### @stryker-mutator/api@10.1.1
+- **Licencia:** `Apache-2.0`
+- **Repositorio:** git+https://github.com/stryker-mutator/stryker-js.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### @stryker-mutator/core@10.1.1
+- **Licencia:** `Apache-2.0`
+- **Autor:** Simon de Lang
+- **Repositorio:** git+https://github.com/stryker-mutator/stryker-js.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### @stryker-mutator/instrumenter@10.1.1
+- **Licencia:** `Apache-2.0`
+- **Autor:** Nico Jansen <jansennico@gmail.com>
+- **Repositorio:** git+https://github.com/stryker-mutator/stryker-js.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### @stryker-mutator/util@10.1.1
+- **Licencia:** `Apache-2.0`
+- **Autor:** Nico Jansen <jansennico@gmail.com>
+- **Repositorio:** git+https://github.com/stryker-mutator/stryker-js.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### @stryker-mutator/vitest-runner@10.1.1
+- **Licencia:** `Apache-2.0`
+- **Autor:** Odin van der Linden <odinvanderlinden2001@gmail.com>
+- **Repositorio:** git+https://github.com/stryker-mutator/stryker-js.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
 ... (texto truncado)
 ```
 
@@ -1811,88 +3644,7 @@ MIT License
 ... (texto truncado)
 ```
 
-### @types/istanbul-lib-coverage@2.0.6
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
-
-```
-MIT License
-
-    Copyright (c) Microsoft Corporation.
-
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
-
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
-
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF C
-... (texto truncado)
-```
-
-### @types/istanbul-lib-report@3.0.3
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
-
-```
-MIT License
-
-    Copyright (c) Microsoft Corporation.
-
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
-
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
-
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF C
-... (texto truncado)
-```
-
-### @types/istanbul-reports@3.0.4
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
-
-```
-MIT License
-
-    Copyright (c) Microsoft Corporation.
-
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
-
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
-
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF C
-... (texto truncado)
-```
-
-### @types/jest@30.0.0
+### @types/gensync@1.0.5
 - **Licencia:** `MIT`
 - **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
 
@@ -1946,7 +3698,7 @@ MIT License
 ... (texto truncado)
 ```
 
-### @types/json-schema@7.0.15
+### @types/jsesc@2.5.1
 - **Licencia:** `MIT`
 - **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
 
@@ -1973,7 +3725,7 @@ MIT License
 ... (texto truncado)
 ```
 
-### @types/node@22.20.2
+### @types/json-schema@7.0.15
 - **Licencia:** `MIT`
 - **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
 
@@ -2027,7 +3779,7 @@ MIT License
 ... (texto truncado)
 ```
 
-### @types/stack-utils@2.0.3
+### @types/node@22.20.2
 - **Licencia:** `MIT`
 - **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
 
@@ -2054,57 +3806,273 @@ MIT License
 ... (texto truncado)
 ```
 
-### @types/yargs@17.0.35
+### @typescript-eslint/eslint-plugin@8.74.0
 - **Licencia:** `MIT`
-- **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
 
 ```
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+Copyright (c) 2019 typescript-eslint and other contributors
 
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF C
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
 ... (texto truncado)
 ```
 
-### @types/yargs-parser@21.0.3
+### @typescript-eslint/parser@8.74.0
 - **Licencia:** `MIT`
-- **Repositorio:** https://github.com/DefinitelyTyped/DefinitelyTyped.git
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
 
 ```
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+Copyright (c) 2019 typescript-eslint and other contributors
 
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF C
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/project-service@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2025 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/scope-manager@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2019 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/tsconfig-utils@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2025 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/type-utils@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2021 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/types@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2019 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/typescript-estree@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2019 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/utils@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2019 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
+... (texto truncado)
+```
+
+### @typescript-eslint/visitor-keys@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2019 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
 ... (texto truncado)
 ```
 
@@ -2500,6 +4468,34 @@ OUT OF OR IN C
 ... (texto truncado)
 ```
 
+### angular-html-parser@10.11.0
+- **Licencia:** `MIT`
+- **Autor:** Ika
+- **Repositorio:** https://github.com/prettier/angular-html-parser
+
+```
+MIT License
+
+Copyright (c) Ika <ikatyang@gmail.com> (https://github.com/ikatyang)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWI
+... (texto truncado)
+```
+
 ### ansi-colors@4.1.3
 - **Licencia:** `MIT`
 - **Autor:** Brian Woodward (https://github.com/doowb)
@@ -2786,6 +4782,37 @@ LIABILITY,
 ... (texto truncado)
 ```
 
+### baseline-browser-mapping@2.11.42
+- **Licencia:** `Apache-2.0`
+- **Repositorio:** git+https://github.com/web-platform-dx/baseline-browser-mapping.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
 ### better-path-resolve@1.0.0
 - **Licencia:** `MIT`
 - **Autor:** Zoltan Kochan
@@ -2957,6 +4984,34 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FRO
 ... (texto truncado)
 ```
 
+### browserslist@4.29.6
+- **Licencia:** `MIT`
+- **Autor:** Andrey Sitnik <andrey@sitnik.es>
+- **Repositorio:** browserslist/browserslist
+
+```
+The MIT License (MIT)
+
+Copyright 2014 Andrey Sitnik <andrey@sitnik.es> and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TOR
+... (texto truncado)
+```
+
 ### bundle-require@5.1.0
 - **Licencia:** `MIT`
 
@@ -3117,6 +5172,36 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ... (texto truncado)
 ```
 
+### caniuse-lite@1.0.30001832
+- **Licencia:** `CC-BY-4.0`
+- **Autor:** Ben Briggs
+- **Repositorio:** browserslist/caniuse-lite
+
+```
+Attribution 4.0 International
+
+=======================================================================
+
+Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.
+
+Using Creative Commons Public Licenses
+
+Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following c
+... (texto truncado)
+```
+
 ### chai@5.3.3
 - **Licencia:** `MIT`
 - **Autor:** Jake Luer <jake@alogicalparadox.com>
@@ -3160,6 +5245,23 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHE
+... (texto truncado)
+```
+
+### chalk@5.6.2
+- **Licencia:** `MIT`
+- **Repositorio:** chalk/chalk
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -3244,33 +5346,25 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
-### ci-info@4.4.0
-- **Licencia:** `MIT`
-- **Autor:** Thomas Watson Steen <w@tson.dk> (https://twitter.com/wa7son)
-- **Repositorio:** github:watson/ci-info
+### cli-width@4.1.0
+- **Licencia:** `ISC`
+- **Autor:** Ilya Radchenko <knownasilya@gmail.com>
+- **Repositorio:** git@github.com:knownasilya/cli-width.git
 
 ```
-The MIT License (MIT)
+Copyright (c) 2015, Ilya Radchenko <knownasilya@gmail.com>
 
-Copyright (c) 2016 Thomas Watson Steen
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OU
-... (texto truncado)
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
 ### code-block-writer@13.0.3
@@ -3347,6 +5441,36 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ```
 
 ### commander@13.1.0
+- **Licencia:** `MIT`
+- **Autor:** TJ Holowaychuk <tj@vision-media.ca>
+- **Repositorio:** git+https://github.com/tj/commander.js.git
+
+```
+(The MIT License)
+
+Copyright (c) 2011 TJ Holowaychuk <tj@vision-media.ca>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARIS
+... (texto truncado)
+```
+
+### commander@14.0.3
 - **Licencia:** `MIT`
 - **Autor:** TJ Holowaychuk <tj@vision-media.ca>
 - **Repositorio:** git+https://github.com/tj/commander.js.git
@@ -3576,6 +5700,37 @@ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM,
+... (texto truncado)
+```
+
+### convert-source-map@2.0.0
+- **Licencia:** `MIT`
+- **Autor:** Thorsten Lorenz
+- **Repositorio:** git://github.com/thlorenz/convert-source-map.git
+
+```
+Copyright 2013 Thorsten Lorenz. 
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR 
 ... (texto truncado)
 ```
 
@@ -3833,6 +5988,11 @@ TORT OR OTHERWISE, ARISING
 ... (texto truncado)
 ```
 
+### des.js@1.1.0
+- **Licencia:** `MIT`
+- **Autor:** Fedor Indutny <fedor@indutny.com>
+- **Repositorio:** git+ssh://git@github.com/indutny/des.js.git
+
 ### detect-indent@6.1.0
 - **Licencia:** `MIT`
 - **Autor:** Sindre Sorhus
@@ -3848,6 +6008,37 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHE
+... (texto truncado)
+```
+
+### diff-match-patch@1.0.5
+- **Licencia:** `Apache-2.0`
+- **Repositorio:** https://github.com/JackuB/diff-match-patch.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
 ... (texto truncado)
 ```
 
@@ -3931,6 +6122,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARIS
 ... (texto truncado)
 ```
 
+### electron-to-chromium@1.5.502
+- **Licencia:** `ISC`
+- **Autor:** Kilian Valkhof
+- **Repositorio:** git+https://github.com/Kilian/electron-to-chromium.git
+
+```
+Copyright 2018 Kilian Valkhof
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+### emoji-regex@10.6.0
+- **Licencia:** `MIT`
+- **Autor:** Mathias Bynens
+- **Repositorio:** https://github.com/mathiasbynens/emoji-regex.git
+
 ### emoji-regex@8.0.0
 - **Licencia:** `MIT`
 - **Autor:** Mathias Bynens
@@ -3940,6 +6149,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARIS
 - **Licencia:** `MIT`
 - **Autor:** Mathias Bynens
 - **Repositorio:** https://github.com/mathiasbynens/emoji-regex.git
+
+### empathic@2.1.0
+- **Licencia:** `MIT`
+- **Autor:** Luke Edwards
+- **Repositorio:** lukeed/empathic
+
+```
+MIT License
+
+Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE
+... (texto truncado)
+```
 
 ### encodeurl@2.0.0
 - **Licencia:** `MIT`
@@ -4104,34 +6331,6 @@ OUT OF OR IN CONN
 ... (texto truncado)
 ```
 
-### esbuild@0.28.2
-- **Licencia:** `MIT`
-- **Repositorio:** git+https://github.com/evanw/esbuild.git
-
-```
-MIT License
-
-Copyright (c) 2020 Evan Wallace
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNEC
-... (texto truncado)
-```
-
 ### esbuild@0.21.5
 - **Licencia:** `MIT`
 - **Repositorio:** git+https://github.com/evanw/esbuild.git
@@ -4188,6 +6387,52 @@ OUT OF OR IN CONNEC
 ... (texto truncado)
 ```
 
+### esbuild@0.28.2
+- **Licencia:** `MIT`
+- **Repositorio:** git+https://github.com/evanw/esbuild.git
+
+```
+MIT License
+
+Copyright (c) 2020 Evan Wallace
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNEC
+... (texto truncado)
+```
+
+### escalade@3.2.0
+- **Licencia:** `MIT`
+- **Autor:** Luke Edwards
+- **Repositorio:** lukeed/escalade
+
+```
+MIT License
+
+Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE
+... (texto truncado)
+```
+
 ### escape-html@1.0.3
 - **Licencia:** `MIT`
 - **Repositorio:** component/escape-html
@@ -4215,24 +6460,6 @@ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY
-... (texto truncado)
-```
-
-### escape-string-regexp@2.0.0
-- **Licencia:** `MIT`
-- **Autor:** Sindre Sorhus
-- **Repositorio:** sindresorhus/escape-string-regexp
-
-```
-MIT License
-
-Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHE
 ... (texto truncado)
 ```
 
@@ -4338,6 +6565,38 @@ Apache License
 ```
 
 ### eslint-visitor-keys@4.2.1
+- **Licencia:** `Apache-2.0`
+- **Autor:** Toru Nagashima (https://github.com/mysticatea)
+- **Repositorio:** https://github.com/eslint/js.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### eslint-visitor-keys@5.0.1
 - **Licencia:** `Apache-2.0`
 - **Autor:** Toru Nagashima (https://github.com/mysticatea)
 - **Repositorio:** https://github.com/eslint/js.git
@@ -4546,31 +6805,21 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARIS
 ... (texto truncado)
 ```
 
-### expect@30.5.1
+### execa@9.6.1
 - **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/execa
 
 ```
 MIT License
 
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -4791,6 +7040,62 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARI
 ... (texto truncado)
 ```
 
+### fast-string-truncated-width@3.0.3
+- **Licencia:** `MIT`
+- **Repositorio:** github:fabiospampinato/fast-string-truncated-width
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2024-present Fabio Spampinato
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FRO
+... (texto truncado)
+```
+
+### fast-string-width@3.0.2
+- **Licencia:** `MIT`
+- **Repositorio:** github:fabiospampinato/fast-string-width
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2024-present Fabio Spampinato
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FRO
+... (texto truncado)
+```
+
 ### fast-uri@3.1.8
 - **Licencia:** `BSD-3-Clause`
 - **Autor:** Vincent Le Goff <vince.legoff@gmail.com> (https://github.com/zekth)
@@ -4814,6 +7119,36 @@ modification, are permitted provided that the following conditions are met:
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
 ANY EXPRESS OR IMPL
+... (texto truncado)
+```
+
+### fast-wrap-ansi@0.2.4
+- **Licencia:** `MIT`
+- **Autor:** James Garbutt (https://github.com/43081j)
+- **Repositorio:** git+https://github.com/43081j/fast-wrap-ansi.git
+
+```
+MIT License
+
+Copyright (c) 2025 James Garbutt
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHET
 ... (texto truncado)
 ```
 
@@ -4851,6 +7186,24 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SO
+... (texto truncado)
+```
+
+### figures@6.1.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/figures
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -5057,6 +7410,24 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
+### flru@1.0.2
+- **Licencia:** `MIT`
+- **Autor:** Luke Edwards
+- **Repositorio:** lukeed/flru
+
+```
+MIT License
+
+Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE
+... (texto truncado)
+```
+
 ### foreground-child@3.3.1
 - **Licencia:** `ISC`
 - **Autor:** Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)
@@ -5214,6 +7585,22 @@ OUT OF OR IN CONNECTION WITH THE SOFT
 ... (texto truncado)
 ```
 
+### gensync@1.0.0-beta.2
+- **Licencia:** `MIT`
+- **Autor:** Logan Smyth <loganfsmyth@gmail.com>
+- **Repositorio:** https://github.com/loganfsmyth/gensync.git
+
+```
+Copyright 2018 Logan Smyth <loganfsmyth@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
+... (texto truncado)
+```
+
 ### get-intrinsic@1.3.0
 - **Licencia:** `MIT`
 - **Autor:** Jordan Harband <ljharb@gmail.com>
@@ -5269,6 +7656,24 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONN
+... (texto truncado)
+```
+
+### get-stream@9.0.1
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/get-stream
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -5615,6 +8020,38 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 ... (texto truncado)
 ```
 
+### human-signals@8.0.1
+- **Licencia:** `Apache-2.0`
+- **Autor:** ehmicky <ehmicky@gmail.com> (https://github.com/ehmicky)
+- **Repositorio:** git+https://github.com/ehmicky/human-signals.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
 ### iconv-lite@0.7.3
 - **Licencia:** `MIT`
 - **Autor:** Alexander Shtuchkin <ashtuchkin@gmail.com>
@@ -5649,6 +8086,11 @@ W
 - **Autor:** kael
 - **Repositorio:** git@github.com:kaelzhang/node-ignore.git
 
+### ignore@7.0.17
+- **Licencia:** `MIT`
+- **Autor:** kael
+- **Repositorio:** https://github.com/kaelzhang/node-ignore.git
+
 ### import-fresh@3.3.1
 - **Licencia:** `MIT`
 - **Autor:** Sindre Sorhus
@@ -5664,6 +8106,36 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
+### import-meta-resolve@4.2.0
+- **Licencia:** `MIT`
+- **Autor:** Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)
+- **Repositorio:** wooorm/import-meta-resolve
+
+```
+(The MIT License)
+
+Copyright (c) Titus Wormer <mailto:tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, A
 ... (texto truncado)
 ```
 
@@ -5852,6 +8324,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FRO
 ... (texto truncado)
 ```
 
+### is-plain-obj@4.1.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/is-plain-obj
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
 ### is-promise@4.0.0
 - **Licencia:** `MIT`
 - **Autor:** ForbesLindesay
@@ -5876,6 +8366,24 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH 
+... (texto truncado)
+```
+
+### is-stream@4.0.1
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/is-stream
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -5904,6 +8412,24 @@ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+... (texto truncado)
+```
+
+### is-unicode-supported@2.1.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/is-unicode-supported
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -6112,174 +8638,6 @@ license by taking all practical steps to comply within
 ... (texto truncado)
 ```
 
-### jest-diff@30.5.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### jest-matcher-utils@30.5.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### jest-message-util@30.5.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### jest-mock@30.5.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### jest-regex-util@30.5.0
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
-### jest-util@30.5.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/jestjs/jest.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
-... (texto truncado)
-```
-
 ### jose@6.2.12
 - **Licencia:** `MIT`
 - **Autor:** Filip Skokan <panva.ip@gmail.com>
@@ -6337,7 +8695,35 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
-### js-tokens@4.0.0
+### js-md4@0.3.2
+- **Licencia:** `MIT`
+- **Autor:** Chen, Yi-Cyuan <emn178@gmail.com>
+- **Repositorio:** https://github.com/emn178/js-md4.git
+
+```
+Copyright 2015-2017 Yi-Cyuan Chen
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+... (texto truncado)
+```
+
+### js-tokens@10.0.2
 - **Licencia:** `MIT`
 - **Autor:** Simon Lydell
 - **Repositorio:** lydell/js-tokens
@@ -6345,7 +8731,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ```
 The MIT License (MIT)
 
-Copyright (c) 2014, 2015, 2016, 2017, 2018 Simon Lydell
+Copyright (c) 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 Simon Lydell
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -6361,7 +8747,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+LIABILITY, WHETHER IN
 ... (texto truncado)
 ```
 
@@ -6423,6 +8809,11 @@ OUT
 ... (texto truncado)
 ```
 
+### jsesc@3.1.0
+- **Licencia:** `MIT`
+- **Autor:** Mathias Bynens
+- **Repositorio:** https://github.com/mathiasbynens/jsesc.git
+
 ### json-buffer@3.0.1
 - **Licencia:** `MIT`
 - **Autor:** Dominic Tarr <dominic.tarr@gmail.com> (http://dominictarr.com)
@@ -6450,6 +8841,35 @@ OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR 
 ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNE
+... (texto truncado)
+```
+
+### json-rpc-2.0@1.8.1
+- **Licencia:** `MIT`
+- **Autor:** Shogo Wada
+- **Repositorio:** git+https://github.com/shogowada/json-rpc-2.0.git
+
+```
+MIT License
+
+Copyright (c) 2021 Shogo Wada
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTI
 ... (texto truncado)
 ```
 
@@ -6568,6 +8988,34 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CO
+... (texto truncado)
+```
+
+### json5@2.2.3
+- **Licencia:** `MIT`
+- **Autor:** Aseem Kishore <aseem.kishore@gmail.com>
+- **Repositorio:** git+https://github.com/json5/json5.git
+
+```
+MIT License
+
+Copyright (c) 2012-2018 Aseem Kishore, and [others].
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM
 ... (texto truncado)
 ```
 
@@ -6746,6 +9194,39 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
+### lodash.groupby@4.6.0
+- **Licencia:** `MIT`
+- **Autor:** John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)
+- **Repositorio:** lodash/lodash
+
+```
+Copyright jQuery Foundation and other contributors <https://jquery.org/>
+
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
+
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
+
+The following license applies to all parts of this software except as
+documented below:
+
+====
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies 
 ... (texto truncado)
 ```
 
@@ -7109,10 +9590,75 @@ CLAIM, DAMAGES OR OTHER
 ... (texto truncado)
 ```
 
+### minimalistic-assert@1.0.1
+- **Licencia:** `ISC`
+- **Repositorio:** https://github.com/calvinmetcalf/minimalistic-assert.git
+
+```
+Copyright 2015 Calvin Metcalf
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
+OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+```
+
 ### minimatch@10.2.6
 - **Licencia:** `BlueOak-1.0.0`
 - **Autor:** Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
 - **Repositorio:** git@github.com:isaacs/minimatch
+
+```
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules. The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 
+... (texto truncado)
+```
+
+### minimatch@11.0.9
+- **Licencia:** `BlueOak-1.0.0`
+- **Autor:** Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
+- **Repositorio:** git+ssh://git@github.com/isaacs/minimatch.git
 
 ```
 # Blue Oak Model License
@@ -7329,6 +9875,154 @@ OUT OF OR
 ... (texto truncado)
 ```
 
+### mutation-server-protocol@0.4.1
+- **Licencia:** `Apache-2.0`
+- **Autor:** Jasper van der Veen
+- **Repositorio:** git+https://github.com/stryker-mutator/editor-plugins.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### mutation-testing-elements@3.8.4
+- **Licencia:** `Apache-2.0`
+- **Repositorio:** git+https://github.com/stryker-mutator/mutation-testing-elements.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### mutation-testing-metrics@3.8.4
+- **Licencia:** `Apache-2.0`
+- **Repositorio:** git+https://github.com/stryker-mutator/mutation-testing-elements.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### mutation-testing-report-schema@3.8.4
+- **Licencia:** `Apache-2.0`
+- **Repositorio:** git+https://github.com/stryker-mutator/mutation-testing-elements.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### mute-stream@3.0.0
+- **Licencia:** `ISC`
+- **Autor:** GitHub Inc.
+- **Repositorio:** git+https://github.com/npm/mute-stream.git
+
+```
+The ISC License
+
+Copyright (c) Isaac Z. Schlueter and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
 ### mz@2.7.0
 - **Licencia:** `MIT`
 - **Autor:** Jonathan Ong
@@ -7420,6 +10114,52 @@ CLAIM, DAMAGE
 ... (texto truncado)
 ```
 
+### node-releases@2.0.67
+- **Licencia:** `MIT`
+- **Autor:** Sergey Rubanov <chi187@gmail.com>
+- **Repositorio:** https://github.com/chicoxyzzy/node-releases.git
+
+```
+The MIT License
+
+Copyright (c) 2017 Sergey Rubanov (https://github.com/chicoxyzzy)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERW
+... (texto truncado)
+```
+
+### npm-run-path@6.0.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/npm-run-path
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
 ### object-assign@4.1.1
 - **Licencia:** `MIT`
 - **Autor:** Sindre Sorhus
@@ -7474,6 +10214,35 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONN
+... (texto truncado)
+```
+
+### obug@3.0.0
+- **Licencia:** `MIT`
+- **Autor:** Kevin Deng <sxzz@sxzz.moe>
+- **Repositorio:** git+https://github.com/sxzz/obug.git
+
+```
+The MIT License (MIT)
+
+Copyright © 2025-PRESENT Kevin Deng (https://github.com/sxzz)
+Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>
+Copyright (c) 2018-2021 Josh Junon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE L
 ... (texto truncado)
 ```
 
@@ -7807,6 +10576,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ... (texto truncado)
 ```
 
+### parse-ms@4.0.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/parse-ms
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
 ### parseurl@1.3.3
 - **Licencia:** `MIT`
 - **Repositorio:** pillarjs/parseurl
@@ -7898,6 +10685,24 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHE
+... (texto truncado)
+```
+
+### path-key@4.0.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/path-key
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -8093,7 +10898,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### picomatch@4.0.7
+### picomatch@2.3.2
 - **Licencia:** `MIT`
 - **Autor:** Jon Schlinkert (https://github.com/jonschlinkert)
 - **Repositorio:** micromatch/picomatch
@@ -8121,7 +10926,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FRO
 ... (texto truncado)
 ```
 
-### picomatch@2.3.2
+### picomatch@4.0.7
 - **Licencia:** `MIT`
 - **Autor:** Jon Schlinkert (https://github.com/jonschlinkert)
 - **Repositorio:** micromatch/picomatch
@@ -8374,32 +11179,51 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ... (texto truncado)
 ```
 
-### pretty-format@30.5.1
+### pretty-ms@9.3.1
 - **Licencia:** `MIT`
-- **Autor:** James Kyle <me@thejameskyle.com>
-- **Repositorio:** https://github.com/jestjs/jest.git
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/pretty-ms
 
 ```
 MIT License
 
-Copyright (c) Meta Platforms, Inc. and affiliates.
-Copyright Contributors to the Jest project.
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
+### progress@2.0.3
+- **Licencia:** `MIT`
+- **Autor:** TJ Holowaychuk <tj@vision-media.ca>
+- **Repositorio:** git://github.com/visionmedia/node-progress
+
+```
+(The MIT License)
+
+Copyright (c) 2017 TJ Holowaychuk <tj@vision-media.ca>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARIS
 ... (texto truncado)
 ```
 
@@ -8437,6 +11261,36 @@ TORT OR OTHERWISE, ARISING
 - **Licencia:** `MIT`
 - **Autor:** Mathias Bynens
 - **Repositorio:** https://github.com/mathiasbynens/punycode.js.git
+
+### qs@6.15.1
+- **Licencia:** `BSD-3-Clause`
+- **Repositorio:** https://github.com/ljharb/qs.git
+
+```
+BSD 3-Clause License
+
+Copyright (c) 2014, Nathan LaFreniere and other [contributors](https://github.com/ljharb/qs/graphs/contributors)
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIE
+... (texto truncado)
+```
 
 ### qs@6.16.0
 - **Licencia:** `BSD-3-Clause`
@@ -8579,62 +11433,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DA
-... (texto truncado)
-```
-
-### react-is@18.3.1
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/facebook/react.git
-
-```
-MIT License
-
-Copyright (c) Facebook, Inc. and its affiliates.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OU
-... (texto truncado)
-```
-
-### react-is@19.3.0
-- **Licencia:** `MIT`
-- **Repositorio:** https://github.com/react/react.git
-
-```
-MIT License
-
-Copyright (c) Meta Platforms, Inc. and affiliates.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-
 ... (texto truncado)
 ```
 
@@ -8863,6 +11661,38 @@ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF 
+... (texto truncado)
+```
+
+### rxjs@7.8.2
+- **Licencia:** `Apache-2.0`
+- **Autor:** Ben Lesh <ben@benlesh.com>
+- **Repositorio:** https://github.com/reactivex/rxjs.git
+
+```
+Apache License
+                         Version 2.0, January 2004
+                      http://www.apache.org/licenses/
+
+ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+ 1. Definitions.
+
+    "License" shall mean the terms and conditions for use, reproduction,
+    and distribution as defined by Sections 1 through 9 of this document.
+
+    "Licensor" shall mean the copyright owner or entity authorized by
+    the copyright owner that is granting the License.
+
+    "Legal Entity" shall mean the union of the acting entity and all
+    other entities that control, are controlled by, or are under common
+    control with that entity. For the purposes of this definition,
+    "control" means (i) the power, direct or indirect, to cause the
+    direction or management of such entity, whether by contract or
+    otherwise, or (ii) ownership of fifty percent (50%) or more of the
+    outstanding shares, or (iii) beneficial ownership of such entity.
+
+    "You" (or "Your") shall mean an indi
 ... (texto truncado)
 ```
 
@@ -9329,33 +12159,6 @@ DISCL
 ... (texto truncado)
 ```
 
-### stack-utils@2.0.6
-- **Licencia:** `MIT`
-- **Autor:** James Talmage
-- **Repositorio:** tapjs/stack-utils
-
-```
-The MIT License (MIT)
-
-Copyright (c) 2016-2022 Isaac Z. Schlueter <i@izs.me>, James Talmage <james@talmage.io> (github.com/jamestalmage), and Contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMA
-... (texto truncado)
-```
-
 ### stackback@0.0.2
 - **Licencia:** `MIT`
 - **Autor:** Roman Shtylman <shtylman@gmail.com>
@@ -9513,6 +12316,24 @@ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TO
+... (texto truncado)
+```
+
+### strip-final-newline@4.0.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/strip-final-newline
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -9932,6 +12753,35 @@ OUT OF OR IN CONNE
 ... (texto truncado)
 ```
 
+### ts-api-utils@2.5.0
+- **Licencia:** `MIT`
+- **Autor:** JoshuaKGoldberg
+- **Repositorio:** https://github.com/JoshuaKGoldberg/ts-api-utils
+
+```
+# MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE U
+... (texto truncado)
+```
+
 ### ts-interface-checker@0.1.13
 - **Licencia:** `Apache-2.0`
 - **Autor:** Dmitry S, Grist Labs
@@ -9993,6 +12843,26 @@ OUT OF O
 ... (texto truncado)
 ```
 
+### tslib@2.8.1
+- **Licencia:** `0BSD`
+- **Autor:** Microsoft Corp.
+- **Repositorio:** https://github.com/Microsoft/tslib.git
+
+```
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+```
+
 ### tsup@8.5.1
 - **Licencia:** `MIT`
 - **Autor:** EGOIST
@@ -10047,6 +12917,35 @@ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+... (texto truncado)
+```
+
+### tunnel@0.0.6
+- **Licencia:** `MIT`
+- **Autor:** Koichi Kobayashi <koichik@improvement.jp>
+- **Repositorio:** https://github.com/koichik/node-tunnel.git
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2012 Koichi Kobayashi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT O
 ... (texto truncado)
 ```
 
@@ -10109,6 +13008,67 @@ CLAIM, DAMAGES OR
 ... (texto truncado)
 ```
 
+### typed-inject@5.0.0
+- **Licencia:** `Apache-2.0`
+- **Autor:** Nico Jansen <jansennico@gmail.com>
+- **Repositorio:** git+https://github.com/nicojs/typed-inject.git
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You
+... (texto truncado)
+```
+
+### typed-rest-client@2.3.1
+- **Licencia:** `MIT`
+- **Autor:** Microsoft Corporation
+- **Repositorio:** git+https://github.com/Microsoft/typed-rest-client.git
+
+```
+Typed Rest Client for Node.js
+
+Copyright (c) Microsoft Corporation
+
+All rights reserved.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTR
+... (texto truncado)
+```
+
 ### typescript@5.9.3
 - **Licencia:** `Apache-2.0`
 - **Autor:** Microsoft Corp.
@@ -10134,6 +13094,33 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 "You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
 
 "Sou
+... (texto truncado)
+```
+
+### typescript-eslint@8.74.0
+- **Licencia:** `MIT`
+- **Repositorio:** https://github.com/typescript-eslint/typescript-eslint.git
+
+```
+MIT License
+
+Copyright (c) 2019 typescript-eslint and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISI
 ... (texto truncado)
 ```
 
@@ -10165,6 +13152,35 @@ OUT OF OR
 ... (texto truncado)
 ```
 
+### underscore@1.13.8
+- **Licencia:** `MIT`
+- **Autor:** Jeremy Ashkenas <jeremy@documentcloud.org>
+- **Repositorio:** git://github.com/jashkenas/underscore.git
+
+```
+Copyright (c) 2009-2022 Jeremy Ashkenas, Julian Gonggrijp, and DocumentCloud and Investigative Reporters & Editors
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN AC
+... (texto truncado)
+```
+
 ### undici-types@6.21.0
 - **Licencia:** `MIT`
 - **Repositorio:** git+https://github.com/nodejs/undici.git
@@ -10189,6 +13205,24 @@ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM
+... (texto truncado)
+```
+
+### unicorn-magic@0.3.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/unicorn-magic
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ... (texto truncado)
 ```
 
@@ -10250,6 +13284,34 @@ TORT OR
 ... (texto truncado)
 ```
 
+### update-browserslist-db@1.4.0
+- **Licencia:** `MIT`
+- **Autor:** Andrey Sitnik <andrey@sitnik.es>
+- **Repositorio:** browserslist/update-db
+
+```
+The MIT License (MIT)
+
+Copyright 2022 Andrey Sitnik <andrey@sitnik.es> and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TOR
+... (texto truncado)
+```
+
 ### uri-js@4.4.1
 - **Licencia:** `BSD-2-Clause`
 - **Autor:** Gary Court <gary.court@gmail.com>
@@ -10295,6 +13357,34 @@ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING 
+... (texto truncado)
+```
+
+### verkit@0.5.0
+- **Licencia:** `MIT`
+- **Autor:** Kevin Deng <sxzz@sxzz.moe>
+- **Repositorio:** git+https://github.com/sxzz/verkit.git
+
+```
+The MIT License (MIT)
+
+Copyright © 2026-PRESENT Kevin Deng (https://github.com/sxzz)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHE
 ... (texto truncado)
 ```
 
@@ -10388,6 +13478,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN 
 ... (texto truncado)
 ```
+
+### weapon-regex@2.0.6
+- **Licencia:** `Apache-2.0`
+- **Repositorio:** git+https://github.com/stryker-mutator/weapon-regex.git
 
 ### which@2.0.2
 - **Licencia:** `ISC`
@@ -10547,7 +13641,54 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ... (texto truncado)
 ```
 
+### yoctocolors@2.2.0
+- **Licencia:** `MIT`
+- **Autor:** Sindre Sorhus
+- **Repositorio:** sindresorhus/yoctocolors
+
+```
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+... (texto truncado)
+```
+
 ### zod@3.25.76
+- **Licencia:** `MIT`
+- **Autor:** Colin McDonnell <zod@colinhacks.com>
+- **Repositorio:** git+https://github.com/colinhacks/zod.git
+
+```
+MIT License
+
+Copyright (c) 2025 Colin McDonnell
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CON
+... (texto truncado)
+```
+
+### zod@4.6.7
 - **Licencia:** `MIT`
 - **Autor:** Colin McDonnell <zod@colinhacks.com>
 - **Repositorio:** git+https://github.com/colinhacks/zod.git

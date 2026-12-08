@@ -1,14 +1,32 @@
 import { defineConfig } from 'vitest/config';
 
+const isStrykerSandbox = process.cwd().includes('.stryker-tmp');
+const strykerInclude = process.env.STRYKER_TEST_INCLUDE
+  ? process.env.STRYKER_TEST_INCLUDE.split(',').map((s) => s.trim()).filter(Boolean)
+  : ['packages/*/tests/**/*.spec.ts', 'tests/unit/**/*.spec.ts'];
+
 export default defineConfig({
   test: {
     globals: true,
-    include: [
-      'packages/*/tests/**/*.spec.ts',
-      'tests/unit/**/*.spec.ts',
-      'tests/steps/**/*.spec.ts',
-      'examples/sentinel-core/tests/**/*.spec.ts',
-    ],
+    include: isStrykerSandbox
+      ? strykerInclude
+      : [
+          'packages/*/tests/**/*.spec.ts',
+          'tests/unit/**/*.spec.ts',
+          'tests/steps/**/*.spec.ts',
+          'examples/sentinel-core/tests/**/*.spec.ts',
+        ],
+    ...(isStrykerSandbox
+      ? {
+          testTimeout: 30000,
+          exclude: [
+            '**/node_modules/**',
+            '**/dist/**',
+            'packages/mcp/tests/mcp-server.spec.ts',
+            'packages/core/tests/m4-gherkin.spec.ts',
+          ],
+        }
+      : {}),
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'json-summary'],

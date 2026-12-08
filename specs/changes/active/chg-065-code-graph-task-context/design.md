@@ -45,7 +45,7 @@ citations:
     digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
     comment: Puerto de entrada MCP para query_code_graph y get_task_context
   - id: CMP-CLI
-    digest: sha256:080533a2010bc8415f776cf375adeee10aec240d90810b505ae1f00575821b03
+    digest: sha256:19590328711f712137a77a66701399b00bd1e26e2d46a1dbab6b28a6dad641cf
     comment: Puerto de entrada CLI para graph query y context pack
 ---
 
