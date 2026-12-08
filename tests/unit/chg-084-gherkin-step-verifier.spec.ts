@@ -77,6 +77,9 @@ describe('@FR-084-02 @TSK-084-02: ReDoS-Safe 5-Language AISDLC005 Step Verifier'
       '^(?<!foo)bar$',
       '^a{1,33}$',
       '^(a){1,}$',
+      '((a+))+',
+      '((a|b))+',
+      '(?:(a+))+',
     ];
 
     for (const pat of unsafePatterns) {

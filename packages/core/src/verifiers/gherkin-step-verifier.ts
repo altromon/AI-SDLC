@@ -187,6 +187,10 @@ export function handleParenStep(
     return { nextIdx: skipGroupHeader(pattern, i) + 1, safe: true };
   }
   const popped = state.stack.pop();
+  if (popped && state.stack.length > 0) {
+    if (popped.hasQuantifier) state.stack[state.stack.length - 1].hasQuantifier = true;
+    if (popped.hasAlternation) state.stack[state.stack.length - 1].hasAlternation = true;
+  }
   return applyQuantifierToState(pattern, i, true, popped, state);
 }
 
