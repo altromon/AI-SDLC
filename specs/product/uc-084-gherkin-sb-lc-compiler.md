@@ -2,7 +2,7 @@
 id: UC-084-GHERKIN-SB-LC-COMPILER
 type: use-case
 title: Compile Deterministic Gherkin from SB and LC Artifacts, Enforce Strict Step Verification, Emit Verification Evidence, and Run Root BDD Suite in CI
-status: draft
+status: active
 primary-actor: ACT-HUMAN-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
@@ -14,6 +14,7 @@ uses-terms:
   - TERM-084-VERIFICATION-EVIDENCE
   - TERM-084-SNEAK-PATH
 ---
+
 
 # UC-084-GHERKIN-SB-LC-COMPILER: Compile Deterministic Gherkin from SB and LC Artifacts, Enforce Strict Step Verification, Emit Verification Evidence, and Run Root BDD Suite in CI
 

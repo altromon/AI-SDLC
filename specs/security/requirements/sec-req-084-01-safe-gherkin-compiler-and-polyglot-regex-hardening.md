@@ -2,7 +2,7 @@
 id: SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
 type: security-requirement
 title: Safe SB/LC Gherkin Escaping, Output Path Confinement, and ReDoS-Safe Polyglot Step Matching
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 security-domain: input-validation
@@ -40,13 +40,13 @@ uses-terms:
 <!--
 citations:
   - id: ABUSE-084-01-GHERKIN-INJECTION-PATH-ESCAPE-AND-REDOS
-    digest: sha256:1187399a7ae57737c73c1ee95a4c4b35453f0a371645e1d64e462f40fbdc4eee
+    digest: sha256:1d241b1d4b373dc47ec81652c7d6b351ca9a06bf1bbb677a646e501400bb576e
   - id: UC-084-GHERKIN-SB-LC-COMPILER
-    digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
+    digest: sha256:1bef183a274d522ab3833b9a721480cda1eeeebf2560841c00df73997c477b21
   - id: FR-084-01-SB-LC-GHERKIN-COMPILER
-    digest: sha256:5ec84f09f898c160a172ddccbb9a958f835214ae2993248d282ba64adf4b67fd
+    digest: sha256:d8fc9b011c758dc2debb065742a2abf7d66e787403df190b661f53a68485002b
   - id: FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
-    digest: sha256:9160b13dbdb931e8299a6ea3548ba80a21572f24d880562891a27037a5b2495b
+    digest: sha256:5ed5adf9bb1f6645d053fe2e74c1adaa64f54966df72592511479e258e709dab
 -->
 
 # SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING: Safe SB/LC Gherkin Escaping, Output Path Confinement, and ReDoS-Safe Polyglot Step Matching

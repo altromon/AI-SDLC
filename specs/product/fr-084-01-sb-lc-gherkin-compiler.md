@@ -2,7 +2,7 @@
 id: FR-084-01-SB-LC-GHERKIN-COMPILER
 type: functional-requirement
 title: Deterministic SB and LC Sneak-Path Gherkin Compiler with Polyglot Scaffolding
-status: draft
+status: active
 derived-from:
   - UC-084-GHERKIN-SB-LC-COMPILER
   - BR-084-01-DETERMINISTIC-GHERKIN-AND-EVIDENCE-CONTRACT
@@ -12,6 +12,7 @@ verification:
 uses-terms:
   - TERM-084-SNEAK-PATH
 ---
+
 
 ## Requirement
 

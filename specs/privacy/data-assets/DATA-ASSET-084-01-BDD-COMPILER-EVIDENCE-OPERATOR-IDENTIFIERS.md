@@ -2,7 +2,7 @@
 id: DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS
 type: data-asset
 title: Operator Identifiers and Environment Metadata Incidentally Handled by SB/LC Gherkin Compiler and BDD Verification Evidence
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 classification: confidential-pii
@@ -36,10 +36,11 @@ supersedes: null
 superseded-by: null
 ---
 
+
 <!--
 citations:
   - id: UC-084-GHERKIN-SB-LC-COMPILER
-    digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
+    digest: sha256:1bef183a274d522ab3833b9a721480cda1eeeebf2560841c00df73997c477b21
 -->
 
 # DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS: Operator Identifiers and Environment Metadata Incidentally Handled by SB/LC Gherkin Compiler and BDD Verification Evidence
@@ -74,3 +75,10 @@ No personal data is persisted. All incidental identifiers remain strictly in tra
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **0.1.0** | 2026-12-08 | Privacy Officer (`agent-privacy-officer`) | Initial inventory of incidental operator identifiers and environment metadata for CHG-084 | CHG-084 |
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de especificación | chg-084-gherkin-sb-lc-compiler |

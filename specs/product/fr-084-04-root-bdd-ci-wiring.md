@@ -2,7 +2,7 @@
 id: FR-084-04-ROOT-BDD-CI-WIRING
 type: functional-requirement
 title: Root BDD Suite Wiring in package.json test:bdd and GitHub Actions CI
-status: draft
+status: active
 derived-from:
   - UC-084-GHERKIN-SB-LC-COMPILER
   - BR-084-01-DETERMINISTIC-GHERKIN-AND-EVIDENCE-CONTRACT
@@ -10,6 +10,7 @@ verification:
   - scenario-ref: SB-084-EMIT-VERIFICATION-EVIDENCE
   - scenario-ref: SB-084-FAIL-4-ROOT-BDD-MISSING-EVIDENCE
 ---
+
 
 ## Requirement
 

@@ -2,7 +2,7 @@
 id: PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION
 type: privacy-ropa
 title: Record of Processing for Incidental Operator Identifiers in SB/LC Gherkin Compilation, Step Verification, and BDD Verification Evidence
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 lawful-basis: legitimate-interests
@@ -25,12 +25,13 @@ supersedes: null
 superseded-by: null
 ---
 
+
 <!--
 citations:
   - id: UC-084-GHERKIN-SB-LC-COMPILER
-    digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
+    digest: sha256:1bef183a274d522ab3833b9a721480cda1eeeebf2560841c00df73997c477b21
   - id: DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS
-    digest: sha256:6122624739b5ae949d73b3d4044da9cfc2db5912658d309f1d02974d1ef1645d
+    digest: sha256:a86239939d1c7768533bb4e7d920f0e6be922beb75874235dfa08a60fb1173ec
 -->
 
 # PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION: Record of Processing Activity (GDPR Art. 30)
@@ -60,3 +61,10 @@ citations:
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **0.1.0** | 2026-12-08 | Privacy Officer (`agent-privacy-officer`) | Initial GDPR Art. 30 ROPA entry for CHG-084 SB/LC Gherkin compiler and verification evidence | CHG-084 |
+
+
+## Historial de Revisiones
+
+| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
+| :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de especificación | chg-084-gherkin-sb-lc-compiler |

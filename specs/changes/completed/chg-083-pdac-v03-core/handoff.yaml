@@ -99,13 +99,13 @@ citations:
     digest: sha256:5cd9ad7f81110fe1706a25b51f40e97eb145eaba4fba4ac9d2343e210ea12474
     comment: Privacy control for POSIX-relative paths, zero err.data scalar echo, and gitignored backups
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:09b7aa049377b0323cb544dc376d6807b19bbdefeeb9e7565e4962787a2a4d35
+    digest: sha256:8782eb7803959836e3f9980511875aa2067009ce46127f3723ac8f37d17503c1
     comment: Architecture component for PDaC v0.3 Domain and Validation Core
   - id: CMP-053-MIGRATE-ENGINE
     digest: sha256:7d41fafdf3cecc1d315c9f0c8788ef023c4daee05d3284227e201273c745305d
     comment: Architecture component for deterministic schema and PDaC v5 artifact migration
   - id: CMP-CLI
-    digest: sha256:8ba55b7ee72f65c013d20ff81495569ad8661138de0d97779b000a4c040a13c1
+    digest: sha256:a27159909220e17a2e964a7154f1f1b0692049b098d2c010f7aae1ae3fbf59ba
     comment: Driving CLI component for aisdlc pdac recite, verify, check, and migrate
   - id: CMP-MCP-SERVER
     digest: sha256:5698cefea1476393f925c76491d710958e4be968d79428f1569438f58d19d33a

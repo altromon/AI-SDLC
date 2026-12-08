@@ -2,7 +2,7 @@
 id: FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
 type: functional-requirement
 title: Verification Evidence Emission in bdd-runner and Freshness Gate in verify testing (AISDLC006, PRODUCT080-081)
-status: draft
+status: active
 derived-from:
   - UC-084-GHERKIN-SB-LC-COMPILER
   - BR-084-01-DETERMINISTIC-GHERKIN-AND-EVIDENCE-CONTRACT
@@ -14,6 +14,7 @@ verification:
 uses-terms:
   - TERM-084-VERIFICATION-EVIDENCE
 ---
+
 
 ## Requirement
 

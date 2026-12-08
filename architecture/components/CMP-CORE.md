@@ -29,6 +29,7 @@ implements-use-cases:
   - UC-047-MCP-SERVER-HARDENING-DLP
   - UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
   - UC-078-INSPECTOR-CODE-GRAPH
+  - UC-084-GHERKIN-SB-LC-COMPILER
 satisfies-requirements:
   - FR-025-STRUCTURED-JSON-VERIFY-001
   - FR-026-AGENT-NATIVE-CONFIGS-001
@@ -56,12 +57,21 @@ satisfies-requirements:
   - FR-061-INCREMENT-PROFILE-AND-SEMVER-GUARD-001
   - FR-078-INSPECTOR-CODE-GRAPH-001
   - SEC-REQ-DETERMINISTIC-VERIFY
+  - FR-084-01-SB-LC-GHERKIN-COMPILER
+  - FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
+  - FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
+  - FR-084-04-ROOT-BDD-CI-WIRING
+  - SEC-REQ-084-01-SAFE-GHERKIN-COMPILER-AND-POLYGLOT-REGEX-HARDENING
+  - SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
+  - SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
+  - PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
 interfaces:
   - name: TypeScript API Engine
     protocol: In-Process API
 supersedes: null
 superseded-by: null
 ---
+
 
 
 
@@ -85,5 +95,6 @@ graph TD
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-084-gherkin-sb-lc-compiler | chg-084-gherkin-sb-lc-compiler |
 | **1.0.0** | 2026-11-27 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-078-inspector-code-graph | chg-078-inspector-code-graph |
 | **1.0.0** | 2026-11-17 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-061-increment-profile-and-semver-guard | chg-061-increment-profile-and-semver-guard |

@@ -21,7 +21,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- gherkin-compiler gherkin-scaffold polyglot-registry
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -46,7 +46,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- gherkin-step-verifier gherkin
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -68,7 +68,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- bdd-runner
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
     implements-contracts:
@@ -90,7 +90,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- validators-citations-evidence testing-coverage verify
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-083-PDAC-V03-ENGINE
       - CMP-CORE
@@ -111,7 +111,7 @@ tasks:
       method: cucumber-bdd
       command-or-criteria: pnpm run test:bdd && pnpm run verify:testing
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -133,7 +133,7 @@ tasks:
       method: quality-gate
       command-or-criteria: pnpm run test:bdd && pnpm run verify:all && pnpm run verify:example
     assigned-to: agent-devops
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CLI
     implements-contracts:

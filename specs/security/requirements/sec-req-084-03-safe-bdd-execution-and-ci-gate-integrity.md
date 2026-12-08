@@ -2,7 +2,7 @@
 id: SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY
 type: security-requirement
 title: Shell-Free BDD Subprocess Execution and Non-Bypassable Root BDD CI Gate Ordering
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 security-domain: authorization
@@ -38,11 +38,11 @@ uses-terms:
 <!--
 citations:
   - id: ABUSE-084-03-BDD-RUNNER-SHELL-INJECTION-AND-CI-BYPASS
-    digest: sha256:e1a86edbf09a5a20d940549903604f1464501e0333234d9110fb9c576b7f0061
+    digest: sha256:16b428484201bc688254f9e9ea8c6b51c809e22094c6fb3847206dff22304ad1
   - id: UC-084-GHERKIN-SB-LC-COMPILER
-    digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
+    digest: sha256:1bef183a274d522ab3833b9a721480cda1eeeebf2560841c00df73997c477b21
   - id: FR-084-04-ROOT-BDD-CI-WIRING
-    digest: sha256:73d0237c5fdbf68c9a4953119518adb7c180d8589fd465fda6f268f862198f90
+    digest: sha256:1c212127d14072a1824d783e61cc3e5959e78a5c835c258e8319caa1e8044ca2
 -->
 
 # SEC-REQ-084-03-SAFE-BDD-EXECUTION-AND-CI-GATE-INTEGRITY: Shell-Free BDD Subprocess Execution and Non-Bypassable Root BDD CI Gate Ordering

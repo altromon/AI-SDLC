@@ -2,7 +2,7 @@
 id: SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD
 type: security-requirement
 title: Tamper-Evident Verification Evidence Validation, Raw-LF Freshness Verification, and Symlink Rejection
-status: draft
+status: active
 version: 0.1.0
 schema-version: '1.0'
 security-domain: cryptography
@@ -40,13 +40,13 @@ uses-terms:
 <!--
 citations:
   - id: ABUSE-084-02-VERIFICATION-EVIDENCE-FORGERY-AND-STALE-REPLAY
-    digest: sha256:3da7994bcb60631f22c377fea6db18ab6ec1912655d06a2b60bcfc8640a0c28b
+    digest: sha256:5e131d458b5ff8104c94f5799bf51b9cfa2918140558f8711669ddea45dc8926
   - id: UC-084-GHERKIN-SB-LC-COMPILER
-    digest: sha256:b737e1c65d08024de14a57276b92a8840ce5fba502b7cace1be85b5d1da1b5c1
+    digest: sha256:1bef183a274d522ab3833b9a721480cda1eeeebf2560841c00df73997c477b21
   - id: LC-084-VERIFICATION-EVIDENCE-LIFECYCLE
     digest: sha256:6494fa68a3f0f3f96da53ff7f5ccf2eadc494c6bf51b40468eff2b2b35992fc7
   - id: FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE
-    digest: sha256:949d7d3fb04cecb5e2dddeb1a4c1909f9c85691c9b372a955cdacbe78c84daa0
+    digest: sha256:3528a76f704c58f799c769e2f5112d5666140e07890267e9e01ec7612673564d
 -->
 
 # SEC-REQ-084-02-TAMPER-EVIDENT-VERIFICATION-EVIDENCE-AND-FRESHNESS-GUARD: Tamper-Evident Verification Evidence Validation, Raw-LF Freshness Verification, and Symlink Rejection

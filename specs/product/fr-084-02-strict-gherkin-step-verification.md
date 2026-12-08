@@ -2,7 +2,7 @@
 id: FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION
 type: functional-requirement
 title: Strict Gherkin Step Verification Blocking Undefined, Ambiguous, and Pending Steps (AISDLC005)
-status: draft
+status: active
 derived-from:
   - UC-084-GHERKIN-SB-LC-COMPILER
   - BR-084-01-DETERMINISTIC-GHERKIN-AND-EVIDENCE-CONTRACT
@@ -10,6 +10,7 @@ verification:
   - scenario-ref: SB-084-COMPILE-AND-VERIFY-EVIDENCE
   - scenario-ref: SB-084-FAIL-2-UNDEFINED-STEP-AISDLC005
 ---
+
 
 ## Requirement
 
