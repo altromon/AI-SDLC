@@ -77,7 +77,7 @@ export function registerSteps(registry: BddStepRegistry): void {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sec-085-01-col-'));
     fs.mkdirSync(path.join(tmpDir, 'specs/product'), { recursive: true });
     // Invalid status triggers schema validation abort after backup creation
-    fs.writeFileSync(path.join(tmpDir, 'specs/product/FR-001.md'), '---\nid: FR-001\ntype: functional-requirement\nstatus: INVALID_STATE\n---\n', 'utf-8');
+    fs.writeFileSync(path.join(tmpDir, 'specs/product/FR-001.md'), '---\nid: FR-001\ntype: requirement\nstatus: INVALID_STATE\n---\n', 'utf-8');
   });
 
   registry.when('"aisdlc migrate" executes the two-step lowercase rename', async () => {

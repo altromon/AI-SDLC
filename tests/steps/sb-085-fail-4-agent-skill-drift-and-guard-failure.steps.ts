@@ -21,10 +21,10 @@ export function registerSteps(registry: BddStepRegistry): void {
   registry.when('aisdlc verify skills and agent-native-configs-drift.spec.ts execute', () => {
     try {
       const before = verifySkillsIntegrity(tmpDir);
-      driftedFail = !before.passed;
+      driftedFail = !before.success;
       initProject({ rootDir: tmpDir, targetDir: tmpDir, ci: 'github', agents: 'all', architecture: 'minimal', force: true });
       const after = verifySkillsIntegrity(tmpDir);
-      syncedPass = after.passed;
+      syncedPass = after.success;
     } finally {
       if (tmpDir && fs.existsSync(tmpDir)) {
         fs.rmSync(tmpDir, { recursive: true, force: true });

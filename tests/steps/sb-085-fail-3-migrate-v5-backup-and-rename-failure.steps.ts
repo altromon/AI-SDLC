@@ -13,7 +13,7 @@ export function registerSteps(registry: BddStepRegistry): void {
   registry.given('a legacy v4 workspace with a filename collision during two-step lowercase renaming or an unmigratable legacy frontmatter artifact after backup creation', () => {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-085-fail3-'));
     fs.mkdirSync(path.join(tmpDir, 'specs/product'), { recursive: true });
-    fs.writeFileSync(path.join(tmpDir, 'specs/product/FR-001.md'), '---\nid: FR-001\ntype: functional-requirement\nstatus: INVALID_STATE\n---\n', 'utf-8');
+    fs.writeFileSync(path.join(tmpDir, 'specs/product/FR-001.md'), '---\nid: FR-001\ntype: requirement\nstatus: INVALID_STATE\n---\n', 'utf-8');
   });
 
   registry.when('aisdlc migrate executes the v5.0.0 upgrade pipeline', async () => {

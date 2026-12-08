@@ -21,6 +21,12 @@ import { PolicyRatchetEnforcer } from './policy-ratchet.js';
 import { TimestampedBackupManagerAdapter } from './backup-manager.js';
 import { TransactionManager } from './transaction-manager.js';
 import {
+  executePdacV5SpecPlan,
+  planPdacV5SpecMigration,
+  type PdacV5MigrationResult,
+  type SpecMigrationPlanItem,
+} from './pdac-v5-artifact-migrator.js';
+import {
   STARTER_QUALITY_POLICY,
   STARTER_LICENSE_POLICY,
   STARTER_PRIVACY_POLICY,
@@ -164,6 +170,7 @@ export function createProtectedBranchError(errorMsg?: string): MigrationResult {
   return {
     success: false,
     exitCode: 2,
+    lifecycleState: 'MIGRATION-FAILED',
     summary: { upToDate: 0, cleanUpdated: 0, overridesPreserved: 0, conflicts: 0 },
     details: [{ file: 'workspace', category: 'policy', status: 'CONFLICT', message: errorMsg }],
   };
@@ -173,6 +180,7 @@ export function createTransactionFailureResult(summary: MigrationSummary, backup
   return {
     success: false,
     exitCode: 2,
+    lifecycleState: 'MIGRATION-FAILED',
     summary,
     backupPath,
     details: [{ file: 'transaction', category: 'policy', status: 'CONFLICT', message: errorMsg || 'Transaction failed' }],
@@ -262,65 +270,134 @@ export class MigrationService implements IMigrationService {
     return { ok: true, branch };
   }
 
-  private async runMutationTransaction(root: string, evaluation: ItemEvaluation, enableBackup: boolean): Promise<{ success: boolean; backupPath?: string; error?: string }> {
-    let backupPath: string | undefined;
-    if (enableBackup) {
-      backupPath = await this.orchestrator.backupManager.createBackup(root, evaluation.filesToBackup);
-    }
+  public toRelativePosix(root: string, targetPath?: string): string | undefined {
+    if (!targetPath) return undefined;
+    const resolved = path.resolve(root, targetPath);
+    return path.relative(root, resolved).replace(/\\/g, '/');
+  }
 
+  public redactHostPath(root: string, message: string): string {
+    const escapedRoot = root.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const posixRoot = root.replace(/\\/g, '/').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return message
+      .replace(new RegExp(escapedRoot, 'g'), '.')
+      .replace(new RegExp(posixRoot, 'g'), '.');
+  }
+
+  public async tryCreateBackup(root: string, files: string[]): Promise<{ ok: boolean; backupPath?: string; error?: string }> {
+    try {
+      const backupPath = await this.orchestrator.backupManager.createBackup(root, files);
+      return { ok: true, backupPath };
+    } catch (err: unknown) {
+      const rawMsg = err instanceof Error ? err.message : String(err);
+      return { ok: false, error: this.redactHostPath(root, rawMsg) };
+    }
+  }
+
+  public async commitOrRollback(
+    root: string,
+    evaluation: ItemEvaluation,
+    backupPath: string | undefined,
+    specPlan: SpecMigrationPlanItem[]
+  ): Promise<{ success: boolean; backupPath?: string; v5Migration?: PdacV5MigrationResult; error?: string }> {
     await this.orchestrator.transactionManager.begin(root);
     try {
       for (const file of evaluation.filesToModify) {
         await this.orchestrator.transactionManager.stageFile(root, file.relPath, file.content);
       }
       await this.orchestrator.transactionManager.commit(root);
-      return { success: true, backupPath };
+      const v5Migration = specPlan.length > 0 ? executePdacV5SpecPlan(root, specPlan, false) : undefined;
+      return { success: true, backupPath: this.toRelativePosix(root, backupPath), v5Migration };
     } catch (err: unknown) {
-      if (backupPath) {
-        this.orchestrator.transactionManager.rollbackSync(root, backupPath);
-      }
-      const message = err instanceof Error ? err.message : String(err);
-      return { success: false, backupPath, error: message };
+      if (backupPath) this.orchestrator.transactionManager.rollbackSync(root, backupPath);
+      const rawMsg = err instanceof Error ? err.message : String(err);
+      return { success: false, backupPath: this.toRelativePosix(root, backupPath), error: this.redactHostPath(root, rawMsg) };
     }
+  }
+
+  private async runMutationTransaction(
+    root: string,
+    evaluation: ItemEvaluation,
+    enableBackup: boolean,
+    specPlan: SpecMigrationPlanItem[] = []
+  ): Promise<{ success: boolean; backupPath?: string; v5Migration?: PdacV5MigrationResult; error?: string }> {
+    let backupPath: string | undefined;
+    if (enableBackup) {
+      const allBackupFiles = Array.from(new Set([...evaluation.filesToBackup, ...specPlan.map((s) => s.fromRel)]));
+      const bk = await this.tryCreateBackup(root, allBackupFiles);
+      if (!bk.ok) return { success: false, error: bk.error };
+      backupPath = bk.backupPath;
+    }
+    return this.commitOrRollback(root, evaluation, backupPath, specPlan);
+  }
+
+  public planSpecsSafely(root: string): { ok: true; plan: SpecMigrationPlanItem[] } | { ok: false; error: string } {
+    try {
+      return { ok: true, plan: planPdacV5SpecMigration(root) };
+    } catch (err: unknown) {
+      const rawMsg = err instanceof Error ? err.message : String(err);
+      return { ok: false, error: this.redactHostPath(root, rawMsg) };
+    }
+  }
+
+  public shouldSkipTransaction(isDryRun: boolean, evaluation: ItemEvaluation, specPlan: SpecMigrationPlanItem[]): boolean {
+    return isDryRun || (evaluation.filesToModify.length === 0 && specPlan.length === 0);
   }
 
   private async executeMigration(options: MigrationOptions): Promise<MigrationResult> {
     const root = path.resolve(options.root || process.cwd());
     const isDryRun = Boolean(options.dryRun);
-
     if (!isDryRun) {
       const branchCheck = await this.verifyBranchSafety(root, options.branch);
-      if (!branchCheck.ok) {
-        return createProtectedBranchError(branchCheck.error);
-      }
+      if (!branchCheck.ok) return createProtectedBranchError(branchCheck.error);
     }
 
-    const targets = this.discoverGovernedFiles(root);
-    const evaluation = evaluateGovernedTargets(targets, this.orchestrator, options.force);
+    const evaluation = evaluateGovernedTargets(this.discoverGovernedFiles(root), this.orchestrator, options.force);
+    const planned = this.planSpecsSafely(root);
+    if (!planned.ok) return createTransactionFailureResult(evaluation.summary, undefined, planned.error);
 
-    if (isDryRun || evaluation.filesToModify.length === 0) {
-      return this.buildCompletedResult(root, evaluation, isDryRun);
+    const specPlan = planned.plan;
+    if (this.shouldSkipTransaction(isDryRun, evaluation, specPlan)) {
+      const dryRunV5 = isDryRun && specPlan.length > 0 ? executePdacV5SpecPlan(root, specPlan, true) : undefined;
+      return this.buildCompletedResult(root, evaluation, isDryRun, undefined, dryRunV5, specPlan);
     }
 
-    const tx = await this.runMutationTransaction(root, evaluation, options.backup ?? true);
-    if (!tx.success) {
-      return createTransactionFailureResult(evaluation.summary, tx.backupPath, tx.error);
-    }
+    const tx = await this.runMutationTransaction(root, evaluation, options.backup ?? true, specPlan);
+    if (!tx.success) return createTransactionFailureResult(evaluation.summary, tx.backupPath, tx.error);
+    return this.buildCompletedResult(root, evaluation, isDryRun, tx.backupPath, tx.v5Migration, specPlan);
+  }
 
-    return this.buildCompletedResult(root, evaluation, isDryRun, tx.backupPath);
+  public buildCompletedDetails(evaluation: ItemEvaluation, specPlan: SpecMigrationPlanItem[]): MigrationItemReport[] {
+    return [
+      ...evaluation.details.map((d) => ({ ...d, file: d.file.replace(/\\/g, '/') })),
+      ...specPlan.map((s) => ({ file: s.toRel, category: 'spec' as const, status: 'CLEAN_UPDATE' as const })),
+    ];
   }
 
   private buildCompletedResult(
     root: string,
     evaluation: ItemEvaluation,
     isDryRun: boolean,
-    backupPath?: string
+    backupPath?: string,
+    v5Migration?: PdacV5MigrationResult,
+    specPlan: SpecMigrationPlanItem[] = []
   ): MigrationResult {
-    const exitCode = resolveExitCode(evaluation.summary);
-    if (!isDryRun && exitCode !== 2) {
-      this.syncManifestVersion(root);
-    }
-    return { success: exitCode === 0, exitCode, summary: evaluation.summary, backupPath, details: evaluation.details };
+    const summary: MigrationSummary = {
+      ...evaluation.summary,
+      cleanUpdated: evaluation.summary.cleanUpdated + specPlan.length,
+    };
+    const exitCode = resolveExitCode(summary);
+    if (!isDryRun && exitCode !== 2) this.syncManifestVersion(root);
+    const lifecycleState = exitCode === 2 ? 'MIGRATION-FAILED' : isDryRun ? undefined : 'MIGRATED-V5';
+    return {
+      success: exitCode === 0,
+      exitCode,
+      ...(lifecycleState ? { lifecycleState } : {}),
+      summary,
+      backupPath: this.toRelativePosix(root, backupPath),
+      ...(v5Migration ? { v5Migration: { ...v5Migration } } : {}),
+      details: this.buildCompletedDetails(evaluation, specPlan),
+    };
   }
 
   private syncManifestVersion(root: string): void {

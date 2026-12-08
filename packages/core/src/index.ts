@@ -695,6 +695,7 @@ export {
   scanAllProductHandoffs,
   slugify,
   submitReviewReport,
+  validateCanonicalArtifactId,
   verifySddIntegration,
 } from './adapters/sdd/index.js';
 export type {

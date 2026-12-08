@@ -10,5 +10,5 @@
 `task/<PARENT-ID>/<TSK-ID>-<slug>` -> `feat/<CHG-ID>-<slug>` -> `release/vX.Y.Z` -> `main`
 Commit trailers: `Author-Type: agent`, `AI-Model: <model>`, `AI-Reasoning-Effort: <level>`, `Task-ID: TSK-XXX`, `Change-ID: CHG-XXX`.
 
-## Single-Use-Case Rule
-Enforce `1 UC-* = 1 CHG-*` and 100% coverage of `design.md` & `handoff.yaml` in `tasks.md`.
+## Single-Use-Case Rule & PDaC v0.3 Alignment
+Enforce `1 UC-* = 1 CHG-*`, `UC -> TERM -> LC -> SB` (`derived-from`, closed `v1alpha2` schemas, lowercase `PRODUCT101` filenames), `npx aisdlc pdac recite`, `reports/verification-evidence.json`, and 100% coverage of `design.md` & `handoff.yaml` in `tasks.md`.

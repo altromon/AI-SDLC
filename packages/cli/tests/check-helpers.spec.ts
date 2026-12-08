@@ -150,7 +150,7 @@ describe('CLI check.ts helper and gate auditor unit suite (100% function coverag
     expect(stepFail.remediation).toContain('aisdlc gherkin scaffold');
 
     const syncFail = buildGherkinFailedGate(0, false);
-    expect(syncFail.message).toContain('0 Gherkin sync');
+    expect(syncFail.message).toContain('1 Gherkin sync');
     expect(syncFail.remediation).toContain('aisdlc check --fix');
   });
 

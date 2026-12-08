@@ -70,9 +70,11 @@ export interface RequirementLayer {
 }
 
 function extractNormativeText(body: string): string {
-  const secMatch = body.match(/##\s+1\.\s+([^\n]+)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##|$)/);
+  const secMatch = body.match(
+    /##\s+(?:1\.\s+[^\n]+|Requirement|Requisito|Purpose|Prop[oó]sito|Definition|Definici[oó]n|Intent|Intenci[oó]n|Rule|Regla)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##\s|$)/i
+  );
   if (secMatch) {
-    return secMatch[2].trim();
+    return secMatch[1].trim();
   }
   const paragraphs = body
     .split(/\r?\n\r?\n/)
@@ -123,7 +125,7 @@ export class RequirementLayerRegistry {
         const cat = (fm.category || '').toLowerCase();
         const type = (fm.type || '').toLowerCase();
         return (
-          (cat === 'functional' || id.startsWith('FR-')) &&
+          (cat === 'functional' || type === 'functional-requirement' || id.startsWith('FR-')) &&
           !id.startsWith('SEC-REQ-') &&
           !id.startsWith('SAF-REQ-') &&
           cat !== 'security' &&
@@ -142,9 +144,10 @@ export class RequirementLayerRegistry {
       ],
       renderSummaryRow: (art) => {
         const fm = art.frontmatter;
-        const derives = Array.isArray(fm['derives-from'])
-          ? fm['derives-from'].join(', ')
-          : fm['derives-from'] || 'N/A';
+        const rawDerives = fm['derived-from'] ?? fm['derives-from'];
+        const derives = Array.isArray(rawDerives)
+          ? rawDerives.join(', ')
+          : rawDerives || 'N/A';
         const tags = Array.isArray(fm['cucumber-tags'])
           ? fm['cucumber-tags'].join(' ')
           : 'N/A';
@@ -152,7 +155,8 @@ export class RequirementLayerRegistry {
       },
       renderDetail: (art, normative, relPath) => {
         const fm = art.frontmatter;
-        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${relPath}\`](file:///${art.file.replace(/\\/g, '/')})\n- **Versión SemVer:** \`${fm.version || '1.0.0'}\` | **Estado:** \`${fm.status}\`\n- **Enunciado Normativo:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
+        const posixRel = relPath.replace(/\\/g, '/');
+        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${posixRel}\`](${posixRel})\n- **Versión SemVer:** \`${fm.version || '1.0.0'}\` | **Estado:** \`${fm.status}\`\n- **Enunciado Normativo:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
       },
     });
 
@@ -194,7 +198,8 @@ export class RequirementLayerRegistry {
       },
       renderDetail: (art, normative, relPath) => {
         const fm = art.frontmatter;
-        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${relPath}\`](file:///${art.file.replace(/\\/g, '/')})\n- **Dominio:** \`${fm['security-domain'] || 'seguridad'}\` | **Enclave:** \`${fm['enforced-in-enclave'] || 'Global'}\`\n- **Control Técnico:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
+        const posixRel = relPath.replace(/\\/g, '/');
+        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${posixRel}\`](${posixRel})\n- **Dominio:** \`${fm['security-domain'] || 'seguridad'}\` | **Enclave:** \`${fm['enforced-in-enclave'] || 'Global'}\`\n- **Control Técnico:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
       },
     });
 
@@ -231,7 +236,8 @@ export class RequirementLayerRegistry {
       },
       renderDetail: (art, normative, relPath) => {
         const fm = art.frontmatter;
-        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${relPath}\`](file:///${art.file.replace(/\\/g, '/')})\n- **Principio GDPR:** \`${fm['privacy-principle'] || 'data-minimization'}\` | **LINDDUN:** \`${fm['linddun-category'] || 'identifiability'}\`\n- **Control de Privacidad:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
+        const posixRel = relPath.replace(/\\/g, '/');
+        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${posixRel}\`](${posixRel})\n- **Principio GDPR:** \`${fm['privacy-principle'] || 'data-minimization'}\` | **LINDDUN:** \`${fm['linddun-category'] || 'identifiability'}\`\n- **Control de Privacidad:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
       },
     });
 
@@ -276,7 +282,8 @@ export class RequirementLayerRegistry {
       },
       renderDetail: (art, normative, relPath) => {
         const fm = art.frontmatter;
-        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${relPath}\`](file:///${art.file.replace(/\\/g, '/')})\n- **Nivel de Integridad:** \`${fm['safety-integrity-level'] || 'N/A'}\` | **Acción Fail-Safe:** \`${fm['fail-safe-action'] || 'SAFE_STATE'}\`\n- **Peligros Mitigados:** \`${Array.isArray(fm['mitigates-hazard']) ? fm['mitigates-hazard'].join(', ') : fm['mitigates-hazard'] || 'N/A'}\`\n- **Enunciado de Mitigación Operativa (Safety):**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
+        const posixRel = relPath.replace(/\\/g, '/');
+        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${posixRel}\`](${posixRel})\n- **Nivel de Integridad:** \`${fm['safety-integrity-level'] || 'N/A'}\` | **Acción Fail-Safe:** \`${fm['fail-safe-action'] || 'SAFE_STATE'}\`\n- **Peligros Mitigados:** \`${Array.isArray(fm['mitigates-hazard']) ? fm['mitigates-hazard'].join(', ') : fm['mitigates-hazard'] || 'N/A'}\`\n- **Enunciado de Mitigación Operativa (Safety):**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
       },
     });
 
@@ -291,9 +298,12 @@ export class RequirementLayerRegistry {
       matches: (fm) => {
         const id = fm.id || '';
         const cat = (fm.category || '').toLowerCase();
+        const type = (fm.type || '').toLowerCase();
         return (
           cat === 'quality' ||
           cat === 'constraint' ||
+          type === 'quality-requirement' ||
+          type === 'constraint' ||
           id.startsWith('QR-') ||
           id.startsWith('CON-') ||
           id.startsWith('ACON-') ||
@@ -336,12 +346,49 @@ export class RequirementLayerRegistry {
       },
       renderDetail: (art, normative, relPath) => {
         const fm = art.frontmatter;
-        let detail = `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${relPath}\`](file:///${art.file.replace(/\\/g, '/')})\n- **Tipo:** \`${fm.type || 'architecture'}\` | **Versión:** \`${fm.version || '1.0.0'}\` | **Estado:** \`${fm.status}\`\n`;
+        const posixRel = relPath.replace(/\\/g, '/');
+        let detail = `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${posixRel}\`](${posixRel})\n- **Tipo:** \`${fm.type || 'architecture'}\` | **Versión:** \`${fm.version || '1.0.0'}\` | **Estado:** \`${fm.status}\`\n`;
         if (Array.isArray(fm['satisfies-requirements']) && fm['satisfies-requirements'].length > 0) {
           detail += `- **Satisface Requerimientos:** \`${fm['satisfies-requirements'].join(', ')}\`\n`;
         }
         detail += `- **Definición / Límite Arquitectónico:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
         return detail;
+      },
+    });
+
+    // 5. Capa Modelo de Dominio PDaC v0.3 (TERM, LC, SB)
+    this.registerLayer({
+      id: 'domain-model',
+      name: 'Modelo de Dominio PDaC v0.3',
+      heading: 'Modelo de Dominio PDaC v0.3 (Domain Terms, Lifecycles & Structured Behaviours)',
+      description: 'Glosario ubicuo (`TERM-*`), máquinas de estado de dominio (`LC-*`) y comportamientos estructurados (`SB-*`).',
+      methodology: 'Product Definition as Code (PDaC v0.3)',
+      canonicalPrefixes: ['`TERM-*`', '`LC-*`', '`SB-*`'],
+      matches: (fm) => {
+        const id = fm.id || '';
+        const type = (fm.type || '').toLowerCase();
+        return (
+          type === 'domain-term' ||
+          type === 'domain-lifecycle' ||
+          type === 'structured-behaviour' ||
+          id.startsWith('TERM-') ||
+          id.startsWith('LC-') ||
+          id.startsWith('SB-')
+        );
+      },
+      renderSummaryHeaders: ['ID Artefacto', 'Tipo', 'Título', 'Estado', 'Referencias'],
+      renderSummaryRow: (art) => {
+        const fm = art.frontmatter;
+        const refs =
+          [fm.subject, fm.illustrates, fm['covers-transition']]
+            .filter((v): v is string => typeof v === 'string' && v.length > 0)
+            .join(', ') || 'N/A';
+        return `| **\`${fm.id}\`** | \`${fm.type || 'domain'}\` | ${fm.title || 'Sin título'} | \`${fm.status || 'active'}\` | \`${refs}\` |`;
+      },
+      renderDetail: (art, normative, relPath) => {
+        const fm = art.frontmatter;
+        const posixRel = relPath.replace(/\\/g, '/');
+        return `#### [${fm.id}] ${fm.title}\n- **Archivo Canónico:** [\`${posixRel}\`](${posixRel})\n- **Tipo:** \`${fm.type || 'domain'}\` | **Estado:** \`${fm.status}\`\n- **Definición / Comportamiento:**\n  > ${normative.replace(/\n/g, '\n  > ')}\n\n`;
       },
     });
   }
@@ -429,7 +476,6 @@ export function generateActiveRequirementsDocument(
     'use-case',
     'journey',
     'business-rule',
-    'domain-term',
     'bounded-context',
     'abuse-case',
     'data-asset',

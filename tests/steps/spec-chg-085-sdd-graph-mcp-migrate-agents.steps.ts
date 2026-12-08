@@ -43,7 +43,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       const graph = await buildGraphElements(tmpDir);
       hasTerm = graph.elements.some((el) => el.data.id === 'TERM-001');
       hasCon = graph.elements.some((el) => el.data.id === 'CON-001');
-      skillsSync = verifySkillsIntegrity(process.cwd()).passed;
+      skillsSync = verifySkillsIntegrity(process.cwd()).success;
     } finally {
       if (tmpDir && fs.existsSync(tmpDir)) {
         fs.rmSync(tmpDir, { recursive: true, force: true });

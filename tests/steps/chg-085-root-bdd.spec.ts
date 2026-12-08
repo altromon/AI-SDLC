@@ -72,10 +72,6 @@ async function executeAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
 }
 
 describe('CHG-085 Root Executable BDD Suite', () => {
-  beforeAll(() => {
-    resetVerificationEvidence(path.join(ROOT_DIR, EVIDENCE_REL), { rootDir: ROOT_DIR });
-  });
-
   for (const spec of CHG_085_BDD_SPECS) {
     it(`executes ${spec.id} and emits fresh verification evidence`, async () => {
       await executeAndRecordSpec(spec);

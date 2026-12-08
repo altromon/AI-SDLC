@@ -57,6 +57,18 @@ export function registerSteps(registry: BddStepRegistry): void {
         '---\nid: CON-001\ntype: constraint\ntitle: Con 001\nstatus: active\n---\n## Rule\nMust hold.\n',
         'utf-8'
       );
+      fs.mkdirSync(path.join(tmpDir, 'specs/architecture'), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpDir, 'specs/architecture/cmp-001.md'),
+        '---\nid: CMP-001\ntype: component\ntitle: CMP 001\nstatus: active\nimplements:\n  - FR-001\n  - FR-002\n  - CON-001\n---\n# CMP-001\n',
+        'utf-8'
+      );
+      fs.mkdirSync(path.join(tmpDir, 'tests/features'), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpDir, 'tests/features/fr-001.feature'),
+        '@FR-001 @FR-002 @CON-001\nFeature: FR 001\n  Scenario: Ok\n    Given a\n    Then b\n',
+        'utf-8'
+      );
       fs.writeFileSync(
         path.join(tmpDir, 'specs/product/fr-001.md'),
         '---\nid: FR-001\ntype: functional-requirement\ntitle: FR 001\nstatus: draft\nderived-from:\n  - UC-001\nuses-terms:\n  - TERM-001\nverification:\n  - scenario-ref: SB-001\n---\n## Requirement\nMust work.\n',
@@ -64,7 +76,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       );
       fs.writeFileSync(
         path.join(tmpDir, 'specs/product/FR-002-LEGACY.md'),
-        '---\nid: FR-002\ntype: requirement\ntitle: Legacy FR\nstatus: active\nversion: 1.0.0\nschema-version: "1.0"\ncategory: functional\n---\n# FR-002\n',
+        '---\nid: FR-002\ntype: requirement\ntitle: Legacy FR\nstatus: active\nversion: 1.0.0\nschema-version: "1.0"\ncategory: functional\nderived-from:\n  - UC-001\n---\n# FR-002\n',
         'utf-8'
       );
       fs.writeFileSync(
@@ -120,13 +132,13 @@ export function registerSteps(registry: BddStepRegistry): void {
       const inspected = await inspectElement('TERM-001', { rootDir: tmpDir });
       inspectorFound = inspected.found;
       const trace = await verifyTraceability({ rootDir: tmpDir });
-      traceabilityPassed = trace.passed;
+      traceabilityPassed = trace.success;
 
       migrateExit = await runMigrate({ root: tmpDir, force: true, backup: true });
-      migratedFrExists = fs.existsSync(path.join(tmpDir, 'specs/product/fr-002.md'));
+      migratedFrExists = fs.existsSync(path.join(tmpDir, 'specs/product/fr-002-legacy.md'));
 
       const skills = verifySkillsIntegrity(process.cwd());
-      skillsInSync = skills.passed;
+      skillsInSync = skills.success;
     } finally {
       if (tmpDir && fs.existsSync(tmpDir)) {
         fs.rmSync(tmpDir, { recursive: true, force: true });

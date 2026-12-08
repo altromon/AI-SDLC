@@ -146,7 +146,9 @@
           {
             "type": "object",
             "additionalProperties": false,
-            "required": ["scenario-ref"],
+            "required": [
+              "scenario-ref"
+            ],
             "properties": {
               "scenario-ref": {
                 "type": "string",
@@ -157,10 +159,18 @@
           {
             "type": "object",
             "additionalProperties": false,
-            "required": ["scenario"],
+            "required": [
+              "scenario"
+            ],
             "properties": {
-              "scenario": { "type": "string", "minLength": 1 },
-              "id": { "type": "string", "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$" }
+              "scenario": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"
+              }
             }
           }
         ]

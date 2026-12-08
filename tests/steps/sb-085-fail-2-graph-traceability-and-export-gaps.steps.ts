@@ -40,7 +40,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       const graph = await buildGraphElements(tmpDir);
       hasTermNode = graph.elements.some((el) => el.data.id === 'TERM-001');
       const trace = await verifyTraceability({ rootDir: tmpDir });
-      tracePassed = trace.passed;
+      tracePassed = trace.success;
       exportedMarkdown = runExportScript(tmpDir);
     } finally {
       if (tmpDir && fs.existsSync(tmpDir)) {

@@ -13,7 +13,7 @@ Use this skill when **a security, secrets, privacy, or license gate fails** (e.g
 ## End-to-End Execution Playbook
 
 ### Step 1: Secrets & SAST Triage (Exit Code 4)
-1. Run `npx aisdlc verify security --diff --format sarif -o reports/security.sarif` (add `--gitleaks` or `--semgrep` if native binaries are installed).
+1. Run `npx aisdlc verify security --diff --format sarif -o reports/security.sarif` (add `--gitleaks` or `--semgrep` if native binaries are installed) and verify `QR`-aligned `SEC-REQ-*` coverage in `reports/verification-evidence.json`.
 2. For polyglot repositories, run `npx aisdlc verify sast --orchestrate` or ingest external OASIS SARIF v2.1.0 files via `npx aisdlc verify sast --sarif <path...>`.
 3. **Immediate Secret Remediation**: If real credentials are detected, halt feature work, rotate the secret, and remove it from code/history.
 4. **Audited Suppressions**: Never silence findings with inline linter disables. False positives require an audited suppression entry with justification and expiration reviewed by `agent-adversary` / human Tech Lead.

@@ -206,6 +206,10 @@ export interface ProductHandoffSubgraph {
   dataAssets?: string[];
   privacyRopa?: string[];
   actors?: string[];
+  domainLifecycles?: string[];
+  structuredBehaviours?: string[];
+  domainTerms?: string[];
+  constraints?: string[];
   [key: string]: unknown;
 }
 

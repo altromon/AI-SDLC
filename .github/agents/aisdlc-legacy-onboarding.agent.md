@@ -36,13 +36,13 @@ Before modifying any code or creating SDD changes, run diagnostic verifiers to q
 Instead of attempting to document 100% of a legacy monolith upfront, apply **bounded retro-inception** focused on the system boundary and the domain areas under active evolution:
 1. **System Vision & Context (`ARCH-INTRO-001`)**: Use [`agent-product-analyst`](../../agents/agent-product-analyst.md) to document the current system's mission, primary actors (`ACT-*`), and top quality goals (`QR-*`) in `specs/architecture/ARCH-INTRO-001.md`.
 2. **As-Is Component Mapping (`CMP-*` & `ADR-*`)**: Use [`agent-system-architect`](../../agents/agent-system-architect.md) — running `query_code_graph` (`npx aisdlc graph query <module-or-entrypoint>`) Read-First to map real imports, symbols, and couplings — to capture existing core modules/services into `specs/architecture/CMP-*.md` and historical architectural constraints (`CON-*`, `ADR-*`).
-3. **Core Use Cases Extraction (`UC-*`, `FR-*`)**: Extract canonical `UC-*` and `FR-*` artifacts in `specs/product/` for the specific bounded context or module that will be modified or extended next, including Gherkin acceptance scenarios reflecting current expected behavior (characterization specs).
+3. **Core Use Cases & Domain Model Extraction (`UC-*`, `TERM-*`, `LC-*`, `SB-*`, `FR-*`)**: Extract canonical `UC-*`, `TERM-*`, `LC-*`, `SB-*`, and `FR-*` artifacts (`derived-from`, closed `v1alpha2` schemas, lowercase `PRODUCT101` filenames) in `specs/product/` for the specific bounded context or module that will be modified or extended next, capturing characterization scenarios in `SB-*`/`LC-*` (and migrating legacy v4 specs with `npx aisdlc migrate` v5.0.0 when applicable).
 4. **Threat & Privacy Boundary Mapping (`agent-threat-modeler` ➔ `agent-privacy-officer`)**: Map existing trust zones (`SEC-ENC-*`), active threat vectors (`ACT-THREAT-*`, `ABUSE-*`, `SEC-REQ-*`), and personal data inventories (`DATA-ASSET-*`, `PRIV-ROPA-*`, `PRIV-REQ-*`) on the target module.
 5. **Retro-Inception Checkpoint (`agent-auditor` $\parallel$ `agent-adversary`)**: Concurrently inspect reverse-engineered artifacts, evaluate fidelity vs. unnecessary modeling overhead, and consolidate fixes.
 
 ### Step 4: Characterization Testing & Synchronization
-1. Run MCP tool `sdd_check_fix` (`npx aisdlc check --fix`) to extract `.feature` files and compute canonical SHA-256 digests.
-2. Run `verify_schemas` and `verify_pdac` to confirm the reverse-engineered baseline graph is structurally valid and drift-free.
+1. Run MCP tool `sdd_check_fix` (`npx aisdlc check --fix`) and `npx aisdlc pdac recite` to compile `SB-*`/`LC-*` `.feature` files, recite domain models, and compute canonical SHA-256 digests.
+2. Run `verify_schemas` and `verify_pdac` to confirm the reverse-engineered baseline graph is structurally valid and drift-free (emitting `reports/verification-evidence.json` on test runs).
 3. Run `report_quality` (`npx aisdlc report quality`) and `report_dashboard` (`npx aisdlc report dashboard`) to generate the local baseline quality report and interactive dashboard for inspection (commit global `reports/` only on the onboarding baseline or post-merge on `main`, never on parallel feature PRs).
 4. Push final baseline commits (`git push`) and mark the onboarding Draft PR/MR ready (`gh pr ready` / `glab mr update --ready`) for human Tech Lead review before merging to `main`.
 
@@ -63,8 +63,8 @@ Once the target domain's baseline artifacts (`ARCH-INTRO-*`, `UC-*`, `FR-*`, `CM
 - Secrets & SAST: `npx aisdlc verify security` (exit code 4 = halt & rotate secrets immediately)
 - Privacy & PII: `npx aisdlc verify privacy` (exit code 5 = PII in logs/prompts/seeds)
 
-## Bounded Retro-Inception Rules
-- Document only the system boundary (`ARCH-INTRO-001`, core `CMP-*`) and the specific domain under active evolution (`UC-*`, `FR-*`).
+## Bounded Retro-Inception Rules (PDaC v0.3)
+- Document only the system boundary (`ARCH-INTRO-001`, core `CMP-*`) and the specific domain under active evolution (`UC-*`, `TERM-*`, `LC-*`, `SB-*`, `FR-*` with `derived-from` and closed `v1alpha2` schemas).
 - **Zero Drive-By Rewrites**: Never mass-refactor untouched legacy modules. Apply the Strangler / Boy Scout rule via governed SDD tasks (`TSK-*`).
-- **Characterization First**: Capture existing behavior in `FR-*` Gherkin scenarios before modifying logic.
+- **Characterization First**: Capture existing behavior in `SB-*` / `LC-*` scenarios (never fenced Gherkin in `FR-*`), run `npx aisdlc pdac recite`, and upgrade legacy v4 specs with `npx aisdlc migrate` v5.0.0 before modifying logic.
 

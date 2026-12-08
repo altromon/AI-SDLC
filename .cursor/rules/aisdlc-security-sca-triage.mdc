@@ -14,7 +14,7 @@ Use this skill when **a security, secrets, privacy, or license gate fails** (e.g
 ## End-to-End Execution Playbook
 
 ### Step 1: Secrets & SAST Triage (Exit Code 4)
-1. Run `npx aisdlc verify security --diff --format sarif -o reports/security.sarif` (add `--gitleaks` or `--semgrep` if native binaries are installed).
+1. Run `npx aisdlc verify security --diff --format sarif -o reports/security.sarif` (add `--gitleaks` or `--semgrep` if native binaries are installed) and verify `QR`-aligned `SEC-REQ-*` coverage in `reports/verification-evidence.json`.
 2. For polyglot repositories, run `npx aisdlc verify sast --orchestrate` or ingest external OASIS SARIF v2.1.0 files via `npx aisdlc verify sast --sarif <path...>`.
 3. **Immediate Secret Remediation**: If real credentials are detected, halt feature work, rotate the secret, and remove it from code/history.
 4. **Audited Suppressions**: Never silence findings with inline linter disables. False positives require an audited suppression entry with justification and expiration reviewed by `agent-adversary` / human Tech Lead.
@@ -28,9 +28,10 @@ Use this skill when **a security, secrets, privacy, or license gate fails** (e.g
 2. Block `GPL`/`AGPL` (viral) and `BSL`/`SSPL` (commercial) unless a human-approved `templates/compliance/commercial-acquisition-request.template.md` authorization is recorded.
 # Security, Privacy & License Triage Reference
 
-## Deterministic Exit Codes
+## Deterministic Exit Codes & PDaC v0.3 Alignment
 - Exit Code `4`: Gate 11 (Secrets) or Gate 12 (SAST) CRITICAL/HIGH failure.
 - Exit Code `5`: Gate 8 (Privacy/PII) CRITICAL/HIGH failure.
+- Verify `QR`-aligned `SEC-REQ-*` / `PRIV-REQ-*` coverage via `npx aisdlc pdac recite` and `reports/verification-evidence.json`.
 
 ## SPDX License Policy Categories (`license-policy.yaml`)
 - `ALLOW`: `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `Unlicense`, `CC0-1.0`, `0BSD`.

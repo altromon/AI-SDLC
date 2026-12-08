@@ -7,7 +7,12 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { registerSddDepositTool } from '../src/tools/lifecycle.js';
+import {
+  extractDepositExtras,
+  registerSddDepositTool,
+  resolveDepositChangeDirName,
+  validateDepositIdArrays,
+} from '../src/tools/lifecycle.js';
 
 describe('CHG-085 TSK-085-01: MCP sdd_deposit PDaC v0.3 & Security/Privacy', () => {
   let tmpDir: string;
@@ -65,5 +70,13 @@ describe('CHG-085 TSK-085-01: MCP sdd_deposit PDaC v0.3 & Security/Privacy', () 
       requirements: ['../FR-001\nstatus: active'],
     });
     expect(res.isError).toBe(true);
+  });
+
+  it('unit tests validateDepositIdArrays, extractDepositExtras, and resolveDepositChangeDirName', () => {
+    expect(() => validateDepositIdArrays([['LC-001', 'SB-001']])).not.toThrow();
+    expect(() => validateDepositIdArrays([['../BAD']])).toThrow();
+    const extras = extractDepositExtras({ domainTerms: ['TERM-001'], constraints: ['CON-001'] });
+    expect(extras).toEqual({ domainTerms: ['TERM-001'], constraints: ['CON-001'] });
+    expect(resolveDepositChangeDirName(tmpDir, 'CHG-001')).toBe('chg-001');
   });
 });

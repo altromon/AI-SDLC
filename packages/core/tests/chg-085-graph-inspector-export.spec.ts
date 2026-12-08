@@ -85,12 +85,27 @@ describe('CHG-085 TSK-085-02: Graph, Dashboard XSS, Inspector, Traceability, Con
   });
 
   it('inspectElement & verifyTraceability resolve TERM, LC, SB, CON and bilingual headings', async () => {
+    fs.mkdirSync(path.join(tmpDir, 'specs/architecture'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, 'specs/architecture/cmp-001.md'),
+      '---\nid: CMP-001\ntype: component\ntitle: CMP 001\nstatus: active\nimplements:\n  - FR-001\n  - CON-001\n---\n# CMP-001\n',
+      'utf-8'
+    );
+    fs.mkdirSync(path.join(tmpDir, 'tests/features'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, 'tests/features/fr-001.feature'),
+      '@FR-001 @CON-001\nFeature: FR 001\n  Scenario: Nominal\n    Given a\n    When b\n    Then c\n',
+      'utf-8'
+    );
+
     const res = await inspectElement('FR-001', { rootDir: tmpDir });
     expect(res.found).toBe(true);
     expect(JSON.stringify(res)).toContain('Debe funcionar correctamente.');
 
     const trace = await verifyTraceability({ rootDir: tmpDir });
-    expect(trace.passed).toBe(true);
+    const frRow = trace.rows.find((r) => r.id === 'FR-001');
+    expect(frRow?.productStatus).toBe('COMPLIANT');
+    expect(trace.success).toBe(true);
   });
 
   it('DefaultTaskContextPacker indexes specs/product PDaC v0.3 artifacts', async () => {

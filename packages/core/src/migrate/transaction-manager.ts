@@ -111,13 +111,14 @@ export class TransactionManager implements ITransactionManager {
 
   public rollbackSync(repoRoot: string, backupPath?: string): void {
     const resolvedRoot = path.resolve(repoRoot);
+    const resolvedBackup = backupPath ? path.resolve(resolvedRoot, backupPath) : undefined;
 
-    if (backupPath && fs.existsSync(backupPath)) {
-      const manifestFile = path.join(backupPath, 'manifest.json');
+    if (resolvedBackup && fs.existsSync(resolvedBackup)) {
+      const manifestFile = path.join(resolvedBackup, 'manifest.json');
       if (fs.existsSync(manifestFile)) {
-        restoreFromManifestSync(backupPath, resolvedRoot);
+        restoreFromManifestSync(resolvedBackup, resolvedRoot);
       } else {
-        restoreDirRecursiveSync(backupPath, resolvedRoot, backupPath);
+        restoreDirRecursiveSync(resolvedBackup, resolvedRoot, resolvedBackup);
       }
     }
 

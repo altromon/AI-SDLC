@@ -7,7 +7,9 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import * as core from '../src/index.js';
-import { integrateSddChange, scaffoldSddChange } from '../src/index.js';
+import { integrateSddChange, scaffoldSddChange, validateCanonicalArtifactId } from '../src/index.js';
+import { syncGherkinIfApplicable } from '../src/adapters/sdd/integration.js';
+import { buildMissingDraftFrontmatter } from '../src/adapters/sdd/scaffold.js';
 
 describe('CHG-085 TSK-085-01: SDD Integration, Scaffold & Handoff Schema (PDaC v0.3)', () => {
   let tmpDir: string;
@@ -126,9 +128,8 @@ describe('CHG-085 TSK-085-01: SDD Integration, Scaffold & Handoff Schema (PDaC v
 
     await scaffoldSddChange({
       rootDir: tmpDir,
-      title: 'Greenfield Scaffold Test',
-      profile: 'standard',
-      citations: ['UC-001-DEMO'],
+      name: 'Greenfield Scaffold Test',
+      profile: 'minor',
     });
 
     const productFiles = fs.readdirSync(path.join(tmpDir, 'specs/product'));
@@ -140,5 +141,24 @@ describe('CHG-085 TSK-085-01: SDD Integration, Scaffold & Handoff Schema (PDaC v
     expect(frContent).toContain('verification:');
     expect(frContent).not.toContain('schema-version:');
     expect(frContent).not.toContain('```gherkin');
+  });
+
+  it('unit tests validateCanonicalArtifactId, syncGherkinIfApplicable, and buildMissingDraftFrontmatter', () => {
+    expect(() => validateCanonicalArtifactId('SB-085-01')).not.toThrow();
+    expect(() => validateCanonicalArtifactId('../evil')).toThrow();
+
+    const noGherkin = syncGherkinIfApplicable(
+      'body',
+      { specBody: '', proposalScope: '', gherkinBlocks: ['Feature: X\n  Scenario: Y\n    Given a\n    Then b'] },
+      'FR-001',
+      1,
+      true
+    );
+    expect(noGherkin.changed).toBe(false);
+
+    const qrFm = buildMissingDraftFrontmatter('QR-001', 'quality-requirement', 'Reliability');
+    expect(qrFm['quality-attribute']).toBe('reliability');
+    expect(qrFm['applies-to']).toEqual(['UC-001']);
+    expect(Array.isArray(qrFm.verification)).toBe(true);
   });
 });
