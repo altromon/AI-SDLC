@@ -9,20 +9,20 @@
 @FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET @automated @regression
 Feature: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gate
   As a Product Owner or Tech Lead governing the v5 transition
-  I want mechanical migration of all 150 legacy artifacts paired with global PDaC blocking and a shrink-only ratchet
-  So that "verify:all" is strictly green on "feat/v5-pdac-deterministic-validation" from Ola 0 while preventing any new unformalized specs
+  I want mechanical migration of all 138 root and 8 example legacy artifacts paired with global PDaC blocking and shrink-only ratchets
+  So that "verify:all" and "verify:example" are strictly green on "feat/v5-pdac-deterministic-validation" from Ola 0 while preventing any new unformalized specs
 
   @nominal
-  Scenario: Mechanical migration aligns 150 existing artifacts and UC-083 validates natively outside pdac-v5-ratchet.json
-    Given the repository contains 150 pre-existing v4 product, security, and privacy artifacts plus the CHG-083 specifications
-    When "aisdlc migrate" and "aisdlc pdac recite" execute in Step 5 followed by "aisdlc verify all"
-    Then all 150 migrated artifacts and "UC-083" pass "PRODUCT*" and "AISDLC001" through "AISDLC003" with 0 errors
-    And all 23 "SEC-REQ-*" and 2 "PRIV-REQ-*" artifacts report 0 PDaC errors
-    And "UC-083", "TERM-083-*", "LC-083-*", "SB-083-*", "BR-083-*", and "FR-083-*" pass "AISDLC004" and "AISDLC008" with 0 entries in "pdac-v5-ratchet.json"
+  Scenario: Mechanical migration aligns 138 root and 8 example legacy artifacts and UC-083 validates natively outside pdac-v5-ratchet.json
+    Given the root repository contains 138 pre-existing v4 product, security, and privacy artifacts plus CHG-083 specs and "examples/sentinel-core/" contains 8 legacy artifacts
+    When "aisdlc migrate" and "aisdlc pdac recite" execute on root and "-r examples/sentinel-core" followed by "aisdlc verify all" and "pnpm run verify:example"
+    Then all 138 migrated root artifacts, 8 migrated example artifacts, and "UC-083" pass all 50 non-OpenSpec "PRODUCT*" validators and "AISDLC001" through "AISDLC003" with 0 errors
+    And all 25 root "SEC-REQ-*", 3 root "PRIV-REQ-*", and 1 example "SEC-REQ-*" report 0 PDaC errors
+    And "UC-083", "TERM-083-*", "LC-083-*", "SB-083-*", "BR-083-*", "FR-083-*", "SEC-REQ-083-*", and "PRIV-REQ-083-01" pass "AISDLC004" and "AISDLC008" with 0 entries in "pdac-v5-ratchet.json"
 
   @boundary
   Scenario Outline: Shrink-only pdac-v5-ratchet.json enforces monotonic reduction across waves
-    Given "pdac-v5-ratchet.json" initially records 49 legacy "UC-*" IDs and 82 legacy requirement IDs
+    Given root "pdac-v5-ratchet.json" initially records 48 legacy "UC-*" IDs and 79 legacy requirement IDs
     When "<ratchet_mutation>" occurs in a subsequent commit
     Then "aisdlc verify pdac" returns "<gate_outcome>"
 

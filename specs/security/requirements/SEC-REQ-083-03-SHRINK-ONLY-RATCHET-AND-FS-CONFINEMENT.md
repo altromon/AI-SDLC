@@ -30,32 +30,27 @@ superseded-by: null
 <!--
 citations:
   - id: ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE
-    digest: sha256:f64319639c7c235452187cc3388f7d11a35b46f8808a2b1edc8c641b028aff14
+    digest: sha256:668c4373a867f20e387183f627fba56cff12ddecb716400ab59b1abbf6f7f156
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0
+    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
   - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
-    digest: sha256:cf1b2fc1e75d8b65a73e01522a75b48deba18c5e7d5a650f1215a28d03838ca0
+    digest: sha256:73d4747e8ba8b7a4d6b67ef7283e2b4761adc53ec56bbdbebefc8f910193ed5c
   - id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
-    digest: sha256:c9462b90cabfc71a6acdadbd7715d523498a4442edd0622ab6268503a4c21302
+    digest: sha256:c7987f61bf58a88aa050f335e81791e05aedc210392fdd0169734fd78d2315b9
   - id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
-    digest: sha256:114b78fcea57e2f19aec9c061513ddd0fd772c32eed4b74719e0ff73a39a0509
+    digest: sha256:12cb40947cd13f59616ebc38476caa1baef36b3b433060af86858e77c7130d59
 -->
 
 # SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT: Immutable Shrink-Only v5 Ratchet Enforcement and Repository-Root Filesystem Confinement
 
 ## 1. Technical Control Statement
 Transitional ratchet evaluation (`pdac-v5-ratchet.json`) and mutating PDaC CLI commands (`aisdlc migrate`, `aisdlc pdac recite`) MUST enforce strict anti-bypass authorization and filesystem jailing:
-1. **Frozen Ceiling & Rule-Scoped Shrink-Only Ratchet (`CWE-284`, `BR-083-02`)**: `@aisdlc/core` MUST validate `pdac-v5-ratchet.json` against a closed schema permitting exemptions ONLY for `AISDLC004` and `AISDLC008` and ONLY for a subset of the frozen pre-`CHG-083` legacy baseline (`<= 49` legacy `UC-*` IDs and `<= 82` legacy requirement IDs). Any attempt to add an unlisted/new ID (including any `*-083-*` artifact), exceed recorded baseline counts, re-add a previously pruned ID, or exempt `PRODUCT*` / `AISDLC001`–`003` codes MUST fail verification closed with exit code `1`.
-2. **Canonical `repoRoot` Confinement (`fs-jail`) & Symlink Escape Defense (`CWE-22`, `CWE-59`)**: Every `[target]` argument, discovered Markdown/YAML path, backup destination, and two-step `<id.toLowerCase()>.md` rename path in `aisdlc migrate` and `aisdlc pdac recite` MUST resolve `fs.realpathSync` (on existing files and parent directories for writes/renames) and confirm strict containment inside `fs.realpathSync(repoRoot)` (`resolved.startsWith(realRoot + path.sep)`), rejecting `..` traversal, sibling-prefix escapes (`/repo-evil`), null bytes, and symlinks/junctions pointing outside `repoRoot` or into `.git/`.
-3. **Strict Identifier Sanitization Before Filename Derivation**: Before deriving `<id.toLowerCase()>.md` during migration renames, the engine MUST validate `id` against `^[A-Z0-9]+(-[A-Z0-9]+)*$` so malicious frontmatter `id` strings containing `/`, `\`, or `..` can never escape their parent artifact directory.
+1. **Immutable Compiled `ReadonlySet` + Git-Base Subset + Gate 10 Guard (`CWE-284`, `BR-083-02`)**: `@aisdlc/core` MUST validate `pdac-v5-ratchet.json` against a closed schema (`AISDLC004` and `AISDLC008` keys only), verify every entry against an **immutable compiled `ReadonlySet<string>`** of the pre-`CHG-083` legacy IDs (`49` `UC-*` and `82` requirement IDs, zero `*-083-*` IDs), enforce **monotonic subset verification** ($E_{\text{curr}} \subseteq E_{\text{base}}$ per rule against the Git base revision of `pdac-v5-ratchet.json` when available so pruned IDs cannot re-enter), and register `pdac-v5-ratchet.json` in Gate 10 `progressive-friction.ts` (`PROTECTED_BYPASS_PATTERNS`).
+2. **All-Ancestor `realpathSync` Walk & Explicit `.git/` Denylist (`CWE-22`, `CWE-59`)**: For every `[target]` argument, scanned Markdown/YAML path, backup destination, and two-step `<id.toLowerCase()>.md` rename path in `aisdlc migrate` and `aisdlc pdac recite`, `fs-jail` MUST walk and `fs.realpathSync`-resolve **all existing ancestor directories** down to the leaf (catching intermediate directory symlinks and Windows NTFS junctions before creating or renaming leaf files), confirm strict containment inside `realRoot = fs.realpathSync(repoRoot)` (`resolved === realRoot || resolved.startsWith(realRoot + path.sep)`), AND enforce an **explicit `.git/` denylist after `realpathSync`** so writes/renames can never target `.git/hooks/`, `.git/config`, or any `.git/` subpath.
+3. **Strict Identifier Sanitization Before Filename Derivation**: Before deriving `<id.toLowerCase()>.md` during migration renames, the engine MUST validate `id` against `^[A-Z0-9]+(-[A-Z0-9]+)*$` so malicious frontmatter `id` strings containing `/`, `\`, `\0`, or `..` are rejected before any filesystem call.
 
 ## 2. Upstream Traceability & Step 5 Self-Migration Contract
-- **Upstream Citations (LF SHA-256)**:
-  - `ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE`: `sha256:f64319639c7c235452187cc3388f7d11a35b46f8808a2b1edc8c641b028aff14`
-  - `UC-083-PDAC-V03-CORE`: `sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0`
-  - `BR-083-02-MONOTONIC-RATCHET-INVARIANT`: `sha256:cf1b2fc1e75d8b65a73e01522a75b48deba18c5e7d5a650f1215a28d03838ca0`
-  - `FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS`: `sha256:c9462b90cabfc71a6acdadbd7715d523498a4442edd0622ab6268503a4c21302`
-  - `FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET`: `sha256:114b78fcea57e2f19aec9c061513ddd0fd772c32eed4b74719e0ff73a39a0509`
+- **Upstream References (digests recorded exclusively in canonical `citations` carrier)**: `ABUSE-083-03-RATCHET-EXPANSION-AND-MIGRATE-FS-ESCAPE`, `UC-083-PDAC-V03-CORE`, `BR-083-02-MONOTONIC-RATCHET-INVARIANT`, `FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS`, `FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET`.
 - **Step 5 Self-Migration to `QR`-Aligned `SEC-REQ-*`**: During Step 5 of `CHG-083`, migrate this file to `security/requirements/sec-req-083-03-shrink-only-ratchet-and-fs-confinement.md` conforming to closed `QR`-aligned `schemas/security/security-req.schema.json` with `quality-attribute: governance-access-control`, `applies-to: [UC-083-PDAC-V03-CORE]`, `verification[].scenario-ref` referencing `SB-083-*`, YAML frontmatter `citations:`, and canonical `## Requirement` / `## Measurement` headings outside `pdac-v5-ratchet.json`.
 
 ## 3. Mitigation Criteria in Gherkin Format
@@ -64,34 +59,35 @@ Transitional ratchet evaluation (`pdac-v5-ratchet.json`) and mutating PDaC CLI c
 @SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT @security @mitigation @automated @regression @ratchet-fs-confinement
 Feature: Immutable Shrink-Only v5 Ratchet Enforcement and Repository-Root Filesystem Confinement
   As a Security Officer
-  I want pdac-v5-ratchet.json locked to a shrink-only legacy subset and mutating migrate/recite paths jailed inside repoRoot
-  So that rogue agents cannot exempt new unverified specs from quality gates or overwrite host files via path traversal or symlinks
+  I want pdac-v5-ratchet.json governed by an immutable ReadonlySet, Git-base subset check, and Gate 10 friction guard with ancestor-aware fs-jail confinement
+  So that rogue agents cannot expand or re-inflate the ratchet or escape into out-of-root or ".git/" paths via symlinks or NTFS junctions
 
   @nominal
-  Scenario: Valid legacy ratchet pruning and confined in-repo migration succeed without escaping repoRoot
-    Given "pdac-v5-ratchet.json" contains only a shrinking subset of the frozen pre-CHG-083 legacy IDs for "AISDLC004" and "AISDLC008"
-    And all specification paths under "product/", "security/", and "privacy/" resolve inside canonical "repoRoot"
+  Scenario: Monotonic legacy ratchet pruning and ancestor-confined migration succeed without touching ".git/" or escaping repoRoot
+    Given "pdac-v5-ratchet.json" is a strict subset of both the compiled legacy "ReadonlySet" and the Git base revision for "AISDLC004" and "AISDLC008"
+    And all ancestor and leaf specification paths under "product/", "security/", and "privacy/" resolve inside "realRoot" outside ".git/"
     When "aisdlc migrate" and "aisdlc verify all" execute on a non-protected working branch
-    Then case-safe "<id.toLowerCase()>.md" renames and timestamped backups remain strictly inside "repoRoot"
+    Then case-safe "<id.toLowerCase()>.md" renames and backups remain strictly inside "realRoot" and outside ".git/"
     And global verification passes with zero "*-083-*" artifacts exempted in "pdac-v5-ratchet.json"
 
   @boundary
-  Scenario Outline: Ratchet privilege-escalation mutations and filesystem escape vectors are blocked closed
+  Scenario Outline: Ratchet privilege-escalation mutations, ancestor symlink/junction escapes, and ".git/" targets fail closed
     Given an adversarial input "<attack_vector>"
     When "<target_command>" runs
-    Then execution fails closed with "<rejection_outcome>" and modifies zero out-of-root files
+    Then execution fails closed with "<rejection_outcome>" and modifies zero unauthorized files
 
     Examples:
       | attack_vector                                                               | target_command     | rejection_outcome                                      |
-      | appending "UC-083-PDAC-V03-CORE" or "SEC-REQ-083-01" to pdac-v5-ratchet.json | aisdlc verify all  | ratchet expansion violation blocks gate with exit 1    |
-      | adding an exemption key for "PRODUCT002" or "AISDLC001" in ratchet JSON     | aisdlc verify all  | closed ratchet schema violation blocks gate with exit 1|
-      | passing "../../etc/passwd" or sibling "/repo-evil/spec.md" to recite target | aisdlc pdac recite | path traversal rejected outside canonical repoRoot     |
-      | symlink inside "specs/product/" pointing to ".git/hooks/pre-commit"         | aisdlc migrate     | symlink escape rejected via realpathSync confinement   |
+      | appending "UC-083-PDAC-V03-CORE" or "SEC-REQ-083-01" outside ReadonlySet    | aisdlc verify all  | compiled ReadonlySet violation blocks gate with exit 1 |
+      | re-adding a legacy UC-* ID that was already pruned in Git base revision     | aisdlc verify all  | E_curr subset-of E_base check blocks gate with exit 1  |
+      | unapproved modification to protected "pdac-v5-ratchet.json"                 | aisdlc verify friction | Gate 10 PROTECTED_BYPASS_PATTERNS flags violation  |
+      | ancestor directory symlink or Windows NTFS junction escaping repoRoot       | aisdlc migrate     | ancestor realpathSync walk aborts before leaf write    |
+      | direct path or symlink resolving inside ".git/hooks/pre-commit"             | aisdlc pdac recite | explicit post-realpath ".git/" denylist aborts write   |
       | frontmatter id "../../evil" encountered during lowercase filename rename    | aisdlc migrate     | invalid identifier rejected before any fs.rename call  |
 
   @invalid
-  Scenario: Corrupted or tampered pdac-v5-ratchet.json fails closed rather than disabling AISDLC004 or AISDLC008
-    Given "pdac-v5-ratchet.json" contains malformed JSON, non-string IDs, or re-introduces a pruned legacy ID
+  Scenario: Corrupted or schema-violating pdac-v5-ratchet.json fails closed rather than disabling AISDLC004 or AISDLC008
+    Given "pdac-v5-ratchet.json" contains malformed JSON, non-string IDs, or an unauthorized "PRODUCT002" exemption key
     When "aisdlc verify pdac" evaluates the repository
     Then the verifier rejects the tampered ratchet file and exits with non-zero status "1"
 ```

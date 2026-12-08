@@ -32,23 +32,23 @@ superseded-by: null
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0
+    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
   - id: FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
-    digest: sha256:3217620bcd71a3e36db23649450c4bb93e30ab56b8cebaf6acc9feae6031068a
+    digest: sha256:193438d9406c2ff8fc1af310aeae3dfd2d2ee83002d1b15e7511844f3d437850
   - id: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
-    digest: sha256:119420e6340c13bb07a3c54f4896ef3d0391e4d6e5b314b53f346907d7e7f799
+    digest: sha256:9c8a1b827069736e8158270a4db05a69d7e4754bc9ee1114f877b4ce286747d0
   - id: FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
-    digest: sha256:c9462b90cabfc71a6acdadbd7715d523498a4442edd0622ab6268503a4c21302
+    digest: sha256:c7987f61bf58a88aa050f335e81791e05aedc210392fdd0169734fd78d2315b9
   - id: FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
-    digest: sha256:114b78fcea57e2f19aec9c061513ddd0fd772c32eed4b74719e0ff73a39a0509
+    digest: sha256:12cb40947cd13f59616ebc38476caa1baef36b3b433060af86858e77c7130d59
   - id: SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
-    digest: sha256:e51848faa0eff0138e53e09fc207c34f163b9530a38db07369d5211d8aef56bf
+    digest: sha256:01e9b112d11cefbe7b12346898519b8653828d6c3728558856d65d94644a5f4f
   - id: SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
-    digest: sha256:3cfb11690aef103c7e95b7689701ef6c70d1c2711f771d99718d700f212f6fad
+    digest: sha256:c339a0109f45ca343606b3979e1367d278a4b421a6de79174b1cfa80e5b052aa
   - id: DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS
-    digest: sha256:3e91da5d22f30313bac910c9f6a3325bb8f9c5c4626b39690de053447b24ae28
+    digest: sha256:fa046ba4dd0c271ff6cdd29675929ac6d4e878209adce2c0ebc09059f35b5da6
   - id: PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION
-    digest: sha256:455dd3dc071f3b3e4882cce6d89734ba85cf69686c98fab2a15e293938a9b31d
+    digest: sha256:fa001e4268ea626cc6b26b2f25ae82e34036beceebddb0727acc8d0a06c38ce3
 -->
 
 # PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION: PDaC Diagnostic, Verification Evidence, and Migration Backup Data Minimization
@@ -56,7 +56,7 @@ citations:
 ## 1. Technical Privacy Control Statement
 `@aisdlc/core`, `@aisdlc/cli`, and the MCP tools wrapping them MUST enforce GDPR Art. 5(1)(c) / Art. 25 and `privacy-policy.yaml` (`CONFIDENTIAL_PII`: `allow_in_logs: false`, `allow_in_llm_prompts: false`) for `DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS` across every PDaC v0.3 output surface introduced by `UC-083-PDAC-V03-CORE`:
 1. **Host-Path Redaction in Diagnostics and Summaries**: Text and `--json` / `--format json` outputs of `aisdlc verify pdac`, `aisdlc verify schemas`, `aisdlc pdac recite`, and `aisdlc migrate` (including `PRODUCT001`–`113`, `AISDLC001`–`004`, `AISDLC008` diagnostics, recite/migrate summaries, and the reported backup location) MUST express every path as a `repoRoot`-relative POSIX path. Absolute host prefixes revealing an OS username (`/home/<operator>/`, `/Users/<operator>/`, `C:\Users\<operator>\`) MUST NOT appear.
-2. **No Raw-Value Echo of Author Identifiers**: Schema/YAML diagnostics (`PRODUCT001`, `PRODUCT002`, `PRODUCT050`) MUST locate defects through structural keywords and RFC 6901 JSON Pointers (`field`) only, and MUST NOT echo the offending scalar value, so author names, author emails, or other incidental identifiers in artifact content never reach CI logs or LLM prompt contexts.
+2. **No Raw-Value Echo of Author Identifiers**: Schema/YAML diagnostics (`PRODUCT001`, `PRODUCT002`, `PRODUCT050`) and general schema verification across BOTH `packages/core/src/pdac/schema-registry.ts` AND `packages/core/src/verifiers/schemas.ts` (`KEYWORD_FORMATTERS.enum` and `KEYWORD_FORMATTERS.pattern`) MUST NOT interpolate raw `err.data` scalar values into diagnostic messages, reporting only RFC 6901 JSON Pointer `field` paths and structural expectations (such as `allowedValues` or `pattern`) so author names, author emails, or other incidental identifiers in artifact content never reach CI logs or LLM prompt contexts.
 3. **Closed Evidence Schemas**: `verification-evidence.schema.json` MUST keep `additionalProperties: false` so undeclared operator fields (e.g. `operator-email`, `executed-by-email`, `runner-host`) are rejected with `PRODUCT002` instead of being persisted in evidence manifests.
 4. **Local Gitignored Backup Confinement**: `aisdlc migrate` backups MUST remain verbatim (rollback integrity) but confined to the gitignored `.backup/migration-*` directory inside `repoRoot` (ensured before creation, `SEC-REQ-083-03` fs-jail), with `manifest.json` recording only relative paths, digests, and byte counts — never author identifiers or absolute host paths — and MUST never be staged, committed, or exported.
 
@@ -69,16 +69,8 @@ citations:
   - **Personal Data Asset**: `DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS` (`confidential-pii`, `session-only`, `hard-delete`).
   - **Record of Processing**: `PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION` (`legitimate-interests`, no subprocessors, no cross-border transfer).
   - **Special Category / High Risk**: Zero GDPR Art. 9 categories, zero `RESTRICTED_SENSITIVE_PII`, zero profiling → `dpia-required: false`.
-- **Upstream Citations (LF SHA-256)**:
-  - `UC-083-PDAC-V03-CORE`: `sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0`
-  - `FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY`: `sha256:3217620bcd71a3e36db23649450c4bb93e30ab56b8cebaf6acc9feae6031068a`
-  - `FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS`: `sha256:119420e6340c13bb07a3c54f4896ef3d0391e4d6e5b314b53f346907d7e7f799`
-  - `FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS`: `sha256:c9462b90cabfc71a6acdadbd7715d523498a4442edd0622ab6268503a4c21302`
-  - `FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET`: `sha256:114b78fcea57e2f19aec9c061513ddd0fd772c32eed4b74719e0ff73a39a0509`
-  - `SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING`: `sha256:a66129bb175298d67d1ceb27f1f832ea87462e003b91950b5817ad0d580611fe`
-  - `SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT`: `sha256:3cfb11690aef103c7e95b7689701ef6c70d1c2711f771d99718d700f212f6fad`
-  - `DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS`: `sha256:8116119d58d5e81a57ae54f79b5e1074fddc7b756dd5c595c924f45f242cacf1`
-  - `PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION`: `sha256:85f1e2f0585dfc7e7796fb775b58c7c26b061847c196104291ef62761fac5db7`
+- **Upstream Traceability (Canonical IDs; Cryptographic Digests Maintained Strictly in `<!-- citations: ... -->`)**:
+  - `UC-083-PDAC-V03-CORE`, `FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY`, `FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS`, `FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS`, `FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET`, `SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING`, `SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT`, `DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS`, and `PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION`.
 - **Step 5 Self-Migration to `QR`-Aligned `PRIV-REQ-*`**: During Step 5 of `CHG-083`, migrate this file to `privacy/requirements/priv-req-083-01-diagnostic-evidence-backup-minimization.md` conforming to the closed `QR`-aligned `schemas/privacy/privacy-req.schema.json` with `quality-attribute: privacy-data-minimization`, `applies-to: [UC-083-PDAC-V03-CORE]`, `verification[].scenario-ref` referencing the `SB-083-*` scenarios that exercise controls 1–4, YAML frontmatter `citations:`, and canonical `## Requirement` / `## Measurement` headings, validating natively outside `pdac-v5-ratchet.json` (never added to the ratchet).
 
 ## 3. Privacy Verification Criteria in Gherkin Format
@@ -107,6 +99,7 @@ Feature: PDaC Diagnostic, Verification Evidence, and Migration Backup Data Minim
     Examples:
       | input_condition                                                   | cli_operation             | minimization_outcome                                                    |
       | frontmatter scalar "dev@example.com" violating the schema at /title | aisdlc verify pdac --json | PRODUCT002 reports pointer "/title" without echoing "dev@example.com"   |
+      | invalid enum or pattern scalar "dev@example.com" in frontmatter     | aisdlc verify schemas     | schemas.ts reports field and structural rule without echoing err.data   |
       | Windows checkout under "C:\Users\operator\repo" with CRLF artifacts | aisdlc verify schemas     | diagnostics use relative POSIX paths without "C:\Users\operator"        |
       | migration of 1 legacy artifact authored by "dev@example.com"        | aisdlc migrate            | backup stays under gitignored ".backup/" and summary lists relative paths |
       | backup manifest written for a migrated artifact                     | aisdlc migrate            | manifest.json holds only relative path, sha256, and bytes per entry     |

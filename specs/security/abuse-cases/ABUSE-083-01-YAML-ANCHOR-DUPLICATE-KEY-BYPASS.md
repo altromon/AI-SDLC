@@ -21,9 +21,9 @@ superseded-by: null
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0
+    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
   - id: BR-083-01-DETERMINISTIC-PDAC-CONTRACT
-    digest: sha256:37a77221a01f6a6775f1476537e0acb2bf9ae7320d813cd86487df7b7c6d82e2
+    digest: sha256:2c2ecf2ec0ab6dd8c156eb5696145f7212f226c31158b1c048110d40385cb4f4
   - id: ACT-THREAT-COMPLIANCE-SPOOFER
     digest: sha256:3f76725535f08f5c54cd98be2873f0a9718bbd6a9e32dbd1273c5769c0c66248
 -->
@@ -32,20 +32,17 @@ citations:
 
 ## 1. Attack Vector and Exploitation Mechanics
 An adversary (`ACT-THREAT-COMPLIANCE-SPOOFER`) crafts malicious YAML inside Markdown specification frontmatters, `citation-sidecar` YAML files, or `verification-evidence` manifests evaluated by `@aisdlc/core`:
-1. **Duplicate-Key & Merge-Key (`<<`) Schema Shadowing (`CWE-1389`, `CWE-436`)**: Declaring duplicate YAML mapping keys (e.g., two `status`, `type`, `verification`, or `citations` keys) or `<<` merge keys so a permissive YAML loader overwrites keys in memory while line-based extractors read the first occurrence, bypassing closed-schema (`PRODUCT002`) and traceability (`PRODUCT006`/`PRODUCT061`) checks.
-2. **YAML Anchor/Alias Billion-Laughs Expansion & Unsafe Tags (`CWE-776`, `CWE-502`)**: Nesting recursive YAML anchors (`&a`) and aliases (`*a`) or custom tags (`!!js/function`) to exhaust CI runner memory/CPU during `aisdlc verify pdac` / `aisdlc verify schemas` or trigger unsafe deserialization and `__proto__` pollution (`CWE-1321`).
+1. **Duplicate-Key & Merge-Key (`<<`) Schema Shadowing (`CWE-1389`, `CWE-436`)**: Declaring duplicate YAML mapping keys (e.g., two `status`, `type`, `verification`, or `citations` keys) or unquoted `<<:` merge keys so permissive `yaml.load` callers or divergent frontmatter readers (`schemas.ts`, `pdac-graph.ts`, `traceability.ts`, `duplicates.ts`, `testing-coverage.ts`, `progressive-friction.ts`) observe different values, bypassing closed-schema (`PRODUCT002`) and traceability (`PRODUCT006`/`PRODUCT061`) checks.
+2. **Sub-256 KiB YAML Anchor/Alias Billion-Laughs Expansion & Unsafe Tags (`CWE-776`, `CWE-502`)**: Nesting compact recursive YAML anchors (`&a`) and aliases (`*a`) (well under 256 KiB raw bytes) or custom tags (`!tag`, `!!js/function`) that expand exponentially inside `yaml.load` before post-parse checks run, exhausting CI memory/CPU or triggering `__proto__` pollution (`CWE-1321`).
 
 ## 2. Attack Preconditions
 - Pull request or repository workspace introduces untrusted or agent-authored Markdown/YAML artifacts scanned by `verify:schemas` and `verify:pdac`.
-- Frontmatter or sidecar parsers permit YAML anchors, aliases, merge keys, duplicate keys, or divergent regex vs. AST extraction.
+- Frontmatter or sidecar parsers invoke `yaml.load` prior to structural pre-lexing of `&anchor`/`*alias`/`!tag`/`<<:` tokens, permit duplicate keys, or rely on divergent per-verifier regex parsers.
 
 ## 3. Potential Impact
 - Non-compliant or tampered specifications pass closed `v1alpha2` schema validation via parser-differential shadowing.
-- Denial of service against local developer CLI and CI verification pipelines via exponential alias expansion.
+- Denial of service against local developer CLI and CI verification pipelines via sub-256 KiB exponential alias expansion.
 
 ## 4. Upstream Cryptographic Traceability & Step 5 Migration Note
-- **Upstream Citations (LF SHA-256)**:
-  - `UC-083-PDAC-V03-CORE`: `sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0`
-  - `BR-083-01-DETERMINISTIC-PDAC-CONTRACT`: `sha256:37a77221a01f6a6775f1476537e0acb2bf9ae7320d813cd86487df7b7c6d82e2`
-  - `ACT-THREAT-COMPLIANCE-SPOOFER`: `sha256:6932b3170506f9642392f860ad4f5036f85df94ec73102be7f75710a7d6102ae`
+- **Upstream References (digests recorded exclusively in canonical `citations` carrier)**: `UC-083-PDAC-V03-CORE`, `BR-083-01-DETERMINISTIC-PDAC-CONTRACT`, `ACT-THREAT-COMPLIANCE-SPOOFER`.
 - **Step 5 Migration Note**: Kept isolated outside `product/` (`security/abuse-cases/abuse-083-01-yaml-anchor-duplicate-key-bypass.md`); once `abuse-case.schema.json` / sidecar citation support is finalized in Step 5 of `CHG-083`, `citations` pins are re-pinned via `aisdlc pdac recite` against the migrated `product/use-cases/uc-083-pdac-v03-core.md` raw-LF digest.

@@ -29,9 +29,9 @@ superseded-by: null
 <!--
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0
+    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
   - id: DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS
-    digest: sha256:3e91da5d22f30313bac910c9f6a3325bb8f9c5c4626b39690de053447b24ae28
+    digest: sha256:fa046ba4dd0c271ff6cdd29675929ac6d4e878209adce2c0ebc09059f35b5da6
 -->
 
 # PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION: Record of Processing Activity (GDPR Art. 30)

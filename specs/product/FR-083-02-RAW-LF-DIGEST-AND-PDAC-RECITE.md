@@ -19,7 +19,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0
+    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
 ---
 
 # FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE: RFC 0038 Raw LF Byte SHA-256 Digest Unification and Explicit Recite Command

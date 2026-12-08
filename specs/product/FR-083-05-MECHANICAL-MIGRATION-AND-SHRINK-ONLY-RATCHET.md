@@ -20,28 +20,28 @@ supersedes: null
 superseded-by: null
 citations:
   - id: UC-083-PDAC-V03-CORE
-    digest: sha256:8fdcfa4ebd3fe18b3ecd6c9a5fd6287d6e68e660d48417705e66df3a3709e1c0
+    digest: sha256:2feaa6eec9a4f31820cbd12218e0e37f26b998238a81dd5f8d12e3f3b4f850ee
   - id: BR-083-02-MONOTONIC-RATCHET-INVARIANT
-    digest: sha256:cf1b2fc1e75d8b65a73e01522a75b48deba18c5e7d5a650f1215a28d03838ca0
+    digest: sha256:73d4747e8ba8b7a4d6b67ef7283e2b4761adc53ec56bbdbebefc8f910193ed5c
 ---
 
 # FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gate
 
 ## 1. Normative Specification
-1. **Mechanical Repository Migration (`aisdlc migrate` + `aisdlc pdac recite`) in `#256`**:
-   - During Step 5 of `CHG-083` (`#256`), `aisdlc migrate` (with timestamped backup and protected-branch guard) + `aisdlc pdac recite` MUST mechanically migrate the repository's existing 150 artifacts (`10 ACT-*`, `2 JRN-*`, `3 BC-*`, `4 BR-*`, `49 UC-*`, `56 FR-*`, `1 QR-*`, `23 SEC-REQ-*`, `2 PRIV-REQ-*`) so that:
+1. **Mechanical Repository & Reference-Example Migration (`aisdlc migrate` + `aisdlc pdac recite`) in `#256`**:
+   - During Step 5 of `CHG-083` (`#256`), `aisdlc migrate` (with timestamped backup and protected-branch guard) + `aisdlc pdac recite` MUST mechanically migrate both the **root repository's `138` pre-`CHG-083` PDaC/QR-governed artifacts** (excluding `examples/` and `3` `ACT-THREAT-*` threat actors: `4 ACT-*`, `1 JRN-*`, `3 BC-*`, `3 BR-*`, `48 UC-*` [`35 active` + `13 draft`], `55 FR-*`, `0 QR-*`, `22 SEC-REQ-*`, `2 PRIV-REQ-*`) AND, via `aisdlc migrate -r examples/sentinel-core` + `aisdlc pdac recite -r examples/sentinel-core`, the **isolated `examples/sentinel-core/` workspace's `8` governed artifacts** (`2 ACT-*`, `1 JRN-*`, `1 BR-*`, `1 UC-*` [`UC-STREAM-TELEMETRY`], `1 FR-*`, `1 QR-*`, `1 SEC-REQ-*`, `0 PRIV-REQ-*`; validated separately by `pnpm run verify:example`) so that:
      - Legacy closed-schema-breaking frontmatter properties (`version`, `schema-version`, `supersedes`, `superseded-by`, `category`, `verifiable-by`, `acceptance-format`, `cucumber-tags`, `enforce-bdd-variants`, `role-type`, `in-context`, `derives-from`, `persona`, `related-use-cases`, etc.) are transformed deterministically into valid `v1alpha2` / `QR`-aligned frontmatters,
      - Artifact filenames align to `<id.toLowerCase()>.md` via two-step case-safe rename (`PRODUCT101` = 0 warnings) and `##` body headings conform to the closed homogeneous `en` or `es` table (`PRODUCT009` = 0 errors, `AISDLC001` = 0 errors),
-     - Existing `FR-*`, `QR-*`, `SEC-REQ-*`, and `PRIV-REQ-*` artifacts receive valid `v1alpha2` `verification` entries (`{ id, scenario }`) and `applies-to`/`quality-attribute` mappings so **all 23 `SEC-REQ-*` and 2 `PRIV-REQ-*` artifacts validate with 0 PDaC errors immediately**,
+     - Existing `FR-*`, `QR-*`, `SEC-REQ-*`, and `PRIV-REQ-*` artifacts receive valid `v1alpha2` `verification` entries (`{ id, scenario }`) and `applies-to`/`quality-attribute` mappings so **all `25` post-`083` root `SEC-REQ-*` (`22` legacy + `3` `SEC-REQ-083-*`), `3` post-`083` root `PRIV-REQ-*` (`2` legacy + `1` `PRIV-REQ-083-01`), and `1` `examples/sentinel-core/` `SEC-REQ-*` validate with 0 PDaC errors immediately**,
      - All citation digests across `specs/`, `product/`, `security/`, `privacy/`, `architecture/`, and `examples/sentinel-core/` are re-pinned to RFC 0038 raw-LF SHA-256 digests.
 2. **Immediate Global Blocking & Shrink-Only `pdac-v5-ratchet.json`**:
-   - `aisdlc verify all` MUST immediately block on any `PRODUCT*` error (and stale citation drift) or `AISDLC001`–`003` error across 100% of the repository on `feat/v5-pdac-deterministic-validation`.
-   - `pdac-v5-ratchet.json` MUST record ONLY the pre-existing `49` legacy `UC-*` IDs (for `AISDLC004`) and `82` legacy `FR-*`/`QR-*`/`SEC-REQ-*`/`PRIV-REQ-*` IDs (for `AISDLC008`), enforcing a strict monotonic shrink-only check:
-     - Any unlisted artifact (including `UC-083` and any newly created or touched artifact) MUST pass `AISDLC004` and `AISDLC008` with 0 errors,
-     - Adding new IDs or increasing counts in `pdac-v5-ratchet.json` MUST fail verification,
+   - `aisdlc verify all` (for the root repository, excluding `examples/`) and `pnpm run verify:example` (for `examples/sentinel-core/`) MUST immediately block on any of the 50 non-OpenSpec `PRODUCT*` errors (and stale citation drift) or `AISDLC001`–`003` errors across 100% of governed files on `feat/v5-pdac-deterministic-validation`.
+   - Root `pdac-v5-ratchet.json` MUST record ONLY the root repository's pre-existing **`48` legacy `UC-*` IDs** (for `AISDLC004`) and **`79` legacy requirement IDs** (`55 FR-* + 0 QR-* + 22 SEC-REQ-* + 2 PRIV-REQ-*` for `AISDLC008`), while `examples/sentinel-core/pdac-v5-ratchet.json` records ONLY its **`1` legacy `UC-*` ID** (`UC-STREAM-TELEMETRY`) and **`3` legacy requirement IDs** (`1 FR-* + 1 QR-* + 1 SEC-REQ-*`), enforcing a strict monotonic shrink-only check:
+     - Any unlisted artifact (including `UC-083`, `SEC-REQ-083-*`, `PRIV-REQ-083-01`, and any newly created or touched artifact) MUST pass `AISDLC004` and `AISDLC008` with 0 errors,
+     - Adding new IDs or increasing counts above the frozen ceiling in `pdac-v5-ratchet.json` MUST fail verification,
      - Formalized legacy IDs (delivered in `#254` and `#257`) MUST be pruned monotonically until `pdac-v5-ratchet.json` reaches `0` entries prior to merging `feat/v5-pdac-deterministic-validation` into `main`.
 3. **Native PDaC v0.3 Authoring for `UC-083` (Outside `pdac-v5-ratchet.json`)**:
-   - In Step 5 of `CHG-083`, `UC-083-PDAC-V03-CORE`, `BR-083-01-DETERMINISTIC-PDAC-CONTRACT`, `BR-083-02-MONOTONIC-RATCHET-INVARIANT`, and `FR-083-01`..`FR-083-05` MUST be migrated to native PDaC v0.3 files under `product/`, accompanied by `TERM-083-*` (`domain/terms/`), `LC-083-*` (`domain/lifecycles/`, with 1 initial + intermediate + `[NOMINAL]` & `[FAIL]` terminals), and `SB-083-*` (`behaviours/`, covering `UC-083` `[FAIL-j]` and `LC-083-*` transitions and referenced via `verification[].scenario-ref` in `FR-083-01`..`05`), with **zero** `083` IDs in `pdac-v5-ratchet.json`.
+   - In Step 5 of `CHG-083`, `UC-083-PDAC-V03-CORE`, `BR-083-01-DETERMINISTIC-PDAC-CONTRACT`, `BR-083-02-MONOTONIC-RATCHET-INVARIANT`, `FR-083-01`..`FR-083-05`, `SEC-REQ-083-01`..`03`, and `PRIV-REQ-083-01` MUST be migrated to native PDaC v0.3 / `QR`-aligned files, accompanied by `TERM-083-*` (`domain/terms/`), `LC-083-*` (`domain/lifecycles/`, with 1 initial + intermediate + single-polarity `[NOMINAL]` & `[FAIL]` terminals), and `SB-083-*` (`behaviours/`, declaring `[COVERS: NOMINAL]` and `[COVERS: FAIL-j]` under `## Intent`, covering `LC-083-*` transitions, and referenced via `verification[].scenario-ref` across `FR-083-01`..`05`, `SEC-REQ-083-01`..`03`, and `PRIV-REQ-083-01`), with **zero** `083` IDs in `pdac-v5-ratchet.json`.
 
 ## 2. Acceptance Criteria in Gherkin Format (Cucumber)
 
@@ -49,20 +49,20 @@ citations:
 @FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET @automated @regression
 Feature: Mechanical Repository Artifact Migration and Shrink-Only v5 Ratchet Gate
   As a Product Owner or Tech Lead governing the v5 transition
-  I want mechanical migration of all 150 legacy artifacts paired with global PDaC blocking and a shrink-only ratchet
-  So that "verify:all" is strictly green on "feat/v5-pdac-deterministic-validation" from Ola 0 while preventing any new unformalized specs
+  I want mechanical migration of all 138 root and 8 example legacy artifacts paired with global PDaC blocking and shrink-only ratchets
+  So that "verify:all" and "verify:example" are strictly green on "feat/v5-pdac-deterministic-validation" from Ola 0 while preventing any new unformalized specs
 
   @nominal
-  Scenario: Mechanical migration aligns 150 existing artifacts and UC-083 validates natively outside pdac-v5-ratchet.json
-    Given the repository contains 150 pre-existing v4 product, security, and privacy artifacts plus the CHG-083 specifications
-    When "aisdlc migrate" and "aisdlc pdac recite" execute in Step 5 followed by "aisdlc verify all"
-    Then all 150 migrated artifacts and "UC-083" pass "PRODUCT*" and "AISDLC001" through "AISDLC003" with 0 errors
-    And all 23 "SEC-REQ-*" and 2 "PRIV-REQ-*" artifacts report 0 PDaC errors
-    And "UC-083", "TERM-083-*", "LC-083-*", "SB-083-*", "BR-083-*", and "FR-083-*" pass "AISDLC004" and "AISDLC008" with 0 entries in "pdac-v5-ratchet.json"
+  Scenario: Mechanical migration aligns 138 root and 8 example legacy artifacts and UC-083 validates natively outside pdac-v5-ratchet.json
+    Given the root repository contains 138 pre-existing v4 product, security, and privacy artifacts plus CHG-083 specs and "examples/sentinel-core/" contains 8 legacy artifacts
+    When "aisdlc migrate" and "aisdlc pdac recite" execute on root and "-r examples/sentinel-core" followed by "aisdlc verify all" and "pnpm run verify:example"
+    Then all 138 migrated root artifacts, 8 migrated example artifacts, and "UC-083" pass all 50 non-OpenSpec "PRODUCT*" validators and "AISDLC001" through "AISDLC003" with 0 errors
+    And all 25 root "SEC-REQ-*", 3 root "PRIV-REQ-*", and 1 example "SEC-REQ-*" report 0 PDaC errors
+    And "UC-083", "TERM-083-*", "LC-083-*", "SB-083-*", "BR-083-*", "FR-083-*", "SEC-REQ-083-*", and "PRIV-REQ-083-01" pass "AISDLC004" and "AISDLC008" with 0 entries in "pdac-v5-ratchet.json"
 
   @boundary
   Scenario Outline: Shrink-only pdac-v5-ratchet.json enforces monotonic reduction across waves
-    Given "pdac-v5-ratchet.json" initially records 49 legacy "UC-*" IDs and 82 legacy requirement IDs
+    Given root "pdac-v5-ratchet.json" initially records 48 legacy "UC-*" IDs and 79 legacy requirement IDs
     When "<ratchet_mutation>" occurs in a subsequent commit
     Then "aisdlc verify pdac" returns "<gate_outcome>"
 

@@ -29,6 +29,7 @@ Feature: PDaC Diagnostic, Verification Evidence, and Migration Backup Data Minim
     Examples:
       | input_condition                                                   | cli_operation             | minimization_outcome                                                    |
       | frontmatter scalar "dev@example.com" violating the schema at /title | aisdlc verify pdac --json | PRODUCT002 reports pointer "/title" without echoing "dev@example.com"   |
+      | invalid enum or pattern scalar "dev@example.com" in frontmatter     | aisdlc verify schemas     | schemas.ts reports field and structural rule without echoing err.data   |
       | Windows checkout under "C:\Users\operator\repo" with CRLF artifacts | aisdlc verify schemas     | diagnostics use relative POSIX paths without "C:\Users\operator"        |
       | migration of 1 legacy artifact authored by "dev@example.com"        | aisdlc migrate            | backup stays under gitignored ".backup/" and summary lists relative paths |
       | backup manifest written for a migrated artifact                     | aisdlc migrate            | manifest.json holds only relative path, sha256, and bytes per entry     |

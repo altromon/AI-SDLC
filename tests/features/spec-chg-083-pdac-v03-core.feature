@@ -9,30 +9,30 @@
 @CHG-083-PDAC-V03-CORE @functional @automated @regression
 Feature: PDaC v0.3 Deterministic Core, Closed Schemas, Bilingualism, and QR-Aligned Security/Privacy
   As a human engineer or AI agent operating AI-SDLC
-  I want @aisdlc/core and @aisdlc/cli to enforce closed PDaC v1alpha2 schemas, RFC 0038 raw-LF SHA-256 digests, deterministic PRODUCT* and AISDLC* validators, explicit aisdlc pdac recite, and shrink-only v5 ratchet governance
-  So that repository specifications validate deterministically across platforms without keyword heuristics, silent drift masking, or PII leakage
+  I want @aisdlc/core, @aisdlc/cli, and @aisdlc/mcp to enforce closed PDaC v1alpha2 schemas, RFC 0038 raw-LF SHA-256 digests, all 50 non-OpenSpec PRODUCT* validators, AISDLC001-004/008 policies, explicit aisdlc pdac recite, and immutable shrink-only v5 ratchet governance
+  So that repository and example specifications validate deterministically across platforms without keyword heuristics, silent drift masking, or PII leakage
 
   @nominal
-  Scenario: Repository validates cleanly under PDaC v0.3 core with native UC-083 artifacts and QR-aligned SEC-REQ and PRIV-REQ
-    Given closed v1alpha2 product schemas and QR-aligned security/privacy schemas are installed and registered in Ajv2020
-    And "aisdlc migrate" and "aisdlc pdac recite" align the 150 pre-existing artifacts and native "UC-083" model to raw-LF SHA-256 pins
-    When "aisdlc verify all" executes on "feat/CHG-083-pdac-v03-core"
-    Then all applicable "PRODUCT*" validators and "AISDLC001" through "AISDLC004" plus "AISDLC008" report 0 blocking errors
-    And all 23 "SEC-REQ-*" and 2 "PRIV-REQ-*" artifacts pass with 0 PDaC errors and 0 "*-083-*" IDs appear in "pdac-v5-ratchet.json"
+  Scenario: Root repository and sentinel-core example validate cleanly under PDaC v0.3 core with native UC-083 artifacts and QR-aligned SEC-REQ and PRIV-REQ
+    Given closed v1alpha2 product schemas, task-plan schema mapping, and QR-aligned security/privacy schemas are installed and registered in Ajv2020
+    And "aisdlc migrate" and "aisdlc pdac recite" align the 138 pre-existing root artifacts, 8 "examples/sentinel-core/" artifacts, and native "UC-083" model to raw-LF SHA-256 pins
+    When "aisdlc verify all" and "pnpm run verify:example" execute on "feat/CHG-083-pdac-v03-core"
+    Then all 50 non-OpenSpec "PRODUCT*" validators and "AISDLC001" through "AISDLC004" plus "AISDLC008" report 0 blocking errors
+    And all 25 root "SEC-REQ-*", 3 root "PRIV-REQ-*", and 1 example "SEC-REQ-*" pass with 0 PDaC errors and 0 "*-083-*" IDs appear in "pdac-v5-ratchet.json"
 
   @boundary
-  Scenario Outline: Digest normalization, explicit recite isolation, bilingual headings, and shrink-only ratchet handle boundaries deterministically
+  Scenario Outline: Digest normalization, CLI/MCP recite isolation, bilingual headings, and shrink-only ratchet handle boundaries deterministically
     Given a repository fixture exhibiting "<boundary_case>"
-    When "<cli_command>" executes
+    When "<invoked_surface>" executes
     Then the deterministic result matches "<expected_outcome>"
 
     Examples:
-      | boundary_case                                                              | cli_command              | expected_outcome                                                        |
-      | Windows CRLF and lone CR bytes in cited specification and .feature files   | aisdlc verify pdac       | raw-LF SHA-256 matches POSIX LF digest byte-for-byte                    |
-      | stale downstream citation digest after legitimate upstream edit            | aisdlc check --fix       | stale citation pin is preserved untouched on disk                       |
-      | stale downstream citation digest refreshed explicitly on working branch    | aisdlc pdac recite       | citation pin updates to exact raw-LF sha256:<64-lowercase-hex>          |
-      | homogeneous Spanish artifact using exact closed ES "##" headings           | aisdlc verify pdac       | 0 PRODUCT009 and 0 AISDLC001 diagnostics emitted                        |
-      | formalized legacy ID removed monotonically from pdac-v5-ratchet.json       | aisdlc verify pdac       | shrink-only ratchet check passes with reduced legacy count              |
+      | boundary_case                                                              | invoked_surface              | expected_outcome                                                        |
+      | Windows CRLF and lone CR bytes in cited specification and .feature files   | aisdlc verify pdac           | raw-LF SHA-256 matches POSIX LF digest byte-for-byte                    |
+      | stale downstream citation digest after legitimate upstream edit            | aisdlc check --fix / sdd_check_fix | stale citation pin is preserved untouched on disk                 |
+      | stale downstream citation digest refreshed explicitly on named branch      | aisdlc pdac recite           | citation pin updates to exact raw-LF sha256:<64-lowercase-hex>          |
+      | homogeneous Spanish artifact using exact closed ES "##" headings           | aisdlc verify pdac           | 0 PRODUCT009 and 0 AISDLC001 diagnostics emitted                        |
+      | formalized legacy ID removed monotonically from pdac-v5-ratchet.json       | aisdlc verify pdac           | shrink-only ReadonlySet and Git-base subset check pass                  |
 
   @invalid
   Scenario: Closed schema violations, mixed EN/ES headings, deadlocked lifecycles, or unratcheted prose verification fail closed
@@ -41,13 +41,13 @@ Feature: PDaC v0.3 Deterministic Core, Closed Schemas, Bilingualism, and QR-Alig
     Then diagnostics are emitted in Unicode code-point order with RFC 6901 JSON Pointers and status code "1"
 
   @security @mitigation
-  Scenario: Hostile YAML anchors, duplicate keys, protected-branch recite, ratchet expansion, and path traversal fail closed
-    Given untrusted YAML containing anchors or duplicate keys, a mutating recite on "main", an expanded ratchet JSON, or a "../" recite target
-    When the corresponding PDaC validator or CLI command executes
-    Then execution fails closed with "PRODUCT001" or exit status "1" without mutating out-of-root or protected-branch files
+  Scenario: Pre-lexed YAML bombs, duplicate keys, protected or detached-HEAD recite, ratchet expansion, and ancestor/git path escapes fail closed
+    Given untrusted YAML with structural anchors or duplicate keys, a mutating recite on "main" or detached HEAD, an expanded ratchet JSON, or an ancestor symlink or ".git/" target
+    When the corresponding PDaC validator, CLI command, or MCP tool executes
+    Then execution fails closed before alias expansion or write with "PRODUCT001" or exit status "1" and modifies zero unauthorized files
 
   @privacy @gdpr
-  Scenario: Diagnostics, verification evidence, and migration backup manifests exclude OS host paths and scalar author PII
-    Given a repository under "/home/operator/repo" containing author identifier "dev@example.com" in frontmatter or revision history
-    When "aisdlc verify pdac --json", "aisdlc pdac recite --dry-run --json", and "aisdlc migrate" execute
+  Scenario: Diagnostics, general schema verification, verification evidence, and migration backup manifests exclude OS host paths and scalar author PII
+    Given a repository under "/home/operator/repo" containing author identifier "dev@example.com" in invalid frontmatter scalars or revision history
+    When "aisdlc verify pdac --json", "aisdlc verify schemas", "aisdlc pdac recite --dry-run --json", and "aisdlc migrate" execute
     Then outputs and ".backup/" manifests contain only repoRoot-relative POSIX paths and RFC 6901 pointers without "/home/operator" or "dev@example.com"
