@@ -36,6 +36,7 @@ import {
   runVerifyGherkin,
   runVerifyGovernance,
   runVerifyLicensesAsync,
+  runVerifyMutation,
   runVerifyPdac,
   runVerifyPrivacy,
   runVerifyQuality,
@@ -115,6 +116,7 @@ verifyCommand
   .option('--no-vuln', 'Disable dependency vulnerability scanning')
   .option('--skip-external-linters', 'Skip external polyglot linters and compilers')
   .option('--no-install-prompt', 'Do not prompt to install missing external tools')
+  .option('--with-mutation', 'Force evaluation of Mutation Testing Gate (AISDLC007)')
   .option('--json', 'Emit verification results in structured JSON format')
   .option('-F, --format <format>', 'Output format: text or json')
   .action(async (opts) => {
@@ -133,6 +135,41 @@ verifyCommand
       ratchet: opts.ratchet,
       skipExternalLinters: opts.skipExternalLinters,
       noInstallPrompt: opts.installPrompt === false,
+      withMutation: opts.withMutation,
+    });
+    process.exit(passed ? 0 : 1);
+  });
+
+verifyCommand
+  .command('mutation')
+  .description('Blocking Mutation Testing Gate (AISDLC007) with Stryker and CI Ratchet')
+  .option('-r, --root <path>', 'Project root directory')
+  .option('-p, --policy <path>', 'Path to quality-policy.yaml')
+  .option('--baseline <path>', 'Path to quality-baseline.json')
+  .option('--report <path>', 'Path to pre-generated Stryker JSON mutation report')
+  .option('-c, --config <path>', 'Path to Stryker config file (default: stryker.config.mjs)')
+  .option('--mutate <glob>', 'Comma-separated relative file globs to mutate')
+  .option('--incremental', 'Run Stryker in incremental mode')
+  .option('--update-baseline', 'Update mutation score baseline in quality-baseline.json')
+  .option('--ratchet', 'Enforce mutation score ratchet against baseline')
+  .option('--no-ratchet', 'Disable mutation score ratchet enforcement')
+  .option('--run', 'Force running Stryker even when --report is specified')
+  .option('--json', 'Emit verification results in structured JSON format')
+  .option('-F, --format <format>', 'Output format: text or json')
+  .action((opts) => {
+    const passed = runVerifyMutation({
+      root: opts.root,
+      policy: opts.policy,
+      baseline: opts.baseline,
+      report: opts.report,
+      config: opts.config,
+      mutate: opts.mutate,
+      incremental: opts.incremental,
+      updateBaseline: opts.updateBaseline,
+      ratchet: opts.ratchet,
+      run: opts.run,
+      json: opts.json,
+      format: opts.format,
     });
     process.exit(passed ? 0 : 1);
   });

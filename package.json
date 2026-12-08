@@ -26,6 +26,7 @@
     "verify:governance": "tsx packages/cli/src/index.ts verify governance",
     "verify:testing": "tsx packages/cli/src/index.ts verify testing",
     "verify:quality": "tsx packages/cli/src/index.ts verify quality",
+    "verify:mutation": "tsx packages/cli/src/index.ts verify mutation",
     "verify:traceability": "tsx packages/cli/src/index.ts verify traceability",
     "verify:licenses": "tsx packages/cli/src/index.ts verify licenses",
     "verify:pdac": "tsx packages/cli/src/index.ts verify pdac",

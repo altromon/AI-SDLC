@@ -5,6 +5,14 @@
 // --- Quality Gate Types ---
 export type UiModality = 'web' | 'desktop' | 'console' | 'mobile';
 
+export interface MutationTestingPolicy {
+  min_mutation_score?: number;
+  break_on_regression?: boolean;
+  report_path?: string;
+  incremental?: boolean;
+  packages?: string[];
+}
+
 export interface QualityPolicy {
   max_cyclomatic: number;
   max_cognitive: number;
@@ -24,6 +32,7 @@ export interface QualityPolicy {
   verify_ui_driver_signatures?: boolean;
   ui_component_patterns?: string[];
   ui_test_patterns?: string[];
+  mutation_testing?: MutationTestingPolicy;
 }
 
 export interface FunctionMetrics {
@@ -65,11 +74,81 @@ export interface QualityBaselineEntry {
   message: string;
 }
 
+export interface MutationPackageScore {
+  score: number;
+  totalMutants: number;
+}
+
+export type MutationPackageBaseline = MutationPackageScore;
+
+export interface MutationBaseline {
+  score: number;
+  killed: number;
+  survived: number;
+  timeout: number;
+  noCoverage: number;
+  totalMutants: number;
+  packages?: Record<string, MutationPackageScore>;
+  updatedAt: string;
+}
+
+export interface MutationReportSummary extends MutationBaseline {
+  compileError: number;
+  ignored: number;
+  packages: Record<string, MutationPackageScore>;
+}
+
+export interface MutationDiagnostic {
+  code: 'AISDLC007';
+  severity: 'error' | 'warning';
+  message: string;
+  packageName?: string;
+  currentScore?: number;
+  baselineScore?: number;
+  minScore?: number;
+  delta?: number;
+}
+
+export interface MutationGateOptions {
+  rootDir?: string;
+  policyPath?: string;
+  baselinePath?: string;
+  reportPath?: string;
+  configPath?: string;
+  mutate?: string;
+  incremental?: boolean;
+  updateBaseline?: boolean;
+  ratchet?: boolean;
+  run?: boolean;
+}
+
+export interface MutationGateResult {
+  success: boolean;
+  gate: 'AISDLC007';
+  state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED';
+  score: number;
+  killed: number;
+  survived: number;
+  timeout: number;
+  noCoverage: number;
+  compileError: number;
+  ignored: number;
+  totalMutants: number;
+  packages: Record<string, MutationPackageScore>;
+  baselineScore?: number;
+  minMutationScore?: number;
+  ratchetActive: boolean;
+  baselineUpdated: boolean;
+  reportPath: string;
+  diagnostics: MutationDiagnostic[];
+}
+
 export interface QualityBaseline {
   version: string;
   generatedAt: string;
   totalViolations: number;
   violations: QualityBaselineEntry[];
+  mutation?: MutationBaseline;
 }
 
 export interface QualityThresholds {

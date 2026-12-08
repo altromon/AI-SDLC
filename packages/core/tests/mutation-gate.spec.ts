@@ -535,3 +535,60 @@ describe('SEC-REQ-086-01 Security Mitigations (@security)', () => {
     }
   });
 });
+
+describe('Mutation Gate Internal Helpers Unit Coverage (TSK-086-01)', () => {
+  it('exercises confinement, validation, tally, baseline, and threshold helpers directly', async () => {
+    const mg = await import('../src/verifiers/mutation-gate.js');
+    const qg = await import('../src/verifiers/quality-gate.js');
+    const rootDir = makeTempWorkspace();
+    const realRoot = fs.realpathSync(rootDir);
+
+    expect(mg.isValidMutationScore(75.5)).toBe(true);
+    expect(mg.isValidMutationScore(105)).toBe(false);
+    expect(mg.isWithinRealRoot(path.join(realRoot, 'a.ts'), realRoot)).toBe(true);
+    expect(mg.resolveCanonicalCandidate(path.join(realRoot, 'new-sub/file.json'), false)).toContain(realRoot);
+    expect(mg.confineWorkspacePath('reports/mutation/mutation.json', rootDir)).toContain(realRoot);
+    expect(mg.validateMutatePatterns('packages/core/src/**/*.ts,!packages/core/src/**/*.spec.ts')).toHaveLength(2);
+    expect(mg.parseSafeJsonObject('{"ok":true}', 'test')).toEqual({ ok: true });
+
+    const totals = { killed: 0, survived: 0, timeout: 0, noCoverage: 0, compileError: 0, ignored: 0 };
+    const pkg = { killed: 0, survived: 0, timeout: 0, noCoverage: 0, compileError: 0, ignored: 0 };
+    mg.tallyFileMutants({ mutants: [{ status: 'Killed' }, { status: 'Survived' }] }, totals, pkg);
+    const byPkg = new Map([['packages/core', pkg]]);
+    expect(mg.buildPackageScores(byPkg)['packages/core']?.score).toBe(50);
+
+    const strykerBin = path.join(rootDir, 'node_modules/@stryker-mutator/core/bin/stryker');
+    fs.mkdirSync(path.dirname(strykerBin), { recursive: true });
+    fs.writeFileSync(strykerBin, '// stub\n', 'utf-8');
+    fs.writeFileSync(path.join(rootDir, 'stryker.config.mjs'), 'export default {};\n', 'utf-8');
+    expect(mg.buildStrykerSpawnArgs({ rootDir, incremental: true }, realRoot)).toContain('--incremental');
+
+    const tmpJson = path.join(rootDir, 'atomic-test.json');
+    mg.atomicRenameJsonFile(tmpJson, { version: '1.0', totalViolations: 0, violations: [] });
+    expect(mg.readExistingQualityBaseline(tmpJson)?.version).toBe('1.0');
+
+    const blocked = mg.buildBlockedMutationResult(tmpJson, true, [{ code: 'AISDLC007', severity: 'error', message: 'err' }]);
+    expect(blocked.state).toBe('GATE-BLOCKED');
+
+    const summary = {
+      score: 60, killed: 6, survived: 4, timeout: 0, noCoverage: 0, compileError: 0, ignored: 0,
+      totalMutants: 10, packages: {}, updatedAt: '2026-12-08T00:00:00.000Z',
+    };
+    expect(mg.evaluateMutationThresholds(summary, true, 70, 65)).toHaveLength(2);
+
+    const policyPath = writePolicy(rootDir, { ratchetMode: true, minScore: 50 });
+    const reportPath = path.join(rootDir, 'reports/mutation/mutation.json');
+    fs.writeFileSync(reportPath, buildMultiPackageReport({ core: ['Killed'], cli: ['Killed'], mcp: ['Killed'] }), 'utf-8');
+    const inputs = mg.resolveMutationGateInputs({ rootDir, policyPath, reportPath }, realRoot);
+    const evalRes = mg.evaluateMutationReportFile({ rootDir, policyPath, reportPath }, realRoot, inputs);
+    expect(evalRes.success).toBe(true);
+
+    const policy = qg.createDefaultQualityPolicy();
+    qg.applyMutationTestingThresholds(policy, { min_mutation_score: 65, break_on_regression: true });
+    expect(policy.mutation_testing?.min_mutation_score).toBe(65);
+    const baseFile = writeBaselineFixture(rootDir, {
+      score: 72, killed: 72, survived: 28, timeout: 0, noCoverage: 0, totalMutants: 100, updatedAt: '2026-12-08T00:00:00.000Z',
+    });
+    expect(qg.readPreservedMutationBlock(baseFile)?.score).toBe(72);
+  });
+});

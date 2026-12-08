@@ -7,7 +7,14 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { QualityBaseline } from '@aisdlc/core';
-import { runVerifyAll, runVerifyMutation } from '../src/commands/verify.js';
+import {
+  emitMutationGateJson,
+  evaluateConditionalMutationGate,
+  printMutationGateText,
+  resolveMutationReportCandidate,
+  runVerifyAll,
+  runVerifyMutation,
+} from '../src/commands/verify.js';
 
 const ANSI_REGEX = /\u001b\[[0-9;]*m/;
 const createdDirs: string[] = [];
@@ -221,5 +228,34 @@ describe('@aisdlc/cli runVerifyMutation & runVerifyAll AISDLC007 Integration (FR
     const parsedWithFlag = JSON.parse(outputWithFlag);
     expect(parsedWithFlag.gates?.mutation).toBeDefined();
     expect(parsedWithFlag.gates.mutation.success).toBe(false);
+  });
+
+  it('exercises CLI mutation formatting and conditional gate helpers directly', () => {
+    const { rootDir, policyPath, reportPath } = createCliWorkspace();
+    expect(resolveMutationReportCandidate(rootDir, policyPath)).toBe(reportPath);
+    expect(evaluateConditionalMutationGate({ root: rootDir, policy: policyPath }, rootDir).state).toBe('SKIPPED');
+
+    const sampleResult = {
+      success: true,
+      gate: 'AISDLC007' as const,
+      state: 'GATE-PASSED' as const,
+      score: 85,
+      killed: 17,
+      survived: 3,
+      timeout: 0,
+      noCoverage: 0,
+      compileError: 0,
+      ignored: 0,
+      totalMutants: 20,
+      packages: {},
+      ratchetActive: true,
+      baselineUpdated: false,
+      reportPath,
+      diagnostics: [],
+    };
+    const jsonOut = captureConsoleLog(() => emitMutationGateJson(sampleResult));
+    expect(JSON.parse(jsonOut).score).toBe(85);
+    const textOut = captureConsoleLog(() => printMutationGateText(sampleResult));
+    expect(textOut).toContain('AISDLC007');
   });
 });
