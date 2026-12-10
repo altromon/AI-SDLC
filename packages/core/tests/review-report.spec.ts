@@ -8,6 +8,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { REVIEWER_ROLES, REVIEW_VERDICTS, submitReviewReport } from '../src/index.js';
+import { readPreviousRounds } from '../src/adapters/sdd/review-report.js';
 
 describe('submitReviewReport (reviewer write channel)', () => {
   let rootDir: string;
@@ -142,5 +143,21 @@ describe('submitReviewReport (reviewer write channel)', () => {
     const content = fs.readFileSync(path.join(rootDir, ...(result.reportPath as string).split('/')), 'utf-8');
     expect(content).not.toContain('SECRET_TOKEN_ABC123');
     expect(content).toContain('[REDACTED_CUSTOM-SECRET]');
+  });
+
+  it('readPreviousRounds returns round 1 when missing and upgrades legacy reports without round headers', () => {
+    const changeDir = path.join(rootDir, 'specs', 'changes', 'active', changeId);
+    expect(readPreviousRounds(changeDir, 'agent-auditor')).toEqual({ round: 1, history: '' });
+
+    fs.mkdirSync(path.join(changeDir, 'reviews'), { recursive: true });
+    fs.writeFileSync(
+      path.join(changeDir, 'reviews', 'agent-auditor.md'),
+      '# Review Report: agent-auditor\n\n- verdict: BLOCKING\n\n## Findings\n\nLegacy finding.\n'
+    );
+
+    const parsed = readPreviousRounds(changeDir, 'agent-auditor');
+    expect(parsed.round).toBe(2);
+    expect(parsed.history).toContain('## Round 1 (LEGACY)');
+    expect(parsed.history).toContain('Legacy finding.');
   });
 });
