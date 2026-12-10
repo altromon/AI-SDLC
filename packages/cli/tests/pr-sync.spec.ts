@@ -7,7 +7,15 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { runPrSync } from '../src/commands/pr.js';
+import {
+  buildPrSyncOptions,
+  emitFilePrSync,
+  emitPrSyncOutput,
+  emitStdinPrSync,
+  reportPrSyncError,
+  resolveTargetFileOption,
+  runPrSync,
+} from '../src/commands/pr.js';
 
 const REPO_ROOT = path.resolve(__dirname, '../../../');
 const TSX_CLI_PATH = path.join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs');
@@ -232,5 +240,50 @@ describe('@aisdlc/cli aisdlc pr sync Command (CHG-089)', () => {
     });
     expect(conflict).toBe(false);
     expect(errorSpy.mock.calls.map((c) => String(c[0])).join('\n')).toMatch(/INVALID_OPTION|PR-LIFECYCLE-BLOCKED/i);
+  });
+
+  it('exercises helper exports resolveTargetFileOption, buildPrSyncOptions, emitFilePrSync, emitStdinPrSync, emitPrSyncOutput, and reportPrSyncError', () => {
+    expect(typeof emitFilePrSync).toBe('function');
+    expect(typeof emitStdinPrSync).toBe('function');
+    expect(resolveTargetFileOption({ updateFile: 'PR.md' })).toBe('PR.md');
+    expect(resolveTargetFileOption({ file: 'PR.md' })).toBe('PR.md');
+    expect(resolveTargetFileOption({})).toBeUndefined();
+
+    const mapped = buildPrSyncOptions({
+      change: 'chg-089',
+      phase: 'step-5',
+      task: 'TSK-089-02',
+      checkpoint1: 'passed',
+      checkpoint2: 'pending',
+      nextRole: 'agent-developer',
+      branch: 'feat/CHG-089-pr-lifecycle-handoff-template',
+    });
+    expect(mapped.phase).toBe('step-5');
+    expect(mapped.task).toBe('TSK-089-02');
+
+    emitPrSyncOutput(
+      tmpDir,
+      undefined,
+      {
+        changeDir: 'chg-089-pr-lifecycle-handoff-template',
+        changeId: 'CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE',
+        handoffId: 'HOF-CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE',
+        useCases: ['UC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE'],
+        profile: 'minor',
+        branch: 'feat/CHG-089-pr-lifecycle-handoff-template',
+        activePhase: 'step-5',
+        activeTaskId: 'TSK-089-02',
+        checkpoint1Status: 'passed',
+        checkpoint2Status: 'pending',
+        nextSpecialistRole: 'agent-developer',
+        completedTasksCount: 1,
+        totalTasksCount: 2,
+      },
+      { json: false }
+    );
+    expect(logSpy).toHaveBeenCalled();
+
+    reportPrSyncError(new Error('unexpected failure'));
+    expect(errorSpy.mock.calls.map((c) => String(c[0])).join('\n')).toContain('unexpected failure');
   });
 });

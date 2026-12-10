@@ -165,7 +165,7 @@ export function registerSteps(registry: BddStepRegistry): void {
     ws = null;
   });
 
-  registry.given(/^an "aisdlc pr sync" invocation triggering "([^"]+)"$/, (violation: string) => {
+  registry.given(/^an "aisdlc pr sync" invocation triggering "([^"]+)"$/, ([violation]: string[]) => {
     activeViolation = violation;
     if (violation === 'missing SDD state') {
       resetWs(createChg089Workspace('spec-089-inv-miss-', { missingSddState: true }));
@@ -201,7 +201,7 @@ export function registerSteps(registry: BddStepRegistry): void {
     assert.equal(lastError.lifecycleState, 'PR-LIFECYCLE-BLOCKED');
   });
 
-  registry.given(/^a deterministic diagnostic explains "([^"]+)"$/, (violation: string) => {
+  registry.given(/^a deterministic diagnostic explains "([^"]+)"$/, ([violation]: string[]) => {
     assert.ok(lastError);
     if (violation === 'path traversal') assert.equal(lastError.code, 'PATH_TRAVERSAL');
     else if (violation === 'missing SDD state') assert.equal(lastError.code, 'MISSING_SDD_STATE');
@@ -225,7 +225,7 @@ export function registerSteps(registry: BddStepRegistry): void {
 
   registry.when(
     /^"aisdlc pr sync" is invoked with "--update-file" targeting "([^"]+)"$/,
-    (unsafePath: string) => {
+    ([unsafePath]: string[]) => {
       assert.ok(ws);
       unsafeTargetPath = unsafePath;
       const state = resolveActivePrLifecycleState(ws.tmpDir, {

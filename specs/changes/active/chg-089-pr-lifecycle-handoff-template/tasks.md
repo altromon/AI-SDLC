@@ -21,7 +21,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- pr-lifecycle && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
     implements-contracts:
@@ -41,7 +41,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- pr-sync && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CLI
       - CMP-CORE
@@ -59,7 +59,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- pr-lifecycle && pnpm run verify:skills
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -77,7 +77,7 @@ tasks:
       method: cucumber-bdd
       command-or-criteria: pnpm test && pnpm run test:bdd && pnpm run verify:all && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI

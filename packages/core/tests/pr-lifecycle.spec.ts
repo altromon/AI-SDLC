@@ -10,11 +10,45 @@ import {
   PR_LIFECYCLE_START_TAG,
   PR_LIFECYCLE_END_TAG,
   PrLifecycleValidationError,
-  sanitizeLifecycleField,
-  resolveActivePrLifecycleState,
+  assertCanonicalTargetFile,
+  assertValidActiveTaskId,
+  assertValidBranch,
+  assertValidCheckpoint,
+  assertValidPhase,
+  assembleLifecycleState,
+  buildMetadataRows,
+  buildMetadataTableLines,
+  buildPhaseTableLines,
+  buildResumptionBlockLines,
+  detectGitBranch,
+  extractUseCases,
+  findAutoChangeDir,
+  findExplicitChangeDir,
   formatPrLifecycleMarkdown,
+  hasGitSegment,
+  inferActivePhase,
+  inferCheckpointStatuses,
+  inferNextSpecialistRole,
   injectLifecycleIntoPrBody,
+  isStrictlyWithinRoot,
+  listActiveChangeDirs,
+  normalizeForPlatformComparison,
+  parseChangeProfile,
+  parseFrontmatterRecord,
+  parseTasksSummary,
+  parseYamlRecord,
+  readHandoffYaml,
+  recordMarkerIfStandalone,
+  resolveActivePrLifecycleState,
+  resolveConfinedTargetFile,
+  resolvePhaseOverrides,
+  resolveRealRoot,
+  sanitizeLifecycleField,
+  scanStandaloneMarkers,
+  summarizeTaskEntries,
   syncPrLifecycleFile,
+  updateFenceState,
+  walkAndRejectSymlinks,
   type PrLifecycleState,
 } from '../src/reporters/pr-lifecycle.js';
 
@@ -578,6 +612,72 @@ describe('PR Lifecycle Core Reporter (CHG-089)', () => {
       } finally {
         fs.rmSync(outsideDir, { recursive: true, force: true });
       }
+    });
+  });
+
+  describe('internal helpers (1:1 unit coverage)', () => {
+    it('validates allowlists, YAML/frontmatter parsing, inference, formatting, markers, and confinement helpers', () => {
+      expect(assertValidBranch('feat/CHG-089')).toBe('feat/CHG-089');
+      expect(assertValidActiveTaskId('TSK-089-01')).toBe('TSK-089-01');
+      expect(assertValidPhase('step-4')).toBe('step-4');
+      expect(assertValidCheckpoint('passed', 'checkpoint1')).toBe('passed');
+      expect(typeof detectGitBranch(tmpRoot)).toBe('string');
+
+      expect(parseYamlRecord('key: val')?.key).toBe('val');
+      expect(parseYamlRecord(':::bad: [')).toBeNull();
+      expect(parseFrontmatterRecord('---\nprofile: major\n---\n# Title')?.profile).toBe('major');
+      expect(parseFrontmatterRecord('# No FM')).toBeNull();
+
+      const changeAbsDir = createWorkspaceWithChange(tmpRoot);
+      const activeRoot = path.join(tmpRoot, 'specs', 'changes', 'active');
+      const dirs = listActiveChangeDirs(activeRoot);
+      expect(dirs).toEqual(['chg-089-pr-lifecycle-handoff-template']);
+      expect(findExplicitChangeDir(activeRoot, dirs, 'CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE')).toBe(dirs[0]);
+      expect(findAutoChangeDir(activeRoot, dirs, 'feat/CHG-089-pr-lifecycle-handoff-template')).toBe(dirs[0]);
+
+      const handoff = readHandoffYaml(changeAbsDir);
+      expect(handoff).not.toBeNull();
+      expect(extractUseCases(handoff!)).toEqual(['UC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE']);
+      expect(parseChangeProfile(changeAbsDir)).toBe('minor');
+      expect(parseTasksSummary(changeAbsDir).activeTaskId).toBe('TSK-089-02');
+      expect(summarizeTaskEntries([{ id: 'TSK-1', status: 'COMPLETED' }]).activeTaskId).toBe('NONE');
+
+      expect(inferActivePhase(0, 0)).toBe('step-2');
+      expect(inferActivePhase(0, 2)).toBe('step-4');
+      expect(inferActivePhase(1, 2)).toBe('step-5');
+      expect(inferActivePhase(2, 2)).toBe('checkpoint-2');
+      expect(inferCheckpointStatuses('step-5')).toEqual({ cp1: 'passed', cp2: 'pending' });
+      expect(inferNextSpecialistRole('step-4')).toBe('agent-developer');
+
+      const overrides = resolvePhaseOverrides(parseTasksSummary(changeAbsDir), {});
+      expect(overrides.activeTaskId).toBe('TSK-089-02');
+      const assembled = assembleLifecycleState(dirs[0], changeAbsDir, handoff!, 'feat/CHG-089', {});
+      expect(assembled.changeId).toBe('CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE');
+      expect(buildPhaseTableLines('step-4').join('\n')).toContain('[>]');
+      expect(buildMetadataRows(assembled)).toHaveLength(10);
+      expect(buildMetadataTableLines(assembled).join('\n')).toContain('CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE');
+      expect(buildResumptionBlockLines(assembled).join('\n')).toContain('git fetch origin');
+
+      expect(updateFenceState('```ts', null)).toEqual({ char: '`', len: 3 });
+      expect(updateFenceState('```', { char: '`', len: 3 })).toBeNull();
+      const starts: Array<{ startOffset: number; endOffset: number }> = [];
+      const ends: Array<{ startOffset: number; endOffset: number }> = [];
+      recordMarkerIfStandalone(PR_LIFECYCLE_START_TAG, 0, 31, starts, ends);
+      recordMarkerIfStandalone(PR_LIFECYCLE_END_TAG, 32, 61, starts, ends);
+      expect(starts).toHaveLength(1);
+      expect(ends).toHaveLength(1);
+      expect(scanStandaloneMarkers(`${PR_LIFECYCLE_START_TAG}\n${PR_LIFECYCLE_END_TAG}`).starts).toHaveLength(1);
+
+      const realRoot = resolveRealRoot(tmpRoot);
+      const prFile = path.join(realRoot, 'PR_HELPER.md');
+      fs.writeFileSync(prFile, '# helper\n', 'utf-8');
+      expect(normalizeForPlatformComparison(prFile)).toBe(process.platform === 'win32' ? prFile.toLowerCase() : prFile);
+      expect(isStrictlyWithinRoot(prFile, realRoot)).toBe(true);
+      expect(hasGitSegment('.GIT/config')).toBe(true);
+      expect(hasGitSegment('PR_HELPER.md')).toBe(false);
+      expect(() => walkAndRejectSymlinks(realRoot, 'PR_HELPER.md')).not.toThrow();
+      expect(assertCanonicalTargetFile(realRoot, prFile, 'PR_HELPER.md')).toBe(fs.realpathSync(prFile));
+      expect(resolveConfinedTargetFile(tmpRoot, 'PR_HELPER.md')).toBe(fs.realpathSync(prFile));
     });
   });
 });
