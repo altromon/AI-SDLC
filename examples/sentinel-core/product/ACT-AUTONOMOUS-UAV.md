@@ -3,22 +3,16 @@ id: ACT-AUTONOMOUS-UAV
 type: actor
 title: Vehículo Aéreo Autónomo No Tripulado (UAV Drone)
 status: active
-actor-kind: human
+actor-kind: external-system
 ---
 
 # ACT-AUTONOMOUS-UAV: Vehículo Aéreo Autónomo
 
-## 1. Perfil y Responsabilidad
-Dispositivo de hardware con piloto automático que navega rutas predefinidas y transmite estados de vuelo continuos hacia la nube para control de separación aérea.
+## Rol
 
-## 2. Puntos de Contacto con el Sistema
-- Conexión celular 5G / Enlace satelital.
-- Canal bidireccional WebSocket cifrado con mTLS contra el Gateway de Ingesta.
+Dispositivo autónomo con piloto automático que navega rutas predefinidas y transmite estados de vuelo continuos hacia la plataforma para control de separación aérea.
 
----
+## Responsabilidades
 
-## 3. Historial de Revisiones
-
-| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1.0.0** | 2026-09-03 | Carlos Mendoza (Lead) | Creación inicial de la línea base del actor sensor | CHG-INIT-001 |
+- Establecer conexión WebSocket segura mediante autenticación mTLS contra el gateway perimetral.
+- Transmitir tramas binarias de telemetría geospacial (latitud, longitud, altitud, velocidad) a 10 Hz.

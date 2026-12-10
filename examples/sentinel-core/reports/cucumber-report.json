@@ -1,36 +1,48 @@
 [
   {
-    "uri": "tests/features/fr-telemetry-stream-001.feature",
-    "name": "Ingesta Continua de Telemetría UAV",
+    "uri": "tests/features/sb-telemetry-nominal-ingest.feature",
+    "name": "Recepción, validación sub-50ms y publicación nominal de telemetría UAV",
     "tags": [
       {
-        "name": "@FR-TELEMETRY-STREAM-001"
-      },
-      {
-        "name": "@telemetry"
+        "name": "@SB-TELEMETRY-NOMINAL-INGEST"
       },
       {
         "name": "@automated"
+      },
+      {
+        "name": "@regression"
+      },
+      {
+        "name": "@UC-STREAM-TELEMETRY"
+      },
+      {
+        "name": "@BR-TELEMETRY-VALIDITY"
       }
     ],
     "elements": [
       {
         "type": "scenario",
-        "name": "Recepción y publicación exitosa de telemetría nominal",
+        "name": "Recepción, validación sub-50ms y publicación nominal de telemetría UAV",
         "tags": [
           {
-            "name": "@FR-TELEMETRY-STREAM-001"
-          },
-          {
-            "name": "@telemetry"
+            "name": "@SB-TELEMETRY-NOMINAL-INGEST"
           },
           {
             "name": "@automated"
+          },
+          {
+            "name": "@regression"
+          },
+          {
+            "name": "@UC-STREAM-TELEMETRY"
+          },
+          {
+            "name": "@BR-TELEMETRY-VALIDITY"
           }
         ],
         "steps": [
           {
-            "keyword": "Given ",
+            "keyword": "Dado ",
             "name": "el gateway de ingesta en el enclave DMZ se encuentra activo y escuchando",
             "result": {
               "status": "passed",
@@ -38,7 +50,7 @@
             }
           },
           {
-            "keyword": "And ",
+            "keyword": "Y ",
             "name": "el dron \"UAV-ALPHA-01\" ha completado el handshake mTLS con certificado de CA válido",
             "result": {
               "status": "passed",
@@ -46,15 +58,15 @@
             }
           },
           {
-            "keyword": "Given ",
-            "name": "que el dron envía una trama de telemetría con:",
+            "keyword": "Y ",
+            "name": "el dron envía una trama de telemetría nominal con latitud 40.4168 longitud -3.7038 altitud 120.5 y velocidad 15.0",
             "result": {
               "status": "passed",
               "duration": 0
             }
           },
           {
-            "keyword": "When ",
+            "keyword": "Cuando ",
             "name": "el gateway procesa la trama recibida",
             "result": {
               "status": "passed",
@@ -62,7 +74,7 @@
             }
           },
           {
-            "keyword": "Then ",
+            "keyword": "Entonces ",
             "name": "la trama es validada exitosamente en menos de 50 milisegundos",
             "result": {
               "status": "passed",
@@ -70,7 +82,7 @@
             }
           },
           {
-            "keyword": "And ",
+            "keyword": "Y ",
             "name": "se envía un ACK de confirmación al dron",
             "result": {
               "status": "passed",
@@ -78,170 +90,8 @@
             }
           },
           {
-            "keyword": "And ",
+            "keyword": "Y ",
             "name": "se publica el evento en el topic Kafka \"telemetry.normalized.v1\"",
-            "result": {
-              "status": "passed",
-              "duration": 1000000
-            }
-          }
-        ]
-      },
-      {
-        "type": "scenario",
-        "name": "Detección y rechazo de tramas con saltos cinemáticos anómalos (Example #1)",
-        "tags": [
-          {
-            "name": "@FR-TELEMETRY-STREAM-001"
-          },
-          {
-            "name": "@telemetry"
-          },
-          {
-            "name": "@automated"
-          }
-        ],
-        "steps": [
-          {
-            "keyword": "Given ",
-            "name": "el gateway de ingesta en el enclave DMZ se encuentra activo y escuchando",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "el dron \"UAV-ALPHA-01\" ha completado el handshake mTLS con certificado de CA válido",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "Given ",
-            "name": "que la última posición registrada del dron fue latitud 40.4168 y longitud -3.7038",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "When ",
-            "name": "el dron envía 100ms después una trama con salto imposible \"50.0\" km",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "Then ",
-            "name": "el sistema debe detectar la violación de la regla cinemática BR-TELEMETRY-VALIDITY",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "la trama debe ser descartada inmediatamente",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "el gateway debe responder con el error \"NACK-INVALID-KINEMATICS\"",
-            "result": {
-              "status": "passed",
-              "duration": 1000000
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "se debe registrar un evento de alerta geospacial en el log estructurado",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          }
-        ]
-      },
-      {
-        "type": "scenario",
-        "name": "Detección y rechazo de tramas con saltos cinemáticos anómalos (Example #2)",
-        "tags": [
-          {
-            "name": "@FR-TELEMETRY-STREAM-001"
-          },
-          {
-            "name": "@telemetry"
-          },
-          {
-            "name": "@automated"
-          }
-        ],
-        "steps": [
-          {
-            "keyword": "Given ",
-            "name": "el gateway de ingesta en el enclave DMZ se encuentra activo y escuchando",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "el dron \"UAV-ALPHA-01\" ha completado el handshake mTLS con certificado de CA válido",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "Given ",
-            "name": "que la última posición registrada del dron fue latitud 40.4168 y longitud -3.7038",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "When ",
-            "name": "el dron envía 100ms después una trama con salto imposible \"250.0\" km",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "Then ",
-            "name": "el sistema debe detectar la violación de la regla cinemática BR-TELEMETRY-VALIDITY",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "la trama debe ser descartada inmediatamente",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "el gateway debe responder con el error \"NACK-INVALID-KINEMATICS\"",
-            "result": {
-              "status": "passed",
-              "duration": 0
-            }
-          },
-          {
-            "keyword": "And ",
-            "name": "se debe registrar un evento de alerta geospacial en el log estructurado",
             "result": {
               "status": "passed",
               "duration": 0
@@ -251,12 +101,12 @@
       }
     ],
     "attestation": {
-      "featureUri": "tests/features/fr-telemetry-stream-001.feature",
-      "featureSha256": "13684658e1f47b959f26b424bb20b3e99ff281d7d87482ca19bd026b9692ac69",
-      "commitSha": "902d51eb19160b67ef26caf3aee64b4d8845693c",
-      "reportDigestSha256": "9488eed57941f27769ef99dba380dd68e5d3ffec6524ce863de8e3467fa7e091",
-      "signatureSha256": "a9293561e13bca231683afd9f27f6376f5f16924ea05ecbc758055b6f7f2e227",
-      "attestedAt": "2026-12-08T07:44:00.000Z"
+      "featureUri": "tests/features/sb-telemetry-nominal-ingest.feature",
+      "featureSha256": "6420dab959a0738e8e6801521892370bdd3e808291441f2cdc0e99938d62a5c2",
+      "commitSha": "1bd46894c1deab2c1a9133c555bb47220c00673e",
+      "reportDigestSha256": "95e6a12e2aefbd24e4990005a83ff935b6fd5de89903f4f6806ea65b8df23211",
+      "signatureSha256": "b2efddf4a363cc50b6043df44bc376aca3726af3f08a4e1fa1c8b6eb871f9ad8",
+      "attestedAt": "2026-12-10T17:39:18.000Z"
     }
   }
 ]
