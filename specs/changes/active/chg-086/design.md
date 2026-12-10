@@ -51,9 +51,9 @@ citations:
   - id: SEC-REQ-086-01-SAFE-MUTATION-EXECUTION-AND-PATH-CONFINEMENT
     digest: sha256:b3001368dfebad4147fe18e23fff5777d71be2bede5a7b0ceeb161192637b5a0
   - id: CMP-CORE
-    digest: sha256:cd26b80bddf58cf7db663c1f750422a29d2bc940f1af9ed86d12ded5b12bcb05
+    digest: sha256:7c477c019f607b9a9e253f82e1d5a8a7f4fc885d6884922210f040eade346b0e
   - id: CMP-CLI
-    digest: sha256:19590328711f712137a77a66701399b00bd1e26e2d46a1dbab6b28a6dad641cf
+    digest: sha256:d56c75c61369bf447b456f8918ca675307753e5d4804787c469a626e619d255a
 ---
 
 # Technical Design: CHG-086

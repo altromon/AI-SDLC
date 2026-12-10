@@ -18,7 +18,7 @@ citations:
     digest: sha256:4c1bd7dd261363e58a2d9aa6c105e854fca81a9151fc215064b9090cfc91ad55
     comment: Requisito funcional en el catálogo canónico
   - id: CMP-CORE
-    digest: sha256:cd26b80bddf58cf7db663c1f750422a29d2bc940f1af9ed86d12ded5b12bcb05
+    digest: sha256:7c477c019f607b9a9e253f82e1d5a8a7f4fc885d6884922210f040eade346b0e
     comment: Componente arquitectónico central que aloja las plantillas de skills y guard-branch.cjs
 ---
 

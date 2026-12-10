@@ -22,10 +22,10 @@ citations:
     digest: sha256:0efd3c12ec565f0151907cd5a79ba522d910ec9f5f29b3dade2236e07fb2b91d
     comment: Requerimiento derivado de UC-078-INSPECTOR-CODE-GRAPH
   - id: CMP-CORE
-    digest: sha256:cd26b80bddf58cf7db663c1f750422a29d2bc940f1af9ed86d12ded5b12bcb05
+    digest: sha256:7c477c019f607b9a9e253f82e1d5a8a7f4fc885d6884922210f040eade346b0e
     comment: Componente arquitectónico central (@aisdlc/core)
   - id: CMP-CLI
-    digest: sha256:19590328711f712137a77a66701399b00bd1e26e2d46a1dbab6b28a6dad641cf
+    digest: sha256:d56c75c61369bf447b456f8918ca675307753e5d4804787c469a626e619d255a
     comment: Adaptador primario CLI (@aisdlc/cli)
   - id: CMP-MCP-SERVER
     digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098

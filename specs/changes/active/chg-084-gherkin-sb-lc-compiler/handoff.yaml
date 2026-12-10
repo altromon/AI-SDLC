@@ -91,13 +91,13 @@ citations:
     digest: sha256:a11b32ebe6b71cbd49397c45b3cf96173ce34e310d1c8f22309b8c94eda3ee1f
     comment: Privacy control for POSIX-relative paths, closed-schema evidence, and zero PII leakage
   - id: CMP-CORE
-    digest: sha256:cd26b80bddf58cf7db663c1f750422a29d2bc940f1af9ed86d12ded5b12bcb05
+    digest: sha256:7c477c019f607b9a9e253f82e1d5a8a7f4fc885d6884922210f040eade346b0e
     comment: Core engine component owning Gherkin compiler, polyglot step verifier, and BDD runner
   - id: CMP-083-PDAC-V03-ENGINE
     digest: sha256:1ccbfb95b45a9b42cf7a7050a68ba7151eb57cc9d19459f54f60ef35a98fee3a
     comment: PDaC v0.3 engine component owning raw-LF digests, ratchet, and verification-evidence validation
   - id: CMP-CLI
-    digest: sha256:19590328711f712137a77a66701399b00bd1e26e2d46a1dbab6b28a6dad641cf
+    digest: sha256:d56c75c61369bf447b456f8918ca675307753e5d4804787c469a626e619d255a
     comment: CLI adapter component exposing gherkin extract, verify gherkin, and verify testing
   - id: ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE
     digest: sha256:8d7c7998bc7050e9f70adc80b48c3eb9a95ed4f6e3e7e75c1b7fc079b4cab8e7
