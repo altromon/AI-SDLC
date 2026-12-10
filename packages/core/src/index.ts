@@ -3,7 +3,7 @@
  * Deterministic domain verification, compliance, and governance engine for AI-SDLC
  */
 
-export { ALL_QUALITY_GATES, VALID_AUTONOMY_MODES, VALID_CHANGE_PROFILES } from './types/index.js';
+export { ALL_QUALITY_GATES, MUTATION_ENGINE_IDS, VALID_AUTONOMY_MODES, VALID_CHANGE_PROFILES } from './types/index.js';
 export type {
   SemanticSearchMatch,
   SemanticSearchOptions,
@@ -143,12 +143,16 @@ export type {
   MigrationSummary,
   MutationBaseline,
   MutationDiagnostic,
+  MutationEngineId,
+  MutationEngineResult,
+  MutationEngineTarget,
   MutationGateOptions,
   MutationGateResult,
   MutationPackageBaseline,
   MutationPackageScore,
   MutationReportSummary,
   MutationTestingPolicy,
+  PerEngineMutationBaseline,
   OscalAssessmentResultsDocument,
   OscalFinding,
   OscalResult,
@@ -280,11 +284,40 @@ export {
 export {
   confineWorkspacePath,
   parseStrykerMutationReport,
+  resolveEngineBaselineScore,
   runStrykerMutation,
   validateMutatePatterns,
+  validatePerEngineBaselines,
   verifyMutationGate,
   writeMutationBaseline,
+  writePerEngineMutationBaseline,
 } from './verifiers/mutation-gate.js';
+export {
+  MAX_MUTATION_REPORT_BYTES,
+  assertValidMutationEngineId,
+  normalizeMutationReport,
+  parseCargoMutantsReport,
+  parseGremlinsReport,
+  parseMutmutReport,
+  parsePitestXmlReport,
+  readConfinedMutationReport,
+} from './verifiers/mutation-normalizers.js';
+export {
+  MUTATION_ENGINE_REGISTRY,
+  buildSafeMutationEnvironment,
+  detectMutationEngineTargets,
+  detectMutationEngines,
+  probeMutationEngineAvailability,
+  resolveMutationEngineReportPath,
+  resolveSafeMutationBinary,
+  runMutationEngine,
+  shouldRunMutationEngine,
+} from './verifiers/mutation-runner.js';
+export type {
+  MutationEngineSpec,
+  MutationRunResult,
+  MutationToolProbeResult,
+} from './verifiers/mutation-runner.js';
 export {
   SUPPORTED_COVERAGE_FORMATS_HINT,
   parseCoberturaXmlCoverage,
@@ -951,6 +984,7 @@ export {
   DoctorReporter,
   DoctorService,
   GitHooksHealthCheck,
+  MutationToolsHealthCheck,
   NativeFileSystemProbeAdapter,
   SafeProcessRunnerAdapter,
   SchemasPdacHealthCheck,

@@ -10,7 +10,9 @@ import {
   writeReportFileIfChanged,
   checkGherkinInSync,
   confineWorkspacePath,
+  detectMutationEngineTargets,
   parseQualityPolicy,
+  resolveMutationEngineReportPath,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -34,6 +36,7 @@ import {
   runPolyglotLinters,
   serializeSarifDocument,
   writeSecuritySarifReport,
+  type MutationEngineId,
   type MutationGateResult,
   type PolyglotLinterResult,
   type SecuritySuppression,
@@ -132,6 +135,7 @@ export interface MutationVerifyOptions extends VerifyBaseOptions {
   policy?: string;
   baseline?: string;
   report?: string;
+  engine?: string;
   config?: string;
   mutate?: string;
   incremental?: boolean;
@@ -1763,6 +1767,8 @@ export function emitMutationGateJson(result: MutationGateResult): void {
     success: result.success,
     exitCode: result.success ? 0 : 1,
     state: result.state,
+    ...(result.engine ? { engine: result.engine } : {}),
+    ...(result.engines ? { engines: result.engines } : {}),
     score,
     baselineScore: result.baselineScore,
     minMutationScore: result.minMutationScore,
@@ -1778,6 +1784,12 @@ export function emitMutationGateJson(result: MutationGateResult): void {
 export function printMutationGateText(result: MutationGateResult): void {
   console.log(pc.bold(pc.cyan('\n🧬 [AI-SDLC] Verifying Mutation Testing Gate (AISDLC007)...')));
   console.log(`  Score: ${result.score.toFixed(2)}% (killed=${result.killed}, timeout=${result.timeout}, survived=${result.survived}, noCoverage=${result.noCoverage})`);
+  for (const eng of result.engines ?? []) {
+    const verdict = eng.success ? pc.green('PASS') : pc.red('BLOCKED');
+    const baseStr = eng.baselineScore !== undefined ? `${eng.baselineScore.toFixed(2)}%` : 'none';
+    const relReport = path.relative(process.cwd(), eng.reportPath) || eng.reportPath;
+    console.log(`  [${verdict}] ${eng.engine}: ${eng.score.toFixed(2)}% (baseline: ${baseStr}, report: ${relReport})`);
+  }
   for (const diag of result.diagnostics) {
     console.log(pc.red(`  ✖ [${diag.code}] ${diag.message}`));
   }
@@ -1790,6 +1802,7 @@ export function runVerifyMutation(options: MutationVerifyOptions = {}): boolean 
     policyPath: options.policy,
     baselinePath: options.baseline,
     reportPath: options.report,
+    engine: options.engine,
     configPath: options.config,
     mutate: options.mutate,
     incremental: options.incremental,
@@ -1819,6 +1832,42 @@ export function resolveMutationReportCandidate(root: string, policyPath?: string
   return confineWorkspacePath(relReport, root);
 }
 
+export function collectExistingNativeReportTargets(
+  realRoot: string,
+  strykerCandidate: string,
+  policyPath?: string
+): Array<{ engine: MutationEngineId; reportPath: string }> {
+  const policyFile = confineWorkspacePath(policyPath || 'quality-policy.yaml', realRoot);
+  const policy = fs.existsSync(policyFile) ? parseQualityPolicy(fs.readFileSync(policyFile, 'utf-8')) : undefined;
+  const existing: Array<{ engine: MutationEngineId; reportPath: string }> = [];
+  const seen = new Set<MutationEngineId>();
+  for (const t of detectMutationEngineTargets(realRoot)) {
+    const candidate = resolveMutationEngineReportPath(t.engine, realRoot, t.stackRoot, policy);
+    if (fs.existsSync(candidate)) {
+      existing.push({ engine: t.engine, reportPath: candidate });
+      seen.add(t.engine);
+    }
+  }
+  if (!seen.has('stryker-js') && fs.existsSync(strykerCandidate)) {
+    existing.push({ engine: 'stryker-js', reportPath: strykerCandidate });
+  }
+  return existing;
+}
+
+export function evaluateWithMutationForced(
+  options: QualityVerifyOptions,
+  root: string
+): { success: boolean; state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED' } {
+  const res = verifyMutationGate({
+    rootDir: root,
+    policyPath: options.policy,
+    baselinePath: typeof options.baseline === 'string' ? options.baseline : undefined,
+    ratchet: options.ratchet,
+    run: true,
+  });
+  return { success: res.success, state: res.state };
+}
+
 export function evaluateConditionalMutationGate(
   options: QualityVerifyOptions,
   root: string
@@ -1829,19 +1878,15 @@ export function evaluateConditionalMutationGate(
   } catch {
     return { success: false, state: 'GATE-BLOCKED' };
   }
-  const reportExists = fs.existsSync(reportCandidate);
-  if (!options.withMutation && !reportExists) {
-    return { success: true, state: 'SKIPPED' };
-  }
-  const result = verifyMutationGate({
-    rootDir: root,
-    policyPath: options.policy,
-    baselinePath: typeof options.baseline === 'string' ? options.baseline : undefined,
-    reportPath: reportCandidate,
-    ratchet: options.ratchet,
-    run: Boolean(options.withMutation && !reportExists),
-  });
-  return { success: result.success, state: result.state };
+  if (options.withMutation) return evaluateWithMutationForced(options, root);
+  const existing = collectExistingNativeReportTargets(fs.realpathSync(root), reportCandidate, options.policy);
+  if (existing.length === 0) return { success: true, state: 'SKIPPED' };
+  const baselinePath = typeof options.baseline === 'string' ? options.baseline : undefined;
+  const results = existing.map((item) =>
+    verifyMutationGate({ rootDir: root, policyPath: options.policy, baselinePath, engine: item.engine, reportPath: item.reportPath, ratchet: options.ratchet, run: false })
+  );
+  const success = results.every((r) => r.success);
+  return { success, state: success ? 'GATE-PASSED' : 'GATE-BLOCKED' };
 }
 
 export function collectAllGates(options: QualityVerifyOptions, root: string, isSilent: boolean) {
