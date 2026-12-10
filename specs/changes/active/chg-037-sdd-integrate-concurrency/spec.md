@@ -10,11 +10,12 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: FR-037-SDD-INTEGRATE-CONCURRENCY-001
-    digest: sha256:e5cd54d0c334099698ad5442b8867ffc756840beddbf51c81a5cab5d77dce825
+    digest: sha256:558584fa9b867e91c20a1aad150ea73f969b677271e37a8fd8855bba59941e0b
     comment: Citación de requirement (sdd-integrate-concurrency-and-retry)
 verification:
   method: automated-test
   command: pnpm test
+pdac-scope: cited
 ---
 
 # Delivery Specification (Fast Patch): CHG-037-SDD-INTEGRATE-CONCURRENCY

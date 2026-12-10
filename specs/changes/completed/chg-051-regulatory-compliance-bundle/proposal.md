@@ -6,10 +6,10 @@ status: applied
 author: agent-developer / human-dev
 citations:
   - id: UC-051-REGULATORY-COMPLIANCE-BUNDLE
-    digest: sha256:d498f263fec170db6effc4f34c473f84f6b9864156c454162f5a4b346bf2bc06
+    digest: sha256:6a4bee72164f2debf4d60e2fd49ac65d0679e70487ff3d764ca7550f80f22159
     comment: Artefacto citado en CHG-051-REGULATORY-COMPLIANCE-BUNDLE
   - id: FR-051-REGULATORY-COMPLIANCE-BUNDLE-001
-    digest: sha256:e7468431d5180f8b6673f12314e6dd2684c97c1f2fe63daa2a529d7d119ca292
+    digest: sha256:c8ac6ebeff14c5c7ea42a1ea1b4d9ce5f32e31da15c8801fa90ab9ff4554b740
     comment: Citación de requirement (regulatory-compliance-evidence-bundle)
   - id: SEC-REQ-051-TAMPER-RESISTANT-ATTESTATION-001
     digest: sha256:170971a5d1976375ef891566d1f67d280460f5212f79977533953c62cbe7d738
@@ -20,6 +20,7 @@ citations:
   - id: SEC-REQ-051-KEYLESS-IDENTITY-VERIFICATION-001
     digest: sha256:d5258ba9f2c285db051db1905d8e794ea8b1b8a0a2d38a6ca162a256d997a595
     comment: Citación de security-requirement (Validación Estricta de Identidad OIDC y Transparencia de Firmas Keyless)
+pdac-scope: cited
 ---
 
 

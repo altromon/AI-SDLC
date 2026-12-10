@@ -3,6 +3,10 @@ id: SPEC-CHG-002-FAST-PATCH
 type: delivery-spec
 change-id: CHG-002-FAST-PATCH
 profile: patch
+pdac-scope: cited
+citations:
+  - id: FR-TELEMETRY-STREAM-001
+    digest: sha256:131362a6052cb67ba8f3232cf5c46d55714716710528be771cd0cab2d9049ff8
 verification:
   method: automated-test
   command: pnpm test

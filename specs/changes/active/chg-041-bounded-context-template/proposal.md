@@ -6,11 +6,12 @@ status: draft
 author: "agent-product-analyst / human-dev"
 citations:
   - id: UC-041-BOUNDED-CONTEXT-TEMPLATE
-    digest: sha256:a6be6e1b027adfdbaeb4959e1dbbb05d1bc464f6c6cb8c3d7fddb82080fd93b7
+    digest: sha256:f9c8aa845ba7f092e8592fa04154b562fd91cf841e0145eca0afdd7ee57cde79
     comment: Citación de use-case (Plantilla Canónica de Bounded Context para Modelado DDD en Capa de Producto)
   - id: FR-041-BOUNDED-CONTEXT-TEMPLATE-001
-    digest: sha256:85a834c380bc19f42022c2f29d57c9f07a75a8e247fdf98398c385b7f90951d4
+    digest: sha256:cbc8767bc26afb2dfef700d6e43bd26b3a504a0f2bcca36aef9535a62b69360e
     comment: Citación de requirement (Plantilla Canónica de Bounded Context en el Motor de Scaffolding)
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-041-BOUNDED-CONTEXT-TEMPLATE

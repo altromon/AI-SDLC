@@ -19,6 +19,7 @@ citations:
   - id: FR-068-LANGUAGE-AGNOSTIC-TEST-STACK-001
     digest: sha256:70e11b08cdb306bf6db2bea1368d9af5532fc7f3819ff31965a345f17142cd47
     comment: Requerimiento derivado de UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-068-LANGUAGE-AGNOSTIC-TEST-STACK

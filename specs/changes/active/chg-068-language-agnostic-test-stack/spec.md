@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-068-LANGUAGE-AGNOSTIC-TEST-STACK"
   - "@automated"
+citations:
+  - id: UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
+    digest: sha256:0348c936c30ea13f851c41b445aa91f2419761e12f3588b1c8ae14849444a2a4
+  - id: FR-068-LANGUAGE-AGNOSTIC-TEST-STACK-001
+    digest: sha256:70e11b08cdb306bf6db2bea1368d9af5532fc7f3819ff31965a345f17142cd47
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-068-LANGUAGE-AGNOSTIC-TEST-STACK

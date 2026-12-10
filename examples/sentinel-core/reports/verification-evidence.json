@@ -1,0 +1,74 @@
+{
+  "format": "pdac-verification-evidence/v1alpha1",
+  "provider": "vitest-bdd",
+  "run-id": "sentinel-core-bdd",
+  "revision": "7139dcaa16ffb583608be5edafd7e0df06aaa7e8",
+  "results": [
+    {
+      "test-id": "BDD-FR-TELEMETRY-STREAM-001",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-TELEMETRY-STREAM-001",
+          "digest": "sha256:131362a6052cb67ba8f3232cf5c46d55714716710528be771cd0cab2d9049ff8"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-QR-LATENCY-REALTIME",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "QR-LATENCY-REALTIME",
+          "digest": "sha256:b2b6095fcdceed9e01c73884e892bff94a605118ca409e9af04aeddd63c9f37d"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-TELEMETRY-FAIL-KINEMATICS",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-TELEMETRY-FAIL-KINEMATICS",
+          "digest": "sha256:2a51247d8b153c6452b78ddd58df5b245e93a9d8d009ff9b52a8754e4fc03e00"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-TELEMETRY-HANDSHAKE-NOMINAL",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-TELEMETRY-HANDSHAKE-NOMINAL",
+          "digest": "sha256:59865e5e5b76c31e3eee0632e2dba51f9c343256b771c7b701527ba1225323a1"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-TELEMETRY-NOMINAL-INGEST",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-TELEMETRY-NOMINAL-INGEST",
+          "digest": "sha256:791af7d71dfca05d3de4a0ce667543f4a43b3f020ff2abc1da232573700943d5"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SEC-REQ-MTLS-STREAM",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-MTLS-STREAM-AUTH",
+          "digest": "sha256:582591846e38243ee11b8967092a2597ab2c60d0362cb7b538f39a2c4fe44615"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ citations:
   - id: FR-064-REASONING-EFFORT-TRAILER-001
     digest: sha256:360d83d9b15e46ac3a49dad348ba8cd4f4c7015659c63d15ac20e7c60b743313
     comment: Requisito funcional para parsing/formateo de AI-Reasoning-Effort, detección en hooks y desglose en dashboard.html
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-064-REASONING-EFFORT-TRAILER

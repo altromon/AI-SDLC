@@ -6,11 +6,12 @@ status: applied
 author: agent-developer / human-dev
 citations:
   - id: UC-058-POLYGLOT-PII-LOGGING
-    digest: sha256:dc8615cf35d681405b0d994fce37dd6f1347e9e3626d8ca7ffe95ee8a8e20b9d
+    digest: sha256:dd560d7d95c3f702b2500ba719c036a879c862bdea6bdeb66aa3e64e986b148b
     comment: Citación de use-case (Inspección políglota de PII-SAST en logs cruzada con DATA-ASSET-* y privacy-policy.yaml)
   - id: FR-058-POLYGLOT-PII-LOGGING-001
-    digest: sha256:5dde39744b85769c977508578562948bc5a3b41b17f0f14006562daa36899e91
+    digest: sha256:41443b718b1e6c52a0a74448b10916460e2d31d2626deb54646c75710c3665b7
     comment: Requerimiento derivado de UC-058-POLYGLOT-PII-LOGGING
+pdac-scope: cited
 ---
 
 

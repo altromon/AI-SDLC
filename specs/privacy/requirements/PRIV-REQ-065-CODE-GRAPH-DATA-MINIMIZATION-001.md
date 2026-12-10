@@ -4,7 +4,7 @@ type: privacy-requirement
 version: 1.0.0
 schema-version: '1.0'
 title: Code Graph Cache & Task Context Data Minimization and Literal Redaction
-status: draft
+status: active
 privacy-principle: data-minimization
 linddun-category: disclosure-of-information
 governs-ropa:

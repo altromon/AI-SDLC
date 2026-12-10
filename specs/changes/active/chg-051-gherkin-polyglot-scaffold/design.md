@@ -13,8 +13,9 @@ contracts:
   - scaffoldGherkinSteps
 citations:
   - id: FR-051-GHERKIN-POLYGLOT-SCAFFOLD-001
-    digest: sha256:675a404747c055f761f118cf9e0e11de1f28831aa950d111798a2ce901aa765c
+    digest: sha256:809411e003a03f2622218ae2649f1127950dbe107036e083da321439c6a90a26
     comment: Requerimiento funcional canónico asociado (Génesis CHG-051-GHERKIN-POLYGLOT-SCAFFOLD)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-051-GHERKIN-POLYGLOT-SCAFFOLD

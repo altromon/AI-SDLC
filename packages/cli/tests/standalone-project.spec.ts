@@ -113,7 +113,16 @@ describe('Standalone Unknown Project End-to-End Suite', () => {
       ].join('\n'),
       'utf-8'
     );
-    const sbDigest = contentDigestFile(sbPath);
+    const sbCitations = [
+      { id: 'SB-TELEMETRY-001', digest: contentDigestFile(sbPath) },
+      ...fs.readdirSync(path.join(tempProjectDir, 'product'))
+        .filter((f) => /^(sb|lc)-.+\.md$/i.test(f) && f !== 'SB-TELEMETRY-001.md')
+        .map((f) => {
+          const full = path.join(tempProjectDir, 'product', f);
+          const m = fs.readFileSync(full, 'utf8').match(/^id:\s*([^\r\n]+)/m);
+          return { id: m ? m[1].trim() : f.replace(/\.md$/i, ''), digest: contentDigestFile(full) };
+        }),
+    ];
     const evidenceDoc = buildVerificationEvidence({
       rootDir: tempProjectDir,
       results: [
@@ -121,7 +130,7 @@ describe('Standalone Unknown Project End-to-End Suite', () => {
           'test-id': 'standalone-sb-001',
           level: 'integration',
           outcome: 'passed',
-          citations: [{ id: 'SB-TELEMETRY-001', digest: sbDigest }],
+          citations: sbCitations,
         },
       ],
     });

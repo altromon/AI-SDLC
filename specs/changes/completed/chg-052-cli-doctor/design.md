@@ -18,10 +18,10 @@ date: "2026-11-11"
 contracts: []
 citations:
   - id: UC-052-CLI-DOCTOR
-    digest: sha256:df7a4c624b1049b6771bca481bbaac163a3cb2fd74775f79c3b56323fc2a6b0d
+    digest: sha256:08bf3bc3a1a7acf91395a607353830e6a7dda2795bb7f742d631bf382249b282
     comment: Artefacto citado en CHG-052-CLI-DOCTOR
   - id: FR-052-CLI-DOCTOR-001
-    digest: sha256:23714826845e27eda5a0fa417c8f976fb8342a5bcd5e77707337dd0fc29b4ff4
+    digest: sha256:260af4f5e8ffa0b5803ca88338446cf19ec2542d9ba1d9815e1e3e5eec07bb84
     comment: Citación de requirement (cli-doctor-health-check)
   - id: SEC-REQ-052-TAMPER-RESISTANT-HOOK-VERIFICATION-001
     digest: sha256:a0a429a8d90fa1e70ed597482e64e81d271474b0a94993ea80a6b1824aa5af9c
@@ -35,6 +35,7 @@ citations:
   - id: SEC-REQ-052-RESILIENT-DIAGNOSTIC-TIMEOUTS-001
     digest: sha256:eae5bb9894b9681d454630b54f115502778becba4bb2887e75388757bfb8aa4f
     comment: Citación de security-requirement (Delimitación Estricta de Timeouts en Sondas de Red y Resiliencia Anti-DoS)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-052-CLI-DOCTOR

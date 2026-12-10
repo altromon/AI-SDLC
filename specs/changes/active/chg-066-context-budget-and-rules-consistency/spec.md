@@ -8,6 +8,12 @@ cucumber-tags:
   - "@CHG-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY"
   - "@automated"
   - "@context-budget"
+citations:
+  - id: UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY
+    digest: sha256:4a972ede58a9e5116f593633e7d2e0842658887d9bf9bd2930b2063a58e9607e
+  - id: FR-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY-001
+    digest: sha256:87f4c538f6ab66406e0b084aae17995d3a5553692471a735efe4324e1ef7cb43
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY

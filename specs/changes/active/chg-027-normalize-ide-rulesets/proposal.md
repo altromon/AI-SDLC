@@ -6,8 +6,9 @@ status: draft
 author: "agent"
 citations:
   - id: FR-027-NORMALIZE-IDE-RULESETS-001
-    digest: sha256:f18d888eeb1ea6ab606932fb85b56a1d1ec4cc26905b194de55604089905c5bf
+    digest: sha256:02dbb8114b7c35c14ea7350e28249a4a0637723b8932143165109949a678929e
     comment: Requerimiento funcional canónico asociado (Génesis CHG-027-NORMALIZE-IDE-RULESETS)
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-027-NORMALIZE-IDE-RULESETS

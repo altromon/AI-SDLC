@@ -6,8 +6,9 @@ status: draft
 author: "agent-developer"
 citations:
   - id: FR-050-IDE-AGENT-TOOLS-MCP-001
-    digest: sha256:78d498362ede9c3aeab52fd9f3dfec15b9c90961658ad9ee4352309c6bff8334
+    digest: sha256:e7b3a2b668916a353601cf0a5895c0948e375c03bf51ea3fabe5bd0487600314
     comment: Requerimiento funcional canónico asociado (Génesis CHG-050-IDE-AGENT-TOOLS-MCP)
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-050-IDE-AGENT-TOOLS-MCP

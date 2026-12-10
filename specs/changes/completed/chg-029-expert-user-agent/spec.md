@@ -8,6 +8,10 @@ status: approved
 verification:
   method: automated-unit-test
   command: pnpm run verify:all
+citations:
+  - id: UC-083-PDAC-V03-CORE
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
+pdac-scope: cited
 ---
 
 # Especificación de Entrega: CHG-029-EXPERT-USER-AGENT

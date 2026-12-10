@@ -24,6 +24,7 @@ citations:
   - id: CMP-063-UI-E2E-MODALITY-GATE
     digest: sha256:3a636075ec06a93c90ad5e59dcbfa92c424449193e5b64d498536f2fac3ff56d
     comment: Componente arquitectónico del gate determinista políglota de pruebas UI y E2E por modalidad
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-063-UI-E2E-MODALITY-GATE

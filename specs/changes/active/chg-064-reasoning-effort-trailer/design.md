@@ -26,6 +26,7 @@ citations:
   - id: CMP-064-REASONING-EFFORT-TRAILER
     digest: sha256:140afac3557c3bcbfe471a6de1395c5d7bc958241416f2655fcba824939d154e
     comment: Componente arquitectónico para el trailer AI-Reasoning-Effort y desglose en el Dashboard
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-064-REASONING-EFFORT-TRAILER

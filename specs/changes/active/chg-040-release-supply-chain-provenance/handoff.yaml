@@ -11,8 +11,8 @@ subgraph:
     - UC-040-RELEASE-SUPPLY-CHAIN-PROVENANCE
 citations:
   - id: UC-040-RELEASE-SUPPLY-CHAIN-PROVENANCE
-    digest: sha256:42b7c1498f5158a36b4c12ab6b0d922e582584c7b6d8966ed71c21d589a063c4
+    digest: sha256:c79f9d0999e32b955dba76578acbb2813c0096697821ebec02edd867e216e3c9
     comment: Citación de use-case
   - id: FR-040-RELEASE-SUPPLY-CHAIN-PROVENANCE-001
-    digest: sha256:35af146dc483e76559bdba42db0de10b84c475f72df0de17d9900408e9a5544e
+    digest: sha256:25bf9ecfd7cf0c385ce2d9d8a9fe99de8d1188821e18cb84c04e82804ebebdba
     comment: Citación de requirement

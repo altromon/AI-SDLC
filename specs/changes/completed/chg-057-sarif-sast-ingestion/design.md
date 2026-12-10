@@ -12,10 +12,10 @@ status: draft
 contracts: []
 citations:
   - id: UC-057-SARIF-SAST-INGESTION
-    digest: sha256:2855ed6a687c88517bcf3e48949cc647986ec9978110cfc872f7b2d39ee27a32
+    digest: sha256:123774f87c5a650f0cdc69bae6216ba55b2bd62b6f2583f90f87e1cb611194f9
     comment: Citación de use-case (Ingesta de reportes OASIS SARIF v2.1.0 externos para evaluación SAST determinista)
   - id: FR-057-SARIF-SAST-INGESTION-001
-    digest: sha256:cf8bf642ad03e6ca3763ef245b10a7631fd884a1a0ba23590798ffdcbb2655a1
+    digest: sha256:2ee8c93de780db616e0d03fa520e140c83a1ca42d9070fb7f722fb76ffb9fa8b
     comment: Requerimiento derivado de UC-057-SARIF-SAST-INGESTION
   - id: SEC-REQ-057-SARIF-INGESTION-SAFETY-001
     digest: sha256:9d354894fbaaa2686e04c3afebd02cf3c4aa24ad20cb4fea673b05b7037cc6e7
@@ -26,6 +26,7 @@ citations:
   - id: CMP-057-SARIF-SAST-INGESTION
     digest: sha256:54e762513718eb7d64fd9506cf2f38378fc31da4ae4d7978a77648e3b80b690c
     comment: Componente arquitectónico de ingesta SARIF v2.1.0
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-057-SARIF-SAST-INGESTION

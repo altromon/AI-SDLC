@@ -7,11 +7,12 @@ author: agent-system-architect
 handoff: HOF-CHG-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
 citations:
   - id: UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
-    digest: sha256:4f9a1fd1d2dbff8f29f90a21baaab9249cbda87830be072ff357309179960a12
+    digest: sha256:3bb65228ea76b19d9ed4f57b8ed65c647778c74262deba125c9471ab335fa464
     comment: Caso de uso de selección interactiva de perfil de fricción, versionado SemVer por precedencia y bloqueo SDD en guard-branch.cjs
   - id: FR-061-INCREMENT-PROFILE-AND-SEMVER-GUARD-001
-    digest: sha256:4c1bd7dd261363e58a2d9aa6c105e854fca81a9151fc215064b9090cfc91ad55
+    digest: sha256:87c2a0857c419bfcf7517f5583185ea30372c32bf0ede0d1e4d05474d789694d
     comment: Requisito funcional para triaje interactivo de perfil, SemVer por precedencia y guardián SDD en guard-branch.cjs
+pdac-scope: cited
 ---
 
 

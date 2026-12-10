@@ -12,11 +12,12 @@ citations:
     digest: sha256:05cb09cc27cc5d6aa5c1fda1bfd852a91e5c4adfbf93fe79a16f96801f58e1cb
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-    digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb
+    digest: sha256:7ff37ec33a14acbe9c88e39c3b32c7d6373c48dd80127968ada14791abd75311
     comment: Citación upstream
   - id: BR-SCA-EXTERNAL-CLI-SAFE-EXECUTION
-    digest: sha256:9a3382d1757d7c51cc6a55d9a1c61bea97768376fdc2cf00005e7cd038c85774
+    digest: sha256:bdb2501d6c256f712161be6ca84deda0606eb280db16a9109ac2195b532b38a7
     comment: Citación upstream
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-055-SCA-OFFLINE-LICENSE-RESOLUTION

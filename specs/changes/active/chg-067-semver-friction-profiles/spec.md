@@ -12,14 +12,15 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
-    digest: sha256:4f9a1fd1d2dbff8f29f90a21baaab9249cbda87830be072ff357309179960a12
+    digest: sha256:3bb65228ea76b19d9ed4f57b8ed65c647778c74262deba125c9471ab335fa464
     comment: Caso de uso que gobierna la taxonomía de perfiles SemVer (patch, minor, major)
   - id: FR-061-INCREMENT-PROFILE-AND-SEMVER-GUARD-001
-    digest: sha256:4c1bd7dd261363e58a2d9aa6c105e854fca81a9151fc215064b9090cfc91ad55
+    digest: sha256:87c2a0857c419bfcf7517f5583185ea30372c32bf0ede0d1e4d05474d789694d
     comment: Requisito funcional con la taxonomía estricta patch | minor | major y rechazo de valores legados
   - id: CMP-CORE
     digest: sha256:7c477c019f607b9a9e253f82e1d5a8a7f4fc885d6884922210f040eade346b0e
     comment: Componente arquitectónico central que implementa tipos, verificadores, adaptadores y plantillas
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-067-SEMVER-FRICTION-PROFILES

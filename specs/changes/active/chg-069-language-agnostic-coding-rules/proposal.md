@@ -11,6 +11,7 @@ citations:
   - id: FR-069-LANGUAGE-AGNOSTIC-CODING-RULES-001
     digest: sha256:15b1ca5a01b1e2b9fa5913dff9f57ebf825af413767de23d534e838ff4b1555d
     comment: Requerimiento derivado de UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-069-LANGUAGE-AGNOSTIC-CODING-RULES

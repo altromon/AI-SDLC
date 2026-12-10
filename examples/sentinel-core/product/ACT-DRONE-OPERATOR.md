@@ -8,17 +8,11 @@ actor-kind: human
 
 # ACT-DRONE-OPERATOR: Operador de Vuelo de Drones
 
-## 1. Perfil y Responsabilidad
-El Operador de Vuelo supervisa flotas de vehículos aéreos no tripulados (UAVs). Requiere visibilidad continua de altitud, posición GPS, estado de batería y vectores de velocidad para intervenir en caso de conflicto de tráfico o anomalía técnica.
+## Rol
 
-## 2. Puntos de Contacto con el Sistema
-- Consola Web de Control de Misiones (Dashboard en tiempo real).
-- Suscripción a eventos críticos y alertas de colisión vía WebSocket seguro.
+El Operador de Vuelo supervisa flotas de vehículos aéreos no tripulados (UAVs) desde la consola web de control de misiones en tiempo real.
 
----
+## Responsabilidades
 
-## 3. Historial de Revisiones
-
-| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1.0.0** | 2026-09-03 | Carlos Mendoza (Lead) | Creación inicial de la línea base del actor | CHG-INIT-001 |
+- Supervisar continuamente altitud, posición GPS y vectores de velocidad de las aeronaves.
+- Intervenir ante conflictos de tráfico o alertas geospaciales de anomalía cinemática.

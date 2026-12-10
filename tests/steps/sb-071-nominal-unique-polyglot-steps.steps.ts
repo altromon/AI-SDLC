@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { BddStepRegistry } from '../../packages/core/src/index.js';
+import { BddStepRegistry, parseFeatureDocument } from '../../packages/core/src/index.js';
 import {
   collectUniqueSteps,
   renderCsFallback,
@@ -22,6 +22,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       tmpDir = '';
     }
   };
+  process.once('exit', cleanup);
 
   registry.given('dos archivos .feature válidos con pasos que incluyen metacaracteres regex y backticks', () => {
     cleanup();
@@ -50,32 +51,21 @@ export function registerSteps(registry: BddStepRegistry): void {
   });
 
   registry.when('aisdlc gherkin scaffold genera step definitions para cs, go y rs', () => {
-    const features = [
-      {
-        rel: 'tests/features/alpha-check.feature',
-        steps: [
-          { keyword: 'Given', text: 'a payload `sample` with pattern [a-z]+' },
-          { keyword: 'When', text: 'it runs' },
-          { keyword: 'Then', text: 'it returns ok' },
-        ],
-      },
-      {
-        rel: 'tests/features/beta-check.feature',
-        steps: [
-          { keyword: 'Given', text: 'another input (test)' },
-          { keyword: 'When', text: 'it executes' },
-          { keyword: 'Then', text: 'it finishes' },
-        ],
-      },
+    const featureRels = [
+      'tests/features/alpha-check.feature',
+      'tests/features/beta-check.feature',
     ];
     csOutputs = [];
     goOutputs = [];
     rsOutputs = [];
-    for (const item of features) {
-      assert.ok(fs.existsSync(path.join(tmpDir, item.rel)));
-      csOutputs.push(renderCsFallback(item.rel, item.steps));
-      goOutputs.push(renderGoFallback(item.rel, item.steps));
-      rsOutputs.push(renderRsFallback(item.rel, item.steps));
+    for (const rel of featureRels) {
+      const fullPath = path.join(tmpDir, rel);
+      assert.ok(fs.existsSync(fullPath));
+      const doc = parseFeatureDocument(fs.readFileSync(fullPath, 'utf-8'));
+      const steps = collectUniqueSteps(doc);
+      csOutputs.push(renderCsFallback(rel, steps));
+      goOutputs.push(renderGoFallback(rel, steps));
+      rsOutputs.push(renderRsFallback(rel, steps));
     }
   });
 

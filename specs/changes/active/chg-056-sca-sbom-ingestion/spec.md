@@ -7,6 +7,14 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-056-SCA-SBOM-INGESTION"
   - "@automated"
+citations:
+  - id: UC-056-SCA-SBOM-INGESTION
+    digest: sha256:6f147bcec139f145e0f53521ccfbdd80054491a8c94fc8f3f8cddaf0f2eb4538
+  - id: FR-056-SCA-SBOM-INGESTION-001
+    digest: sha256:85dfe7e81ff0e354cb8757d4f331ad23b482bd0c72a3a0c213f7f8f288537048
+  - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
+    digest: sha256:7ff37ec33a14acbe9c88e39c3b32c7d6373c48dd80127968ada14791abd75311
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-056-SCA-SBOM-INGESTION

@@ -10,8 +10,9 @@ impacts:
   - architecture: CMP-CORE
 citations:
   - id: FR-041-BOUNDED-CONTEXT-TEMPLATE-001
-    digest: sha256:85a834c380bc19f42022c2f29d57c9f07a75a8e247fdf98398c385b7f90951d4
+    digest: sha256:cbc8767bc26afb2dfef700d6e43bd26b3a504a0f2bcca36aef9535a62b69360e
     comment: Citación de requirement
+pdac-scope: cited
 ---
 
 # Especificación Técnica: CHG-041-BOUNDED-CONTEXT-TEMPLATE

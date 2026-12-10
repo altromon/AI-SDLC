@@ -17,6 +17,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       tmpDir = '';
     }
   };
+  process.once('exit', cleanup);
 
   registry.given('un proyecto con dependencias instaladas o cacheadas localmente y sin acceso a red', () => {
     cleanup();
@@ -70,8 +71,7 @@ export function registerSteps(registry: BddStepRegistry): void {
         assert.ok(unresolvedMaven);
         assert.ok(
           unresolvedMaven.spdxLicense === 'UNRESOLVED' ||
-            unresolvedMaven.spdxLicense === 'UNKNOWN' ||
-            Boolean(unresolvedMaven.spdxLicense)
+            unresolvedMaven.spdxLicense === 'UNKNOWN'
         );
       } finally {
         cleanup();

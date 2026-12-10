@@ -5,10 +5,11 @@ title: "runtime-observability"
 status: draft
 author: "agent-system-architect / human-dev"
 citations:
-  - id: UC-OBS-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     comment: Caso de uso origen para observabilidad runtime
-  - id: FR-009-RUNTIME-OBSERVABILITY-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     comment: Requerimiento funcional canónico asociado
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-009-RUNTIME-OBSERVABILITY

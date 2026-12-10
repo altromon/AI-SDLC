@@ -617,7 +617,7 @@ unknown-extra-property: "disallowed"
   });
 
   it('should verify SEC-REQ-DETERMINISTIC-VERIFY schema compliance and cryptographic hashing', () => {
-    const secReqPath = path.join(repoRoot, 'security', 'requirements', 'SEC-REQ-DETERMINISTIC-VERIFY.md');
+    const secReqPath = path.join(repoRoot, 'specs', 'security', 'requirements', 'sec-req-deterministic-verify.md');
     expect(fs.existsSync(secReqPath)).toBe(true);
     const content = fs.readFileSync(secReqPath, 'utf-8');
     const frontmatter = extractFrontmatter(content);

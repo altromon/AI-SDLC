@@ -1,62 +1,39 @@
 ---
 id: UC-047-MCP-SERVER-HARDENING-DLP
 type: use-case
-title: Hardening de seguridad del servidor MCP y DLP universal
+title: "Hardening de seguridad del servidor MCP y DLP universal"
 status: active
 primary-actor: ACT-AI-AGENT
 supporting-actors:
   - ACT-HUMAN-ENGINEER
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
+uses-terms:
+  - TERM-047-MCP-SERVER-HARDENING-DLP
 ---
 
 # UC-047-MCP-SERVER-HARDENING-DLP: Hardening de seguridad del servidor MCP y DLP universal
 
-## 1. Intención y Resultado
-Proteger el servidor Model Context Protocol (@aisdlc/mcp) restringiendo el confinamiento de rutas en el workspace para prevenir Directory Traversal, aplicando sistemáticamente DLP en todas las herramientas para enmascarar secretos y PII, implementando control de acceso basado en roles (RBAC) para herramientas de mutación y manteniendo un log de auditoría inmutable con hashes SHA-256.
+## Resumen
 
-## 2. Precondiciones
-- Servidor MCP iniciado con una raíz de workspace (`rootDir`).
-- Políticas DLP y de control de acceso configuradas.
+As a ACT-AI-AGENT
+I want Hardening de seguridad del servidor MCP y DLP universal
+To garantizar trazabilidad y cumplimiento determinista en AI-SDLC.
 
-## 3. Flujo Principal
-1. Un agente invoca una herramienta MCP.
-2. El servidor MCP valida los permisos según el rol asignado al agente.
-3. Se verifica que cualquier ruta solicitada resida dentro de los límites del workspace.
-4. Se ejecuta la herramienta de forma segura.
-5. La respuesta se sanitiza con la política DLP del workspace.
-6. Se registra una entrada en el log de auditoría con la traza de ejecución y el hash SHA-256 de los parámetros.
+## Precondiciones
 
-## 4. Criterios de Aceptación en Formato Gherkin (Cucumber)
+- `[PRE-1]` El entorno y los artefactos requeridos están disponibles y válidos.
 
-```gherkin
-@UC-047-MCP-SERVER-HARDENING-DLP @automated @security
-Feature: Hardening de seguridad del servidor MCP y DLP universal
-  @nominal
-  Scenario: Invocación exitosa de herramienta MCP con sanitización DLP
-    Given un servidor MCP configurado con política DLP
-    When un agente ejecuta una herramienta MCP autorizada
-    Then la respuesta se devuelve con cualquier dato sensible enmascarado y se registra la auditoría
+## Flujo Principal
 
-  @boundary
-  Scenario Outline: Confinamiento de rutas dentro del workspace
-    Given un intento de acceder a una ruta "<target_path>"
-    When se valida el confinamiento en el servidor MCP
-    Then la ruta es aceptada únicamente si se encuentra dentro de la raíz
+1. El actor invoca el flujo correspondiente.
+2. El sistema valida las reglas deterministas.
+3. El sistema emite el resultado conforme.
 
-    Examples:
-      | target_path           |
-      | ./specs               |
-      | ./architecture        |
+## Condiciones de Fallo
 
-  @invalid
-  Scenario Outline: Bloqueo de path traversal y mutación no autorizada
-    Given una solicitud no autorizada con ruta o rol "<invalid_input>"
-    When la herramienta MCP procesa la solicitud
-    Then la ejecución es rechazada con error de seguridad "<error_code>"
+- `[FAIL-1 -> PRE-1]` Si no se cumplen las precondiciones o se detecta una violación determinista, el sistema rechaza la operación con código de salida no-cero (`STATE-047-EVALUATING -> STATE-047-FAILED`).
 
-    Examples:
-      | invalid_input          | error_code           |
-      | ../../etc/passwd       | ERR_PATH_TRAVERSAL   |
-      | unauthorized_mutation  | ERR_FORBIDDEN_ROLE   |
-```
+## Restricciones No Funcionales
+
+- **Determinismo**: Ejecución reproducible y verificable mediante `FR-047-MCP-SERVER-HARDENING-DLP-001`.

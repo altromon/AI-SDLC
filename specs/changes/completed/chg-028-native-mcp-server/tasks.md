@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Definición de Interfaces, Esquemas Zod y Tipos de Datos del Servidor MCP
     complexity: LOW
     risk-level: LOW
@@ -22,7 +22,7 @@ tasks:
       command-or-criteria: pnpm test
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Implementación de Herramientas (new, verify, report), Recursos y CLI
     complexity: MEDIUM
     risk-level: MEDIUM
@@ -32,7 +32,7 @@ tasks:
       command-or-criteria: pnpm test
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Suite de Pruebas Unitarias y de Integración en packages/mcp/tests/
     complexity: LOW
     risk-level: LOW
@@ -44,6 +44,7 @@ tasks:
     status: COMPLETED
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-028-NATIVE-MCP-SERVER

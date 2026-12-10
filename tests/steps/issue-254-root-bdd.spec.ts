@@ -13,7 +13,7 @@ import { registerSteps as registerSb056Nom } from './sb-056-nominal-sbom-gap-fil
 import { registerSteps as registerSb063Fail1 } from './sb-063-fail-1-stub-or-missing-driver.steps.js';
 import { registerSteps as registerSb063Nom } from './sb-063-nominal-modality-driver-match.steps.js';
 import { registerSteps as registerSb064Fail1 } from './sb-064-fail-1-invalid-or-missing-effort.steps.js';
-import { registerSteps as registerSb064Nom } from './sb-064-nominal-effort-trailer-telemetry.steps.js';
+import { registerSteps as registerSb064Nom } from './sb-064-nominal-effort-trailer.steps.js';
 import { registerSteps as registerSb065Fail1 } from './sb-065-fail-1-missing-task-or-unindexed.steps.js';
 import { registerSteps as registerSb065Nom } from './sb-065-nominal-graph-and-context-pack.steps.js';
 import { registerSteps as registerSb066Fail1Links } from './sb-066-fail-1-broken-links-or-numbering.steps.js';
@@ -50,7 +50,7 @@ const ISSUE_254_BDD_SPECS: readonly BddSuiteSpec[] = [
   { id: 'SB-056-FAIL-2', featureRel: 'tests/features/sb-056-fail-2-path-outside-root.feature', register: registerSb056Fail2 },
   { id: 'SB-063-NOMINAL', featureRel: 'tests/features/sb-063-nominal-modality-driver-match.feature', register: registerSb063Nom },
   { id: 'SB-063-FAIL-1', featureRel: 'tests/features/sb-063-fail-1-stub-or-missing-driver.feature', register: registerSb063Fail1 },
-  { id: 'SB-064-NOMINAL', featureRel: 'tests/features/sb-064-nominal-effort-trailer-telemetry.feature', register: registerSb064Nom },
+  { id: 'SB-064-NOMINAL', featureRel: 'tests/features/sb-064-nominal-effort-trailer.feature', register: registerSb064Nom },
   { id: 'SB-064-FAIL-1', featureRel: 'tests/features/sb-064-fail-1-invalid-or-missing-effort.feature', register: registerSb064Fail1 },
   { id: 'SB-065-NOMINAL', featureRel: 'tests/features/sb-065-nominal-graph-and-context-pack.feature', register: registerSb065Nom },
   { id: 'SB-065-FAIL-1', featureRel: 'tests/features/sb-065-fail-1-missing-task-or-unindexed.feature', register: registerSb065Fail1 },

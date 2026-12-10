@@ -1,11 +1,10 @@
 import * as path from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   appendVerificationEvidenceResults,
   BddStepRegistry,
   contentDigestFile,
   executeBddFeature,
-  resetVerificationEvidence,
 } from '../../packages/core/src/index.js';
 import { registerSteps as registerFr08401 } from './fr-084-01-sb-lc-gherkin-compiler.steps.js';
 import { registerSteps as registerFr08402 } from './fr-084-02-strict-gherkin-step-verification.steps.js';
@@ -98,10 +97,6 @@ async function executeAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
 }
 
 describe('CHG-084 Root Executable BDD Suite', () => {
-  beforeAll(() => {
-    resetVerificationEvidence(path.join(ROOT_DIR, EVIDENCE_REL), { rootDir: ROOT_DIR });
-  });
-
   for (const spec of ROOT_BDD_SPECS) {
     it(`executes ${spec.id} and emits fresh verification evidence`, async () => {
       await executeAndRecordSpec(spec);

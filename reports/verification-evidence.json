@@ -1,0 +1,305 @@
+{
+  "format": "pdac-verification-evidence/v1alpha1",
+  "provider": "vitest-bdd",
+  "run-id": "chg-086-root-bdd",
+  "revision": "7139dcaa16ffb583608be5edafd7e0df06aaa7e8",
+  "results": [
+    {
+      "test-id": "BDD-FR-084-01-SB-LC-GHERKIN-COMPILER",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-084-01-SB-LC-GHERKIN-COMPILER",
+          "digest": "sha256:d8fc9b011c758dc2debb065742a2abf7d66e787403df190b661f53a68485002b"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-084-02-STRICT-GHERKIN-STEP-VERIFICATION",
+          "digest": "sha256:5ed5adf9bb1f6645d053fe2e74c1adaa64f54966df72592511479e258e709dab"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-084-03-VERIFICATION-EVIDENCE-EMISSION-AND-GATE",
+          "digest": "sha256:3528a76f704c58f799c769e2f5112d5666140e07890267e9e01ec7612673564d"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-FR-084-04-ROOT-BDD-CI-WIRING",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "FR-084-04-ROOT-BDD-CI-WIRING",
+          "digest": "sha256:1c212127d14072a1824d783e61cc3e5959e78a5c835c258e8319caa1e8044ca2"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-LC-083-PDAC-LIFECYCLE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "LC-083-PDAC-LIFECYCLE",
+          "digest": "sha256:3662d3f0d530da7aba00000aa90603f3bcf0dd8fe4aef05e13086e0fb5f8b1f0"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-LC-084-VERIFICATION-EVIDENCE-LIFECYCLE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "LC-084-VERIFICATION-EVIDENCE-LIFECYCLE",
+          "digest": "sha256:6494fa68a3f0f3f96da53ff7f5ccf2eadc494c6bf51b40468eff2b2b35992fc7"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-LC-085-PDAC-V5-MIGRATION-LIFECYCLE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "LC-085-PDAC-V5-MIGRATION-LIFECYCLE",
+          "digest": "sha256:1639254e55bb6f228853a81042bee7e4935b480ee2f3c3a73b4effe70f761a93"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-083-FAIL-1",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-083-FAIL-1",
+          "digest": "sha256:23744b3d63d49086efd930bd9c601adcbb7024578b52f89b03eed89f2bd856a9"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-083-FAIL-2",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-083-FAIL-2",
+          "digest": "sha256:c4d25fd6d4bb89bd13af4bff4a2fa0c696338533aa747585ed0d654892085448"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-083-FAIL-3",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-083-FAIL-3",
+          "digest": "sha256:188f4ee7a918af35e69d75c991d86641cfbbb25a0b6037c6ef6a326975b4e60c"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-083-FAIL-4",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-083-FAIL-4",
+          "digest": "sha256:5cdf512194e6cd00bd55b057d58797ad9c0456156b3488f7ad612e925b4c0d8e"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-083-PDAC-VALIDATION",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-083-PDAC-VALIDATION",
+          "digest": "sha256:374df013ebc6429325710780c743c132f20a54ffee13fad10c0470b29e7d5fbf"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-084-COMPILE-AND-VERIFY-EVIDENCE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-084-COMPILE-AND-VERIFY-EVIDENCE",
+          "digest": "sha256:1658120c5b5e937c12fe0eb8186b7dc13e4f365a8a939145f1d8a5589ef938bf"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-084-EMIT-VERIFICATION-EVIDENCE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-084-EMIT-VERIFICATION-EVIDENCE",
+          "digest": "sha256:f88c4a7155ce9272bf8a78139101915f8cbe7c06181bf931d5df2a8b7662b7c4"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-084-FAIL-1-SNEAK-PATH-AND-COMPILE-ERROR",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-084-FAIL-1-SNEAK-PATH-AND-COMPILE-ERROR",
+          "digest": "sha256:45647fbc7da8d4e3c6805e68241d0ecff76706ff19db3f095e1786da3307b65a"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-084-FAIL-2-UNDEFINED-STEP-AISDLC005",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-084-FAIL-2-UNDEFINED-STEP-AISDLC005",
+          "digest": "sha256:e0c5e81559ee8a57cc56c2499acc3310a7378b13e74faeb9c47cd4f0488d8b9c"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-084-FAIL-3-STALE-OR-MISSING-EVIDENCE-AISDLC006",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-084-FAIL-3-STALE-OR-MISSING-EVIDENCE-AISDLC006",
+          "digest": "sha256:e46b5d3e8c10c7b92602ef7e470bfed29925aa40fa09536c0b73baaeba603ba2"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-084-FAIL-4-ROOT-BDD-MISSING-EVIDENCE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-084-FAIL-4-ROOT-BDD-MISSING-EVIDENCE",
+          "digest": "sha256:bc090d4b6551865200db2a6c984859f6c22ff01cd9b3f473b7acd568f12d2e72"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-085-FAIL-1-SDD-PROMOTION-AND-GHERKIN-GUARD",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-085-FAIL-1-SDD-PROMOTION-AND-GHERKIN-GUARD",
+          "digest": "sha256:bd82cdb55588080c5820fc7e92a34e36b1877dcbf6acfcabe82820c3eeea85f7"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-085-FAIL-2-GRAPH-TRACEABILITY-AND-EXPORT-GAPS",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-085-FAIL-2-GRAPH-TRACEABILITY-AND-EXPORT-GAPS",
+          "digest": "sha256:b655088c723f17a0ef4e8736514c97bfb03db30c46d1356ad15c3dd349475b8d"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-085-FAIL-3-MIGRATE-V5-BACKUP-AND-RENAME-FAILURE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-085-FAIL-3-MIGRATE-V5-BACKUP-AND-RENAME-FAILURE",
+          "digest": "sha256:92bac37d447ed6e92c92395ac0a029d86cd711274755ded0018160e735e66a3c"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-085-FAIL-4-AGENT-SKILL-DRIFT-AND-GUARD-FAILURE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-085-FAIL-4-AGENT-SKILL-DRIFT-AND-GUARD-FAILURE",
+          "digest": "sha256:71b03bc755814adb4b0d1825bf0823f339f5259b9ce7bf59f4615c4a4920def9"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-085-NOMINAL-SDD-GRAPH-MIGRATE-SYNC",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-085-NOMINAL-SDD-GRAPH-MIGRATE-SYNC",
+          "digest": "sha256:a8fecf74c5532fe1cbf6e512f6ca5fd25476440df8b16f012e31f06bbd576da8"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-086-FAIL-1-MUTATION-SCORE-REGRESSION-AISDLC007",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-086-FAIL-1-MUTATION-SCORE-REGRESSION-AISDLC007",
+          "digest": "sha256:ac04a9e3b4638239e59f5b41d0167ccaeea3c011e6b3fa5247f0aa49f78354bd"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-086-FAIL-2-MISSING-OR-INVALID-MUTATION-REPORT",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-086-FAIL-2-MISSING-OR-INVALID-MUTATION-REPORT",
+          "digest": "sha256:91efd736015185c164c94983b879ebaf83a9025883cdb04467b0c9fd0c5a9a47"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-086-FAIL-3-LICENSE-VIOLATION-OR-BASELINE-WRITE-ERROR",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-086-FAIL-3-LICENSE-VIOLATION-OR-BASELINE-WRITE-ERROR",
+          "digest": "sha256:17cb25acd263796f247334166e3fe5cb0b04aa107320ac1967d3c6131b14219d"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-086-NOMINAL-MUTATION-GATE-PASS-AND-BASELINE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-086-NOMINAL-MUTATION-GATE-PASS-AND-BASELINE",
+          "digest": "sha256:ed1cc903bcf2deadbe909bbbf15b90cf2d89e15956e5a278f18695de02a6637c"
+        }
+      ]
+    }
+  ]
+}
