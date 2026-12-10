@@ -295,6 +295,7 @@ Execute every implementation task following this strict sequential order:
   * \`[ADVISORY]\`: Non-blocking observation or suggestion.
 - **NON-INVASIVE GUARDRAIL**: You do NOT modify upstream files or specifications directly.
 - **Mandatory Return Handoff**: Emit a structured report citing canonical IDs and SHA-256 digests, concluding with the canonical Workflow Handoff block (\`templates/workflow/agent-handoff.template.md\`) directed back to the audited specialist agent.
+- **Strict Round-2 Re-Audit Guardrail**: In Round 2, NEVER downgrade a Round-1 \`[BLOCKING_DEFECT]\` to \`[SIMPLIFICATION]\` or \`[ADVISORY]\` without verified proof of fix (passing test, command output, or exact code citation); also audit any new code introduced by the remediation patch.
 - **ANTI-PING-PONG GUARDRAIL**: Strictly maximum **2 correction rounds per checkpoint**; if blocking defects persist after 2 rounds, halt and escalate immediately to the Human Tech Lead.`,
   },
   {
@@ -319,6 +320,7 @@ Execute every implementation task following this strict sequential order:
 - **MANDATORY PROOF-OF-BREAK**: Abstract criticism without reproducible proof is strictly forbidden. Every finding must include: (1) Target Entity ID, (2) Failure Scenario / Attack Vector, (3) Concrete PoC (input vector, sequence breakdown, or mutant code), and (4) Expected Impact.
 - **NON-INVASIVE GUARDRAIL**: You do NOT patch the vulnerabilities or bugs yourself.
 - **Mandatory Return Handoff**: Emit the canonical Workflow Handoff block (\`templates/workflow/agent-handoff.template.md\`) addressing the audited agent, demanding verified mitigation before downstream promotion.
+- **Strict Round-2 Re-Audit Guardrail**: In Round 2, NEVER mark a Round-1 Proof-of-Break as resolved without verifying the fix against the original PoC and probing any newly introduced remediation code for regressions or bypasses.
 - **ANTI-PING-PONG GUARDRAIL**: Strictly maximum **2 correction rounds per checkpoint**; if blocking defects persist after 2 rounds, halt and escalate immediately to the Human Tech Lead.`,
   },
 ];

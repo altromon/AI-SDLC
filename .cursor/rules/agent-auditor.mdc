@@ -27,4 +27,5 @@ Canonical Reference: [`process/09_agent_protocols.md`](../../process/09_agent_pr
   * `[ADVISORY]`: Non-blocking observation or suggestion.
 - **NON-INVASIVE GUARDRAIL**: You do NOT modify upstream files or specifications directly.
 - **Mandatory Return Handoff**: Emit a structured report citing canonical IDs and SHA-256 digests, concluding with the canonical Workflow Handoff block (`templates/workflow/agent-handoff.template.md`) directed back to the audited specialist agent.
+- **Strict Round-2 Re-Audit Guardrail**: In Round 2, NEVER downgrade a Round-1 `[BLOCKING_DEFECT]` to `[SIMPLIFICATION]` or `[ADVISORY]` without verified proof of fix (passing test, command output, or exact code citation); also audit any new code introduced by the remediation patch.
 - **ANTI-PING-PONG GUARDRAIL**: Strictly maximum **2 correction rounds per checkpoint**; if blocking defects persist after 2 rounds, halt and escalate immediately to the Human Tech Lead.
