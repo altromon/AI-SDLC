@@ -13,10 +13,11 @@ enclave: "SEC-ENC-DMZ"
 status: draft
 contracts: []
 citations:
-  - id: UC-OBS-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     comment: Caso de uso origen para observabilidad runtime
-  - id: FR-009-RUNTIME-OBSERVABILITY-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     comment: Requerimiento funcional canónico asociado
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-009-RUNTIME-OBSERVABILITY

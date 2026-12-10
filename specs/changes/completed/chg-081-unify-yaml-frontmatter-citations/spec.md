@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-081-UNIFY-YAML-FRONTMATTER-CITATIONS"
   - "@automated"
+citations:
+  - id: UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
+    digest: sha256:fb5ad6eb19405319cc387d270f0d76310a7be1f0290b0d27016beca0822e1aeb
+  - id: FR-081-UNIFY-YAML-FRONTMATTER-CITATIONS-001
+    digest: sha256:4bf9281b79458d680ecf1b01e555fcd013de29160b930c8e3cfec188618c9970
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-081-UNIFY-YAML-FRONTMATTER-CITATIONS

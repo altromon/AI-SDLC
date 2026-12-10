@@ -7,6 +7,20 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-053-CLI-MIGRATE"
   - "@automated"
+citations:
+  - id: UC-053-CLI-MIGRATE
+    digest: sha256:765ce9539f90a974f1c85741f7b20ab610d701ad7d3000a63d0fbd335913e09d
+  - id: FR-053-CLI-MIGRATE-001
+    digest: sha256:5c1d0f4bdffb5fd0ed936bf7a70722ac65e901f52bd6e7a35a075e9fc0112cf8
+  - id: SEC-REQ-053-PATH-TRAVERSAL-DEFENSE-001
+    digest: sha256:634bb5790560ef630919bda882d44323d0c6736c2c226307540bf4a1f46a2616
+  - id: SEC-REQ-053-NON-DESTRUCTIVE-BACKUP-001
+    digest: sha256:853b4eaeb5c7af0757f70fce3a0cf575d13356a9dd3f03e92027984258a716fd
+  - id: SEC-REQ-053-ATOMIC-ROLLBACK-001
+    digest: sha256:3dccd9506da48322442930738087e5b9ac66237bda6f9923bf382d9fd6bc0506
+  - id: SEC-REQ-053-POLICY-RATCHET-PRESERVATION-001
+    digest: sha256:535d9597930cb822c34a281410ae7164ebdeec2140e0f6a0026163f64b0dced9
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-053-CLI-MIGRATE

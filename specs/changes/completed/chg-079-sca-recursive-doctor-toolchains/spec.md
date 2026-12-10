@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS"
   - "@automated"
+citations:
+  - id: UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
+    digest: sha256:5d9d0fabdc557759d2398a7fc0b591cd85c139c7ade1194abd99b57ffeb9f1a6
+  - id: FR-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS-001
+    digest: sha256:1e185d436cd2cc21f9b4a7c42d81f04d6f7682efd2e18d1adc22620afd296847
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS

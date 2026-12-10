@@ -31,16 +31,16 @@ citations:
     digest: sha256:bf110e2d183207e621f67916a463fcf0e2f191053a3c7707518c9ad49cf4d3d5
     comment: Requerimiento funcional de empaquetador de contexto de tarea
   - id: SEC-REQ-065-BOUNDED-GRAPH-TRAVERSAL-001
-    digest: sha256:6f157b7674c7d4f0055447a3bd7157ca95a2fdd693ecf65baccbe356f5266b50
+    digest: sha256:991a2065f9a6e85bd6d41bbc16f4d23f14f4b31616a93aee7356c54794d2d898
     comment: Control de seguridad para límites de profundidad, ciclos y redacción
   - id: SEC-REQ-065-CODE-GRAPH-FS-JAIL-001
-    digest: sha256:a28d5d53444b73be69f35608fecedca9e022f523570821bfd1736bf9598c7fa8
+    digest: sha256:0cb8a7fc612bab3a204a174f62665950041660d48f8f0acc429ac12f18ac90db
     comment: Control de seguridad FS-Jail en repoRoot e integridad de caché
   - id: SEC-REQ-065-CODE-GRAPH-SAFE-EXEC-001
-    digest: sha256:211380d1b81a4a34a58fcde1523cfbe2751593d13c98af25901e67ab48ff2e22
+    digest: sha256:c8618717fd49ae3749d153683e3af420be02e5b0ee9d920921b22577a7719d7f
     comment: Control de seguridad para ejecución segura de toolchains nativos
   - id: PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
-    digest: sha256:e3cd26db2a0a8edcd2870d47c4e573bf84ed9ddb73c187e4858f324d8fec7b99
+    digest: sha256:839c86ab3ad8dc1f2767862e4cd28c959a475ecfa3dd5520ef6ac92b5ec53b23
     comment: Control de privacidad y minimización de datos AST/especificaciones
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
     digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984

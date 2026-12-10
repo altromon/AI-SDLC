@@ -15,7 +15,7 @@ citations:
     digest: sha256:edbf63f5fa3ed6299550a518c050d4b0c6d978cf1c0843b0a2666b1bc4a3308d
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-    digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb
+    digest: sha256:7ff37ec33a14acbe9c88e39c3b32c7d6373c48dd80127968ada14791abd75311
     comment: Citación upstream
   - id: CMP-054-SCA-LICENSE-RESOLUTION
     digest: sha256:6415b7c4495732b493b658c9046e4a579564a708b99e7edd9bd65283d97a7996
@@ -23,6 +23,7 @@ citations:
 verification:
   method: automated-test
   command: pnpm test
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-054-SCA-MAVEN-LICENSE-AND-PURL-FIX

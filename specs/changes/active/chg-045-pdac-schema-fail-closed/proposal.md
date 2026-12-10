@@ -6,8 +6,9 @@ status: draft
 author: "Agent Developer"
 citations:
   - id: FR-045-PDAC-SCHEMA-FAIL-CLOSED-001
-    digest: sha256:d0df07a1901dde17f68e73625eb38bf3f84071571708257a725bc52fd402798c
+    digest: sha256:eeef0a079ea9e25cb49cb9a7298abae020f29e9d77d79b3fd06a7bc291cf7485
     comment: Requerimiento funcional canónico asociado (Génesis CHG-045-PDAC-SCHEMA-FAIL-CLOSED)
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-045-PDAC-SCHEMA-FAIL-CLOSED

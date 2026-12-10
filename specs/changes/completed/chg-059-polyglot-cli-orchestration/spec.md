@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-059-POLYGLOT-CLI-ORCHESTRATION"
   - "@automated"
+citations:
+  - id: UC-059-POLYGLOT-CLI-ORCHESTRATION
+    digest: sha256:b4acfd5eda293dd5bec8fc193c0bd790d21ea17282d1888a47d6a39dd8fccbf9
+  - id: FR-059-POLYGLOT-CLI-ORCHESTRATION-001
+    digest: sha256:45c9c1c5e22a1a0c85662b7f561a15909be5cba0f2b957b48b24e7dafefea01b
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-059-POLYGLOT-CLI-ORCHESTRATION

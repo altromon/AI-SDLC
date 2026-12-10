@@ -11,8 +11,9 @@ enclave: "SEC-ENC-DMZ"
 status: draft
 citations:
   - id: FR-027-NORMALIZE-IDE-RULESETS-001
-    digest: sha256:f18d888eeb1ea6ab606932fb85b56a1d1ec4cc26905b194de55604089905c5bf
+    digest: sha256:13b503a75810b3ad6ecc318da25095366ae93392c8db00f35afe951921292bfe
     comment: Requerimiento funcional canónico asociado (Génesis CHG-027-NORMALIZE-IDE-RULESETS)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-027-NORMALIZE-IDE-RULESETS

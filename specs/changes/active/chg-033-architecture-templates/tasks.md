@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Definición formal de producto (UC-033 y FR-033) y mapeo midstream en CMP-CORE
     complexity: LOW
     risk-level: LOW
@@ -22,7 +22,7 @@ tasks:
       command-or-criteria: pnpm run verify:schemas
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Andamiaje determinista SDD y depósito de sidecar handoff HOF-CHG-033
     complexity: LOW
     risk-level: LOW
@@ -32,7 +32,7 @@ tasks:
       command-or-criteria: aisdlc verify pdac
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Generación del catálogo de las 10 plantillas canónicas de arquitectura en templates/architecture
     complexity: MEDIUM
     risk-level: LOW
@@ -42,7 +42,7 @@ tasks:
       command-or-criteria: node packages/cli/bin/aisdlc.js check
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-004
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Implementación de suite de pruebas unitarias automatizadas de conformidad de plantillas
     complexity: LOW
     risk-level: LOW
@@ -52,7 +52,7 @@ tasks:
       command-or-criteria: pnpm test
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-005
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Verificación de trazabilidad 360°, gobernanza y release gates
     complexity: LOW
     risk-level: LOW
@@ -62,7 +62,7 @@ tasks:
       command-or-criteria: node packages/cli/bin/aisdlc.js verify all
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-006
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Generación de telemetría KPI, creación de Pull Request con plantilla AI-SDLC y cierre de Issue #92
     complexity: LOW
     risk-level: LOW
@@ -74,6 +74,7 @@ tasks:
     status: PENDING
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-033-ARCHITECTURE-TEMPLATES

@@ -18,11 +18,12 @@ contracts:
   - "packages/cli/src/index.ts"
 citations:
   - id: UC-074-POLYGLOT-LINTER-VERIFY-ALL
-    digest: sha256:ea5cc69e18dbc06d277b5fec92ee43262eb102947da5cbe85911751cb855dc3e
+    digest: sha256:53c62760b20c3a5fd13e4cd9e9a68f9711b297131031b9cb24eef516a2016d3f
     comment: Citación de use-case (Polyglot Native Linter and Compiler Execution in aisdlc verify all)
   - id: FR-074-POLYGLOT-LINTER-VERIFY-ALL-001
-    digest: sha256:5bac9117ee425e11ecdf7a92f96827aed030bb281b4717a845b450dd8893912e
+    digest: sha256:9c3ee376152f0af6aa9c2cc88b5fc2303eaebf4742e5ac8c748cba11202cb8ea
     comment: Requerimiento derivado de UC-074-POLYGLOT-LINTER-VERIFY-ALL
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-074-POLYGLOT-LINTER-VERIFY-ALL

@@ -17,6 +17,7 @@ citations:
   - id: FR-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY-001
     digest: sha256:87f4c538f6ab66406e0b084aae17995d3a5553692471a735efe4324e1ef7cb43
     comment: Requerimiento derivado de UC-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY

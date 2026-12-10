@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-074-POLYGLOT-LINTER-VERIFY-ALL"
   - "@automated"
+citations:
+  - id: UC-074-POLYGLOT-LINTER-VERIFY-ALL
+    digest: sha256:53c62760b20c3a5fd13e4cd9e9a68f9711b297131031b9cb24eef516a2016d3f
+  - id: FR-074-POLYGLOT-LINTER-VERIFY-ALL-001
+    digest: sha256:9c3ee376152f0af6aa9c2cc88b5fc2303eaebf4742e5ac8c748cba11202cb8ea
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-074-POLYGLOT-LINTER-VERIFY-ALL

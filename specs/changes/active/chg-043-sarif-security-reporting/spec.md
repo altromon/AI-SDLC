@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-043-SARIF-SECURITY-REPORTING"
   - "@automated"
+citations:
+  - id: UC-043-SARIF-SECURITY-REPORTING
+    digest: sha256:d2443ec13c348deb858d37834be4016095198f2b7b98d02e964b9f46e15ad00c
+  - id: FR-043-SARIF-SECURITY-REPORTING-001
+    digest: sha256:84367a4aa0b0140c79e46d6ef899ed40df92acaeb8966755c9c191997f7f4ca4
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-043-SARIF-SECURITY-REPORTING

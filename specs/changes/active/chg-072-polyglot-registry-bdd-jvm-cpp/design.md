@@ -28,6 +28,7 @@ citations:
   - id: CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
     digest: sha256:fc63bbd771c0d4a2c5bd770b24a45e73a7d4b6642d4dd7ec59e274122100b954
     comment: Componente arquitectónico que materializa el registro políglota unificado y el soporte BDD para Java, Kotlin, C y C++
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-072-POLYGLOT-REGISTRY-BDD-JVM-CPP

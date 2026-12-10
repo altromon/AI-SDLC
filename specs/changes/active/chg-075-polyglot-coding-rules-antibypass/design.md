@@ -24,6 +24,7 @@ citations:
   - id: CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS
     digest: sha256:c58d45fb5ad4a75c25372ac2e65a40429a365b32ed71436d36da14552de5d1cf
     comment: Componente arquitectónico de detección anti-bypass políglota y alineación de rutas protegidas
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-075-POLYGLOT-CODING-RULES-ANTIBYPASS

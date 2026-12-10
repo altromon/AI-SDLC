@@ -6,11 +6,12 @@ status: draft
 author: "agent-system-architect / human-dev"
 citations:
   - id: UC-037-SDD-INTEGRATE-CONCURRENCY
-    digest: sha256:98ab488581e8cb18da42e16507b4e11c0954396404be3434639e79290f0aaaad
+    digest: sha256:1b67ff6bf2b16425ab4eeabde31b58d2247d9388ef5343345794939eac256e3e
     comment: Caso de uso origen para control de concurrencia y reintentos en sdd-integrate
   - id: FR-037-SDD-INTEGRATE-CONCURRENCY-001
-    digest: sha256:e5cd54d0c334099698ad5442b8867ffc756840beddbf51c81a5cab5d77dce825
+    digest: sha256:076b262e77af18e90d045aae41dac1d2f960729afad6aa67a8076e893024df14
     comment: Requerimiento funcional canónico asociado
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-037-SDD-INTEGRATE-CONCURRENCY

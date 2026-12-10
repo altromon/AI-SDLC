@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - '@CHG-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS'
   - '@automated'
+citations:
+  - id: UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
+    digest: sha256:35d4c29f21558a0379f95da065b3833edb0f34760680fdd4324b1990bde57cad
+  - id: FR-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS-001
+    digest: sha256:fbb0e9eba93e4d55a4288839f66096c93ffd06aeba3a5ebab8a0bb9f741e5241
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS

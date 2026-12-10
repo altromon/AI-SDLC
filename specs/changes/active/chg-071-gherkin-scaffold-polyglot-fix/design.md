@@ -28,6 +28,7 @@ citations:
   - id: CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
     digest: sha256:4a20ecee30a36309a3133bedee81751cbdead8b933db621d4c666f305175e0c0
     comment: Componente arquitectónico que materializa las correcciones de scaffolding políglota en C#, Go y Rust
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX

@@ -7,6 +7,10 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-044-REPRODUCIBILITY-CANONICAL-ORDERING"
   - "@automated"
+citations:
+  - id: FR-044-REPRODUCIBILITY-CANONICAL-ORDERING-001
+    digest: sha256:ab95b339617c1ef4a3fa96dc74b251fd69a787e9bb7c31da061666f574d97163
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-044-REPRODUCIBILITY-CANONICAL-ORDERING

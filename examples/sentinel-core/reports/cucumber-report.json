@@ -70,7 +70,7 @@
             "name": "el gateway procesa la trama recibida",
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
@@ -78,7 +78,7 @@
             "name": "la trama es validada exitosamente en menos de 50 milisegundos",
             "result": {
               "status": "passed",
-              "duration": 1000000
+              "duration": 0
             }
           },
           {
@@ -103,10 +103,10 @@
     "attestation": {
       "featureUri": "tests/features/sb-telemetry-nominal-ingest.feature",
       "featureSha256": "6420dab959a0738e8e6801521892370bdd3e808291441f2cdc0e99938d62a5c2",
-      "commitSha": "1bd46894c1deab2c1a9133c555bb47220c00673e",
-      "reportDigestSha256": "95e6a12e2aefbd24e4990005a83ff935b6fd5de89903f4f6806ea65b8df23211",
-      "signatureSha256": "b2efddf4a363cc50b6043df44bc376aca3726af3f08a4e1fa1c8b6eb871f9ad8",
-      "attestedAt": "2026-12-10T17:39:18.000Z"
+      "commitSha": "ca797bfe8d95dc8dd372dfb1908f745e2cfb63ee",
+      "reportDigestSha256": "b2c3f91f41cd1159a46069c2ac0a7207d12912199fb47e76975b7fa9005ab735",
+      "signatureSha256": "ab7e397770030c9f48362e7e43a8e6d81174f603a6e032cf4d7ece223e8a544e",
+      "attestedAt": "2026-12-10T17:48:47.000Z"
     }
   }
 ]

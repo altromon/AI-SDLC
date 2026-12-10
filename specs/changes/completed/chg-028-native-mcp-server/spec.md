@@ -3,6 +3,10 @@ id: SPEC-CHG-028-NATIVE-MCP-SERVER
 type: delivery-spec
 change-id: CHG-028-NATIVE-MCP-SERVER
 profile: minor
+citations:
+  - id: FR-028-NATIVE-MCP-SERVER-001
+    digest: sha256:1bdd34d39d81f1042df393b006a1aedd1a3956a95ba4d071e147ba3989b6f9f2
+pdac-scope: cited
 ---
 
 # Especificación de Entrega: CHG-028-NATIVE-MCP-SERVER

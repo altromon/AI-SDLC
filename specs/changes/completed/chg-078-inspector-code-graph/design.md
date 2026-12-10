@@ -16,10 +16,10 @@ contracts:
   - "runInspect"
 citations:
   - id: UC-078-INSPECTOR-CODE-GRAPH
-    digest: sha256:8dff75701f4c39126b3902556bf50571bf86b1f888526f91a2bf3d853702b8e1
+    digest: sha256:e887af57bbac2d851a614e073e6888a89b5f1e8224ed66ab504b11398275d6d7
     comment: Citación de use-case (Element Inspector Integration with CodeGraphService for Code-Level Traceability)
   - id: FR-078-INSPECTOR-CODE-GRAPH-001
-    digest: sha256:0efd3c12ec565f0151907cd5a79ba522d910ec9f5f29b3dade2236e07fb2b91d
+    digest: sha256:246a171837f896689dad76df88aaa28ee011a4e5ee3bdea34725d6f5e6819c63
     comment: Requerimiento derivado de UC-078-INSPECTOR-CODE-GRAPH
   - id: CMP-CORE
     digest: sha256:7c477c019f607b9a9e253f82e1d5a8a7f4fc885d6884922210f040eade346b0e
@@ -30,6 +30,7 @@ citations:
   - id: CMP-MCP-SERVER
     digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
     comment: Adaptador primario MCP (@aisdlc/mcp)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-078-INSPECTOR-CODE-GRAPH

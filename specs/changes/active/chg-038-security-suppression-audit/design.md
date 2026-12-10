@@ -15,11 +15,12 @@ status: draft
 contracts: []
 citations:
   - id: UC-038-SECURITY-SUPPRESSION-AUDIT
-    digest: sha256:9b4899fce4851dd58223f732f8dcba0153567d54961d3ed777763fe269392d33
+    digest: sha256:be40b0c454c7053d7a399202e4715a3486995456de6d49666f3717123920aa3e
     comment: Citación de use-case (Supresiones Auditadas con Caducidad e Inventario de Excepciones de Seguridad)
   - id: FR-038-SECURITY-SUPPRESSION-AUDIT-001
-    digest: sha256:0723aa1776e8816f5841912cc7f3d6c9c2e2b6dd7238ff3d790c92ba0e8f5492
+    digest: sha256:8921d17b9324dbb3833942fd17bb5395116b06477298a7c254897078bf9c07ad
     comment: Citación de requirement (Validación de Supresiones Auditadas con Expiración y Generación de SUPPRESSIONS_AUDIT.md)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-038-SECURITY-SUPPRESSION-AUDIT

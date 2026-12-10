@@ -6,14 +6,15 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
-    digest: sha256:4f9a1fd1d2dbff8f29f90a21baaab9249cbda87830be072ff357309179960a12
+    digest: sha256:58bd40ddcceae7540358522c45dc57d05d09d35c7d70e1e693fa837785cead0c
     comment: Citación de use-case (Selección interactiva de perfil de fricción, versionado SemVer por precedencia en aisdlc-increment y bloqueo determinista SDD en guard-branch.cjs)
   - id: FR-061-INCREMENT-PROFILE-AND-SEMVER-GUARD-001
-    digest: sha256:4c1bd7dd261363e58a2d9aa6c105e854fca81a9151fc215064b9090cfc91ad55
+    digest: sha256:87c2a0857c419bfcf7517f5583185ea30372c32bf0ede0d1e4d05474d789694d
     comment: Requisito funcional derivado de UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
   - id: CMP-CORE
     digest: sha256:7c477c019f607b9a9e253f82e1d5a8a7f4fc885d6884922210f040eade346b0e
     comment: Componente arquitectónico central (@aisdlc/core)
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-067-SEMVER-FRICTION-PROFILES

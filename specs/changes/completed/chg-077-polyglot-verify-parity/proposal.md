@@ -6,11 +6,12 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-077-POLYGLOT-VERIFY-PARITY
-    digest: sha256:5f8f27d23a5cb362d28395981590a5f4774e07ac56444ef1f6f42fcd3fad6229
+    digest: sha256:b954e1f5da158049e19675ec7bfc3b497541dfc2978c187a0f4ae756676040b1
     comment: Citación de use-case (Polyglot Parity for Traceability, Quality Gate, and Test Discovery Verifiers)
   - id: FR-077-POLYGLOT-VERIFY-PARITY-001
-    digest: sha256:e21ec32418903ed572f7ca7b5854fec6b85f36abb9b9bb89040c621fe0f273c5
+    digest: sha256:68b0809544f5b7b992c48920674926db7b46e4337ba7cfe3875039f1f27eb6d6
     comment: Requerimiento derivado de UC-077-POLYGLOT-VERIFY-PARITY
+pdac-scope: cited
 ---
 
 

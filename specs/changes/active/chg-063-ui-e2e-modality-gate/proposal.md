@@ -11,6 +11,7 @@ citations:
   - id: FR-063-UI-E2E-MODALITY-GATE-001
     digest: sha256:0eef226d8136855f101908d6ecc4302d14ee0dee711b250b205ae60274835e62
     comment: Requisito funcional del gate determinista políglota de pruebas UI y E2E en las 4 modalidades
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-063-UI-E2E-MODALITY-GATE

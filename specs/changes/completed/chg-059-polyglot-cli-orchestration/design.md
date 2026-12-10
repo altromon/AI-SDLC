@@ -12,10 +12,10 @@ status: draft
 contracts: []
 citations:
   - id: UC-059-POLYGLOT-CLI-ORCHESTRATION
-    digest: sha256:80bb9f61d11664d1da619633fbf1dfb0c88580c97d93fbab5b5bc629696674b8
+    digest: sha256:b4acfd5eda293dd5bec8fc193c0bd790d21ea17282d1888a47d6a39dd8fccbf9
     comment: Citación de use-case (Orquestación políglota de CLIs SAST nativos vía SARIF v2.1.0 e instalador interactivo de herramientas)
   - id: FR-059-POLYGLOT-CLI-ORCHESTRATION-001
-    digest: sha256:5631b1041f82c0836488b3411538776054beabe265d3fc0c6d1198aaef7be0d6
+    digest: sha256:45c9c1c5e22a1a0c85662b7f561a15909be5cba0f2b957b48b24e7dafefea01b
     comment: Requerimiento derivado de UC-059-POLYGLOT-CLI-ORCHESTRATION
   - id: SEC-REQ-059-CLI-ORCHESTRATION-SAFETY-001
     digest: sha256:52a740288b83d3bf5b65cccbac0d9de41c350fba4a0e19905afeea52d6201203
@@ -23,6 +23,7 @@ citations:
   - id: CMP-059-POLYGLOT-CLI-ORCHESTRATION
     digest: sha256:6ff91a81b90456f507454a66a363f9c8fc65a35627fd66ee2115207094168736
     comment: Componente arquitectónico de orquestación políglota e instalador de herramientas
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-059-POLYGLOT-CLI-ORCHESTRATION

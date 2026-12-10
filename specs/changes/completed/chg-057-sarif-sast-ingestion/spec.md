@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-057-SARIF-SAST-INGESTION"
   - "@automated"
+citations:
+  - id: UC-057-SARIF-SAST-INGESTION
+    digest: sha256:f62da98a16967669743b46853ca85c0d6cb0baae2ed823af12767458ab51a564
+  - id: FR-057-SARIF-SAST-INGESTION-001
+    digest: sha256:2ee8c93de780db616e0d03fa520e140c83a1ca42d9070fb7f722fb76ffb9fa8b
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-057-SARIF-SAST-INGESTION

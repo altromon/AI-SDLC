@@ -5,24 +5,25 @@ import { buildGraphElements, verifyArtifactsSchemas } from '../src/index.js';
 
 describe('Active Bounded Contexts & Dashboard Integration Suite (FR-042-BOUNDED-CONTEXTS-AND-DOCS-001)', () => {
   const rootDir = path.resolve(__dirname, '../../..');
-  const bcDir = path.join(rootDir, 'product', 'bounded-contexts');
+  const bcDir = path.join(rootDir, 'specs', 'product');
 
   it('validates active Bounded Contexts exist on disk and pass JSON Schema validation', () => {
     const expectedBcs = [
-      'BC-AI-SDLC-GOVERNANCE.md',
-      'BC-OPERATOR-INTERFACE.md',
-      'BC-AGENT-INTERFACE.md',
+      'bc-ai-sdlc-governance.md',
+      'bc-operator-interface.md',
+      'bc-agent-interface.md',
     ];
 
+    let evaluated = 0;
     for (const bc of expectedBcs) {
       const fullPath = path.join(bcDir, bc);
       expect(fs.existsSync(fullPath)).toBe(true);
+      const schemaResult = verifyArtifactsSchemas({ rootDir, targetPath: fullPath });
+      expect(schemaResult.success).toBe(true);
+      expect(schemaResult.invalidCount).toBe(0);
+      evaluated += schemaResult.totalEvaluated;
     }
-
-    const schemaResult = verifyArtifactsSchemas({ rootDir, targetPath: bcDir });
-    expect(schemaResult.success).toBe(true);
-    expect(schemaResult.invalidCount).toBe(0);
-    expect(schemaResult.totalEvaluated).toBe(3);
+    expect(evaluated).toBe(3);
   });
 
   it('ensures buildGraphElements discovers Bounded Contexts in layer "product" with encompasses edges', () => {

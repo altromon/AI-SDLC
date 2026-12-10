@@ -23,6 +23,7 @@ citations:
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
     digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
     comment: Componente de arquitectura hexagonal extendido para resolución multi-lenguaje
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-066-MULTILANG-CODE-GRAPH-RESOLUTION

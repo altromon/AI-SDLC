@@ -11,5 +11,5 @@ subgraph:
     - UC-025-STRUCTURED-JSON-VERIFY
 citations:
   - id: FR-025-STRUCTURED-JSON-VERIFY-001
-    digest: sha256:6507f87943eb7b68a1f4eabbded758135e16fc8a8af7b27e8241bb67c18589cb
+    digest: sha256:e41c6e4db8647288b071d80499f6e1d0a8437539ad974fb27857ff88eebaf855
     comment: Requerimiento funcional canónico asociado (Génesis CHG-025-STRUCTURED-JSON-VERIFY)

@@ -12,11 +12,12 @@ status: draft
 contracts: []
 citations:
   - id: UC-030-INIT-AGENT-SCAFFOLDING
-    digest: sha256:0ef2e0347f57e59f351a2f117be326f4a38eb68a70d5cdacd4fa9ab3a0d0b0da
+    digest: sha256:08b3b9b846144b81f28e60ad680be06c641d034a09c6a5bba6b659582a770dc0
     comment: Citación de use-case (Scaffolding de Reglas de Agente en Inicialización de Proyecto)
   - id: FR-030-INIT-AGENT-SCAFFOLDING-001
-    digest: sha256:821870a5d179701d1d133519aa5ba061f0e162f143fabefd144871a3f5189aa1
+    digest: sha256:288a2cf2dd80c0b35a7671fd512b59ff6363679a6c89b55f548dabf6633c4338
     comment: Requerimiento derivado de UC-030-INIT-AGENT-SCAFFOLDING
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-049-NODE-LTS-RUNTIME-AND-CI

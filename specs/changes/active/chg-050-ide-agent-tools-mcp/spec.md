@@ -7,6 +7,10 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-050-IDE-AGENT-TOOLS-MCP"
   - "@automated"
+citations:
+  - id: FR-050-IDE-AGENT-TOOLS-MCP-001
+    digest: sha256:90ec7d812760aa4150c2480523740955084857e10f68d1d3c9210db5afc5452b
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-050-IDE-AGENT-TOOLS-MCP

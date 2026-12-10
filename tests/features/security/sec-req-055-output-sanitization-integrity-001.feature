@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: security/requirements/SEC-REQ-055-OUTPUT-SANITIZATION-INTEGRITY-001.md
+# Origen: specs/security/requirements/sec-req-055-output-sanitization-integrity-001.md
 # ID Requerimiento: SEC-REQ-055-OUTPUT-SANITIZATION-INTEGRITY-001
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

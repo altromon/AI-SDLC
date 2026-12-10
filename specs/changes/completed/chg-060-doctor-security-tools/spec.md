@@ -8,6 +8,12 @@ cucumber-tags:
   - '@CHG-060-DOCTOR-SECURITY-TOOLS'
   - '@automated'
   - '@doctor-security-tools'
+citations:
+  - id: UC-060-DOCTOR-SECURITY-TOOLS
+    digest: sha256:5f2ecebc6289768b2033f40fb080018810d92acc0a4397871f020241df399521
+  - id: FR-060-DOCTOR-SECURITY-TOOLS-001
+    digest: sha256:79dc72bbbd200e961cabe09b29cec4481653833ac10504033af1387ebbd5f5cd
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-060-DOCTOR-SECURITY-TOOLS

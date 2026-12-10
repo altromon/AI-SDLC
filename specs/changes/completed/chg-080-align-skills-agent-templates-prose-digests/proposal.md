@@ -6,11 +6,12 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
-    digest: sha256:ff0c11abea6cde1230f2faf647df3207a29c551b11bf3ea74be69d1f59c82dd7
+    digest: sha256:35d4c29f21558a0379f95da065b3833edb0f34760680fdd4324b1990bde57cad
     comment: Citación de use-case (Align Skills, Agent Templates, CLI Remediation, Prose Citation Digests, and CHG-070 Integration)
   - id: FR-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS-001
-    digest: sha256:08bb15da24aa96b6c869d58330e3a864a74fcfad5af2183a546e2086590b67ad
+    digest: sha256:fbb0e9eba93e4d55a4288839f66096c93ffd06aeba3a5ebab8a0bb9f741e5241
     comment: Requerimiento derivado de UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
+pdac-scope: cited
 ---
 
 

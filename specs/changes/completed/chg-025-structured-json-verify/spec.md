@@ -3,6 +3,10 @@ id: SPEC-CHG-025-STRUCTURED-JSON-VERIFY
 type: delivery-spec
 change-id: CHG-025-STRUCTURED-JSON-VERIFY
 profile: minor
+citations:
+  - id: FR-025-STRUCTURED-JSON-VERIFY-001
+    digest: sha256:e41c6e4db8647288b071d80499f6e1d0a8437539ad974fb27857ff88eebaf855
+pdac-scope: cited
 ---
 
 # Especificación de Entrega: CHG-025-STRUCTURED-JSON-VERIFY

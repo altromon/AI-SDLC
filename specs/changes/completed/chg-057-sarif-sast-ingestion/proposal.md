@@ -6,11 +6,12 @@ status: applied
 author: agent-developer / human-dev
 citations:
   - id: UC-057-SARIF-SAST-INGESTION
-    digest: sha256:2855ed6a687c88517bcf3e48949cc647986ec9978110cfc872f7b2d39ee27a32
+    digest: sha256:f62da98a16967669743b46853ca85c0d6cb0baae2ed823af12767458ab51a564
     comment: Citación de use-case (Ingesta de reportes OASIS SARIF v2.1.0 externos para evaluación SAST determinista)
   - id: FR-057-SARIF-SAST-INGESTION-001
-    digest: sha256:cf8bf642ad03e6ca3763ef245b10a7631fd884a1a0ba23590798ffdcbb2655a1
+    digest: sha256:2ee8c93de780db616e0d03fa520e140c83a1ca42d9070fb7f722fb76ffb9fa8b
     comment: Requerimiento derivado de UC-057-SARIF-SAST-INGESTION
+pdac-scope: cited
 ---
 
 

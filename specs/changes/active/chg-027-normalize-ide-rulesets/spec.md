@@ -7,6 +7,10 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-027-NORMALIZE-IDE-RULESETS"
   - "@automated"
+citations:
+  - id: FR-027-NORMALIZE-IDE-RULESETS-001
+    digest: sha256:13b503a75810b3ad6ecc318da25095366ae93392c8db00f35afe951921292bfe
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-027-NORMALIZE-IDE-RULESETS
