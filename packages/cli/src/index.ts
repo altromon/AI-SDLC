@@ -142,18 +142,19 @@ verifyCommand
 
 verifyCommand
   .command('mutation')
-  .description('Blocking Mutation Testing Gate (AISDLC007) with Stryker and CI Ratchet')
+  .description('Blocking Mutation Testing Gate (AISDLC007) with Polyglot Engines and CI Ratchet')
   .option('-r, --root <path>', 'Project root directory')
   .option('-p, --policy <path>', 'Path to quality-policy.yaml')
   .option('--baseline <path>', 'Path to quality-baseline.json')
-  .option('--report <path>', 'Path to pre-generated Stryker JSON mutation report')
+  .option('--report <path>', 'Path to pre-generated mutation report')
+  .option('-e, --engine <engine>', 'Mutation engine override: stryker-js|stryker-net|pitest|mutmut|cargo-mutants|gremlins')
   .option('-c, --config <path>', 'Path to Stryker config file (default: stryker.config.mjs)')
   .option('--mutate <glob>', 'Comma-separated relative file globs to mutate')
   .option('--incremental', 'Run Stryker in incremental mode')
   .option('--update-baseline', 'Update mutation score baseline in quality-baseline.json')
   .option('--ratchet', 'Enforce mutation score ratchet against baseline')
   .option('--no-ratchet', 'Disable mutation score ratchet enforcement')
-  .option('--run', 'Force running Stryker even when --report is specified')
+  .option('--run', 'Force running mutation engine even when --report is specified')
   .option('--json', 'Emit verification results in structured JSON format')
   .option('-F, --format <format>', 'Output format: text or json')
   .action((opts) => {
@@ -162,6 +163,7 @@ verifyCommand
       policy: opts.policy,
       baseline: opts.baseline,
       report: opts.report,
+      engine: opts.engine,
       config: opts.config,
       mutate: opts.mutate,
       incremental: opts.incremental,

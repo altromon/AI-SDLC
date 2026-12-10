@@ -15,6 +15,7 @@ import { SchemasPdacHealthCheck } from './schemas-pdac-check.js';
 import { ToolchainHealthCheck } from './toolchain-check.js';
 import { SignatureReadinessCheck } from './signature-check.js';
 import { SecurityToolsHealthCheck } from './security-tools-check.js';
+import { MutationToolsHealthCheck } from './mutation-tools-check.js';
 import { AisdlcVersionCheck } from './version-check.js';
 import { sanitizeDlpPayload } from '../security/dlp-sanitizer.js';
 
@@ -25,6 +26,7 @@ export class DoctorOrchestrator {
   private toolchainCheck = new ToolchainHealthCheck();
   private signatureCheck = new SignatureReadinessCheck();
   private securityToolsCheck = new SecurityToolsHealthCheck();
+  private mutationToolsCheck = new MutationToolsHealthCheck();
   private versionCheck = new AisdlcVersionCheck();
 
   public async runAll(options: DoctorOptions): Promise<CategoryReport[]> {
@@ -35,6 +37,7 @@ export class DoctorOrchestrator {
       this.toolchainCheck.inspect(options),
       this.signatureCheck.inspect(options),
       this.securityToolsCheck.inspect(options),
+      this.mutationToolsCheck.inspect(options),
       this.versionCheck.inspect(options),
     ]);
   }

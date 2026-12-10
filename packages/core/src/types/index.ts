@@ -74,6 +74,22 @@ export interface QualityBaselineEntry {
   message: string;
 }
 
+export const MUTATION_ENGINE_IDS = [
+  'stryker-js',
+  'stryker-net',
+  'pitest',
+  'mutmut',
+  'cargo-mutants',
+  'gremlins',
+] as const;
+
+export type MutationEngineId = (typeof MUTATION_ENGINE_IDS)[number];
+
+export interface MutationEngineTarget {
+  engine: MutationEngineId;
+  stackRoot: string;
+}
+
 export interface MutationPackageScore {
   score: number;
   totalMutants: number;
@@ -81,7 +97,7 @@ export interface MutationPackageScore {
 
 export type MutationPackageBaseline = MutationPackageScore;
 
-export interface MutationBaseline {
+export interface PerEngineMutationBaseline {
   score: number;
   killed: number;
   survived: number;
@@ -92,7 +108,19 @@ export interface MutationBaseline {
   updatedAt: string;
 }
 
-export interface MutationReportSummary extends MutationBaseline {
+export interface MutationBaseline {
+  score?: number;
+  killed?: number;
+  survived?: number;
+  timeout?: number;
+  noCoverage?: number;
+  totalMutants?: number;
+  packages?: Record<string, MutationPackageScore>;
+  updatedAt?: string;
+  engines?: Partial<Record<MutationEngineId, PerEngineMutationBaseline>>;
+}
+
+export interface MutationReportSummary extends PerEngineMutationBaseline {
   compileError: number;
   ignored: number;
   packages: Record<string, MutationPackageScore>;
@@ -102,6 +130,7 @@ export interface MutationDiagnostic {
   code: 'AISDLC007';
   severity: 'error' | 'warning';
   message: string;
+  engine?: MutationEngineId;
   packageName?: string;
   currentScore?: number;
   baselineScore?: number;
@@ -116,16 +145,38 @@ export interface MutationGateOptions {
   reportPath?: string;
   configPath?: string;
   mutate?: string;
+  engine?: string;
   incremental?: boolean;
   updateBaseline?: boolean;
   ratchet?: boolean;
   run?: boolean;
 }
 
+export interface MutationEngineResult {
+  engine: MutationEngineId;
+  success: boolean;
+  state: 'GATE-PASSED' | 'GATE-BLOCKED';
+  score: number;
+  killed: number;
+  survived: number;
+  timeout: number;
+  noCoverage: number;
+  compileError: number;
+  ignored: number;
+  totalMutants: number;
+  packages: Record<string, MutationPackageScore>;
+  baselineScore?: number;
+  minMutationScore?: number;
+  reportPath: string;
+  diagnostics: MutationDiagnostic[];
+}
+
 export interface MutationGateResult {
   success: boolean;
   gate: 'AISDLC007';
   state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED';
+  engine?: MutationEngineId;
+  engines?: MutationEngineResult[];
   score: number;
   killed: number;
   survived: number;

@@ -1,28 +1,61 @@
 /**
  * AI-SDLC: Blocking Mutation Testing Gate Engine (AISDLC007)
- * Evaluates Stryker mutation reports, enforces score floors and ratchet mode,
- * and confines all workspace paths and Stryker process invocations (SEC-REQ-086-01).
+ * Evaluates polyglot mutation reports across 6 engines, enforces score floors and
+ * per-engine ratchet mode, and confines all workspace paths and subprocesses (SEC-REQ-086-01, SEC-REQ-087-01, SEC-REQ-087-02).
  */
 
 import { spawnSync } from 'node:child_process';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type {
-  MutationBaseline,
-  MutationDiagnostic,
-  MutationGateOptions,
-  MutationGateResult,
-  MutationPackageScore,
-  MutationReportSummary,
-  QualityBaseline,
-  QualityPolicy,
+import {
+  MUTATION_ENGINE_IDS,
+  type MutationBaseline,
+  type MutationDiagnostic,
+  type MutationEngineId,
+  type MutationEngineResult,
+  type MutationEngineTarget,
+  type MutationGateOptions,
+  type MutationGateResult,
+  type MutationPackageScore,
+  type MutationReportSummary,
+  type PerEngineMutationBaseline,
+  type QualityBaseline,
+  type QualityPolicy,
 } from '../types/index.js';
 import { isPlainJsonObject } from '../utils/fs.js';
+import {
+  assertNonNegativeSafeInt,
+  assertValidMutationEngineId,
+  buildPackageScores,
+  isValidMutationScore,
+  normalizeMutationReport,
+  parseSafeJsonObject,
+  parseStrykerElementsReport,
+  readConfinedMutationReport,
+  type MutantTally,
+} from './mutation-normalizers.js';
+import {
+  confineWorkspacePath,
+  detectMutationEngineTargets,
+  isWithinRealRoot,
+  resolveCanonicalCandidate,
+  resolveMutationEngineReportPath,
+  runMutationEngine,
+  shouldRunMutationEngine,
+} from './mutation-runner.js';
 import { createDefaultQualityPolicy, parseQualityPolicy } from './quality-gate.js';
 
+export {
+  confineWorkspacePath,
+  isValidMutationScore,
+  isWithinRealRoot,
+  parseSafeJsonObject,
+  resolveCanonicalCandidate,
+  buildPackageScores,
+};
+
 const MUTATE_ALLOWLIST_RE = /^[A-Za-z0-9_./*?,!{}\-]+$/;
-const FORBIDDEN_JSON_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const VALID_STRYKER_STATUSES = new Set([
   'Killed',
   'Survived',
@@ -33,15 +66,7 @@ const VALID_STRYKER_STATUSES = new Set([
   'Ignored',
   'Pending',
 ]);
-
-interface MutantTally {
-  killed: number;
-  survived: number;
-  timeout: number;
-  noCoverage: number;
-  compileError: number;
-  ignored: number;
-}
+const VALID_ENGINE_SET: ReadonlySet<string> = new Set(MUTATION_ENGINE_IDS);
 
 const STATUS_FIELD_MAP: Readonly<Record<string, keyof MutantTally>> = {
   Killed: 'killed',
@@ -52,77 +77,17 @@ const STATUS_FIELD_MAP: Readonly<Record<string, keyof MutantTally>> = {
   Ignored: 'ignored',
 };
 
-const ZERO_TALLY: Readonly<MutantTally> = {
+const ZERO_MUTATION_METRICS = {
   killed: 0,
   survived: 0,
   timeout: 0,
   noCoverage: 0,
   compileError: 0,
   ignored: 0,
-};
-
-const ZERO_MUTATION_METRICS = {
-  ...ZERO_TALLY,
   score: 0,
   totalMutants: 0,
   packages: {} as Record<string, MutationPackageScore>,
 };
-
-export function isValidMutationScore(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
-}
-
-export function isWithinRealRoot(candidate: string, realRoot: string): boolean {
-  const normCandidate = process.platform === 'win32' ? candidate.toLowerCase() : candidate;
-  const normRoot = process.platform === 'win32' ? realRoot.toLowerCase() : realRoot;
-  const rootPrefix = normRoot.endsWith(path.sep) ? normRoot : normRoot + path.sep;
-  return normCandidate === normRoot || normCandidate.startsWith(rootPrefix);
-}
-
-export function resolveCanonicalCandidate(candidate: string, mustExist: boolean): string {
-  try {
-    if (fs.lstatSync(candidate).isSymbolicLink()) {
-      throw new Error(`AISDLC007: Symlink target rejected: ${candidate}`);
-    }
-    return fs.realpathSync(candidate);
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException)?.code !== 'ENOENT') throw err;
-    if (mustExist) throw new Error(`AISDLC007: Required path does not exist: ${candidate}`);
-    let ancestor = path.dirname(candidate);
-    while (!fs.existsSync(ancestor)) {
-      const parent = path.dirname(ancestor);
-      if (parent === ancestor) break;
-      ancestor = parent;
-    }
-    if (fs.lstatSync(ancestor).isSymbolicLink()) {
-      throw new Error(`AISDLC007: Symlink ancestor rejected: ${ancestor}`);
-    }
-    return path.join(fs.realpathSync(ancestor), path.relative(ancestor, candidate));
-  }
-}
-
-export function confineWorkspacePath(
-  targetPath: string,
-  rootDir: string,
-  options: { mustExist?: boolean } = {}
-): string {
-  if (!targetPath || targetPath.includes('\0')) {
-    throw new Error('AISDLC007: Invalid or empty workspace path');
-  }
-  const realRoot = fs.realpathSync(rootDir);
-  const candidate = path.isAbsolute(targetPath)
-    ? path.resolve(targetPath)
-    : path.resolve(realRoot, targetPath);
-  const canonical = resolveCanonicalCandidate(candidate, Boolean(options.mustExist));
-  if (!isWithinRealRoot(canonical, realRoot)) {
-    throw new Error(`AISDLC007: Path escapes confined workspace root: ${targetPath}`);
-  }
-  const relSegments = path.relative(realRoot, canonical).split(/[/\\]/).filter(Boolean);
-  if (relSegments.some((seg) => /^\.git$/i.test(seg))) {
-    throw new Error(`AISDLC007: Access to .git path is forbidden: ${targetPath}`);
-  }
-  return canonical;
-}
 
 export function validateMutatePatterns(mutate: string): string[] {
   if (typeof mutate !== 'string' || !MUTATE_ALLOWLIST_RE.test(mutate)) {
@@ -138,19 +103,6 @@ export function validateMutatePatterns(mutate: string): string[] {
     }
   }
   return segments;
-}
-
-export function parseSafeJsonObject(rawJson: string, label: string): Record<string, unknown> {
-  const parsed: unknown = JSON.parse(rawJson, (key, value: unknown) => {
-    if (FORBIDDEN_JSON_KEYS.has(key)) {
-      throw new Error(`AISDLC007: Forbidden key "${key}" detected in ${label}`);
-    }
-    return value;
-  });
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error(`AISDLC007: ${label} must be a JSON object`);
-  }
-  return parsed as Record<string, unknown>;
 }
 
 export function tallyFileMutants(
@@ -174,35 +126,8 @@ export function tallyFileMutants(
   }
 }
 
-export function buildPackageScores(byPackage: Map<string, MutantTally>): Record<string, MutationPackageScore> {
-  const packages: Record<string, MutationPackageScore> = {};
-  for (const [pkgName, tally] of byPackage.entries()) {
-    const scored = tally.killed + tally.timeout + tally.survived + tally.noCoverage;
-    if (scored > 0) {
-      packages[pkgName] = {
-        score: ((tally.killed + tally.timeout) / scored) * 100,
-        totalMutants: scored,
-      };
-    }
-  }
-  return packages;
-}
-
 export function parseStrykerMutationReport(rawJson: string): MutationReportSummary {
-  const parsed = parseSafeJsonObject(rawJson, 'Stryker mutation report');
-  if (!isPlainJsonObject(parsed.files)) throw new Error('AISDLC007: Missing "files" object');
-  const totals: MutantTally = { ...ZERO_TALLY };
-  const byPackage = new Map<string, MutantTally>();
-  for (const [fp, entry] of Object.entries(parsed.files)) {
-    const pkg = /^(packages\/[^/]+)\//.exec(fp.replace(/\\/g, '/'))?.[1] ?? 'root';
-    const tally = byPackage.get(pkg) ?? { ...ZERO_TALLY };
-    byPackage.set(pkg, tally);
-    tallyFileMutants(entry, totals, tally);
-  }
-  const totalMutants = totals.killed + totals.timeout + totals.survived + totals.noCoverage;
-  if (totalMutants === 0) throw new Error('AISDLC007: Report contains 0 scored mutants');
-  const score = ((totals.killed + totals.timeout) / totalMutants) * 100;
-  return { ...totals, score, totalMutants, packages: buildPackageScores(byPackage), updatedAt: new Date().toISOString() };
+  return parseStrykerElementsReport(rawJson, 'stryker-js');
 }
 
 export function buildStrykerSpawnArgs(options: MutationGateOptions, realRoot: string): string[] {
@@ -271,6 +196,85 @@ export function readExistingQualityBaseline(confinedPath: string): QualityBaseli
   };
 }
 
+function validatePackagesMap(packages: unknown, label: string): void {
+  if (packages === undefined) return;
+  if (!isPlainJsonObject(packages)) {
+    throw new Error(`AISDLC007: Invalid ${label}.packages object`);
+  }
+  for (const [pkgName, entry] of Object.entries(packages)) {
+    if (!isPlainJsonObject(entry) || !isValidMutationScore(entry.score)) {
+      throw new Error(`AISDLC007: Invalid ${label}.packages["${pkgName}"].score`);
+    }
+    assertNonNegativeSafeInt(entry.totalMutants, `${label}.packages["${pkgName}"].totalMutants`);
+  }
+}
+
+function validateBaselineBlock(block: unknown, label: string, requireScore: boolean): void {
+  if (!isPlainJsonObject(block)) {
+    throw new Error(`AISDLC007: Invalid ${label} baseline object`);
+  }
+  if (requireScore || block.score !== undefined) {
+    if (!isValidMutationScore(block.score)) {
+      throw new Error(`AISDLC007: Invalid ${label}.score: ${String(block.score)}`);
+    }
+  }
+  const countFields = ['killed', 'survived', 'timeout', 'noCoverage', 'totalMutants'] as const;
+  for (const field of countFields) {
+    if (block[field] !== undefined) {
+      assertNonNegativeSafeInt(block[field], `${label}.${field}`);
+    }
+  }
+  validatePackagesMap(block.packages, label);
+}
+
+function validateEnginesMap(engines: unknown): void {
+  if (!isPlainJsonObject(engines)) {
+    throw new Error('AISDLC007: baseline.mutation.engines must be a plain object');
+  }
+  const keys = Object.keys(engines);
+  if (keys.length === 0) {
+    throw new Error('AISDLC007: baseline.mutation.engines must not be empty');
+  }
+  for (const key of keys) {
+    if (!VALID_ENGINE_SET.has(key)) {
+      throw new Error(`AISDLC007: Unknown engine key "${key}" in baseline.mutation.engines`);
+    }
+    validateBaselineBlock(engines[key], `baseline.mutation.engines.${key}`, true);
+  }
+}
+
+export function validatePerEngineBaselines(mutation: unknown): void {
+  if (mutation === undefined) return;
+  if (!isPlainJsonObject(mutation)) {
+    throw new Error('AISDLC007: Invalid baseline.mutation object');
+  }
+  if (mutation.engines === undefined || mutation.score !== undefined) {
+    validateBaselineBlock(mutation, 'baseline.mutation', mutation.engines === undefined);
+  }
+  if (mutation.engines !== undefined) {
+    validateEnginesMap(mutation.engines);
+  }
+}
+
+export function resolveEngineBaselineScore(
+  mutation: MutationBaseline | undefined,
+  engine: MutationEngineId
+): number | undefined {
+  if (mutation === undefined) return undefined;
+  validatePerEngineBaselines(mutation);
+  if (engine === 'stryker-js') {
+    const engScore = mutation.engines?.['stryker-js']?.score;
+    const topScore = mutation.score;
+    if (engScore !== undefined && topScore !== undefined && Math.abs(engScore - topScore) > 1e-9) {
+      throw new Error(
+        `AISDLC007: Conflicting legacy top-level mutation.score (${topScore}) vs mutation.engines['stryker-js'].score (${engScore})`
+      );
+    }
+    return engScore ?? topScore;
+  }
+  return mutation.engines?.[engine]?.score;
+}
+
 export function writeMutationBaseline(
   baselineFile: string,
   rootDir: string,
@@ -287,6 +291,86 @@ export function writeMutationBaseline(
     totalViolations: existing?.totalViolations ?? 0,
     violations: existing?.violations ?? [],
     mutation,
+  };
+  atomicRenameJsonFile(confinedPath, nextBaseline);
+  return nextBaseline;
+}
+
+function toPerEngineBaselineEntry(summary: MutationReportSummary, nowIso: string): PerEngineMutationBaseline {
+  return {
+    score: summary.score,
+    killed: summary.killed,
+    survived: summary.survived,
+    timeout: summary.timeout,
+    noCoverage: summary.noCoverage,
+    totalMutants: summary.totalMutants,
+    ...(Object.keys(summary.packages).length > 0 ? { packages: summary.packages } : {}),
+    updatedAt: nowIso,
+  };
+}
+
+function legacyStrykerBaselineEntry(m: MutationBaseline, nowIso: string): PerEngineMutationBaseline {
+  return {
+    score: m.score!,
+    killed: m.killed ?? 0,
+    survived: m.survived ?? 0,
+    timeout: m.timeout ?? 0,
+    noCoverage: m.noCoverage ?? 0,
+    totalMutants: m.totalMutants ?? 0,
+    ...(m.packages ? { packages: m.packages } : {}),
+    updatedAt: m.updatedAt ?? nowIso,
+  };
+}
+
+function seedExistingEngines(
+  existingMutation: MutationBaseline | undefined,
+  nowIso: string
+): Partial<Record<MutationEngineId, PerEngineMutationBaseline>> {
+  const engines: Partial<Record<MutationEngineId, PerEngineMutationBaseline>> = {};
+  for (const id of MUTATION_ENGINE_IDS) {
+    const entry = existingMutation?.engines?.[id];
+    if (entry) engines[id] = entry;
+  }
+  if (!engines['stryker-js'] && existingMutation?.score !== undefined) {
+    engines['stryker-js'] = legacyStrykerBaselineEntry(existingMutation, nowIso);
+  }
+  return engines;
+}
+
+function mergeEngineUpdates(
+  engines: Partial<Record<MutationEngineId, PerEngineMutationBaseline>>,
+  updates: Partial<Record<MutationEngineId, MutationReportSummary>>,
+  nowIso: string
+): MutationBaseline {
+  for (const id of MUTATION_ENGINE_IDS) {
+    const summary = updates[id];
+    if (!summary) continue;
+    if (!isValidMutationScore(summary.score)) {
+      throw new Error(`AISDLC007: Refusing to persist invalid mutation score for ${id}: ${String(summary.score)}`);
+    }
+    engines[id] = toPerEngineBaselineEntry(summary, nowIso);
+  }
+  const stryker = engines['stryker-js'];
+  return stryker ? { ...stryker, engines } : { updatedAt: nowIso, engines };
+}
+
+export function writePerEngineMutationBaseline(
+  baselineFile: string,
+  updates: Partial<Record<MutationEngineId, MutationReportSummary>>,
+  rootDir: string
+): QualityBaseline {
+  const confinedPath = confineWorkspacePath(baselineFile, rootDir);
+  const existing = readExistingQualityBaseline(confinedPath);
+  if (existing?.mutation !== undefined) validatePerEngineBaselines(existing.mutation);
+  const nowIso = new Date().toISOString();
+  const engines = seedExistingEngines(existing?.mutation, nowIso);
+  const nextMutation = mergeEngineUpdates(engines, updates, nowIso);
+  const nextBaseline: QualityBaseline = {
+    version: existing?.version ?? '1.0',
+    generatedAt: existing?.generatedAt ?? nowIso,
+    totalViolations: existing?.totalViolations ?? 0,
+    violations: existing?.violations ?? [],
+    mutation: nextMutation,
   };
   atomicRenameJsonFile(confinedPath, nextBaseline);
   return nextBaseline;
@@ -323,12 +407,14 @@ export function evaluateMutationThresholds(
     throw new Error(`AISDLC007: Invalid min_mutation_score: ${String(minScore)}`);
   }
   const diags: MutationDiagnostic[] = [];
-  const s = summary.score;
-  if (minScore !== undefined && s < minScore) {
-    diags.push({ code: 'AISDLC007', severity: 'error', currentScore: s, minScore, delta: s - minScore, message: `Score ${s.toFixed(2)}% < min ${minScore.toFixed(2)}%` });
+  const score = summary.score;
+  if (minScore !== undefined && score < minScore) {
+    const msg = `Score ${score.toFixed(2)}% < min ${minScore.toFixed(2)}%`;
+    diags.push({ code: 'AISDLC007', severity: 'error', currentScore: score, minScore, delta: score - minScore, message: msg });
   }
-  if (ratchetActive && baselineScore !== undefined && s < baselineScore) {
-    diags.push({ code: 'AISDLC007', severity: 'error', currentScore: s, baselineScore, delta: s - baselineScore, message: `Score regressed ${baselineScore.toFixed(2)}% -> ${s.toFixed(2)}%` });
+  if (ratchetActive && baselineScore !== undefined && score < baselineScore) {
+    const msg = `Score regressed ${baselineScore.toFixed(2)}% -> ${score.toFixed(2)}%`;
+    diags.push({ code: 'AISDLC007', severity: 'error', currentScore: score, baselineScore, delta: score - baselineScore, message: msg });
   }
   return diags;
 }
@@ -378,23 +464,195 @@ export function evaluateMutationReportFile(
   return { ...summary, ...scores, success: true, gate: 'AISDLC007', state: 'GATE-PASSED', ratchetActive, baselineUpdated, reportPath, diagnostics: [] };
 }
 
+function resolveTargetEngines(options: MutationGateOptions, realRoot: string): MutationEngineTarget[] {
+  const detected = detectMutationEngineTargets(realRoot);
+  if (options.engine !== undefined) {
+    const valid = assertValidMutationEngineId(options.engine);
+    const matched = detected.find((t) => t.engine === valid);
+    return [{ engine: valid, stackRoot: matched?.stackRoot ?? realRoot }];
+  }
+  if (options.reportPath) {
+    return [{ engine: 'stryker-js', stackRoot: realRoot }];
+  }
+  if (detected.length === 0) {
+    throw new Error(
+      `AISDLC007: No supported mutation testing stack was detected. Re-run with --engine <${MUTATION_ENGINE_IDS.join('|')}>.`
+    );
+  }
+  return detected;
+}
+
+function buildEngineFailure(
+  engine: MutationEngineId,
+  reportPath: string,
+  message: string,
+  summary?: MutationReportSummary,
+  scores?: { baselineScore?: number; minMutationScore?: number },
+  diags?: MutationDiagnostic[]
+): MutationEngineResult {
+  const diagnostics: MutationDiagnostic[] =
+    diags && diags.length > 0
+      ? diags.map((d) => ({ ...d, engine, message: `[${engine}] ${d.message}` }))
+      : [{ code: 'AISDLC007', severity: 'error', engine, message }];
+  return {
+    ...ZERO_MUTATION_METRICS,
+    ...summary,
+    ...scores,
+    engine,
+    success: false,
+    state: 'GATE-BLOCKED',
+    reportPath,
+    diagnostics,
+  };
+}
+
+function resolveReportForTarget(
+  target: MutationEngineTarget,
+  options: MutationGateOptions,
+  realRoot: string,
+  policy: QualityPolicy
+): { ok: true; reportPath: string } | { ok: false; reportPath: string; error: string } {
+  const { engine, stackRoot } = target;
+  const candidate = options.reportPath
+    ? confineWorkspacePath(options.reportPath, realRoot)
+    : resolveMutationEngineReportPath(engine, realRoot, stackRoot, policy);
+  if (!shouldRunMutationEngine(options, fs.existsSync(candidate))) {
+    return { ok: true, reportPath: candidate };
+  }
+  const runRes = runMutationEngine(engine, realRoot, options, stackRoot);
+  if (!runRes.success) {
+    return { ok: false, reportPath: runRes.reportPath, error: runRes.error || `${engine} failed` };
+  }
+  return { ok: true, reportPath: runRes.reportPath };
+}
+
+function evaluateNormalizedEngineReport(
+  engine: MutationEngineId,
+  reportPath: string,
+  ratchetActive: boolean,
+  existingMutation: MutationBaseline | undefined,
+  minScore?: number
+): { result: MutationEngineResult; summary?: MutationReportSummary } {
+  const summary = normalizeMutationReport(engine, readConfinedMutationReport(reportPath, engine));
+  const baselineScore = resolveEngineBaselineScore(existingMutation, engine);
+  const diags = evaluateMutationThresholds(summary, ratchetActive, baselineScore, minScore);
+  if (diags.length > 0) {
+    return { result: buildEngineFailure(engine, reportPath, diags[0]!.message, summary, { baselineScore, minMutationScore: minScore }, diags) };
+  }
+  return { summary, result: { ...summary, engine, success: true, state: 'GATE-PASSED', baselineScore, minMutationScore: minScore, reportPath, diagnostics: [] } };
+}
+
+function evaluateSingleEngineTarget(
+  target: MutationEngineTarget,
+  options: MutationGateOptions,
+  realRoot: string,
+  inputs: { policy: QualityPolicy; confinedBaselinePath: string; ratchetActive: boolean },
+  existingMutation: MutationBaseline | undefined
+): { result: MutationEngineResult; summary?: MutationReportSummary } {
+  const { engine } = target;
+  const minScore = inputs.policy.mutation_testing?.min_mutation_score;
+  let reportPath = '';
+  try {
+    const resolved = resolveReportForTarget(target, options, realRoot, inputs.policy);
+    reportPath = resolved.reportPath;
+    if (!resolved.ok) return { result: buildEngineFailure(engine, reportPath, resolved.error) };
+    return evaluateNormalizedEngineReport(engine, reportPath, inputs.ratchetActive, existingMutation, minScore);
+  } catch (err) {
+    const hint = options.reportPath && !options.engine && engine === 'stryker-js'
+      ? ' Hint: if this report belongs to another mutation engine, re-run with --engine <stryker-net|pitest|mutmut|cargo-mutants|gremlins>.'
+      : '';
+    return { result: buildEngineFailure(engine, reportPath, `${(err as Error).message}${hint}`) };
+  }
+}
+
+function sumEngineCounts(engineResults: MutationEngineResult[]): {
+  killed: number;
+  survived: number;
+  timeout: number;
+  noCoverage: number;
+  compileError: number;
+  ignored: number;
+  totalMutants: number;
+} {
+  const totals = { killed: 0, survived: 0, timeout: 0, noCoverage: 0, compileError: 0, ignored: 0, totalMutants: 0 };
+  for (const r of engineResults) {
+    totals.killed += r.killed;
+    totals.survived += r.survived;
+    totals.timeout += r.timeout;
+    totals.noCoverage += r.noCoverage;
+    totals.compileError += r.compileError;
+    totals.ignored += r.ignored;
+    totals.totalMutants += r.totalMutants;
+  }
+  return totals;
+}
+
+function aggregateEngineResults(
+  engineResults: MutationEngineResult[],
+  ratchetActive: boolean,
+  baselineUpdated: boolean
+): MutationGateResult {
+  if (engineResults.length === 1) {
+    return { ...engineResults[0]!, gate: 'AISDLC007', ratchetActive, baselineUpdated, engines: engineResults };
+  }
+  const allPassed = engineResults.every((r) => r.success);
+  return {
+    success: allPassed,
+    gate: 'AISDLC007',
+    state: allPassed ? 'GATE-PASSED' : 'GATE-BLOCKED',
+    engines: engineResults,
+    score: Math.min(...engineResults.map((r) => r.score)),
+    ...sumEngineCounts(engineResults),
+    packages: {},
+    ratchetActive,
+    baselineUpdated,
+    reportPath: engineResults[0]?.reportPath ?? 'reports/mutation/mutation.json',
+    diagnostics: engineResults.flatMap((r) => r.diagnostics),
+  };
+}
+
+function persistPerEngineBaselineUpdates(
+  evaluated: Array<{ result: MutationEngineResult; summary?: MutationReportSummary }>,
+  baselinePath: string,
+  realRoot: string
+): void {
+  const updates: Partial<Record<MutationEngineId, MutationReportSummary>> = {};
+  for (const item of evaluated) {
+    if (item.summary) updates[item.result.engine] = item.summary;
+  }
+  writePerEngineMutationBaseline(baselinePath, updates, realRoot);
+}
+
+function evaluateAndPersistTargets(
+  options: MutationGateOptions,
+  realRoot: string,
+  inputs: { policy: QualityPolicy; confinedBaselinePath: string; ratchetActive: boolean }
+): MutationGateResult {
+  const targets = resolveTargetEngines(options, realRoot);
+  const existing = readExistingQualityBaseline(inputs.confinedBaselinePath);
+  if (existing?.mutation !== undefined) validatePerEngineBaselines(existing.mutation);
+  const evaluated = targets.map((t) =>
+    evaluateSingleEngineTarget(t, options, realRoot, inputs, existing?.mutation)
+  );
+  const results = evaluated.map((e) => e.result);
+  const baselineUpdated = Boolean(options.updateBaseline && results.every((r) => r.success));
+  if (baselineUpdated) {
+    persistPerEngineBaselineUpdates(evaluated, inputs.confinedBaselinePath, realRoot);
+  }
+  return aggregateEngineResults(results, inputs.ratchetActive, baselineUpdated);
+}
+
 export function verifyMutationGate(options: MutationGateOptions = {}): MutationGateResult {
   let reportPath = options.reportPath || 'reports/mutation/mutation.json';
   let ratchet = Boolean(options.ratchet);
-  const fail = (message: string) =>
-    buildBlockedMutationResult(reportPath, ratchet, [{ code: 'AISDLC007', severity: 'error', message }]);
   try {
+    if (options.engine !== undefined) assertValidMutationEngineId(options.engine);
     const realRoot = fs.realpathSync(options.rootDir || process.cwd());
     const inputs = resolveMutationGateInputs(options, realRoot);
     reportPath = inputs.confinedReportPath;
     ratchet = inputs.ratchetActive;
-    if (options.run === true || (options.run !== false && !options.reportPath)) {
-      const runRes = runStrykerMutation({ ...options, rootDir: realRoot });
-      if (!runRes.ok) return fail(runRes.error || 'Stryker execution failed');
-    }
-    if (!fs.existsSync(reportPath)) return fail(`AISDLC007: Mutation report not found at ${reportPath}`);
-    return evaluateMutationReportFile(options, realRoot, inputs);
+    return evaluateAndPersistTargets(options, realRoot, inputs);
   } catch (err) {
-    return fail((err as Error).message);
+    return buildBlockedMutationResult(reportPath, ratchet, [{ code: 'AISDLC007', severity: 'error', message: (err as Error).message }]);
   }
 }
