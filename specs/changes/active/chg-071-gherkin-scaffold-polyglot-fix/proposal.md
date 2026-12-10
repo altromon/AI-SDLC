@@ -6,10 +6,10 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
-    digest: sha256:7edeac95e2a3285daa434342c7ef6e6560bd64e59dab1926ed3d3f379572f44f
+    digest: sha256:366ade44ab2e754d88b5366bc1c00e31cdb3eb6a0ccb7d0caf0c699ae0e8b499
     comment: Citación de use-case (Corrección de generación determinista, unicidad de símbolos, expresiones regulares Go y compatibilidad Rust en scaffolding BDD políglota)
   - id: FR-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX-001
-    digest: sha256:8a01d2142dbc3e4e8514507c6187f302d5786d64742ffec47e3ce04713e3dc3d
+    digest: sha256:afc3ffe1bcd28d842571ffa7f9c20a6a2049ec9d0ca517a91d77bfa80b7bc2c1
     comment: Requerimiento derivado de UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
   - id: CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
     digest: sha256:4a20ecee30a36309a3133bedee81751cbdead8b933db621d4c666f305175e0c0

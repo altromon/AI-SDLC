@@ -6,10 +6,10 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-056-SCA-SBOM-INGESTION
-    digest: sha256:8638138c511f282163a708bc0079aa88d0e43f53664fbbe8e8be9ff5fdd746c4
+    digest: sha256:6f147bcec139f145e0f53521ccfbdd80054491a8c94fc8f3f8cddaf0f2eb4538
     comment: Citación upstream
   - id: FR-056-SCA-SBOM-INGESTION-001
-    digest: sha256:471c4bc2953ce894b0bbd016126d0ab7f16ace326fbddf5b197a634520b638d3
+    digest: sha256:85dfe7e81ff0e354cb8757d4f331ad23b482bd0c72a3a0c213f7f8f288537048
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
     digest: sha256:2ae441242139fa1606ec6ef914c5fadb415f7c70df723c04806daa6feefed1fb

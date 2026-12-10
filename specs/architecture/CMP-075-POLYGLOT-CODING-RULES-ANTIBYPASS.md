@@ -25,7 +25,7 @@ supersedes: null
 superseded-by: null
 citations:
   - id: FR-075-POLYGLOT-CODING-RULES-ANTIBYPASS-001
-    digest: sha256:dc7dd081c0b133ed4c1dd5f51f669ffb1ee1d2aaed21f1ebe9780927825c8375
+    digest: sha256:3b3ce9137c43f39c2814e6b769477ec31b097fadeae8ec3afd7e833c19314a8c
 ---
 
 

@@ -6,10 +6,10 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:936e575182e3f747d8bc51cdb4c9d800d3ec1ee23c88bcee5c0e71bac9bfff45
+    digest: sha256:8abac0853869c35d0ee9fd4857159fd1f41018811c5fa7c8b806915502f11ed3
     comment: Citación de use-case (Registro políglota unificado y soporte BDD para JVM (Java/Kotlin) y C/C++)
   - id: FR-072-POLYGLOT-REGISTRY-BDD-JVM-CPP-001
-    digest: sha256:eb75986971faa8f87bf62d66a76fee9d556d42306fb43d35d71f83f51462e22f
+    digest: sha256:6d527e25d85ebcf6a040d253946d539b1d64e39c258999028923c0540eaddc04
     comment: Requerimiento derivado de UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
   - id: CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
     digest: sha256:fc63bbd771c0d4a2c5bd770b24a45e73a7d4b6642d4dd7ec59e274122100b954
