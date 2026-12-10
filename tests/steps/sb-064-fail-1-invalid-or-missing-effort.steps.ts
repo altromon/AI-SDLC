@@ -8,6 +8,7 @@ import {
   type AuthorIdentity,
   type CommitTrailers,
 } from '../../packages/core/src/index.js';
+import * as dashboardHtml from '../../packages/core/src/reporters/dashboard-html.js';
 
 export function registerSteps(registry: BddStepRegistry): void {
   let invalidEnv: Record<string, string> = {};
@@ -64,5 +65,8 @@ export function registerSteps(registry: BddStepRegistry): void {
       'feat/sb-064-invalid'
     );
     assert.equal(kpi.totalCommits, 1);
+    assert.equal(typeof dashboardHtml.renderModelTelemetryTable, 'function');
+    const renderedHtml = dashboardHtml.renderModelTelemetryTable(kpi, 'feat/sb-064-invalid');
+    assert.ok(renderedHtml.includes('unspecified'));
   });
 }

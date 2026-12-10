@@ -58,9 +58,8 @@ export function registerSteps(registry: BddStepRegistry): void {
         'main',
         'feat/sb-064'
       );
-      const renderFn = (dashboardHtml as unknown as Record<string, ((k: unknown, ref: string) => string) | undefined>)
-        .renderModelTelemetryTable;
-      renderedHtml = renderFn ? renderFn(kpi, 'feat/sb-064') : JSON.stringify(kpi);
+      assert.equal(typeof dashboardHtml.renderModelTelemetryTable, 'function');
+      renderedHtml = dashboardHtml.renderModelTelemetryTable(kpi, 'feat/sb-064');
     }
   );
 
