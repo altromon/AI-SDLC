@@ -172,4 +172,18 @@ describe('SEC-REQ-087-01 trusted PATH, sanitized env, Windows .exe guard, and fr
       process.env.PATH = origPath;
     }
   });
+
+  it('enforces shell: false across every spawnSync invocation in mutation-runner.ts', () => {
+    const runnerSrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'packages/core/src/verifiers/mutation-runner.ts'),
+      'utf-8'
+    );
+    const spawnCalls = runnerSrc.match(/spawnSync\([\s\S]*?\}\);/g) ?? [];
+    expect(spawnCalls.length).toBeGreaterThanOrEqual(3);
+    for (const call of spawnCalls) {
+      expect(call).toContain('shell: false');
+      expect(call).not.toContain('shell: true');
+    }
+    expect(runnerSrc).not.toMatch(/\bexecSync\b|\bexec\(/);
+  });
 });

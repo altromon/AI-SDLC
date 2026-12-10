@@ -153,6 +153,7 @@ export function readConfinedMutationReport(reportPath: string, engine: MutationE
 export function buildPackageScores(byPackage: Map<string, MutantTally>): Record<string, MutationPackageScore> {
   const packages: Record<string, MutationPackageScore> = {};
   for (const [pkgName, tally] of byPackage.entries()) {
+    if (FORBIDDEN_JSON_KEYS.has(pkgName)) continue;
     const scored = tally.killed + tally.timeout + tally.survived + tally.noCoverage;
     if (scored > 0) {
       packages[pkgName] = {
