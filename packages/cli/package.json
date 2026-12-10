@@ -1,6 +1,6 @@
 {
   "name": "@aisdlc/cli",
-  "version": "6.1.0",
+  "version": "6.0.0",
   "description": "Command line interface for AI-SDLC quality gates, governance, and scaffolding",
   "license": "Apache-2.0",
   "author": "Alfonso Troyano Montes",
