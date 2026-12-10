@@ -17,6 +17,7 @@ import {
 } from './commands/git.js';
 import { promptForAgents, promptForArchitecture, promptForCi, runInit } from './commands/init.js';
 import { runKpiPr, runKpiRelease } from './commands/kpi.js';
+import { runPrSync } from './commands/pr.js';
 import { runMcpServer } from './commands/mcp.js';
 import { runReportCompliance, runReportDashboard, runReportQuality } from './commands/report.js';
 import { runReviewSubmit } from './commands/review.js';
@@ -1018,6 +1019,40 @@ pdacCmd
   .action((target: string | undefined, opts) => {
     const code = runPdacRecite(target, { root: opts.root, dryRun: opts.dryRun, json: opts.json });
     process.exit(code);
+  });
+
+const prCmd = program.command('pr').description('Living Pull Request lifecycle tracker and resumption commands');
+prCmd
+  .command('sync')
+  .description('Render or idempotently synchronize the AI-SDLC PR lifecycle tracker block from on-disk SDD state')
+  .option('-c, --change <id>', 'Active change directory or CHG-* ID')
+  .option('--phase <phase>', 'Current lifecycle phase (step-0|step-1|step-2|checkpoint-1|step-4|step-5|checkpoint-2|step-6)')
+  .option('--task <taskId>', 'Active task ID override (TSK-* or NONE)')
+  .option('--checkpoint1 <status>', 'Checkpoint 1 status (pending|passed|blocked)')
+  .option('--checkpoint2 <status>', 'Checkpoint 2 status (pending|passed|blocked)')
+  .option('--next-role <role>', 'Next recommended specialist role')
+  .option('--branch <branch>', 'Working branch override')
+  .option('--stdin', 'Read existing PR body from stdin and emit merged PR body to stdout')
+  .option('-u, --update-file <path>', 'Workspace PR body or template file to update in-place')
+  .option('-f, --file <path>', 'Alias for --update-file')
+  .option('--json', 'Output structured JSON (PrLifecycleSyncResult)')
+  .option('-r, --root <path>', 'Project root directory')
+  .action((opts) => {
+    const ok = runPrSync({
+      change: opts.change,
+      phase: opts.phase,
+      task: opts.task,
+      checkpoint1: opts.checkpoint1,
+      checkpoint2: opts.checkpoint2,
+      nextRole: opts.nextRole,
+      branch: opts.branch,
+      stdin: opts.stdin,
+      updateFile: opts.updateFile,
+      file: opts.file,
+      json: opts.json,
+      root: opts.root,
+    });
+    process.exit(ok ? 0 : 1);
   });
 
 // Handle unknown commands gracefully

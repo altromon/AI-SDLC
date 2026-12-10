@@ -1122,6 +1122,12 @@ export function collectArchitectureTemplateFiles(archGranularity: ArchitectureGr
   }));
 }
 
+const NATIVE_PR_TEMPLATE_PATHS: Partial<Record<SupportedCiProvider, string>> = {
+  github: '.github/PULL_REQUEST_TEMPLATE.md',
+  gitlab: '.gitlab/merge_request_templates/Default.md',
+  azure: '.azuredevops/pull_request_template.md',
+};
+
 export function collectStarterFiles(
   ciProvider?: SupportedCiProvider,
   agentFiles: { relPath: string; content: string }[] = [],
@@ -1138,8 +1144,9 @@ export function collectStarterFiles(
     ...collectArchitectureTemplateFiles(archGranularity),
   ];
 
-  if (ciProvider === 'github' || !ciProvider) {
-    files.push({ relPath: '.github/PULL_REQUEST_TEMPLATE.md', content: STARTER_GITHUB_PULL_REQUEST_TEMPLATE });
+  const nativePrTemplatePath = NATIVE_PR_TEMPLATE_PATHS[ciProvider ?? 'github'];
+  if (nativePrTemplatePath) {
+    files.push({ relPath: nativePrTemplatePath, content: STARTER_GITHUB_PULL_REQUEST_TEMPLATE });
   }
   return files;
 }

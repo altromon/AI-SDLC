@@ -1031,3 +1031,21 @@ export type {
   PolyglotLinterResult,
   PolyglotLinterStack,
 } from './verifiers/polyglot-linter-runner.js';
+export {
+  PR_LIFECYCLE_END_TAG,
+  PR_LIFECYCLE_START_TAG,
+  PrLifecycleValidationError,
+  formatPrLifecycleMarkdown,
+  injectLifecycleIntoPrBody,
+  resolveActivePrLifecycleState,
+  sanitizeLifecycleField,
+  syncPrLifecycleFile,
+} from './reporters/pr-lifecycle.js';
+export type {
+  PrCheckpointStatus,
+  PrLifecycleErrorCode,
+  PrLifecyclePhaseId,
+  PrLifecycleState,
+  PrLifecycleSyncOptions,
+  PrLifecycleSyncResult,
+} from './reporters/pr-lifecycle.js';

@@ -1,0 +1,51 @@
+id: HOF-CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+type: handoff
+title: Canonical Architecture and Product Handoff for Living PR Lifecycle Tracker and Cross-IDE Resumption Template
+changeId: CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+version: 1.0.0
+createdAt: '2026-12-10T20:46:36.879Z'
+subgraph:
+  useCases:
+    - UC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+  domainTerms:
+    - TERM-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+  domainLifecycles:
+    - LC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE-LIFECYCLE
+  structuredBehaviours:
+    - SB-089-NOMINAL-PR-LIFECYCLE-SYNC
+    - SB-089-FAIL-1-PR-LIFECYCLE-SYNC-GUARD
+  requirements:
+    - FR-089-PR-LIFECYCLE-HANDOFF-TEMPLATE-001
+  components:
+    - CMP-CORE
+    - CMP-CLI
+  tasks:
+    - TSK-089-01
+    - TSK-089-02
+    - TSK-089-03
+    - TSK-089-04
+citations:
+  - id: UC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+    digest: sha256:53edff09afd2e6979d4c912254a8f302740ef037a25fa826783efb4431a1c605
+    comment: Primary Use Case for CHG-089 (GitHub Issue #259)
+  - id: TERM-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+    digest: sha256:8261fe958b2d0be5a80cacf899f52056f487af79aebcde05644a99e752109601
+    comment: Domain term defining the marker-bounded Living PR Lifecycle Tracker and Cross-IDE Resumption Block
+  - id: LC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE-LIFECYCLE
+    digest: sha256:5cba3698ba79f37c2da22141883699652247c1ca81196c2e2ad7577155a4e79a
+    comment: Domain lifecycle state machine governing aisdlc pr sync
+  - id: SB-089-NOMINAL-PR-LIFECYCLE-SYNC
+    digest: sha256:60809c0e9ed1db2aa3e4f9825198e4a4c9477fceec48267d5e48980506880dbd
+    comment: Nominal structured behaviour verifying idempotent PR lifecycle sync and preservation of human edits
+  - id: SB-089-FAIL-1-PR-LIFECYCLE-SYNC-GUARD
+    digest: sha256:721485519f16d8c48066246bfe364548b3e3b87cc93b32b7fa8e2c70b57ff24d
+    comment: Failure scenario verifying fail-closed guardrails on path traversal, missing SDD state, and malformed markers
+  - id: FR-089-PR-LIFECYCLE-HANDOFF-TEMPLATE-001
+    digest: sha256:53a0915a01717346c232871824b6ec16fe2d268da4148af4ccde788fca65d929
+    comment: Functional requirement for PR template, aisdlc pr sync helper, and playbook/process integration
+  - id: CMP-CORE
+    digest: sha256:231c580d2a929e08a8aa3fb08263b570d12d4d0cb5c3b8231aaf06d1c354d188
+    comment: Core engine component owning pure pr-lifecycle reporter, starter templates, and agent playbooks
+  - id: CMP-CLI
+    digest: sha256:d3c762bfd60e71a512179e0fb0ea2bafc73bba84ec55377defa849f56470688e
+    comment: CLI driving adapter exposing aisdlc pr sync
