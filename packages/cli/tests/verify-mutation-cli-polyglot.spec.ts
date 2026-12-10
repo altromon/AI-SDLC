@@ -181,4 +181,22 @@ describe('@aisdlc/cli polyglot verify mutation & verify all (FR-087-02)', () => 
       errSpy.mockRestore();
     }
   });
+
+  it('generated project CI/CD templates install missing polyglot mutation tools and run verify mutation --run --ratchet', () => {
+    const repoRoot = path.resolve(process.cwd());
+    const templates = [
+      'templates/ci/github-workflows/ci.yml',
+      'templates/ci/.gitlab-ci.yml',
+      'templates/ci/azure-pipelines.yml',
+      'templates/ci/bitbucket-pipelines.yml',
+    ];
+    for (const rel of templates) {
+      const content = fs.readFileSync(path.join(repoRoot, rel), 'utf-8');
+      expect(content).toContain('verify mutation --run --ratchet');
+      expect(content).toContain('dotnet-stryker');
+      expect(content).toContain('mutmut');
+      expect(content).toContain('cargo-mutants');
+      expect(content).toContain('gremlins');
+    }
+  });
 });

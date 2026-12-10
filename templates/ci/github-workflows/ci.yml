@@ -42,3 +42,49 @@ jobs:
 
       - name: AI-SDLC Quality Gate & Full Verification
         run: npx @aisdlc/cli verify all
+
+  mutation-testing:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Install Dependencies & Build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm approve-builds --all
+          pnpm run build
+
+      - name: Ensure Polyglot Mutation Testing Tools
+        run: |
+          if find . -maxdepth 3 \( -name "*.csproj" -o -name "*.sln" -o -name "*.slnx" \) | grep -q .; then
+            command -v dotnet-stryker >/dev/null 2>&1 || dotnet tool install -g dotnet-stryker
+            echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          fi
+          if find . -maxdepth 3 \( -name "pyproject.toml" -o -name "setup.cfg" -o -name "requirements.txt" -o -name "Pipfile" \) | grep -q .; then
+            command -v mutmut >/dev/null 2>&1 || pip install --user mutmut
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          fi
+          if find . -maxdepth 3 -name "Cargo.toml" | grep -q .; then
+            command -v cargo-mutants >/dev/null 2>&1 || cargo install cargo-mutants
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+          if find . -maxdepth 3 -name "go.mod" | grep -q .; then
+            command -v gremlins >/dev/null 2>&1 || go install github.com/go-gremlins/gremlins/cmd/gremlins@latest
+            echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Run Polyglot Mutation Testing Gate (AISDLC007)
+        run: npx @aisdlc/cli verify mutation --run --ratchet
