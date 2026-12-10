@@ -135,6 +135,16 @@ export function collectCoveredTokensByUc(docs: PolicyDoc[]): Map<string, Set<str
   return byUc;
 }
 
+export function collectCoveredTokens(docs: PolicyDoc[]): Set<string> {
+  const all = new Set<string>();
+  for (const sb of docs.filter((d) => d.type === 'structured-behaviour')) {
+    for (const m of sb.body.matchAll(COVERS_MARKER_RE)) {
+      m[1].split('|').forEach((t) => all.add(t.trim()));
+    }
+  }
+  return all;
+}
+
 export function validateSingleUcMarkers(uc: PolicyDoc, coveredTokens: Set<string>): PdacDiagnostic[] {
   const diags: PdacDiagnostic[] = [];
   const pres = new Set<string>();

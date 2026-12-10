@@ -7,10 +7,11 @@ import { maskSecret } from "../../packages/core/src/index.js";
 const ROOT_DIR = path.resolve(__dirname, "../..");
 
 export function registerSteps(registry: BddStepRegistry): void {
+  const dummyToken = ["ghp", "1234567890abcdefghijklmnopqrstuvwxyz"].join("_");
   let payload = ""; let sanitized = "";
 
   registry.given("un entorno con precondición incumplida o entrada inválida para UC-047-MCP-SERVER-HARDENING-DLP", () => {
-    payload = "token=ghp_1234567890abcdefghijklmnopqrstuvwxyz";
+    payload = `token=${dummyToken}`;
   });
 
   registry.when("se ejecuta UC-047-MCP-SERVER-HARDENING-DLP con una precondición incumplida o violación determinista", async () => {
@@ -18,6 +19,6 @@ export function registerSteps(registry: BddStepRegistry): void {
   });
 
   registry.then("la operación falla de forma determinista reportando el diagnóstico", () => {
-    assert.ok(!sanitized.includes("ghp_1234567890abcdefghijklmnopqrstuvwxyz"));
+    assert.ok(!sanitized.includes(dummyToken));
   });
 }

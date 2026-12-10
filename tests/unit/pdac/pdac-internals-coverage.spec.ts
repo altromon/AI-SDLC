@@ -95,6 +95,7 @@ describe('PDaC v0.3 & Migration 1:1 Internal Helpers', () => {
     expect(policy.computeTerminalReachable([{ id: 'S2', terminal: true }], rev).has('S1')).toBe(true);
     expect(policy.checkLifecycleDeadlocks({ ...pDoc, data: { transitions: [] } }, [{ id: 'S1' }]).length).toBeGreaterThan(0);
     expect(policy.collectCoveredTokens([pDoc]).has('NOMINAL')).toBe(true);
+    expect(policy.collectCoveredTokensByUc([{ ...pDoc, data: { ...pDoc.data, illustrates: ['UC-1'] } }]).get('UC-1')?.has('NOMINAL')).toBe(true);
     expect(policy.validateSingleUcMarkers({ ...pDoc, type: 'use-case', body: '[PRE-1]' }, new Set())).toEqual([]);
     expect(policy.validateUcAndSbMarkers([pDoc])).toEqual([]);
     expect(policy.hasValidScenarioRef([{ 'scenario-ref': 'SB-1' }])).toBe(true);
