@@ -180,4 +180,4 @@ The AI-SDLC framework is CI/CD provider-agnostic, guaranteeing strict parity for
    npx aisdlc init --ci bitbucket   # bitbucket-pipelines.yml
    npx aisdlc init --ci none        # Reference templates in templates/ci/ only
    ```
-   *In addition, `aisdlc init` automatically scaffolds `.github/PULL_REQUEST_TEMPLATE.md` with non-negotiable Plan Execution matrices (`[X]` vs `[O]`) and Weak Points hotspots.*
+   *In addition, `aisdlc init` automatically scaffolds `.github/PULL_REQUEST_TEMPLATE.md` (GitHub) or `.gitlab/merge_request_templates/Default.md` (GitLab) with the Section 0 Living PR Lifecycle Tracker (`<!-- AI-SDLC-LIFECYCLE-START -->` ... `<!-- AI-SDLC-LIFECYCLE-END -->`, updated at every phase via `aisdlc pr sync --stdin` or `aisdlc pr sync --update-file <path>`), non-negotiable Plan Execution matrices (`[X]` vs `[O]`), and Weak Points hotspots.*

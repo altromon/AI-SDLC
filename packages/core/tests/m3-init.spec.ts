@@ -352,11 +352,17 @@ describe('M3.2 Init Subsystem Unit & Regression Suite', () => {
       expect(starterGithub.some((f) => f.relPath === '.github/PULL_REQUEST_TEMPLATE.md')).toBe(
         true
       );
+      expect(
+        starterGithub.some((f) => f.relPath === '.gitlab/merge_request_templates/Default.md')
+      ).toBe(false);
 
       const starterGitlab = collectStarterFiles('gitlab', [], 'none', ['dotnet']);
       expect(starterGitlab.some((f) => f.relPath === '.github/PULL_REQUEST_TEMPLATE.md')).toBe(
         false
       );
+      expect(
+        starterGitlab.some((f) => f.relPath === '.gitlab/merge_request_templates/Default.md')
+      ).toBe(true);
       expect(starterGitlab.some((f) => f.relPath === 'Directory.Build.props')).toBe(true);
     });
   });

@@ -1140,6 +1140,8 @@ export function collectStarterFiles(
 
   if (ciProvider === 'github' || !ciProvider) {
     files.push({ relPath: '.github/PULL_REQUEST_TEMPLATE.md', content: STARTER_GITHUB_PULL_REQUEST_TEMPLATE });
+  } else if (ciProvider === 'gitlab') {
+    files.push({ relPath: '.gitlab/merge_request_templates/Default.md', content: STARTER_GITHUB_PULL_REQUEST_TEMPLATE });
   }
   return files;
 }
