@@ -13,11 +13,11 @@ subgraph:
     - CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS
 citations:
   - id: UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
-    digest: sha256:0c3f619d64cd9ebed3fef04aca5148c4abaad12e9ae710b8c3da48241e4cb90c
+    digest: sha256:68d635986d8f7885fcd8f984f5fddeea0477350509ba3a80bfd97905dbc13ad6
     comment: Citación de use-case (Polyglot Coding Rules Anti-Bypass Detection and Protected Path Alignment in Verify Friction)
   - id: FR-075-POLYGLOT-CODING-RULES-ANTIBYPASS-001
-    digest: sha256:dc7dd081c0b133ed4c1dd5f51f669ffb1ee1d2aaed21f1ebe9780927825c8375
+    digest: sha256:3b3ce9137c43f39c2814e6b769477ec31b097fadeae8ec3afd7e833c19314a8c
     comment: Requerimiento derivado de UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
   - id: CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS
-    digest: sha256:35ff5687a176d1f4cb7da9b3893ad83a1a7fa322b0ddda95ccb98544c87af1a7
+    digest: sha256:c58d45fb5ad4a75c25372ac2e65a40429a365b32ed71436d36da14552de5d1cf
     comment: Componente arquitectónico de detección anti-bypass políglota y alineación de rutas protegidas

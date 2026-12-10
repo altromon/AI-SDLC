@@ -15,10 +15,10 @@ contracts:
   - packages/core/src/code-graph/cache/fs-code-graph-cache.ts
 citations:
   - id: UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
-    digest: sha256:95d8aac27c59a0252663f7e707374274ebd1863b836c4c00d2ad64175725601b
+    digest: sha256:f08675d2a100e9a31ce854a0dcef0a8f425cf98097e550d272ba8a4f54f03942
     comment: Citación de use-case (Multi-Language Code Graph Symbol & Edge Resolution)
   - id: FR-066-MULTILANG-GRAPH-RESOLUTION-001
-    digest: sha256:f49fb257bb502d5027797dc02424e029fb62d17e6451aefa7b3bf6c377aaaf9c
+    digest: sha256:560db345ff073a5ef6412eda9395e5cbadd41cc4b6fc1f64df676786bb645524
     comment: Requerimiento derivado de UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
     digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984

@@ -1,6 +1,6 @@
 {
   "name": "ai-sdlc-monorepo",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "Deterministic, spec-driven development and governance framework for AI-assisted engineering",
   "license": "Apache-2.0",
   "author": "Alfonso Troyano Montes",

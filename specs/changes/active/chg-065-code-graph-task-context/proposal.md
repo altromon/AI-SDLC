@@ -6,13 +6,13 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-065-CODE-GRAPH-CONTEXT
-    digest: sha256:4064305cd2260e02a8b07f94b3a755e4f294fb8eb60c65c90986357fa04dd1f4
+    digest: sha256:89b88ee7509f37dd03b3fadc1edc6f390f5a0ad264675605bbed07f445906e69
     comment: Citación de use-case (Code Graph Repo-Map & Task Context Packer)
   - id: FR-065-CODE-GRAPH-REPO-MAP-001
-    digest: sha256:e1c895ecabca764af423dab6cecd75dc267f7f0e2c8f95f892ce97828ba46380
+    digest: sha256:4706436028ac0f9de025d48162215345c49767ee9efc4eeda29ff0c4df7ac250
     comment: Requerimiento funcional de grafo incremental de código y consulta k-hop acotada
   - id: FR-065-TASK-CONTEXT-PACKER-001
-    digest: sha256:4fff300d132b16a7db68ed3b303fe7b373dea7432c7c69958eaba73b99bba594
+    digest: sha256:bf110e2d183207e621f67916a463fcf0e2f191053a3c7707518c9ad49cf4d3d5
     comment: Requerimiento funcional de empaquetador de contexto de tarea bajo demanda
   - id: SEC-REQ-065-BOUNDED-GRAPH-TRAVERSAL-001
     digest: sha256:6f157b7674c7d4f0055447a3bd7157ca95a2fdd693ecf65baccbe356f5266b50

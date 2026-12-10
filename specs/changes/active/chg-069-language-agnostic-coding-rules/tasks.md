@@ -21,7 +21,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm --filter @aisdlc/core test -- coding-rules-templates m3-init migrate
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-069-LANGUAGE-AGNOSTIC-CODING-RULES
     satisfies-requirements: &ref_0
@@ -35,7 +35,7 @@ tasks:
       method: quality-gate
       command-or-criteria: pnpm test && pnpm run verify:friction
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-069-LANGUAGE-AGNOSTIC-CODING-RULES
     satisfies-requirements: *ref_0
