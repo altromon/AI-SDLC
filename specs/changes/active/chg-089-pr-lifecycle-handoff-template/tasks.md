@@ -116,8 +116,8 @@ superseded-by: null
 - **Components**: `CMP-CORE`
 - **Requirements**: `FR-089-PR-LIFECYCLE-HANDOFF-TEMPLATE-001`
 - **Scope**:
-  - Implement `PR_LIFECYCLE_START_TAG`, `PR_LIFECYCLE_END_TAG`, `PrLifecycleState`, `PrLifecycleValidationError`, `sanitizeLifecycleField`, `resolveActivePrLifecycleState`, `formatPrLifecycleMarkdown`, `injectLifecycleIntoPrBody`, and `syncPrLifecycleFile` in `packages/core/src/reporters/pr-lifecycle.ts`.
-  - Enforce workspace path confinement (reject `..` escapes, symlinks, and `.git/` paths), fail-closed missing SDD state handling, fail-closed malformed/unpaired/inverted/duplicated marker validation, HTML comment delimiter sanitization, byte-for-byte preservation of content outside markers, and byte-identical idempotency on repeated runs.
+  - Implement `PR_LIFECYCLE_START_TAG`, `PR_LIFECYCLE_END_TAG`, `PrLifecycleState`, `PrLifecycleValidationError` (including distinct `TARGET_FILE_NOT_FOUND`), `sanitizeLifecycleField`, `resolveActivePrLifecycleState`, `formatPrLifecycleMarkdown`, `injectLifecycleIntoPrBody`, and `syncPrLifecycleFile` in `packages/core/src/reporters/pr-lifecycle.ts`.
+  - Enforce hardened workspace path confinement (`realpathSync` root/target, `win32` case-insensitive containment, `lstatSync` ancestor & leaf symlink walk, canonicalized case-insensitive `.git` rejection, `stat.isFile()` validation, distinct `TARGET_FILE_NOT_FOUND`), non-reassembling sanitizer (stripping `<`, `>`, `` ` ``, `\r`, `\n`, `|`, control chars), strict `branch`/`activeTaskId` allowlists, standalone-line outside-fence marker matching, EOL preservation on file write, self-contained Cross-IDE resumption block (`git fetch && git checkout && git pull --ff-only`, graceful `NONE`/empty `activeTaskId`, explicit on-disk spec paths), byte-for-byte preservation outside markers, and byte-identical idempotency on repeated runs.
   - Export public symbols from `packages/core/src/index.ts` and add comprehensive unit tests covering nominal, boundary, and fail-closed guardrail scenarios.
 - **Verification**: `pnpm test -- pr-lifecycle && pnpm run typecheck`
 
@@ -127,9 +127,9 @@ superseded-by: null
 - **Components**: `CMP-CLI`, `CMP-CORE`
 - **Requirements**: `FR-089-PR-LIFECYCLE-HANDOFF-TEMPLATE-001`
 - **Scope**:
-  - Implement `runPrSync` in `packages/cli/src/commands/pr.ts` and wire `aisdlc pr sync` in `packages/cli/src/index.ts` supporting `--change`, `--phase`, `--task`, `--checkpoint1`, `--checkpoint2`, `--next-role`, `--branch`, `-u/--update-file`, `-f/--file`, `--json`, and `-r/--root`.
-  - Mirror `aisdlc kpi pr` conventions (stdout by default, in-place confined update with `--update-file`/`--file`, structured JSON with `--json`, exit 0 on `PR-LIFECYCLE-SYNCED`, exit 1 with deterministic stderr diagnostic on `PR-LIFECYCLE-BLOCKED`).
-  - Add CLI unit tests covering stdout, `--update-file`, `--json`, idempotency, and fail-closed exit codes. **No version bump**.
+  - Implement `runPrSync` in `packages/cli/src/commands/pr.ts` and wire `aisdlc pr sync` in `packages/cli/src/index.ts` supporting `--change`, `--phase`, `--task`, `--checkpoint1`, `--checkpoint2`, `--next-role`, `--branch`, `--stdin`, `-u/--update-file`, `-f/--file`, `--json`, and `-r/--root`.
+  - Mirror `aisdlc kpi pr` conventions (default stdout lifecycle block, `--stdin` non-destructive PR body merge to stdout for `gh pr view --json body -q .body | aisdlc pr sync --stdin | gh pr edit --body-file -`, in-place confined update with `--update-file`/`--file`, structured JSON with `--json`, reject `--stdin` combined with `--update-file`/`--file` and conflicting `--update-file`+`--file` with `INVALID_OPTION`, exit 0 on `PR-LIFECYCLE-SYNCED`, exit 1 with deterministic stderr diagnostic on `PR-LIFECYCLE-BLOCKED`).
+  - Add CLI unit tests covering stdout, `--stdin` merge, `--update-file`, `--json`, conflicting flag rejection, idempotency, and fail-closed exit codes. **No version bump**.
 - **Verification**: `pnpm test -- pr-sync && pnpm run typecheck`
 
 ### TSK-089-03: Living PR Templates, Bundled Starters, Agent Playbooks & Process Docs
@@ -140,7 +140,7 @@ superseded-by: null
 - **Scope**:
   - Add the marker-bounded `<!-- AI-SDLC-LIFECYCLE-START -->` ... `<!-- AI-SDLC-LIFECYCLE-END -->` section (Phase Progression Table, Active Change Metadata, Cross-IDE / Cloud Agent Resumption Block) to `.github/PULL_REQUEST_TEMPLATE.md` and `templates/sdd/pull-request.template.md` while keeping Sections 1–8 completely intact.
   - Regenerate `packages/core/src/init/starter-templates.ts` via `pnpm exec tsx scripts/generate-starters.ts`.
-  - Update `aisdlc-increment`, `aisdlc-greenfield`, and `aisdlc-legacy-onboarding` in `packages/core/src/init/agent-templates.ts` to instruct Draft PR initialization at Step 0 and `aisdlc pr sync` updates at every phase transition, then run `pnpm run sync:agents` to synchronize all IDE mirrors.
+  - Update `aisdlc-increment`, `aisdlc-greenfield`, and `aisdlc-legacy-onboarding` in `packages/core/src/init/agent-templates.ts` to instruct Draft PR initialization at Step 0 and non-destructive `gh pr view --json body -q .body | aisdlc pr sync --stdin | gh pr edit --body-file -` updates at every phase transition, then run `pnpm run sync:agents` to synchronize all IDE mirrors.
   - Update `process/01_governance_and_roles.md` and `process/11_git_branching_and_lifecycle.md` to document the Living PR Lifecycle Tracker and `aisdlc pr sync` workflow.
 - **Verification**: `pnpm test -- pr-lifecycle && pnpm run verify:skills`
 
@@ -160,3 +160,4 @@ superseded-by: null
 | Version | Date | Author / Agent | Change Description | Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **1.0.0** | 2026-12-10 | agent-system-architect | Complete verifiable task plan (TSK-089-01..04) with governance classification and version-freeze constraint | CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE |
+| **1.1.0** | 2026-12-10 | agent-system-architect | Checkpoint 1 Remediation (Round 1): aligned TSK-089-01..03 scopes with `--stdin` merge mode, hardened workspace confinement, non-reassembling sanitizer, allowlists, standalone-line outside-fence matching, and EOL preservation | CHG-089-PR-LIFECYCLE-HANDOFF-TEMPLATE |
