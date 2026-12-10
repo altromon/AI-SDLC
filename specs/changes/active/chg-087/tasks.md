@@ -3,7 +3,7 @@ id: TSK-PLAN-CHG-087
 type: task-plan
 change-id: CHG-087
 title: 'Verifiable Task Breakdown: Polyglot Mutation Testing Engines for Gate AISDLC007'
-version: 1.0.0
+version: 1.1.0
 schema-version: '1.0'
 status: draft
 governance-summary:
@@ -31,6 +31,7 @@ tasks:
       - PolyglotMutationNormalizerContract.parseMutmutReport
       - PolyglotMutationNormalizerContract.parseCargoMutantsReport
       - PolyglotMutationNormalizerContract.parseGremlinsReport
+      - PerEngineMutationRatchetContract.validatePerEngineBaselines
       - PerEngineMutationRatchetContract.resolveEngineBaselineScore
       - PerEngineMutationRatchetContract.writePerEngineMutationBaseline
     satisfies-requirements:
@@ -50,10 +51,13 @@ tasks:
       - CMP-CORE
     implements-contracts:
       - PolyglotMutationRunnerContract.detectMutationEngines
+      - PolyglotMutationRunnerContract.detectMutationEngineTargets
       - PolyglotMutationRunnerContract.resolveMutationEngineReportPath
       - PolyglotMutationRunnerContract.resolveSafeMutationBinary
+      - PolyglotMutationRunnerContract.buildSafeMutationEnvironment
       - PolyglotMutationRunnerContract.probeMutationEngineAvailability
       - PolyglotMutationRunnerContract.runMutationEngine
+      - PerEngineMutationRatchetContract.shouldRunMutationEngine
       - PerEngineMutationRatchetContract.verifyMutationGate
       - PerEngineMutationRatchetContract.MutationToolsHealthCheck.inspect
     satisfies-requirements:
@@ -98,6 +102,8 @@ tasks:
     implements-contracts:
       - PolyglotMutationNormalizerContract.normalizeMutationReport
       - PolyglotMutationRunnerContract.detectMutationEngines
+      - PolyglotMutationRunnerContract.detectMutationEngineTargets
+      - PerEngineMutationRatchetContract.shouldRunMutationEngine
       - PerEngineMutationRatchetContract.verifyMutationGate
       - PerEngineMutationRatchetContract.MutationToolsHealthCheck.inspect
       - CliPolyglotVerifyMutationContract.runVerifyMutation
@@ -135,10 +141,10 @@ superseded-by: null
 - **Components**: `CMP-CORE`
 - **Requirements**: `FR-087-01-ENGINE-REPORT-NORMALIZERS-AND-PER-ENGINE-RATCHET`, `SEC-REQ-087-02-SAFE-POLYGLOT-REPORT-PARSING-AND-PER-ENGINE-RATCHET`
 - **Scope**:
-  - Extend `packages/core/src/types/index.ts` with `MUTATION_ENGINE_IDS`, `MutationEngineId`, `PerEngineMutationBaseline`, `MutationEngineResult`, and backward-compatible extensions on `MutationBaseline`, `MutationDiagnostic`, `MutationGateOptions`, and `MutationGateResult`.
-  - Implement `packages/core/src/verifiers/mutation-normalizers.ts` with `assertValidMutationEngineId`, `normalizeMutationReport`, zero-dependency XXE-free bounded (50 MB) `parsePitestXmlReport`, prototype-safe `parseMutmutReport`, `parseCargoMutantsReport`, `parseGremlinsReport`, and shared Mutation Testing Elements JSON normalization for `stryker-js`/`stryker-net` enforcing finite non-negative integer counts and `score = (killed + timeout) / (killed + timeout + survived + noCoverage) * 100` (0 scored mutants -> fail closed).
-  - Add per-engine baseline validation, `resolveEngineBaselineScore` (legacy CHG-086 top-level fallback strictly for `stryker-js` when `mutation.engines` is absent), and atomic `writePerEngineMutationBaseline` in `packages/core/src/verifiers/mutation-gate.ts` preserving AST `violations[]` and sibling engine entries.
-  - Export public APIs from `packages/core/src/index.ts` and add realistic fixture unit + security tests (XXE, Billion Laughs, prototype pollution, NaN/Infinity/negative counts, legacy CHG-086 compat).
+  - Extend `packages/core/src/types/index.ts` with `MUTATION_ENGINE_IDS`, `MutationEngineId`, `MutationEngineTarget`, `PerEngineMutationBaseline`, `MutationReportSummary extends PerEngineMutationBaseline`, optional legacy top-level fields + `engines?` on `MutationBaseline`, `MutationEngineResult`, and backward-compatible extensions on `MutationDiagnostic`, `MutationGateOptions`, and `MutationGateResult`.
+  - Implement `packages/core/src/verifiers/mutation-normalizers.ts` with `assertValidMutationEngineId`, pre-read `statSync` regular-file + 50 MB guard (`readConfinedMutationReport`), `normalizeMutationReport`, prototype-safe `ReadonlyMap` status tables, zero-dependency linear O(n) quote-aware XXE/ReDoS-free `parsePitestXmlReport` (linear `<!--...-->` strip, reject any remaining `<!`, reject non-builtin `&...;` / `%...;`, strict `<mutations>...</mutations>` root check), prototype-safe `parseMutmutReport` (3 JSON shapes + deterministic `mutmut results` v2/v3 CLI text parser), `parseCargoMutantsReport` (`summary: "Success"` permitted strictly when `scenario === "Baseline"`), `parseGremlinsReport` (space/hyphen-normalized statuses + `mutants_*` top-level summary fields), and shared Mutation Testing Elements JSON normalization for `stryker-js`/`stryker-net` enforcing finite non-negative integer counts and `score = (killed + timeout) / (killed + timeout + survived + noCoverage) * 100` (0 scored mutants -> fail closed).
+  - Add strict `validatePerEngineBaselines` (non-empty allowlisted `engines`, finite `[0, 100]` scores & `packages`, non-negative safe integers), `resolveEngineBaselineScore` (conflict detection between top-level `mutation.score` and `engines['stryker-js'].score`, legacy fallback strictly for `stryker-js`), and single atomic post-loop `writePerEngineMutationBaseline` in `packages/core/src/verifiers/mutation-gate.ts` preserving AST `violations[]`, migrating legacy `stryker-js`, and populating top-level legacy fields ONLY when `stryker-js` exists.
+  - Export public APIs from `packages/core/src/index.ts` and add realistic fixture unit + security tests (XXE, Billion Laughs, comment/CDATA spoofing, `>` inside quoted XML attrs, >50 MB pre-read rejection, prototype pollution, NaN/Infinity/negative counts, `stryker-js` baseline conflict, legacy CHG-086 compat).
 - **Verification**: `pnpm test -- mutation-normalizers mutation-gate && pnpm run typecheck`
 
 ### TSK-087-02: Polyglot Stack Detector, Safe Runner, Multi-Engine Gate & Doctor Check (`CMP-CORE`)
@@ -147,10 +153,10 @@ superseded-by: null
 - **Components**: `CMP-CORE`
 - **Requirements**: `FR-087-01-ENGINE-REPORT-NORMALIZERS-AND-PER-ENGINE-RATCHET`, `FR-087-02-ENGINE-SELECTION-EXECUTION-AND-DOCTOR`, `SEC-REQ-087-01-SAFE-POLYGLOT-RUNNER-EXECUTION-AND-CONFINEMENT`, `SEC-REQ-087-02-SAFE-POLYGLOT-REPORT-PARSING-AND-PER-ENGINE-RATCHET`
 - **Scope**:
-  - Implement `packages/core/src/verifiers/mutation-runner.ts` with frozen `MUTATION_ENGINE_REGISTRY`, shallow symlink-safe confined `detectMutationEngines`, confined native report discovery (`resolveMutationEngineReportPath`, including newest confined timestamped `StrykerOutput` / PITest subdirs), `resolveSafeMutationBinary` (trusted system `PATH` excluding `.`, empty, relative, workspace-local shims, and `.cmd`/`.bat` on Windows), `probeMutationEngineAvailability`, and shell-free `runMutationEngine`.
-  - Upgrade `verifyMutationGate` in `packages/core/src/verifiers/mutation-gate.ts` to orchestrate single-engine (`--engine`), `--report` default (`stryker-js`), and multi-stack auto-detected runs, fail closed when 0 stacks detected under `--run`, block if ANY engine regresses or lacks its tool without updating any baseline, and keep all functions within `quality-policy.yaml` AST thresholds (CC <= 10, Cognitive <= 15, LOC <= 40, Maintainability >= 50).
-  - Add `'mutation_tools'` to `DiagnosticCategory` (`packages/core/src/types/doctor.ts`), implement `MutationToolsHealthCheck` (`packages/core/src/doctor/mutation-tools-check.ts`), wire it into `DoctorOrchestrator` (`packages/core/src/doctor/doctor-service.ts`), and export from `packages/core/src/doctor/index.ts` & `packages/core/src/index.ts` reporting missing stack mutation tools at non-blocking `'warn'` severity with the exact same remediation as `AISDLC007`.
-  - Add unit + security tests covering `--engine` injection, workspace shim rejection, symlink/traversal confinement, multi-stack per-engine ratchet blocking, and `aisdlc doctor` `mutation_tools` output.
+  - Implement `packages/core/src/verifiers/mutation-runner.ts` with prototype-safe `ReadonlyMap` `MUTATION_ENGINE_REGISTRY` (including per-engine `acceptableExitCodes` and `cargo` `['mutants']`), shallow symlink-safe confined `detectMutationEngineTargets` / `detectMutationEngines` (aligned with `POLYGLOT_EXCLUDED_DIR_SET` + `StrykerOutput`, `mutants.out`, `fixtures`, `scratch`, `out`, `.agent`, `.github`, tracking confined `stackRoot` per engine), confined `resolveMutationEngineReportPath(engine, realRoot, stackRoot?, policy?)` (checking `<stackRoot>` first then `<realRoot>`, confining parent dirs before `readdirSync` and filtering timestamped subdirs to those containing the target report file before reverse-sorting), hardened `resolveSafeMutationBinary` (case-insensitive Windows `PATH`, `realpathSync` on both dir and binary, `.exe`-only, zero `.cmd`/`.bat`/`.ps1`/`.com`/workspace shims, `stryker-js` confined workspace entrypoint via `process.execPath`), dedicated `buildSafeMutationEnvironment(realRoot)` (strips all `PATH` entries inside `realRoot` and omits `ComSpec`/`COMSPEC`), bounded `probeMutationEngineAvailability` (`timeout` default 2000ms, `windowsHide: true`, `maxBuffer: 64 * 1024`), and shell-free `runMutationEngine(engine, realRoot, options?, stackRoot?)` with report freshness (`mtimeMs`) verification, confined `gremlins` parent dir creation, and `mutmut results` stdout capture into confined `reports/mutation/mutmut.json`.
+  - Upgrade `verifyMutationGate` in `packages/core/src/verifiers/mutation-gate.ts` with deterministic 3-state `shouldRunMutationEngine` execution precedence, pure multi-engine evaluation loop followed by ONE single atomic post-loop `writePerEngineMutationBaseline` only when ALL pass and `--update-baseline` is set, actionable hint when `--report` without `--engine` fails `parseStrykerMutationReport`, fail-closed on 0 detected stacks, and `quality-policy.yaml` AST compliance (CC <= 10, Cognitive <= 15, LOC <= 40, Maintainability >= 50).
+  - Add `'mutation_tools'` to `DiagnosticCategory` (`packages/core/src/types/doctor.ts`), implement `MutationToolsHealthCheck` (`packages/core/src/doctor/mutation-tools-check.ts`) using exact `detectMutationEngineTargets` parity and bounded `probeMutationEngineAvailability`, wire it into `DoctorOrchestrator` (`packages/core/src/doctor/doctor-service.ts`), and export from `packages/core/src/doctor/index.ts` & `packages/core/src/index.ts` reporting missing stack mutation tools at non-blocking `'warn'` severity with the exact same remediation as `AISDLC007`.
+  - Add unit + security tests covering `--engine` injection, subdirectory `PATH` hijack & symlink binary escape, Windows `.cmd`/`.bat` rejection, `ComSpec` omission, confined `stackRoot` propagation, stale-report freshness guard, multi-stack pure evaluation + single atomic post-loop write, and `aisdlc doctor` `mutation_tools` output.
 - **Verification**: `pnpm test -- mutation-runner mutation-gate doctor && pnpm run typecheck`
 
 ### TSK-087-03: CLI `--engine` Override, Per-Engine Reporting & Conditional `verify all` (`CMP-CLI`)
@@ -161,7 +167,7 @@ superseded-by: null
 - **Scope**:
   - Wire `-e, --engine <engine>` on `aisdlc verify mutation` in `packages/cli/src/index.ts` and forward `engine` through `runVerifyMutation` in `packages/cli/src/commands/verify.ts`.
   - Extend `emitMutationGateJson` and `printMutationGateText` to emit per-engine score, baseline, verdict, report path, and diagnostics while preserving all CHG-086 JSON fields verbatim.
-  - Update `evaluateConditionalMutationGate` in `packages/cli/src/commands/verify.ts` so `aisdlc verify all` evaluates `AISDLC007` whenever any default report for an auto-detected engine (or Stryker report) exists or `--with-mutation` is passed, staying fast (`SKIPPED`) otherwise.
+  - Update `evaluateConditionalMutationGate` in `packages/cli/src/commands/verify.ts` so `aisdlc verify all --with-mutation` invokes `verifyMutationGate(..., { run: true })` (fresh execution across detected engines), whereas default local `aisdlc verify all` inspects detected stacks plus legacy `reports/mutation/mutation.json` and evaluates ONLY engines whose confined default native report already exists on disk (`run: false`), returning `SKIPPED` when zero default native reports exist (never spawning runners and never failing closed on a sibling stack without a report).
   - Add CLI unit tests covering `--engine` nominal/invalid values, multi-engine JSON/text output, `verify all` polyglot detection, and `runDoctor` `mutation_tools` output (**no version bump**).
 - **Verification**: `pnpm test -- verify-mutation-cli doctor && pnpm run typecheck`
 
@@ -181,3 +187,4 @@ superseded-by: null
 | Version | Date | Author / Agente | Change Description | Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **1.0.0** | 2026-12-10 | agent-system-architect | Complete verifiable task plan (TSK-087-01..04) with 100% contract/requirement/component coverage and version-freeze constraint | CHG-087 |
+| **1.1.0** | 2026-12-10 | agent-system-architect | Checkpoint 1 Round 1 remediation: synced updated contract methods (`detectMutationEngineTargets`, `buildSafeMutationEnvironment`, `shouldRunMutationEngine`, `validatePerEngineBaselines`) and hardened technical scopes with `design.md` v1.1.0 | CHG-087 |
