@@ -6,7 +6,7 @@ status: draft
 author: "agent-system-architect"
 citations:
   - id: UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
-    digest: sha256:58bd40ddcceae7540358522c45dc57d05d09d35c7d70e1e693fa837785cead0c
+    digest: sha256:3bb65228ea76b19d9ed4f57b8ed65c647778c74262deba125c9471ab335fa464
     comment: Citación de use-case (Selección interactiva de perfil de fricción, versionado SemVer por precedencia en aisdlc-increment y bloqueo determinista SDD en guard-branch.cjs)
   - id: FR-061-INCREMENT-PROFILE-AND-SEMVER-GUARD-001
     digest: sha256:87c2a0857c419bfcf7517f5583185ea30372c32bf0ede0d1e4d05474d789694d

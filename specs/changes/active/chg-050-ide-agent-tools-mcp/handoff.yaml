@@ -11,5 +11,5 @@ subgraph:
     - UC-050-IDE-AGENT-TOOLS-MCP
 citations:
   - id: FR-050-IDE-AGENT-TOOLS-MCP-001
-    digest: sha256:90ec7d812760aa4150c2480523740955084857e10f68d1d3c9210db5afc5452b
+    digest: sha256:e7b3a2b668916a353601cf0a5895c0948e375c03bf51ea3fabe5bd0487600314
     comment: Requerimiento funcional canónico asociado (Génesis CHG-050-IDE-AGENT-TOOLS-MCP)

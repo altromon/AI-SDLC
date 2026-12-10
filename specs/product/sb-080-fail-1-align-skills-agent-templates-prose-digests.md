@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS` y `FR-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS-001`.
 
 ## Límites

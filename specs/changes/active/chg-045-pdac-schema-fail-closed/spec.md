@@ -9,7 +9,7 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: FR-045-PDAC-SCHEMA-FAIL-CLOSED-001
-    digest: sha256:eeef0a079ea9e25cb49cb9a7298abae020f29e9d77d79b3fd06a7bc291cf7485
+    digest: sha256:d5911e924122b7b49fe80332ff1f76866cbd5c84271ca13182fb48086336a4e0
 pdac-scope: cited
 ---
 

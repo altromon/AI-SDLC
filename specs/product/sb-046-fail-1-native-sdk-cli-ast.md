@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `FR-046-NATIVE-SDK-CLI-AST-001` bajo `UC-078-INSPECTOR-CODE-GRAPH`.
 
 ## Límites

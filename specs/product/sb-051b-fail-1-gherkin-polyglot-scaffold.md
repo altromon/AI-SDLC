@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `FR-051-GHERKIN-POLYGLOT-SCAFFOLD-001` bajo `UC-070-BDD-STEP-LANGUAGE-SYNC`.
 
 ## Límites

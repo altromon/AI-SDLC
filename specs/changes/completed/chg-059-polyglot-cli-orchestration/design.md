@@ -12,7 +12,7 @@ status: draft
 contracts: []
 citations:
   - id: UC-059-POLYGLOT-CLI-ORCHESTRATION
-    digest: sha256:b4acfd5eda293dd5bec8fc193c0bd790d21ea17282d1888a47d6a39dd8fccbf9
+    digest: sha256:648e41f7ba45dff3e53b7f567e6e13dede098a83845ab4ce19cde1f6cbf1c3bc
     comment: Citación de use-case (Orquestación políglota de CLIs SAST nativos vía SARIF v2.1.0 e instalador interactivo de herramientas)
   - id: FR-059-POLYGLOT-CLI-ORCHESTRATION-001
     digest: sha256:45c9c1c5e22a1a0c85662b7f561a15909be5cba0f2b957b48b24e7dafefea01b

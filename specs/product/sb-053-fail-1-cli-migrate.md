@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-053-CLI-MIGRATE` y `FR-053-CLI-MIGRATE-001`.
 
 ## Límites

@@ -18,7 +18,7 @@ date: "2026-11-11"
 contracts: []
 citations:
   - id: UC-052-CLI-DOCTOR
-    digest: sha256:79a07576facf2c62a08ec963545734b8b90a14e965ae4b97f68b9f813d1a727a
+    digest: sha256:08bf3bc3a1a7acf91395a607353830e6a7dda2795bb7f742d631bf382249b282
     comment: Artefacto citado en CHG-052-CLI-DOCTOR
   - id: FR-052-CLI-DOCTOR-001
     digest: sha256:260af4f5e8ffa0b5803ca88338446cf19ec2542d9ba1d9815e1e3e5eec07bb84

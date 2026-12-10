@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-ide-agent-tools-mcp
+El servidor MCP de AI-SDLC DEBE exponer herramientas tipadas y confinadas al workspace (`verify`, `inspect_element`, `query_code_graph`, `sdd_*`) consumibles de forma homogénea por todos los IDEs compatibles.
 
 ## Justificación
 

@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `FR-050-IDE-AGENT-TOOLS-MCP-001` bajo `UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS`.
 
 ## Límites

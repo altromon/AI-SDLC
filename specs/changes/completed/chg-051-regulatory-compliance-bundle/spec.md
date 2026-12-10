@@ -9,7 +9,7 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-051-REGULATORY-COMPLIANCE-BUNDLE
-    digest: sha256:a8ac36cf7d764c17e957e8795ac22b6cc31a4d24a5fcf70b789b05cc549df422
+    digest: sha256:6a4bee72164f2debf4d60e2fd49ac65d0679e70487ff3d764ca7550f80f22159
   - id: FR-051-REGULATORY-COMPLIANCE-BUNDLE-001
     digest: sha256:c8ac6ebeff14c5c7ea42a1ea1b4d9ce5f32e31da15c8801fa90ab9ff4554b740
   - id: SEC-REQ-051-TAMPER-RESISTANT-ATTESTATION-001

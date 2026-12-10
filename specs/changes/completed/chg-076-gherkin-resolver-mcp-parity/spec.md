@@ -9,7 +9,7 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-076-GHERKIN-RESOLVER-MCP-PARITY
-    digest: sha256:3b02a51aeed983f4d05f5fefdaea5e0e208834095faa7097938fdf2581ac91d7
+    digest: sha256:6534999bef863c64232bb74eccb540e905282613ebe5cc932cbe51888640f0cd
   - id: FR-076-GHERKIN-RESOLVER-MCP-PARITY-001
     digest: sha256:774fd0e79f4c69f562395c57cf8956ba4122baba2853e4e0efecbe2ddc5b5c63
 pdac-scope: cited

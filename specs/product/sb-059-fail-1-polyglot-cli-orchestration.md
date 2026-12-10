@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-059-POLYGLOT-CLI-ORCHESTRATION` y `FR-059-POLYGLOT-CLI-ORCHESTRATION-001`.
 
 ## Límites

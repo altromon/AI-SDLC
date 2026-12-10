@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-OBS-001` y `FR-009-RUNTIME-OBSERVABILITY-001`.
 
 ## Límites

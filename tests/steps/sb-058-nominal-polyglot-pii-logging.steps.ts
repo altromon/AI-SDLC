@@ -1,27 +1,23 @@
 import assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { BddStepRegistry, parseSafeYamlFrontmatter } from "../../packages/core/src/index.js";
+import { BddStepRegistry } from "../../packages/core/src/index.js";
+import { normalizeIdentifierToSnakeCase } from "../../packages/core/src/index.js";
 
 const ROOT_DIR = path.resolve(__dirname, "../..");
 
 export function registerSteps(registry: BddStepRegistry): void {
-  let sbDoc: Record<string, unknown> = {};
+  let input = ""; let out = "";
 
   registry.given("un repositorio y entorno conformes para UC-058-POLYGLOT-PII-LOGGING", () => {
-    const raw = fs.readFileSync(path.join(ROOT_DIR, "specs/product/sb-058-nominal-polyglot-pii-logging.md"), "utf8");
-    const parsed = parseSafeYamlFrontmatter(raw);
-    assert.ok(parsed.ok && parsed.data, "SB frontmatter invalid");
-    sbDoc = parsed.data;
+    input = "phoneNumber";
   });
 
-  registry.when("se ejecuta UC-058-POLYGLOT-PII-LOGGING con entradas y artefactos conformes", () => {
-    assert.ok(sbDoc && sbDoc["type"] === "structured-behaviour");
-    assert.ok(Array.isArray(sbDoc["illustrates"]) && sbDoc["illustrates"].length > 0);
+  registry.when("se ejecuta UC-058-POLYGLOT-PII-LOGGING con entradas y artefactos conformes", async () => {
+    out = normalizeIdentifierToSnakeCase(input);
   });
 
   registry.then("la operación completa exitosamente y alcanza el estado conforme", () => {
-    const ct = sbDoc["covers-transition"] as { lifecycle?: string; transition?: string } | undefined;
-    assert.ok(ct && typeof ct.lifecycle === "string" && typeof ct.transition === "string");
+    assert.equal(out, "phone_number");
   });
 }

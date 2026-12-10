@@ -9,7 +9,7 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: FR-046-NATIVE-SDK-CLI-AST-001
-    digest: sha256:7e8e8496fff76bdd6bb2da70088a49f90aa48d6712d2f29b0fd9926c12b516f3
+    digest: sha256:33a1dac3339cdf0b812a6081544e8a6ff35c90f195741f3f934e61832db5211b
 pdac-scope: cited
 ---
 

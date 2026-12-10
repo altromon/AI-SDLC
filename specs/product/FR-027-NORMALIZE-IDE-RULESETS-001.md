@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-normalize-ide-rulesets
+El sistema DEBE normalizar y sincronizar un conjunto canónico único de reglas de agentes entre Antigravity (.agent/rules/), Claude Code (CLAUDE.md), Cursor (.cursor/rules/) y GitHub Copilot (.github/copilot-instructions.md) sin deriva estructural.
 
 ## Justificación
 

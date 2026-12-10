@@ -1,27 +1,23 @@
 import assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { BddStepRegistry, parseSafeYamlFrontmatter } from "../../packages/core/src/index.js";
+import { BddStepRegistry } from "../../packages/core/src/index.js";
+import { verifyTasksGovernance, verifyTraceability } from "../../packages/core/src/index.js";
 
 const ROOT_DIR = path.resolve(__dirname, "../..");
 
 export function registerSteps(registry: BddStepRegistry): void {
-  let sbDoc: Record<string, unknown> = {};
+  let ok = false;
 
   registry.given("un repositorio y entorno conformes para UC-077-POLYGLOT-VERIFY-PARITY", () => {
-    const raw = fs.readFileSync(path.join(ROOT_DIR, "specs/product/sb-077-nominal-polyglot-verify-parity.md"), "utf8");
-    const parsed = parseSafeYamlFrontmatter(raw);
-    assert.ok(parsed.ok && parsed.data, "SB frontmatter invalid");
-    sbDoc = parsed.data;
+    ok = false;
   });
 
-  registry.when("se ejecuta UC-077-POLYGLOT-VERIFY-PARITY con entradas y artefactos conformes", () => {
-    assert.ok(sbDoc && sbDoc["type"] === "structured-behaviour");
-    assert.ok(Array.isArray(sbDoc["illustrates"]) && sbDoc["illustrates"].length > 0);
+  registry.when("se ejecuta UC-077-POLYGLOT-VERIFY-PARITY con entradas y artefactos conformes", async () => {
+    const gov = verifyTasksGovernance({ rootDir: ROOT_DIR }); const tr = verifyTraceability({ rootDir: ROOT_DIR }); ok = gov.success && tr.success;
   });
 
   registry.then("la operación completa exitosamente y alcanza el estado conforme", () => {
-    const ct = sbDoc["covers-transition"] as { lifecycle?: string; transition?: string } | undefined;
-    assert.ok(ct && typeof ct.lifecycle === "string" && typeof ct.transition === "string");
+    assert.equal(ok, true);
   });
 }

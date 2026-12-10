@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-047-MCP-SERVER-HARDENING-DLP` y `FR-047-MCP-SERVER-HARDENING-DLP-001`.
 
 ## Límites

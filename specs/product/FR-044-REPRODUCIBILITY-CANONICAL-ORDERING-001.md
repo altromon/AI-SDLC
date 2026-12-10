@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-reproducibility-canonical-ordering
+Todos los generadores y verificadores de artefactos, grafos, SBOM y reportes de AI-SDLC DEBEN producir salidas deterministas mediante ordenamiento canónico lexicográfico y normalización LF.
 
 ## Justificación
 

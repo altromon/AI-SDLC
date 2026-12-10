@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-polyglot-linter-verify-all
+El comando `aisdlc verify all` DEBE ejecutar los linters y compiladores nativos detectados por stack (ESLint/tsc, ruff/mypy, go vet, cargo clippy, dotnet) y consolidar su veredicto en las compuertas.
 
 ## Justificación
 

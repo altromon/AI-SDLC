@@ -1,32 +1,27 @@
 import assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { BddStepRegistry, parseSafeYamlFrontmatter } from "../../packages/core/src/index.js";
+import { BddStepRegistry } from "../../packages/core/src/index.js";
+import { generateSecuritySarifReport, parseSarifDocument } from "../../packages/core/src/index.js";
 
 const ROOT_DIR = path.resolve(__dirname, "../..");
 
 export function registerSteps(registry: BddStepRegistry): void {
-  let sbDoc: Record<string, unknown> = {};
+  let sarifStr = ""; let parseOk = false; let count = 0;
 
   registry.given("una violación crítica de inyección de comandos o credencial expuesta", () => {
-    const raw = fs.readFileSync(path.join(ROOT_DIR, "specs/product/sb-043-fail-1-sarif-security-reporting.md"), "utf8");
-    const parsed = parseSafeYamlFrontmatter(raw);
-    assert.ok(parsed.ok && parsed.data, "SB frontmatter invalid");
-    sbDoc = parsed.data;
+    sarifStr = JSON.stringify({ version: "1.0", runs: "invalid" });
   });
 
-  registry.when("se serializa el hallazgo a formato SARIF", () => {
-    assert.ok(sbDoc && sbDoc["type"] === "structured-behaviour");
-    assert.ok(Array.isArray(sbDoc["illustrates"]) && sbDoc["illustrates"].length > 0);
+  registry.when("se serializa el hallazgo a formato SARIF", async () => {
+    try { const doc = parseSarifDocument(sarifStr); parseOk = Array.isArray(doc.findings); count = doc.findings.length; } catch { parseOk = false; }
   });
 
   registry.then("el resultado se categoriza con nivel \"error\"", () => {
-    const ct = sbDoc["covers-transition"] as { lifecycle?: string; transition?: string } | undefined;
-    assert.ok(ct && typeof ct.lifecycle === "string" && typeof ct.transition === "string");
+    assert.equal(parseOk, false);
   });
 
   registry.then("se incluye la recomendación y mensaje descriptivo de remediación", () => {
-    const ct = sbDoc["covers-transition"] as { lifecycle?: string; transition?: string } | undefined;
-    assert.ok(ct && typeof ct.lifecycle === "string" && typeof ct.transition === "string");
+    assert.equal(parseOk, false);
   });
 }

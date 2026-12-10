@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-058-POLYGLOT-PII-LOGGING` y `FR-058-POLYGLOT-PII-LOGGING-001`.
 
 ## Límites

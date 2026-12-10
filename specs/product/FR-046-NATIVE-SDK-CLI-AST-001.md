@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-native-sdk-cli-ast
+El análisis AST de calidad y grafo de código DEBE ejecutarse de forma nativa en TypeScript sin depender de invocaciones frágiles por shell, preservando paridad entre CLI, Core y MCP.
 
 ## Justificación
 

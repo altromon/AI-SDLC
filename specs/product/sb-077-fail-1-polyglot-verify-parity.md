@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-077-POLYGLOT-VERIFY-PARITY` y `FR-077-POLYGLOT-VERIFY-PARITY-001`.
 
 ## Límites

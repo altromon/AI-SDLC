@@ -11,5 +11,5 @@ subgraph:
     - UC-044-REPRODUCIBILITY-CANONICAL-ORDERING
 citations:
   - id: FR-044-REPRODUCIBILITY-CANONICAL-ORDERING-001
-    digest: sha256:ab95b339617c1ef4a3fa96dc74b251fd69a787e9bb7c31da061666f574d97163
+    digest: sha256:5024e095c6da36ccead43289b6fb01593d0912926cf638c9ba81fd5fb49bffaf
     comment: Requerimiento funcional canónico asociado (Génesis CHG-044-REPRODUCIBILITY-CANONICAL-ORDERING)

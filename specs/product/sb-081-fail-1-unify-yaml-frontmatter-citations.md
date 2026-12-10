@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS` y `FR-081-UNIFY-YAML-FRONTMATTER-CITATIONS-001`.
 
 ## Límites

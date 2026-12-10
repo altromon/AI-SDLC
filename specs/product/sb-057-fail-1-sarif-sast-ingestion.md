@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-057-SARIF-SAST-INGESTION` y `FR-057-SARIF-SAST-INGESTION-001`.
 
 ## Límites

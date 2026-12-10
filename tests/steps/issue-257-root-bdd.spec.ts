@@ -1,6 +1,6 @@
 // Traceability: FR-009-RUNTIME-OBSERVABILITY-001 FR-043-SARIF-SECURITY-REPORTING-001 FR-073-EXECUTABLE-STRICT-CODING-RULES-001 FR-074-POLYGLOT-LINTER-VERIFY-ALL-001
 import * as path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { appendVerificationEvidenceResults, BddStepRegistry, contentDigestFile, executeBddFeature } from "../../packages/core/src/index.js";
 import { registerSteps as register_0 } from "./lc-025-structured-json-verify-lifecycle.steps.js";
 import { registerSteps as register_1 } from "./lc-026-agent-native-configs-lifecycle.steps.js";
@@ -251,6 +251,20 @@ const ISSUE_257_BDD_SPECS: readonly BddSuiteSpec[] = [
 ];
 
 describe("Issue #257 Consolidated 36 UCs Root Executable BDD Suite", () => {
+  const collectedResults: Array<{ "test-id": string; level: "integration"; outcome: "passed"; citations: Array<{ id: string; digest: string }> }> = [];
+
+  afterAll(() => {
+    if (collectedResults.length > 0) {
+      appendVerificationEvidenceResults({
+        rootDir: ROOT_DIR,
+        outputPath: path.join(ROOT_DIR, "reports/verification-evidence.json"),
+        provider: "vitest-bdd",
+        runId: "issue-257-root-bdd",
+        results: collectedResults,
+      });
+    }
+  });
+
   for (const spec of ISSUE_257_BDD_SPECS) {
     it(`executes ${spec.id}`, async () => {
       const registry = new BddStepRegistry();
@@ -261,22 +275,14 @@ describe("Issue #257 Consolidated 36 UCs Root Executable BDD Suite", () => {
         .map((s) => ({ name: s.name, steps: s.steps.filter((st) => st.status !== "passed") }));
       expect(report.passed, JSON.stringify(failed)).toBe(true);
       expect(report.scenarios.length).toBeGreaterThan(0);
-      appendVerificationEvidenceResults({
-        rootDir: ROOT_DIR,
-        outputPath: path.join(ROOT_DIR, "reports/verification-evidence.json"),
-        provider: "vitest-bdd",
-        runId: "issue-257-root-bdd",
-        results: [
+      collectedResults.push({
+        "test-id": `BDD-${spec.id}`,
+        level: "integration",
+        outcome: "passed",
+        citations: [
           {
-            "test-id": `BDD-${spec.id}`,
-            level: "integration",
-            outcome: "passed",
-            citations: [
-              {
-                id: spec.citationId,
-                digest: contentDigestFile(path.join(ROOT_DIR, spec.specRel)),
-              },
-            ],
+            id: spec.citationId,
+            digest: contentDigestFile(path.join(ROOT_DIR, spec.specRel)),
           },
         ],
       });

@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-070-BDD-STEP-LANGUAGE-SYNC` y `FR-070-BDD-STEP-LANGUAGE-SYNC-001`.
 
 ## Límites

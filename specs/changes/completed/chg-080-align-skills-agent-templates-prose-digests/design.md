@@ -17,7 +17,7 @@ contracts:
   - "buildGherkinFailedGate"
 citations:
   - id: UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
-    digest: sha256:35d4c29f21558a0379f95da065b3833edb0f34760680fdd4324b1990bde57cad
+    digest: sha256:8332da5bf89f34a58f7be6b4a2d278f61715dbd566b11574b871e61483d03e9c
     comment: Citación de use-case (Align Skills, Agent Templates, CLI Remediation, Prose Citation Digests, and CHG-070 Integration)
   - id: FR-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS-001
     digest: sha256:fbb0e9eba93e4d55a4288839f66096c93ffd06aeba3a5ebab8a0bb9f741e5241

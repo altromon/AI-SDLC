@@ -13,9 +13,9 @@ supersedes: null
 superseded-by: null
 quality-attribute: security
 applies-to:
-  - UC-001
+  - UC-083-PDAC-V03-CORE
 verification:
-  - scenario-ref: SB-DETERMINISTIC-VERIFY
+  - scenario-ref: SB-083-PDAC-VALIDATION
 ---
 
 # SEC-REQ-DETERMINISTIC-VERIFY: Verificación Criptográfica Obligatoria

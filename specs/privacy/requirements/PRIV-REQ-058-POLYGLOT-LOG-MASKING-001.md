@@ -26,9 +26,9 @@ supersedes: null
 superseded-by: null
 quality-attribute: privacy
 applies-to:
-  - UC-001
+  - UC-058-POLYGLOT-PII-LOGGING
 verification:
-  - scenario-ref: SB-058-POLYGLOT-LOG-MASKING-001
+  - scenario-ref: SB-058-NOMINAL-POLYGLOT-PII-LOGGING
 ---
 
 
@@ -121,9 +121,3 @@ Feature: Polyglot PII-SAST Log Masking and Diagnostic Redaction
 | **1.0.0** | 2026-11-14 | Privacy Officer (`agent-privacy-officer`) | Initial polyglot PII-SAST log masking privacy requirement for UC-058 | UC-058-POLYGLOT-PII-LOGGING |
 | **1.1.0** | 2026-11-14 | System Architect (`agent-system-architect`) | Checkpoint 1 Remediation (Round 1): O(n) masking stripper pre-PRIV-001, multi-line/zerolog/slog.*Context/LOG.* extraction, canonical snake_case normalization, prototype-key & Object.hasOwn hardening, snippet redaction & deduplication | CHG-058-POLYGLOT-PII-LOGGING |
 
-
-## Historial de Revisiones
-
-| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1.0.0** | 2026-11-14 | AI-SDLC Integration Engine | Implementación verificada (TSK-001, TSK-002, TSK-003, TSK-004) | chg-058-polyglot-pii-logging |

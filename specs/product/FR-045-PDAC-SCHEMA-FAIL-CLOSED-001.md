@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-pdac-schema-fail-closed
+El motor de validación PDaC DEBE operar en modo fail-closed frente a esquemas JSON Draft 2020-12 (`additionalProperties: false`), rechazando propiedades desconocidas, alias YAML o claves duplicadas.
 
 ## Justificación
 

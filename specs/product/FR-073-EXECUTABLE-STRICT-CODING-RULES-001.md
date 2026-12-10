@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-executable-and-stack-decoupled-strict-coding-rules
+Las reglas estrictas de codificación por stack (TypeScript, Python, Go, Rust, C#, Java) DEBEN ejecutarse de forma determinista y desacoplada mediante configuraciones nativas verificables en CI.
 
 ## Justificación
 

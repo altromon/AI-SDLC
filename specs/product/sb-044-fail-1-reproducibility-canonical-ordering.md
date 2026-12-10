@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `FR-044-REPRODUCIBILITY-CANONICAL-ORDERING-001` bajo `UC-083-PDAC-V03-CORE`.
 
 ## Límites

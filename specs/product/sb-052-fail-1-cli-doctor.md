@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-052-CLI-DOCTOR` y `FR-052-CLI-DOCTOR-001`.
 
 ## Límites

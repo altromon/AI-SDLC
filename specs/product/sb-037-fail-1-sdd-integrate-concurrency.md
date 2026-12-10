@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-037-SDD-INTEGRATE-CONCURRENCY` y `FR-037-SDD-INTEGRATE-CONCURRENCY-001`.
 
 ## Límites

@@ -46,7 +46,7 @@
             "name": "el gateway de ingesta en el enclave DMZ se encuentra activo y escuchando",
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
@@ -70,7 +70,7 @@
             "name": "el gateway procesa la trama recibida",
             "result": {
               "status": "passed",
-              "duration": 1000000
+              "duration": 0
             }
           },
           {
@@ -86,7 +86,7 @@
             "name": "se envía un ACK de confirmación al dron",
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
@@ -103,10 +103,10 @@
     "attestation": {
       "featureUri": "tests/features/sb-telemetry-nominal-ingest.feature",
       "featureSha256": "6420dab959a0738e8e6801521892370bdd3e808291441f2cdc0e99938d62a5c2",
-      "commitSha": "ca797bfe8d95dc8dd372dfb1908f745e2cfb63ee",
-      "reportDigestSha256": "b2c3f91f41cd1159a46069c2ac0a7207d12912199fb47e76975b7fa9005ab735",
-      "signatureSha256": "ab7e397770030c9f48362e7e43a8e6d81174f603a6e032cf4d7ece223e8a544e",
-      "attestedAt": "2026-12-10T17:48:47.000Z"
+      "commitSha": "7139dcaa16ffb583608be5edafd7e0df06aaa7e8",
+      "reportDigestSha256": "87f906eef961c31cd91af4f0808a01f280712410c56d5b2193da1d398647ba84",
+      "signatureSha256": "9eae95200bdc222cb9b1df3d1dc53a238c3bc6185d8cae85a2bcdcb2b6a30ccc",
+      "attestedAt": "2026-12-10T18:20:42.000Z"
     }
   }
 ]

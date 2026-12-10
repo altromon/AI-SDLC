@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-074-POLYGLOT-LINTER-VERIFY-ALL` y `FR-074-POLYGLOT-LINTER-VERIFY-ALL-001`.
 
 ## Límites

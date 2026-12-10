@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-060-DOCTOR-SECURITY-TOOLS` y `FR-060-DOCTOR-SECURITY-TOOLS-001`.
 
 ## Límites

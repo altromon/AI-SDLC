@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `FR-027-NORMALIZE-IDE-RULESETS-001` bajo `UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS`.
 
 ## Límites

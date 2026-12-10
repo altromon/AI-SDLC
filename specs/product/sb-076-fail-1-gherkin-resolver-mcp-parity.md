@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-076-GHERKIN-RESOLVER-MCP-PARITY` y `FR-076-GHERKIN-RESOLVER-MCP-PARITY-001`.
 
 ## Límites

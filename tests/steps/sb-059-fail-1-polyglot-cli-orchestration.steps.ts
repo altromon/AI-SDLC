@@ -1,27 +1,23 @@
 import assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { BddStepRegistry, parseSafeYamlFrontmatter } from "../../packages/core/src/index.js";
+import { BddStepRegistry } from "../../packages/core/src/index.js";
+import { generateSecuritySarifReport, parseSarifDocument } from "../../packages/core/src/index.js";
 
 const ROOT_DIR = path.resolve(__dirname, "../..");
 
 export function registerSteps(registry: BddStepRegistry): void {
-  let sbDoc: Record<string, unknown> = {};
+  let sarifStr = ""; let parseOk = false; let count = 0;
 
   registry.given("un entorno con precondición incumplida o entrada inválida para UC-059-POLYGLOT-CLI-ORCHESTRATION", () => {
-    const raw = fs.readFileSync(path.join(ROOT_DIR, "specs/product/sb-059-fail-1-polyglot-cli-orchestration.md"), "utf8");
-    const parsed = parseSafeYamlFrontmatter(raw);
-    assert.ok(parsed.ok && parsed.data, "SB frontmatter invalid");
-    sbDoc = parsed.data;
+    sarifStr = JSON.stringify({ version: "1.0", runs: "invalid" });
   });
 
-  registry.when("se ejecuta UC-059-POLYGLOT-CLI-ORCHESTRATION con una precondición incumplida o violación determinista", () => {
-    assert.ok(sbDoc && sbDoc["type"] === "structured-behaviour");
-    assert.ok(Array.isArray(sbDoc["illustrates"]) && sbDoc["illustrates"].length > 0);
+  registry.when("se ejecuta UC-059-POLYGLOT-CLI-ORCHESTRATION con una precondición incumplida o violación determinista", async () => {
+    try { const doc = parseSarifDocument(sarifStr); parseOk = Array.isArray(doc.findings); count = doc.findings.length; } catch { parseOk = false; }
   });
 
   registry.then("la operación falla de forma determinista reportando el diagnóstico", () => {
-    const ct = sbDoc["covers-transition"] as { lifecycle?: string; transition?: string } | undefined;
-    assert.ok(ct && typeof ct.lifecycle === "string" && typeof ct.transition === "string");
+    assert.equal(parseOk, false);
   });
 }

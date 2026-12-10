@@ -26,7 +26,9 @@ To garantizar trazabilidad y cumplimiento determinista en AI-SDLC.
 
 ## Flujo Principal
 
-1. El actor invoca el flujo correspondiente.\n2. El sistema valida las reglas deterministas.\n3. El sistema emite el resultado conforme.
+1. El actor invoca el flujo correspondiente.
+2. El sistema valida las reglas deterministas.
+3. El sistema emite el resultado conforme.
 
 ## Condiciones de Fallo
 

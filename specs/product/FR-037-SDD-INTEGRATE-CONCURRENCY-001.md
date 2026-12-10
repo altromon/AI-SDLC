@@ -14,7 +14,7 @@ uses-terms:
 
 ## Requisito
 
-sdd-integrate-concurrency-and-retry
+El flujo de integración SDD (`aisdlc sdd integrate` / `sdd_integrate`) DEBE serializar operaciones concurrentes sobre ramas protegidas y aplicar reintentos con exponential backoff ante bloqueos transitorios de índice Git.
 
 ## Justificación
 

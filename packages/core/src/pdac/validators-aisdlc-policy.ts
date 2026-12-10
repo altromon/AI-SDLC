@@ -82,7 +82,11 @@ export function buildReverseAdjacency(transitions: Array<Record<string, unknown>
   for (const tr of transitions) {
     const to = String(tr.to ?? '');
     const list = revAdj.get(to) ?? [];
-    list.push(String(tr.from ?? ''));
+    const sources = Array.isArray(tr.from) ? tr.from : [tr.from ?? ''];
+    for (const src of sources) {
+      const s = String(src ?? '');
+      if (s) list.push(s);
+    }
     revAdj.set(to, list);
   }
   return revAdj;
@@ -111,14 +115,24 @@ export function checkLifecycleDeadlocks(doc: PolicyDoc, states: Array<Record<str
     .map((st) => diag('AISDLC003', doc.relFile, `Non-terminal state '${String(st.id ?? '')}' cannot reach terminal state`));
 }
 
-export function collectCoveredTokens(docs: PolicyDoc[]): Set<string> {
-  const tokens = new Set<string>();
+export function collectCoveredTokensByUc(docs: PolicyDoc[]): Map<string, Set<string>> {
+  const byUc = new Map<string, Set<string>>();
   for (const sb of docs.filter((d) => d.type === 'structured-behaviour')) {
+    const illustrates = Array.isArray(sb.data.illustrates) ? (sb.data.illustrates as unknown[]).map(String) : [];
+    const tokens: string[] = [];
     for (const m of sb.body.matchAll(COVERS_MARKER_RE)) {
-      m[1].split('|').forEach((t) => tokens.add(t.trim()));
+      m[1].split('|').forEach((t) => tokens.push(t.trim()));
+    }
+    for (const ucId of illustrates) {
+      let set = byUc.get(ucId);
+      if (!set) {
+        set = new Set<string>();
+        byUc.set(ucId, set);
+      }
+      for (const tok of tokens) set.add(tok);
     }
   }
-  return tokens;
+  return byUc;
 }
 
 export function validateSingleUcMarkers(uc: PolicyDoc, coveredTokens: Set<string>): PdacDiagnostic[] {
@@ -142,10 +156,10 @@ export function validateSingleUcMarkers(uc: PolicyDoc, coveredTokens: Set<string
 }
 
 export function validateUcAndSbMarkers(docs: PolicyDoc[], legacyIds?: ReadonlySet<string>): PdacDiagnostic[] {
-  const coveredTokens = collectCoveredTokens(docs);
+  const coveredByUc = collectCoveredTokensByUc(docs);
   return docs
     .filter((d) => d.type === 'use-case' && !legacyIds?.has(d.id))
-    .flatMap((uc) => validateSingleUcMarkers(uc, coveredTokens));
+    .flatMap((uc) => validateSingleUcMarkers(uc, coveredByUc.get(uc.id) ?? new Set<string>()));
 }
 
 export function hasValidScenarioRef(ver: unknown[]): boolean {

@@ -14,10 +14,10 @@ status: draft
 contracts: []
 citations:
   - id: UC-037-SDD-INTEGRATE-CONCURRENCY
-    digest: sha256:1b67ff6bf2b16425ab4eeabde31b58d2247d9388ef5343345794939eac256e3e
+    digest: sha256:9d006d5f519aeced662567fea62c53a049011fd0ee169ecf9884fb37901a7dc2
     comment: Caso de uso origen para control de concurrencia y reintentos en sdd-integrate
   - id: FR-037-SDD-INTEGRATE-CONCURRENCY-001
-    digest: sha256:076b262e77af18e90d045aae41dac1d2f960729afad6aa67a8076e893024df14
+    digest: sha256:558584fa9b867e91c20a1aad150ea73f969b677271e37a8fd8855bba59941e0b
     comment: Requerimiento funcional canónico asociado
 pdac-scope: cited
 ---

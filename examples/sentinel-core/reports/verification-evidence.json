@@ -2,7 +2,7 @@
   "format": "pdac-verification-evidence/v1alpha1",
   "provider": "vitest-bdd",
   "run-id": "sentinel-core-bdd",
-  "revision": "ca797bfe8d95dc8dd372dfb1908f745e2cfb63ee",
+  "revision": "7139dcaa16ffb583608be5edafd7e0df06aaa7e8",
   "results": [
     {
       "test-id": "BDD-FR-TELEMETRY-STREAM-001",

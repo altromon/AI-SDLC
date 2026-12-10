@@ -9,7 +9,7 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-058-POLYGLOT-PII-LOGGING
-    digest: sha256:416ae59dea1c5e76418eab57a88cffa3f503b3cc4ceedbfa33db2fd81dbf87ff
+    digest: sha256:dd560d7d95c3f702b2500ba719c036a879c862bdea6bdeb66aa3e64e986b148b
   - id: FR-058-POLYGLOT-PII-LOGGING-001
     digest: sha256:41443b718b1e6c52a0a74448b10916460e2d31d2626deb54646c75710c3665b7
 pdac-scope: cited

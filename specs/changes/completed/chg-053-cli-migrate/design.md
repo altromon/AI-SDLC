@@ -18,7 +18,7 @@ date: "2026-11-11"
 contracts: []
 citations:
   - id: UC-053-CLI-MIGRATE
-    digest: sha256:765ce9539f90a974f1c85741f7b20ab610d701ad7d3000a63d0fbd335913e09d
+    digest: sha256:88d4aa03eacb580d564e295ebfaea8cbfde48499969dc65eb4a075f88959269e
     comment: Caso de uso citado en CHG-053-CLI-MIGRATE
   - id: FR-053-CLI-MIGRATE-001
     digest: sha256:5c1d0f4bdffb5fd0ed936bf7a70722ac65e901f52bd6e7a35a075e9fc0112cf8

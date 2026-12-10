@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-073-EXECUTABLE-STRICT-CODING-RULES` y `FR-073-EXECUTABLE-STRICT-CODING-RULES-001`.
 
 ## Límites

@@ -19,7 +19,7 @@ uses-terms:
 
 ## Intención
 
-[COVERS: FAIL]
+[COVERS: FAIL-1]
 Verifica la condición de fallo determinista de `UC-051-REGULATORY-COMPLIANCE-BUNDLE` y `FR-051-REGULATORY-COMPLIANCE-BUNDLE-001`.
 
 ## Límites
