@@ -248,14 +248,17 @@ function materializeCanonicalArtifact(
 }
 
 export function findChangeWorkspaceDir(rootDir: string, changeId: string): string | null {
-  const activeDir = path.join(rootDir, 'specs', 'changes', 'active', changeId);
-  if (fs.existsSync(activeDir)) return activeDir;
+  const candidates = changeId.toLowerCase() !== changeId ? [changeId, changeId.toLowerCase()] : [changeId];
+  for (const id of candidates) {
+    const activeDir = path.join(rootDir, 'specs', 'changes', 'active', id);
+    if (fs.existsSync(activeDir)) return activeDir;
 
-  const completedDir = path.join(rootDir, 'specs', 'changes', 'completed', changeId);
-  if (fs.existsSync(completedDir)) return completedDir;
+    const completedDir = path.join(rootDir, 'specs', 'changes', 'completed', id);
+    if (fs.existsSync(completedDir)) return completedDir;
 
-  const openspecActive = path.join(rootDir, 'openspec', 'changes', changeId);
-  if (fs.existsSync(openspecActive)) return openspecActive;
+    const openspecActive = path.join(rootDir, 'openspec', 'changes', id);
+    if (fs.existsSync(openspecActive)) return openspecActive;
+  }
 
   return null;
 }

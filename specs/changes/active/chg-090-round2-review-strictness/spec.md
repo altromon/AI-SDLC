@@ -3,6 +3,8 @@ id: SPEC-CHG-090-ROUND2-REVIEW-STRICTNESS
 type: delivery-spec
 change-id: CHG-090-ROUND2-REVIEW-STRICTNESS
 profile: patch
+pdac-scope: none
+pdac-scope-reason: Internal patch enforcing round-2 review strictness without product spec changes.
 acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-090-ROUND2-REVIEW-STRICTNESS"

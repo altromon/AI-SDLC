@@ -95,11 +95,11 @@ jobs:
 
       - name: Run Incremental Mutation Testing Gate (PR)
         if: github.event_name == 'pull_request'
-        run: pnpm run verify:mutation -- --incremental --ratchet
+        run: pnpm run verify:mutation --incremental --ratchet
 
       - name: Run Full Mutation Testing Gate (main / release/*)
         if: github.event_name == 'push'
-        run: pnpm run verify:mutation -- --run --ratchet
+        run: pnpm run verify:mutation --run --ratchet
 
       - name: Upload Mutation Testing Report Artifacts
         if: always()

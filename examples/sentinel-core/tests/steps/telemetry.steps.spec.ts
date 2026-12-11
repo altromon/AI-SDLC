@@ -57,7 +57,7 @@ describe('BDD Feature Execution: SentinelCore PDaC v0.3', () => {
           citations: [
             {
               id: 'FR-TELEMETRY-STREAM-001',
-              digest: contentDigestFile(path.resolve(sentinelRoot, 'product/fr-telemetry-stream-001.md')),
+              digest: contentDigestFile(path.resolve(sentinelRoot, 'product/FR-TELEMETRY-STREAM-001.md')),
             },
           ],
         },
@@ -68,7 +68,7 @@ describe('BDD Feature Execution: SentinelCore PDaC v0.3', () => {
           citations: [
             {
               id: 'QR-LATENCY-REALTIME',
-              digest: contentDigestFile(path.resolve(sentinelRoot, 'product/qr-latency-realtime.md')),
+              digest: contentDigestFile(path.resolve(sentinelRoot, 'product/QR-LATENCY-REALTIME.md')),
             },
           ],
         },
