@@ -44,6 +44,12 @@ export function printGherkinResult(result: ReturnType<typeof extractGherkinFeatu
     console.log(`    ${pc.green('✔')} ${pc.bold(f.featureName)} ➔ ${f.outputFile} (${f.scenarioCount} scenarios)`);
   }
 
+  if (result.compilerErrors && result.compilerErrors.length > 0) {
+    for (const err of result.compilerErrors) {
+      console.error(`    ${pc.red('✖')} [COMPILER_ERROR] ${err}`);
+    }
+  }
+
   if (result.success) {
     console.log(pc.green('\n✔ BDD synchronization completed successfully.\n'));
   } else {
@@ -52,13 +58,16 @@ export function printGherkinResult(result: ReturnType<typeof extractGherkinFeatu
 }
 
 export function emitGherkinJson(result: ReturnType<typeof extractGherkinFeatures>): void {
-  const payload = {
+  const payload: Record<string, unknown> = {
     command: 'gherkin:extract',
     success: result.success,
     exitCode: result.success ? 0 : 1,
     totalScenarios: result.totalScenarios,
     features: result.features,
   };
+  if (result.compilerErrors && result.compilerErrors.length > 0) {
+    payload.compilerErrors = result.compilerErrors;
+  }
   console.log(JSON.stringify(payload, null, 2));
 }
 

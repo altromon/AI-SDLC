@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-075-POLYGLOT-CODING-RULES-ANTIBYPASS"
   - "@automated"
+citations:
+  - id: UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
+    digest: sha256:68d635986d8f7885fcd8f984f5fddeea0477350509ba3a80bfd97905dbc13ad6
+  - id: FR-075-POLYGLOT-CODING-RULES-ANTIBYPASS-001
+    digest: sha256:3b3ce9137c43f39c2814e6b769477ec31b097fadeae8ec3afd7e833c19314a8c
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-075-POLYGLOT-CODING-RULES-ANTIBYPASS

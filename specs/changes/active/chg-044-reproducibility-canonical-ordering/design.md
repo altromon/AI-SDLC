@@ -12,8 +12,9 @@ status: draft
 contracts: []
 citations:
   - id: FR-044-REPRODUCIBILITY-CANONICAL-ORDERING-001
-    digest: sha256:598e44016dde9411c0481e5f9260c22953f4d8bd3918de13977b5df7f8eb69d4
+    digest: sha256:5024e095c6da36ccead43289b6fb01593d0912926cf638c9ba81fd5fb49bffaf
     comment: Requerimiento funcional canónico asociado (Génesis CHG-044-REPRODUCIBILITY-CANONICAL-ORDERING)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-044-REPRODUCIBILITY-CANONICAL-ORDERING

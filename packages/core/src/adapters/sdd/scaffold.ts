@@ -21,6 +21,7 @@ import { validateArtifactSchema } from '../../verifiers/schemas.js';
 import { searchSpecifications } from '../../verifiers/semantic-similarity.js';
 import { parseFrontmatter } from '../../verifiers/traceability.js';
 import { depositProductHandoffSidecar, getSddAdapter } from './index.js';
+import { validateCanonicalArtifactId } from './integration.js';
 
 export function slugify(text: string): string {
   return text
@@ -63,6 +64,10 @@ interface CitationsCollection {
   subPrivReqs: string[];
   subDataAssets: string[];
   subRopa: string[];
+  subTerms: string[];
+  subLifecycles: string[];
+  subBehaviours: string[];
+  subConstraints: string[];
   productArtifactCreated?: string;
 }
 
@@ -204,94 +209,20 @@ Feature: Patch {{CANONICAL_ID}} - {{NAME}}
 
 const GREENFIELD_BODY = `# {{REQ_ID}}: {{NAME}}
 
-## 1. Enunciado Normativo
-El sistema DEBE implementar y soportar la capacidad de {{NAME}}.
+## Requirement
+The system MUST implement and support {{NAME}}.
 
----
-
-## 2. Criterios de Aceptación en Formato Gherkin (Cucumber)
-
-\`\`\`gherkin
-@{{REQ_ID}} @automated @regression
-Feature: {{NAME}}
-  As a user or client system
-  I want to execute the capability for {{NAME}}
-  So that the expected outcome and value are achieved
-
-  @nominal
-  Scenario: Nominal successful flow
-    Given the system is in an operational state
-    When the operation for "{{NAME}}" is executed
-    Then the operation completes successfully
-
-  @boundary
-  Scenario Outline: Boundary limits validation
-    Given the system receives boundary input "<boundary_input>"
-    When the operation for "{{NAME}}" is evaluated at range limits
-    Then the system responds with expected boundary status "<expected_status>"
-
-    Examples:
-      | boundary_input | expected_status |
-      | min_bound      | 200             |
-      | max_bound      | 200             |
-
-  @invalid
-  Scenario Outline: Out-of-range and invalid payload rejection
-    Given the system receives invalid or out-of-range input "<invalid_input>"
-    When the operation for "{{NAME}}" is invoked
-    Then the system rejects the request with error "<error_code>"
-
-    Examples:
-      | invalid_input | error_code       |
-      | empty_payload | ERR_INVALID_ARGS |
-      | overflow_val  | ERR_OUT_OF_RANGE |
-\`\`\`
-
----
-
-## 3. Historial de Revisiones
-
-| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1.0.0** | {{DATE}} | {{AUTHOR}} | Definición inicial de requerimiento para {{CANONICAL_ID}} | {{CANONICAL_ID}} |
+## Rationale
+Initial functional requirement scaffolded for {{CANONICAL_ID}}.
 `;
 
 const MISSING_DRAFT_BODY = `# {{ID}}: {{NAME}}
 
-## 1. Enunciado
-Definición de artefacto citado en {{CANONICAL_ID}}.
+## Requirement
+Artifact definition cited in {{CANONICAL_ID}}.
 
-## 2. Criterios de Aceptación en Formato Gherkin (Cucumber)
-
-\`\`\`gherkin
-@{{ID}} @automated @regression
-Feature: {{NAME}}
-  @nominal
-  Scenario: Expected behavior verification
-    Given the system is initialized for "{{NAME}}"
-    When the request associated with {{ID}} is processed
-    Then the response satisfies acceptance criteria
-
-  @boundary
-  Scenario Outline: Boundary limits verification
-    Given boundary input "<input>" for {{ID}}
-    When the request is processed
-    Then the response status is "<status>"
-
-    Examples:
-      | input | status |
-      | min   | 200    |
-
-  @invalid
-  Scenario Outline: Invalid input rejection
-    Given invalid input "<input>" for {{ID}}
-    When the request is processed
-    Then the request is rejected with "<error>"
-
-    Examples:
-      | input | error            |
-      | null  | ERR_INVALID_ARGS |
-\`\`\`
+## Rationale
+Draft artifact scaffolded for {{CANONICAL_ID}}.
 `;
 
 const SPEC_BODY = `# Delivery Specification: {{CANONICAL_ID}}
@@ -430,41 +361,13 @@ const DEFAULT_TASKS_ARRAY = [
 
 const GREENFIELD_HEADER = `---
 id: {{REQ_ID}}
-type: requirement
+type: functional-requirement
 title: "{{NAME}}"
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-category: functional
-derives-from:
+derived-from:
   - {{UC_ID}}
-verifiable-by: cucumber-bdd
-acceptance-format: gherkin
-enforce-bdd-variants: true
-cucumber-tags:
-  - "@{{REQ_ID}}"
-  - "@automated"
-supersedes: null
-superseded-by: null
----
-`;
-
-const MISSING_DRAFT_HEADER = `---
-id: {{ID}}
-type: {{TYPE}}
-title: "{{NAME}}"
-status: draft
-version: "1.0.0"
-schema-version: "1.0"
-category: functional
-verifiable-by: cucumber-bdd
-acceptance-format: gherkin
-enforce-bdd-variants: true
-cucumber-tags:
-  - "@{{ID}}"
-  - "@automated"
-supersedes: null
-superseded-by: null
+verification:
+  - scenario: "Draft acceptance verification for {{REQ_ID}} pending SB-* binding"
 ---
 `;
 
@@ -607,7 +510,7 @@ function createGreenfieldRequirement(
   const productDir = path.join(rootDir, 'specs', 'product');
   if (!fs.existsSync(productDir)) fs.mkdirSync(productDir, { recursive: true });
 
-  const reqFilePath = path.join(productDir, `${reqId}.md`);
+  const reqFilePath = path.join(productDir, `${reqId.toLowerCase()}.md`);
   if (fs.existsSync(reqFilePath)) return null;
 
   const reqContent = buildGreenfieldContent(reqId, ucId, name, canonicalId, author, dateStr);
@@ -617,30 +520,56 @@ function createGreenfieldRequirement(
   return { reqId, ucId, reqFilePath, digest };
 }
 
+const MISSING_DRAFT_DESTINATIONS: ReadonlyArray<readonly [RegExp, string[], string]> = [
+  [/^PRIV-REQ-/, ['specs', 'privacy', 'requirements'], 'privacy-requirement'],
+  [/^DATA-ASSET-/, ['specs', 'privacy', 'assets'], 'data-asset'],
+  [/^PRIV-ROPA-/, ['specs', 'privacy', 'ropa'], 'privacy-ropa'],
+  [/^UC-/, ['specs', 'product'], 'use-case'],
+  [/^(SEC|SAF)-REQ-/, ['specs', 'product'], 'security-requirement'],
+  [/^QR-/, ['specs', 'product'], 'quality-requirement'],
+  [/^CON-/, ['specs', 'product'], 'constraint'],
+  [/^LC-/, ['specs', 'product'], 'domain-lifecycle'],
+  [/^SB-/, ['specs', 'product'], 'structured-behaviour'],
+  [/^TERM-/, ['specs', 'product'], 'domain-term'],
+  [/^BR-/, ['specs', 'product'], 'business-rule'],
+];
+
 function resolveMissingDraftDestination(rootDir: string, id: string): { dir: string; type: string } {
-  if (id.startsWith('PRIV-REQ-')) {
-    return { dir: path.join(rootDir, 'specs', 'privacy', 'requirements'), type: 'privacy-requirement' };
+  const matched = MISSING_DRAFT_DESTINATIONS.find(([re]) => re.test(id));
+  if (matched) return { dir: path.join(rootDir, ...matched[1]), type: matched[2] };
+  return { dir: path.join(rootDir, 'specs', 'product'), type: 'functional-requirement' };
+}
+
+export function buildMissingDraftFrontmatter(id: string, reqType: string, name: string): Record<string, unknown> {
+  const base: Record<string, unknown> = { id, type: reqType, title: name, status: 'draft' };
+  if (reqType === 'functional-requirement') {
+    return {
+      ...base,
+      'derived-from': ['UC-001'],
+      verification: [{ scenario: `Draft acceptance verification for ${id} pending SB-* binding` }],
+    };
   }
-  if (id.startsWith('DATA-ASSET-')) {
-    return { dir: path.join(rootDir, 'specs', 'privacy', 'assets'), type: 'data-asset' };
+  if (reqType === 'quality-requirement') {
+    return {
+      ...base,
+      'quality-attribute': 'reliability',
+      'applies-to': ['UC-001'],
+      verification: [{ scenario: `Draft acceptance verification for ${id} pending SB-* binding` }],
+    };
   }
-  if (id.startsWith('PRIV-ROPA-')) {
-    return { dir: path.join(rootDir, 'specs', 'privacy', 'ropa'), type: 'privacy-ropa' };
+  if (reqType === 'security-requirement' || reqType === 'privacy-requirement' || reqType === 'data-asset' || reqType === 'privacy-ropa') {
+    return { ...base, version: '1.0.0', 'schema-version': '1.0' };
   }
-  if (id.startsWith('UC-')) {
-    return { dir: path.join(rootDir, 'specs', 'product'), type: 'use-case' };
-  }
-  if (id.startsWith('SEC-REQ-') || id.startsWith('SAF-REQ-')) {
-    return { dir: path.join(rootDir, 'specs', 'product'), type: 'security-requirement' };
-  }
-  return { dir: path.join(rootDir, 'specs', 'product'), type: 'requirement' };
+  return base;
 }
 
 function createMissingDraftRequirement(rootDir: string, name: string, id: string, canonicalId: string, createdFiles: string[]): { reqFilePath: string; digest: string } {
+  validateCanonicalArtifactId(id);
   const { dir, type: reqType } = resolveMissingDraftDestination(rootDir, id);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  const reqFilePath = path.join(dir, `${id}.md`);
-  const header = MISSING_DRAFT_HEADER.replaceAll('{{ID}}', id).replaceAll('{{TYPE}}', reqType).replaceAll('{{NAME}}', name);
+  const reqFilePath = path.join(dir, `${id.toLowerCase()}.md`);
+  const fm = buildMissingDraftFrontmatter(id, reqType, name);
+  const header = `---\n${yaml.dump(fm, { schema: yaml.JSON_SCHEMA, indent: 2, lineWidth: -1, noRefs: true }).trim()}\n---\n`;
   const body = MISSING_DRAFT_BODY.replaceAll('{{ID}}', id).replaceAll('{{NAME}}', name).replaceAll('{{CANONICAL_ID}}', canonicalId);
   const reqContent = `${header}\n${body}`;
   fs.writeFileSync(reqFilePath, reqContent, 'utf-8');
@@ -649,20 +578,41 @@ function createMissingDraftRequirement(rootDir: string, name: string, id: string
   return { reqFilePath, digest };
 }
 
-function discoverDerivedRequirements(id: string, artifactMap: Map<string, ArtifactInfo>, subRequirements: string[], citedArtifacts: CitedArtifact[]): void {
+type CitationListKey =
+  | 'subRequirements'
+  | 'subUseCases'
+  | 'subSecReqs'
+  | 'subRules'
+  | 'subPrivReqs'
+  | 'subDataAssets'
+  | 'subRopa'
+  | 'subTerms'
+  | 'subLifecycles'
+  | 'subBehaviours'
+  | 'subConstraints';
+
+const DERIVED_ID_ROUTES: ReadonlyArray<readonly [RegExp, CitationListKey]> = [
+  [/^(FR|QR)-/, 'subRequirements'],
+  [/^CON-/, 'subConstraints'],
+  [/^SB-/, 'subBehaviours'],
+  [/^LC-/, 'subLifecycles'],
+  [/^TERM-/, 'subTerms'],
+];
+
+function discoverDerivedRequirements(id: string, artifactMap: Map<string, ArtifactInfo>, col: CitationsCollection): void {
   for (const [otherId, otherArt] of artifactMap.entries()) {
-    const derives = otherArt.frontmatter['derives-from'];
+    const derives = otherArt.frontmatter['derived-from'] ?? otherArt.frontmatter['derives-from'];
     const derivesArr = Array.isArray(derives) ? derives : derives ? [derives] : [];
-    if (derivesArr.includes(id) && (otherId.startsWith('FR-') || otherId.startsWith('QR-'))) {
-      if (!subRequirements.includes(otherId)) subRequirements.push(otherId);
-      if (!citedArtifacts.some((c) => c.id === otherId)) {
-        citedArtifacts.push({
-          id: otherId,
-          digest: `sha256:${otherArt.digest}`,
-          title: otherArt.title,
-          comment: `Requerimiento derivado de ${id}`,
-        });
-      }
+    const route = DERIVED_ID_ROUTES.find(([re]) => re.test(otherId));
+    if (!derivesArr.includes(id) || !route) continue;
+    appendUnique(col[route[1]], otherId);
+    if (!col.citedArtifacts.some((c) => c.id === otherId)) {
+      col.citedArtifacts.push({
+        id: otherId,
+        digest: `sha256:${otherArt.digest}`,
+        title: otherArt.title,
+        comment: `Artefacto derivado de ${id}`,
+      });
     }
   }
 }
@@ -696,21 +646,27 @@ function classifyPrivacyCitation(id: string, col: CitationsCollection): boolean 
   return false;
 }
 
+const CITATION_ROUTE_TABLE: ReadonlyArray<readonly [RegExp, CitationListKey]> = [
+  [/^UC-/, 'subUseCases'],
+  [/^LC-/, 'subLifecycles'],
+  [/^SB-/, 'subBehaviours'],
+  [/^TERM-/, 'subTerms'],
+  [/^CON-/, 'subConstraints'],
+  [/^(SEC|SAF)-REQ-/, 'subSecReqs'],
+  [/^BR-/, 'subRules'],
+  [/^PRIV-REQ-/, 'subPrivReqs'],
+  [/^DATA-ASSET-/, 'subDataAssets'],
+  [/^PRIV-ROPA-/, 'subRopa'],
+];
+
 function classifyProductCitation(
   id: string,
   artifactMap: Map<string, ArtifactInfo>,
   col: CitationsCollection
 ): void {
-  if (/^(FR|QR|CON)-/.test(id)) {
-    appendUnique(col.subRequirements, id);
-  } else if (id.startsWith('UC-')) {
-    appendUnique(col.subUseCases, id);
-    discoverDerivedRequirements(id, artifactMap, col.subRequirements, col.citedArtifacts);
-  } else if (/^(SEC|SAF)-REQ-/.test(id)) {
-    appendUnique(col.subSecReqs, id);
-  } else if (id.startsWith('BR-')) {
-    appendUnique(col.subRules, id);
-  }
+  const matched = CITATION_ROUTE_TABLE.find(([re]) => re.test(id));
+  appendUnique(col[matched ? matched[1] : 'subRequirements'], id);
+  if (id.startsWith('UC-')) discoverDerivedRequirements(id, artifactMap, col);
 }
 
 function classifyExistingCitation(
@@ -726,12 +682,8 @@ function classifyExistingCitation(
 }
 
 function routeMissingCitationId(id: string, col: CitationsCollection): void {
-  if (id.startsWith('UC-')) col.subUseCases.push(id);
-  else if (id.startsWith('SEC-REQ-')) col.subSecReqs.push(id);
-  else if (id.startsWith('PRIV-REQ-')) col.subPrivReqs.push(id);
-  else if (id.startsWith('DATA-ASSET-')) col.subDataAssets.push(id);
-  else if (id.startsWith('PRIV-ROPA-')) col.subRopa.push(id);
-  else col.subRequirements.push(id);
+  const matched = CITATION_ROUTE_TABLE.find(([re]) => re.test(id));
+  col[matched ? matched[1] : 'subRequirements'].push(id);
 }
 
 function collectExplicitCitations(
@@ -790,6 +742,10 @@ function initEmptyCitations(): CitationsCollection {
     subPrivReqs: [],
     subDataAssets: [],
     subRopa: [],
+    subTerms: [],
+    subLifecycles: [],
+    subBehaviours: [],
+    subConstraints: [],
   };
 }
 
@@ -922,20 +878,30 @@ function renderTasksFile(
 ): { tasksPath: string; tasksFm: Record<string, unknown> } {
   const tasksPath = path.join(changeDir, 'tasks.md');
   const tasksFm = buildTasksFrontmatter(canonicalId, name, reqIds);
-  const header = `---\n${yaml.dump(tasksFm, { indent: 2, lineWidth: -1 }).trim()}\n---\n`;
+  const header = `---\n${yaml.dump(tasksFm, { indent: 2, lineWidth: -1, noRefs: true }).trim()}\n---\n`;
   const body = TASKS_BODY.replaceAll('{{CANONICAL_ID}}', canonicalId).replaceAll('{{NAME}}', name).replaceAll('{{AUTHOR}}', author).replaceAll('{{DATE}}', dateStr);
   fs.writeFileSync(tasksPath, `${header}\n${body}`, 'utf-8');
   return { tasksPath, tasksFm };
 }
 
+const SUBGRAPH_FIELD_MAP: ReadonlyArray<readonly [keyof ProductHandoff['subgraph'], CitationListKey]> = [
+  ['useCases', 'subUseCases'],
+  ['domainLifecycles', 'subLifecycles'],
+  ['structuredBehaviours', 'subBehaviours'],
+  ['domainTerms', 'subTerms'],
+  ['constraints', 'subConstraints'],
+  ['securityRequirements', 'subSecReqs'],
+  ['businessRules', 'subRules'],
+  ['privacyRequirements', 'subPrivReqs'],
+  ['dataAssets', 'subDataAssets'],
+  ['privacyRopa', 'subRopa'],
+];
+
 function buildHandoffSubgraph(citations: CitationsCollection): ProductHandoff['subgraph'] {
   const subgraph: ProductHandoff['subgraph'] = { requirements: citations.subRequirements };
-  if (citations.subUseCases.length > 0) subgraph.useCases = citations.subUseCases;
-  if (citations.subSecReqs.length > 0) subgraph.securityRequirements = citations.subSecReqs;
-  if (citations.subRules.length > 0) subgraph.businessRules = citations.subRules;
-  if (citations.subPrivReqs.length > 0) subgraph.privacyRequirements = citations.subPrivReqs;
-  if (citations.subDataAssets.length > 0) subgraph.dataAssets = citations.subDataAssets;
-  if (citations.subRopa.length > 0) subgraph.privacyRopa = citations.subRopa;
+  for (const [targetKey, sourceKey] of SUBGRAPH_FIELD_MAP) {
+    if (citations[sourceKey].length > 0) subgraph[targetKey] = citations[sourceKey];
+  }
   return subgraph;
 }
 

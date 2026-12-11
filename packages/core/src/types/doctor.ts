@@ -12,6 +12,7 @@ export type DiagnosticCategory =
   | 'toolchain'
   | 'signing_readiness'
   | 'security_tools'
+  | 'mutation_tools'
   | 'aisdlc_version';
 
 export interface DiagnosticFinding {

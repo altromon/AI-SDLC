@@ -5,28 +5,31 @@
 
 import type { IMigrationReporter, MigrationResult } from '../types/migrate.js';
 
+export function formatReportDetails(details: MigrationResult['details']): string[] {
+  if (details.length === 0) return [];
+  const lines = ['\nDetails:'];
+  for (const item of details) {
+    lines.push(`  [${item.status}] ${item.file}${item.message ? ` - ${item.message}` : ''}`);
+  }
+  return lines;
+}
+
 export class MigrationReporter implements IMigrationReporter {
   public formatTerminal(result: MigrationResult): string {
-    const lines: string[] = [];
-    lines.push('=== AI-SDLC Migration Report ===');
-    lines.push(`Status: ${result.success ? 'SUCCESS' : 'FAILED'} (Exit Code: ${result.exitCode})`);
-    lines.push(`Summary:`);
-    lines.push(`  - Up to date: ${result.summary.upToDate}`);
-    lines.push(`  - Clean updated: ${result.summary.cleanUpdated}`);
-    lines.push(`  - Local overrides preserved: ${result.summary.overridesPreserved}`);
-    lines.push(`  - Conflicts: ${result.summary.conflicts}`);
-
-    if (result.backupPath) {
-      lines.push(`Backup Location: ${result.backupPath}`);
-    }
-
-    if (result.details.length > 0) {
-      lines.push('\nDetails:');
-      for (const item of result.details) {
-        lines.push(`  [${item.status}] ${item.file}${item.message ? ` - ${item.message}` : ''}`);
-      }
-    }
-
+    const lines: string[] = [
+      '=== AI-SDLC Migration Report ===',
+      `Status: ${result.success ? 'SUCCESS' : 'FAILED'} (Exit Code: ${result.exitCode})`,
+    ];
+    if (result.lifecycleState) lines.push(`Lifecycle State: ${result.lifecycleState}`);
+    lines.push(
+      'Summary:',
+      `  - Up to date: ${result.summary.upToDate}`,
+      `  - Clean updated: ${result.summary.cleanUpdated}`,
+      `  - Local overrides preserved: ${result.summary.overridesPreserved}`,
+      `  - Conflicts: ${result.summary.conflicts}`,
+    );
+    if (result.backupPath) lines.push(`Backup Location: ${result.backupPath}`);
+    lines.push(...formatReportDetails(result.details));
     return lines.join('\n');
   }
 

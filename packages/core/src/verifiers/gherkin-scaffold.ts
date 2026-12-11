@@ -14,6 +14,7 @@ import {
   GherkinScaffoldResult,
 } from '../types/index.js';
 import { ParsedFeatureDocument, ParsedStepItem, parseFeatureDocument } from './bdd-runner.js';
+import { assertConfinedOutputPath } from './gherkin-compiler.js';
 import { escapeRegExp } from './gherkin-language-resolver.js';
 import {
   POLYGLOT_LANGUAGE_REGISTRY,
@@ -97,20 +98,45 @@ export function collectUniqueSteps(doc: ParsedFeatureDocument): ParsedStepItem[]
   return unique;
 }
 
+const PLACEHOLDER_RE = /<([A-Za-z0-9_-]+)>/g;
+
+export function toRegexWithPlaceholders(text: string): string {
+  const tokens: string[] = [];
+  const tokenized = text.replace(PLACEHOLDER_RE, (_, name: string) => {
+    const idx = tokens.length;
+    tokens.push(name);
+    return `__PH_${idx}__`;
+  });
+  let escaped = escapeRegExp(tokenized);
+  for (let i = 0; i < tokens.length; i++) {
+    escaped = escaped.replace(`__PH_${i}__`, '([^"]+)');
+  }
+  return `^${escaped}$`;
+}
+
+export function formatTsSpecEntry(st: ParsedStepItem): string {
+  const method = mapStepKeyword(st.keyword);
+  const pattern = PLACEHOLDER_RE.test(st.text)
+    ? `/${toRegexWithPlaceholders(st.text).replace(/\//g, '\\/')}/`
+    : `"${escapeDoubleQuotes(st.text)}"`;
+  PLACEHOLDER_RE.lastIndex = 0;
+  return `  ['${method}', ${pattern}],`;
+}
+
 export function renderTsFallback(relFeature: string, steps: ParsedStepItem[]): string {
-  const entries = steps.map((st) => `  ['${mapStepKeyword(st.keyword)}', "${escapeDoubleQuotes(st.text)}"],`);
+  const entries = steps.map(formatTsSpecEntry);
   return [
     `// AUTO-GENERATED RED BDD STEP DEFINITIONS (${relFeature})`,
     `import { BddStepRegistry } from '@aisdlc/core';`,
     ``,
-    `const STEP_SPECS: ReadonlyArray<readonly ['given' | 'when' | 'then', string]> = [`,
+    `const STEP_SPECS: ReadonlyArray<readonly ['given' | 'when' | 'then', string | RegExp]> = [`,
     ...entries,
     `];`,
     ``,
     `export function registerSteps(registry: BddStepRegistry): void {`,
     `  for (const [method, text] of STEP_SPECS) {`,
     `    registry[method](text, () => {`,
-    `      throw new Error(\`RED: Step not implemented: \${text}\`);`,
+    `      throw new Error(\`RED: Step not implemented: \${String(text)}\`);`,
     `    });`,
     `  }`,
     `}`,
@@ -128,8 +154,14 @@ export function renderPyFallback(relFeature: string, steps: ParsedStepItem[]): s
   ];
   steps.forEach((st, idx) => {
     const decorator = mapStepKeyword(st.keyword);
-    const escaped = escapeDoubleQuotes(st.text);
-    lines.push(`@${decorator}("${escaped}")`, `def step_${idx + 1}():`);
+    const params: string[] = [];
+    const parameterized = st.text.replace(PLACEHOLDER_RE, (_, name: string) => {
+      const safe = name.replace(/[^a-zA-Z0-9_]/g, '_');
+      if (!params.includes(safe)) params.push(safe);
+      return `{${safe}}`;
+    });
+    const escaped = escapeDoubleQuotes(parameterized);
+    lines.push(`@${decorator}("${escaped}")`, `def step_${idx + 1}(${params.join(', ')}):`);
     lines.push(`    raise NotImplementedError("RED: Step not implemented: ${escaped}")`, ``);
   });
   return lines.join('\n');
@@ -146,7 +178,10 @@ export function renderGoFallback(relFeature: string, steps: ParsedStepItem[]): s
     `func ${fnName}(ctx *godog.ScenarioContext) {`,
   ];
   for (const st of steps) {
-    const expr = formatGoRawRegexLiteral(`^${escapeRegExp(st.text)}$`);
+    const hasPlaceholder = PLACEHOLDER_RE.test(st.text);
+    PLACEHOLDER_RE.lastIndex = 0;
+    const rawRegex = hasPlaceholder ? toRegexWithPlaceholders(st.text) : `^${escapeRegExp(st.text)}$`;
+    const expr = formatGoRawRegexLiteral(rawRegex);
     lines.push(`	ctx.Step(${expr}, func() error { return godog.ErrPending })`);
   }
   lines.push(`}`, ``);
@@ -164,8 +199,12 @@ export function renderRsFallback(relFeature: string, steps: ParsedStepItem[]): s
   ];
   steps.forEach((st, idx) => {
     const macro = mapStepKeyword(st.keyword);
-    const escaped = escapeDoubleQuotes(st.text);
-    lines.push(`#[${macro}(expr = "${escaped}")]`);
+    const hasPlaceholder = PLACEHOLDER_RE.test(st.text);
+    PLACEHOLDER_RE.lastIndex = 0;
+    const parameterized = hasPlaceholder ? toRegexWithPlaceholders(st.text) : st.text;
+    const attrKey = hasPlaceholder ? 'regex' : 'expr';
+    const escaped = escapeDoubleQuotes(parameterized);
+    lines.push(`#[${macro}(${attrKey} = "${escaped}")]`);
     lines.push(`fn step_${idx + 1}(_world: &mut FeatureWorld) {`);
     lines.push(`    panic!("RED: Step not implemented: {}", "${escaped}");`, `}`, ``);
   });
@@ -183,14 +222,13 @@ export function renderCsFallback(relFeature: string, steps: ParsedStepItem[]): s
     `{`,
   ];
   steps.forEach((st, idx) => {
-    const attr =
-      mapStepKeyword(st.keyword) === 'when'
-        ? 'When'
-        : mapStepKeyword(st.keyword) === 'then'
-          ? 'Then'
-          : 'Given';
-    const escaped = escapeDoubleQuotes(st.text);
-    lines.push(`    [${attr}(@"${st.text.replace(/"/g, '""')}")]`);
+    const kw = mapStepKeyword(st.keyword);
+    const attr = kw === 'when' ? 'When' : kw === 'then' ? 'Then' : 'Given';
+    const hasPlaceholder = PLACEHOLDER_RE.test(st.text);
+    PLACEHOLDER_RE.lastIndex = 0;
+    const patternText = hasPlaceholder ? toRegexWithPlaceholders(st.text) : st.text;
+    const escaped = escapeDoubleQuotes(patternText);
+    lines.push(`    [${attr}(@"${patternText.replace(/"/g, '""')}")]`);
     lines.push(`    public void Step${idx + 1}() => throw new PendingStepException("${escaped}");`);
   });
   lines.push(`}`, ``);
@@ -314,14 +352,16 @@ export function resolveValidatedFeaturePath(rootDir: string, featurePath: string
     ? path.resolve(featurePath)
     : path.resolve(absRoot, featurePath);
 
-  const relFirst = path.relative(absRoot, fullPath).split(path.sep)[0];
-  if (!path.isAbsolute(featurePath) && relFirst === '..') {
+  let confined: string;
+  try {
+    confined = assertConfinedOutputPath(absRoot, fullPath);
+  } catch {
     return null;
   }
-  if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) {
+  if (!fs.existsSync(confined) || !fs.statSync(confined).isFile()) {
     return null;
   }
-  return fullPath;
+  return confined;
 }
 
 export function buildErrorResult(
@@ -363,9 +403,20 @@ export function resolveTargetOutput(
   return spec.resolveOutputPath(ctx.rootDir, ctx.fullFeaturePath);
 }
 
-export function writeScaffoldFile(outFile: string, content: string): void {
-  fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, content, 'utf-8');
+export function writeScaffoldFile(outFile: string, content: string): void;
+export function writeScaffoldFile(rootDir: string, outFile: string, content: string): void;
+export function writeScaffoldFile(arg1: string, arg2: string, arg3?: string): void {
+  const isThreeArg = arg3 !== undefined;
+  const outFile = isThreeArg ? arg2 : arg1;
+  const content = isThreeArg ? arg3 : arg2;
+  if (!outFile) {
+    throw new Error('ERR_PATH_TRAVERSAL_DETECTED: empty or null-byte output path');
+  }
+  const rootDir = isThreeArg ? arg1 : path.dirname(path.resolve(outFile));
+  const candidate = path.isAbsolute(outFile) ? outFile : path.resolve(rootDir, outFile);
+  const confined = assertConfinedOutputPath(rootDir, candidate);
+  fs.mkdirSync(path.dirname(confined), { recursive: true });
+  fs.writeFileSync(confined, content, 'utf-8');
 }
 
 export function checkAndPrepareBinary(
@@ -471,7 +522,7 @@ export function scaffoldSingleLanguage(
   const fallback = buildFallbackTemplate(lang, ctx.relFeature, ctx.uniqueSteps);
   const { status, content } = generateLanguageStepContent(binaryReady, spec, ctx, fallback);
 
-  writeScaffoldFile(outFile, content);
+  writeScaffoldFile(ctx.rootDir, outFile, content);
   return buildCompletedResult(status, lang, spec, ctx, nativeCmdStr, relOut, content);
 }
 

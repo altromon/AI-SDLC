@@ -91,7 +91,7 @@ describe('SDD Mandatory Gherkin Formatting Specification Suite', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it('should dual-scaffold product draft requirement with executable Gherkin block', () => {
+  it('should dual-scaffold PDaC v0.3 product draft requirement without fenced Gherkin block in FR-*', () => {
     const tmpDir = path.join(tmpBaseDir, 'dual-req');
     if (fs.existsSync(tmpDir)) fs.rmSync(tmpDir, { recursive: true, force: true });
 
@@ -105,12 +105,10 @@ describe('SDD Mandatory Gherkin Formatting Specification Suite', () => {
     expect(result.productArtifactCreated).toBeDefined();
 
     const reqContent = fs.readFileSync(result.productArtifactCreated!, 'utf-8');
-    expect(reqContent).toContain('acceptance-format: gherkin');
-
-    const reqGherkinBlocks = extractGherkinBlock(reqContent);
-    expect(reqGherkinBlocks.length).toBeGreaterThanOrEqual(1);
-    expect(reqGherkinBlocks[0]).toContain('Feature: Control de Enjambre Autonomo');
-    expect(reqGherkinBlocks[0]).toContain('Scenario: Nominal successful flow');
+    expect(reqContent).toContain('type: functional-requirement');
+    expect(reqContent).toContain('verification:');
+    expect(reqContent).not.toContain('acceptance-format: gherkin');
+    expect(extractGherkinBlock(reqContent)).toHaveLength(0);
 
     // Clean up
     fs.rmSync(tmpDir, { recursive: true, force: true });

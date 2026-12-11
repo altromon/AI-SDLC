@@ -9,12 +9,13 @@ handoff: "HOF-001-TELEMETRY-INGESTION"
 architecture-component: "CMP-TELEMETRY-INGEST"
 enclave: "SEC-ENC-DMZ-INGEST"
 status: approved
+pdac-scope: cited
 citations:
   - id: "FR-TELEMETRY-STREAM-001"
-    digest: "sha256:cc642276f282fc911986b14beaa3e535d06d97e2f94978ce9fbc9329699e3bae"
+    digest: "sha256:131362a6052cb67ba8f3232cf5c46d55714716710528be771cd0cab2d9049ff8"
     comment: "Requerimiento funcional de ingesta continua."
   - id: "SEC-REQ-MTLS-STREAM"
-    digest: "sha256:77b27bf76db7846b7163b4b61d70fa0bac7e236be29092ebfeea3d664ffeb6ea"
+    digest: "sha256:39abea0efb7a117091e61de3a5c0076008a06a40d9713d07ce5d2311255ad24a"
     comment: "Autenticación mTLS obligatoria en enclave perimetral."
   - id: "CMP-TELEMETRY-INGEST"
     digest: "sha256:47392488b8bacab46e832c3d68b130e3115f49d87f7830e663933ea53072fcc6"

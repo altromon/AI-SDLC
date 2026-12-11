@@ -3,15 +3,21 @@
  */
 
 import pc from 'picocolors';
+import * as fs from 'node:fs';
 import * as path from 'path';
 import * as readline from 'node:readline/promises';
 import {
   writeReportFileIfChanged,
   checkGherkinInSync,
+  confineWorkspacePath,
+  detectMutationEngineTargets,
+  parseQualityPolicy,
+  resolveMutationEngineReportPath,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
   verifyLicensesAsync,
+  verifyMutationGate,
   verifyPdacGraph,
   verifyPrivacy,
   verifyProgressiveFriction,
@@ -30,6 +36,8 @@ import {
   runPolyglotLinters,
   serializeSarifDocument,
   writeSecuritySarifReport,
+  type MutationEngineId,
+  type MutationGateResult,
   type PolyglotLinterResult,
   type SecuritySuppression,
   type SastSeverity,
@@ -120,6 +128,20 @@ export interface QualityVerifyOptions extends VerifyBaseOptions {
   nonInteractive?: boolean;
   noInstallPrompt?: boolean;
   forceExternalLinters?: boolean;
+  withMutation?: boolean;
+}
+
+export interface MutationVerifyOptions extends VerifyBaseOptions {
+  policy?: string;
+  baseline?: string;
+  report?: string;
+  engine?: string;
+  config?: string;
+  mutate?: string;
+  incremental?: boolean;
+  updateBaseline?: boolean;
+  ratchet?: boolean;
+  run?: boolean;
 }
 
 export function buildFunctionMetricViolations(results: ReturnType<typeof verifyQualityGate>['results']) {
@@ -416,7 +438,9 @@ export function runVerifyGovernance(options: GovernanceVerifyOptions = {}): bool
   return result.success;
 }
 
-export type TestingVerifyOptions = VerifyBaseOptions;
+export interface TestingVerifyOptions extends VerifyBaseOptions {
+  enforceVerificationEvidence?: boolean;
+}
 
 export function formatReqTestingViolationMsg(r: ReturnType<typeof verifyTestingCoverage>['requirements'][number]): string {
   if (r.missingVariants && r.missingVariants.length > 0) {
@@ -450,8 +474,8 @@ export function mapTaskViolations(tasks: ReturnType<typeof verifyTestingCoverage
     }));
 }
 
-export function buildTestingViolations(result: ReturnType<typeof verifyTestingCoverage>) {
-  const flowViolations = (result.useCaseFlows || [])
+export function mapFlowViolations(flows: ReturnType<typeof verifyTestingCoverage>['useCaseFlows']) {
+  return (flows || [])
     .filter((u) => u.status !== 'VERIFICADO_CON_PRUEBA')
     .map((u) => ({
       type: 'USE_CASE_FLOW',
@@ -460,6 +484,20 @@ export function buildTestingViolations(result: ReturnType<typeof verifyTestingCo
       missingFlows: u.missingFlows,
       message: `Use Case [${u.id}] missing tests for flows: ${u.missingFlows.join(', ')}`,
     }));
+}
+
+export function mapEvidenceViolations(diags: ReturnType<typeof verifyTestingCoverage>['verificationEvidenceDiagnostics']) {
+  return (diags || []).map((d) => ({
+    type: 'VERIFICATION_EVIDENCE',
+    code: d.code,
+    severity: d.severity,
+    file: d.file,
+    ...(d.field ? { field: d.field } : {}),
+    message: d.message,
+  }));
+}
+
+export function buildTestingViolations(result: ReturnType<typeof verifyTestingCoverage>) {
   const cucumber = result.cucumberExecution;
   const cucumberViolations = cucumber && !cucumber.passed
     ? [{
@@ -472,7 +510,13 @@ export function buildTestingViolations(result: ReturnType<typeof verifyTestingCo
       }]
     : [];
 
-  return [...mapReqViolations(result.requirements), ...mapTaskViolations(result.tasks), ...flowViolations, ...cucumberViolations];
+  return [
+    ...mapReqViolations(result.requirements),
+    ...mapTaskViolations(result.tasks),
+    ...mapFlowViolations(result.useCaseFlows),
+    ...cucumberViolations,
+    ...mapEvidenceViolations(result.verificationEvidenceDiagnostics),
+  ];
 }
 
 export function emitTestingJson(result: ReturnType<typeof verifyTestingCoverage>): void {
@@ -488,10 +532,20 @@ export function emitTestingJson(result: ReturnType<typeof verifyTestingCoverage>
       passedTasks: result.passedTasks,
       failedTasks: result.failedTasks,
       failedUseCaseFlows: result.failedUseCaseFlows || 0,
+      verificationEvidenceViolations: result.verificationEvidenceDiagnostics?.length || 0,
     },
     violations: buildTestingViolations(result),
   };
   console.log(JSON.stringify(payload, null, 2));
+}
+
+export function printVerificationEvidenceFailures(
+  diags: ReturnType<typeof verifyTestingCoverage>['verificationEvidenceDiagnostics']
+): void {
+  for (const d of diags || []) {
+    const fieldSuffix = d.field ? ` (${d.field})` : '';
+    console.log(`    ${pc.red('✖')} [${d.code}] ${d.file}${fieldSuffix}: ${d.message}`);
+  }
 }
 
 export function printTestingFailures(result: ReturnType<typeof verifyTestingCoverage>): void {
@@ -510,6 +564,7 @@ export function printTestingFailures(result: ReturnType<typeof verifyTestingCove
     const detail = errs ? ` (${errs})` : ` (${result.cucumberExecution.failedScenarios} failed scenarios)`;
     console.log(`    ${pc.red('✖')} [Cucumber Execution] BDD execution failed${detail}`);
   }
+  printVerificationEvidenceFailures(result.verificationEvidenceDiagnostics);
 }
 
 export function printTestingConsole(result: ReturnType<typeof verifyTestingCoverage>): void {
@@ -517,7 +572,8 @@ export function printTestingConsole(result: ReturnType<typeof verifyTestingCover
   console.log(`  Verified tasks:         ${pc.green(`${result.passedTasks}/${result.totalTasks}`)}`);
 
   const cucumberFailed = Boolean(result.cucumberExecution && !result.cucumberExecution.passed);
-  if (result.failedRequirements > 0 || result.failedTasks > 0 || (result.failedUseCaseFlows || 0) > 0 || cucumberFailed) {
+  const evidenceFailed = Boolean(result.verificationEvidenceDiagnostics && result.verificationEvidenceDiagnostics.length > 0);
+  if (result.failedRequirements > 0 || result.failedTasks > 0 || (result.failedUseCaseFlows || 0) > 0 || cucumberFailed || evidenceFailed) {
     console.log(pc.red('\n  Items lacking executable tests:'));
     printTestingFailures(result);
   }
@@ -532,7 +588,10 @@ export function runVerifyTesting(options: TestingVerifyOptions = {}): boolean {
     console.log(pc.bold(pc.cyan('\n🔍 [AI-SDLC] Verifying Test Coverage in Requirements and Tasks...')));
   }
 
-  const result = verifyTestingCoverage({ rootDir });
+  const result = verifyTestingCoverage({
+    rootDir,
+    enforceVerificationEvidence: options.enforceVerificationEvidence ?? true,
+  });
 
   if (useJson) {
     emitTestingJson(result);
@@ -1473,10 +1532,26 @@ export function mapLanguageMismatchViolation(m: NonNullable<ReturnType<typeof ch
   };
 }
 
+export function mapStepBindingViolation(d: NonNullable<ReturnType<typeof checkGherkinInSync>['stepBindingIssues']>[number]) {
+  return {
+    type: 'STEP_BINDING_DEFECT',
+    code: d.code,
+    rule: d.code,
+    severity: d.severity,
+    file: d.file,
+    language: d.language,
+    classification: d.classification,
+    step: d.step,
+    message: d.message,
+  };
+}
+
 export function buildGherkinViolations(result: ReturnType<typeof checkGherkinInSync>) {
   const orphans = result.orphanFeatureFiles ?? [];
   const missingSteps = result.missingStepFiles ?? [];
   const mismatches = result.stepLanguageMismatches ?? [];
+  const compilerErrors = result.compilerErrors ?? [];
+  const stepIssues = result.stepBindingIssues ?? [];
   return [
     ...result.missingFiles.map((f) => ({ type: 'MISSING_FEATURE', file: f, message: `Missing .feature file: ${f}` })),
     ...result.outOfSyncFiles.map((f) => ({ type: 'OUT_OF_SYNC_FEATURE', file: f, message: `Out-of-sync .feature file: ${f}` })),
@@ -1487,6 +1562,8 @@ export function buildGherkinViolations(result: ReturnType<typeof checkGherkinInS
       message: `Missing deterministic step definition file in tests/steps/ for: ${f}. Run 'aisdlc gherkin scaffold ${f} [--lang <lang>] --fallback'.`,
     })),
     ...mismatches.map(mapLanguageMismatchViolation),
+    ...compilerErrors.map((msg) => ({ type: 'COMPILER_ERROR', code: 'COMPILER_ERROR', message: msg })),
+    ...stepIssues.map(mapStepBindingViolation),
   ];
 }
 
@@ -1494,6 +1571,8 @@ export function emitGherkinVerifyJson(result: ReturnType<typeof checkGherkinInSy
   const orphans = result.orphanFeatureFiles ?? [];
   const missingSteps = result.missingStepFiles ?? [];
   const mismatches = result.stepLanguageMismatches ?? [];
+  const compilerErrors = result.compilerErrors ?? [];
+  const stepIssues = result.stepBindingIssues ?? [];
   const payload: VerifyJsonPayload = {
     gate: 'gherkin',
     success: result.inSync,
@@ -1505,6 +1584,8 @@ export function emitGherkinVerifyJson(result: ReturnType<typeof checkGherkinInSy
       orphanFeatureCount: orphans.length,
       missingStepFileCount: missingSteps.length,
       stepLanguageMismatchCount: mismatches.length,
+      compilerErrorCount: compilerErrors.length,
+      stepBindingIssueCount: stepIssues.length,
     },
     violations: buildGherkinViolations(result),
   };
@@ -1528,23 +1609,37 @@ export function printLanguageMismatchList(
   }
 }
 
-export function printGherkinVerifyConsole(result: ReturnType<typeof checkGherkinInSync>): void {
-  const orphans = result.orphanFeatureFiles ?? [];
-  const missingSteps = result.missingStepFiles ?? [];
-  const mismatches = result.stepLanguageMismatches ?? [];
-  const totalOut =
+export function printStepBindingIssues(
+  stepIssues: NonNullable<ReturnType<typeof checkGherkinInSync>['stepBindingIssues']>
+): void {
+  for (const d of stepIssues) {
+    console.log(`    ${pc.red('✖')} [${d.code}:${d.classification}] ${d.file}: ${d.message}`);
+  }
+}
+
+export function countTotalGherkinIssues(result: ReturnType<typeof checkGherkinInSync>): number {
+  return (
     result.missingFiles.length +
     result.outOfSyncFiles.length +
-    orphans.length +
-    missingSteps.length +
-    mismatches.length;
+    (result.orphanFeatureFiles ?? []).length +
+    (result.missingStepFiles ?? []).length +
+    (result.stepLanguageMismatches ?? []).length +
+    (result.compilerErrors ?? []).length +
+    (result.stepBindingIssues ?? []).length
+  );
+}
+
+export function printGherkinVerifyConsole(result: ReturnType<typeof checkGherkinInSync>): void {
+  const totalOut = countTotalGherkinIssues(result);
   console.log(`  Evaluated features:      ${pc.bold(String(result.totalFeatures))}`);
   console.log(`  Violations / missing:    ${totalOut > 0 ? pc.red(String(totalOut)) : pc.green('0')}`);
   printGherkinIssueList(result.missingFiles, 'MISSING');
   printGherkinIssueList(result.outOfSyncFiles, 'OUT_OF_SYNC');
-  printGherkinIssueList(orphans, 'ORPHAN_FEATURE');
-  printGherkinIssueList(missingSteps, 'MISSING_STEP_FILE', ' (run: aisdlc gherkin scaffold {file} [--lang <lang>] --fallback)');
-  printLanguageMismatchList(mismatches);
+  printGherkinIssueList(result.orphanFeatureFiles ?? [], 'ORPHAN_FEATURE');
+  printGherkinIssueList(result.missingStepFiles ?? [], 'MISSING_STEP_FILE', ' (run: aisdlc gherkin scaffold {file} [--lang <lang>] --fallback)');
+  printLanguageMismatchList(result.stepLanguageMismatches ?? []);
+  printGherkinIssueList(result.compilerErrors ?? [], 'COMPILER_ERROR');
+  printStepBindingIssues(result.stepBindingIssues ?? []);
   console.log(result.inSync ? pc.green('\n✔ BDD Synchronization COMPLIANT\n') : pc.red('\n✖ BDD Synchronization BLOCKED\n'));
 }
 
@@ -1664,11 +1759,142 @@ export function collectSyncNonAsyncGates(options: QualityVerifyOptions, root: st
   };
 }
 
+export function emitMutationGateJson(result: MutationGateResult): void {
+  const { score, killed, survived, timeout, noCoverage, compileError, ignored, totalMutants, packages } = result;
+  const payload: VerifyJsonPayload = {
+    gate: 'mutation',
+    code: result.gate,
+    success: result.success,
+    exitCode: result.success ? 0 : 1,
+    state: result.state,
+    ...(result.engine ? { engine: result.engine } : {}),
+    ...(result.engines ? { engines: result.engines } : {}),
+    score,
+    baselineScore: result.baselineScore,
+    minMutationScore: result.minMutationScore,
+    ratchetActive: result.ratchetActive,
+    baselineUpdated: result.baselineUpdated,
+    summary: { score, killed, survived, timeout, noCoverage, compileError, ignored, totalMutants, packages },
+    diagnostics: result.diagnostics,
+    violations: result.diagnostics,
+  };
+  console.log(JSON.stringify(payload, null, 2));
+}
+
+export function printMutationGateText(result: MutationGateResult): void {
+  console.log(pc.bold(pc.cyan('\n🧬 [AI-SDLC] Verifying Mutation Testing Gate (AISDLC007)...')));
+  console.log(`  Score: ${result.score.toFixed(2)}% (killed=${result.killed}, timeout=${result.timeout}, survived=${result.survived}, noCoverage=${result.noCoverage})`);
+  for (const eng of result.engines ?? []) {
+    const verdict = eng.success ? pc.green('PASS') : pc.red('BLOCKED');
+    const baseStr = eng.baselineScore !== undefined ? `${eng.baselineScore.toFixed(2)}%` : 'none';
+    const relReport = path.relative(process.cwd(), eng.reportPath) || eng.reportPath;
+    console.log(`  [${verdict}] ${eng.engine}: ${eng.score.toFixed(2)}% (baseline: ${baseStr}, report: ${relReport})`);
+  }
+  for (const diag of result.diagnostics) {
+    console.log(pc.red(`  ✖ [${diag.code}] ${diag.message}`));
+  }
+  console.log(result.success ? pc.green('✔ Mutation Testing Gate (AISDLC007) PASSED') : pc.red('✖ Mutation Testing Gate (AISDLC007) BLOCKED'));
+}
+
+export function runVerifyMutation(options: MutationVerifyOptions = {}): boolean {
+  const result = verifyMutationGate({
+    rootDir: options.root || process.cwd(),
+    policyPath: options.policy,
+    baselinePath: options.baseline,
+    reportPath: options.report,
+    engine: options.engine,
+    configPath: options.config,
+    mutate: options.mutate,
+    incremental: options.incremental,
+    updateBaseline: options.updateBaseline,
+    ratchet: options.ratchet,
+    run: options.run,
+  });
+  if (isJsonOutput(options)) {
+    emitMutationGateJson(result);
+    return result.success;
+  }
+  if (!options.silent) {
+    printMutationGateText(result);
+  }
+  return result.success;
+}
+
+export function resolveMutationReportCandidate(root: string, policyPath?: string): string {
+  const policyFile = confineWorkspacePath(policyPath || 'quality-policy.yaml', root, {
+    mustExist: Boolean(policyPath),
+  });
+  let relReport = 'reports/mutation/mutation.json';
+  if (fs.existsSync(policyFile)) {
+    const policy = parseQualityPolicy(fs.readFileSync(policyFile, 'utf-8'));
+    if (policy.mutation_testing?.report_path) relReport = policy.mutation_testing.report_path;
+  }
+  return confineWorkspacePath(relReport, root);
+}
+
+export function collectExistingNativeReportTargets(
+  realRoot: string,
+  strykerCandidate: string,
+  policyPath?: string
+): Array<{ engine: MutationEngineId; reportPath: string }> {
+  const policyFile = confineWorkspacePath(policyPath || 'quality-policy.yaml', realRoot);
+  const policy = fs.existsSync(policyFile) ? parseQualityPolicy(fs.readFileSync(policyFile, 'utf-8')) : undefined;
+  const existing: Array<{ engine: MutationEngineId; reportPath: string }> = [];
+  const seen = new Set<MutationEngineId>();
+  for (const t of detectMutationEngineTargets(realRoot)) {
+    const candidate = resolveMutationEngineReportPath(t.engine, realRoot, t.stackRoot, policy);
+    if (fs.existsSync(candidate)) {
+      existing.push({ engine: t.engine, reportPath: candidate });
+      seen.add(t.engine);
+    }
+  }
+  if (!seen.has('stryker-js') && fs.existsSync(strykerCandidate)) {
+    existing.push({ engine: 'stryker-js', reportPath: strykerCandidate });
+  }
+  return existing;
+}
+
+export function evaluateWithMutationForced(
+  options: QualityVerifyOptions,
+  root: string
+): { success: boolean; state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED' } {
+  const res = verifyMutationGate({
+    rootDir: root,
+    policyPath: options.policy,
+    baselinePath: typeof options.baseline === 'string' ? options.baseline : undefined,
+    ratchet: options.ratchet,
+    run: true,
+  });
+  return { success: res.success, state: res.state };
+}
+
+export function evaluateConditionalMutationGate(
+  options: QualityVerifyOptions,
+  root: string
+): { success: boolean; state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED' } {
+  let reportCandidate: string;
+  try {
+    reportCandidate = resolveMutationReportCandidate(root, options.policy);
+  } catch {
+    return { success: false, state: 'GATE-BLOCKED' };
+  }
+  if (options.withMutation) return evaluateWithMutationForced(options, root);
+  const existing = collectExistingNativeReportTargets(fs.realpathSync(root), reportCandidate, options.policy);
+  if (existing.length === 0) return { success: true, state: 'SKIPPED' };
+  const baselinePath = typeof options.baseline === 'string' ? options.baseline : undefined;
+  const results = existing.map((item) =>
+    verifyMutationGate({ rootDir: root, policyPath: options.policy, baselinePath, engine: item.engine, reportPath: item.reportPath, ratchet: options.ratchet, run: false })
+  );
+  const success = results.every((r) => r.success);
+  return { success, state: success ? 'GATE-PASSED' : 'GATE-BLOCKED' };
+}
+
 export function collectAllGates(options: QualityVerifyOptions, root: string, isSilent: boolean) {
   return {
     ...collectSyncNonAsyncGates(options, root, isSilent),
     licenses: { success: runVerifyLicenses({ root, silent: isSilent, json: false }) },
     security: { success: runVerifySecurity({ root, silent: isSilent, json: false }) },
+    mutation: evaluateConditionalMutationGate(options, root),
   };
 }
 
@@ -1752,6 +1978,7 @@ export async function collectAllGatesAsync(options: QualityVerifyOptions, root: 
     polyglotLinters: {
       success: await runVerifyPolyglotLintersAsync({ ...options, root, silent: isSilent, json: false }),
     },
+    mutation: evaluateConditionalMutationGate(options, root),
   };
 }
 
@@ -1797,6 +2024,7 @@ const VERIFY_ALL_GATES_LIST: Array<{ key: string; title: string }> = [
   { key: 'security', title: '  11. Shift-Left Security (Secrets & SAST):      ' },
   { key: 'privacy', title: '  12. Data Protection & Privacy (GDPR/PII-SAST): ' },
   { key: 'polyglotLinters', title: '  13. Polyglot Linters & Compilers:            ' },
+  { key: 'mutation', title: '  14. Mutation Testing Gate (AISDLC007):         ' },
 ];
 
 export function printVerifyAllSummaryTable(gatesSummary: Record<string, { success: boolean }>, allPassed: boolean): void {

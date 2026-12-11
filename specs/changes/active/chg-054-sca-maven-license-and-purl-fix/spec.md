@@ -9,13 +9,13 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-054-SCA-MAVEN-LICENSE-PURL-FIX
-    digest: sha256:205354315e6f9b6ea28aeccf32526218d5d92fef63fb56fedb6fff839abb37d7
+    digest: sha256:bfa3a42825511a05fcfc628f6100414a64208a372153b09f709f6d5d06a31893
     comment: Citación upstream
   - id: FR-054-SCA-MAVEN-LICENSE-PURL-FIX-001
-    digest: sha256:2a69ed39684f961e72d8400bdbb695a643828319866c77006e8860f4e95c4a52
+    digest: sha256:edbf63f5fa3ed6299550a518c050d4b0c6d978cf1c0843b0a2666b1bc4a3308d
     comment: Citación upstream
   - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-    digest: sha256:b967c3e510f66024ee48be54ae3c0175a02055fa7a4a5dd265e313e3672f4a94
+    digest: sha256:7ff37ec33a14acbe9c88e39c3b32c7d6373c48dd80127968ada14791abd75311
     comment: Citación upstream
   - id: CMP-054-SCA-LICENSE-RESOLUTION
     digest: sha256:6415b7c4495732b493b658c9046e4a579564a708b99e7edd9bd65283d97a7996
@@ -23,6 +23,7 @@ citations:
 verification:
   method: automated-test
   command: pnpm test
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-054-SCA-MAVEN-LICENSE-AND-PURL-FIX

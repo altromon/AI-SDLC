@@ -6,11 +6,12 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
-    digest: sha256:649c1a9846278be031474280ca4ad664c0eb799ad548e453ba372ce0fbea485c
+    digest: sha256:df73b8cb3feb48c0c929be0a8f2f4f1d5343c408e33ea38ac676e0f91f59df95
     comment: Citación de use-case (Recursive Multi-Ecosystem SCA Scanning and Stack-Aware Doctor Toolchains)
   - id: FR-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS-001
-    digest: sha256:2452fb97d9c3e8654f1f1ae98269e0fb97f25c805728091e0cbc0a3994ba0a0c
+    digest: sha256:1e185d436cd2cc21f9b4a7c42d81f04d6f7682efd2e18d1adc22620afd296847
     comment: Requerimiento derivado de UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
+pdac-scope: cited
 ---
 
 

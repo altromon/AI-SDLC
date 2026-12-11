@@ -94,18 +94,49 @@ function validateVerdictAndBody(verdict: unknown, body: unknown): { ok: boolean;
   return { ok: true };
 }
 
-function buildReportMarkdown(change: string, reviewer: string, verdict: string, body: string, date: string): string {
+export function readPreviousRounds(changeDir: string, rawReviewer: string): { round: number; history: string } {
+  const filePath = path.join(changeDir, 'reviews', `${rawReviewer}.md`);
+  if (!fs.existsSync(filePath)) {
+    return { round: 1, history: '' };
+  }
+  const existing = fs.readFileSync(filePath, 'utf-8').replace(/\r\n/g, '\n');
+  const roundMatches = [...existing.matchAll(/^## Round (\d+)\b/gm)];
+  if (roundMatches.length > 0) {
+    const firstIdx = roundMatches[0].index ?? 0;
+    const maxRound = Math.max(...roundMatches.map((m) => Number(m[1])));
+    return { round: maxRound + 1, history: existing.slice(firstIdx).trimEnd() };
+  }
+  const findingsIdx = existing.indexOf('## Findings');
+  const legacyBody = findingsIdx >= 0 ? existing.slice(findingsIdx + '## Findings'.length).trim() : existing.trim();
+  return {
+    round: 2,
+    history: legacyBody ? `## Round 1 (LEGACY)\n\n${legacyBody}` : '',
+  };
+}
+
+function buildReportMarkdown(
+  change: string,
+  reviewer: string,
+  verdict: string,
+  body: string,
+  date: string,
+  round: number,
+  history: string
+): string {
+  const newSection = `## Round ${round} (${verdict} - ${date})\n\n${body}`;
+  const findingsBlock = history ? `${history}\n\n${newSection}` : newSection;
   return [
     `# Review Report: ${reviewer}`,
     '',
     `- change: ${change}`,
     `- reviewer: ${reviewer}`,
     `- verdict: ${verdict}`,
+    `- round: ${round}`,
     `- date: ${date}`,
     '',
     '## Findings',
     '',
-    body,
+    findingsBlock,
     '',
   ].join('\n');
 }
@@ -122,7 +153,6 @@ function persistReportFile(changeDir: string, rawReviewer: string, content: stri
 
 export function submitReviewReport(options: SubmitReviewReportOptions): ReviewReportResult {
   const root = options.rootDir || process.cwd();
-
   const changeCheck = validateChangeId(options.changeId, root);
   if (!changeCheck.ok) return { success: false, error: changeCheck.error };
 
@@ -134,17 +164,15 @@ export function submitReviewReport(options: SubmitReviewReportOptions): ReviewRe
 
   const rawChange = changeCheck.rawChange!;
   const rawReviewer = reviewerCheck.rawReviewer!;
-  const dlpPolicy = loadDlpPolicy(root);
-  const sanitizedBody = sanitizeDlpText(options.body.trim(), dlpPolicy).sanitizedText;
+  const sanitizedBody = sanitizeDlpText(options.body.trim(), loadDlpPolicy(root)).sanitizedText;
   const date = options.date || new Date().toISOString();
-
-  const reportContent = buildReportMarkdown(rawChange, rawReviewer, options.verdict, sanitizedBody, date);
-  const digest = persistReportFile(changeCheck.changeDir!, rawReviewer, reportContent);
+  const { round, history } = readPreviousRounds(changeCheck.changeDir!, rawReviewer);
+  const reportContent = buildReportMarkdown(rawChange, rawReviewer, options.verdict, sanitizedBody, date, round, history);
 
   return {
     success: true,
     reportPath: `specs/changes/active/${rawChange}/reviews/${rawReviewer}.md`,
-    digest,
+    digest: persistReportFile(changeCheck.changeDir!, rawReviewer, reportContent),
     verdict: options.verdict as ReviewVerdict,
   };
 }

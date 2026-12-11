@@ -1,10 +1,10 @@
 ---
 id: PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
 type: privacy-requirement
-version: "1.0.0"
-schema-version: "1.0"
-title: "Code Graph Cache & Task Context Data Minimization and Literal Redaction"
-status: draft
+version: 1.0.0
+schema-version: '1.0'
+title: Code Graph Cache & Task Context Data Minimization and Literal Redaction
+status: active
 privacy-principle: data-minimization
 linddun-category: disclosure-of-information
 governs-ropa:
@@ -15,13 +15,18 @@ compliance-references:
   - ISO-27701-A.7.4
 acceptance-format: gherkin
 cucumber-tags:
-  - "@PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001"
-  - "@privacy"
-  - "@nominal"
-  - "@boundary"
-  - "@invalid"
+  - '@PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001'
+  - '@privacy'
+  - '@nominal'
+  - '@boundary'
+  - '@invalid'
 supersedes: null
 superseded-by: null
+quality-attribute: privacy
+applies-to:
+  - UC-001
+verification:
+  - scenario-ref: SB-065-CODE-GRAPH-DATA-MINIMIZATION-001
 ---
 
 # PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001: Code Graph Cache & Task Context Data Minimization and Literal Redaction

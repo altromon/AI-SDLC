@@ -25,7 +25,7 @@ import {
   resolveDeterministicDate,
   scaffoldSddChange,
   submitReviewReport,
-  syncPdacDigests,
+  validateCanonicalArtifactId,
   verifyPdacGraph,
 } from '@aisdlc/core';
 import {
@@ -184,7 +184,6 @@ export function registerSddCheckFixTool(server: McpServer, options: RegisterTool
         const featuresOnly = Boolean(params.featuresOnly);
         const gherkinRes = extractGherkinFeatures({ rootDir: root });
         const scaffoldedStepFilesCount = featuresOnly ? 0 : autoScaffoldMissingSteps(root);
-        const pdacRes = syncPdacDigests({ rootDir: root });
         const gherkinSync = checkGherkinInSync({ rootDir: root, featuresOnly });
         const pdacVerify = verifyPdacGraph({ rootDir: root });
         const success = gherkinSync.inSync && pdacVerify.success;
@@ -194,8 +193,8 @@ export function registerSddCheckFixTool(server: McpServer, options: RegisterTool
             extractedFeaturesCount: gherkinRes.features.length,
             totalScenarios: gherkinRes.totalScenarios,
             scaffoldedStepFilesCount,
-            syncedDigestsCount: pdacRes.syncedCount,
-            updatedFiles: pdacRes.updatedFiles,
+            syncedDigestsCount: 0,
+            updatedFiles: [],
             gherkinInSync: gherkinSync.inSync,
             pdacInSync: pdacVerify.success,
           },
@@ -208,25 +207,95 @@ export function registerSddCheckFixTool(server: McpServer, options: RegisterTool
 }
 
 const SDD_DEPOSIT_SCHEMA = {
-  change: z.string(),
+  change: z.string().optional(),
+  changeId: z.string().optional(),
   title: z.string().optional(),
   framework: z.enum(['openspec', 'speckit']).optional(),
   requirements: z.array(z.string()).optional(),
   useCases: z.array(z.string()).optional(),
+  domainLifecycles: z.array(z.string()).optional(),
+  structuredBehaviours: z.array(z.string()).optional(),
+  domainTerms: z.array(z.string()).optional(),
+  constraints: z.array(z.string()).optional(),
+  businessRules: z.array(z.string()).optional(),
+  securityRequirements: z.array(z.string()).optional(),
+  privacyRequirements: z.array(z.string()).optional(),
   root: z.string().optional(),
   role: z.string().optional(),
 };
 
-export function mergeDepositSubgraph(existing: ProductHandoff | null, reqs?: string[], ucs?: string[]): ProductHandoff['subgraph'] {
+export interface DepositSubgraphExtras {
+  domainLifecycles?: string[];
+  structuredBehaviours?: string[];
+  domainTerms?: string[];
+  constraints?: string[];
+  businessRules?: string[];
+  securityRequirements?: string[];
+  privacyRequirements?: string[];
+}
+
+const DEPOSIT_EXTRA_KEYS: ReadonlyArray<keyof DepositSubgraphExtras> = [
+  'domainLifecycles',
+  'structuredBehaviours',
+  'domainTerms',
+  'constraints',
+  'businessRules',
+  'securityRequirements',
+  'privacyRequirements',
+];
+
+export function validateDepositIdArrays(arrays: Array<string[] | undefined>): void {
+  for (const arr of arrays) {
+    if (!arr) continue;
+    for (const id of arr) validateCanonicalArtifactId(id);
+  }
+}
+
+export function extractDepositExtras(params: DepositSubgraphExtras): DepositSubgraphExtras {
+  const extras: DepositSubgraphExtras = {};
+  for (const key of DEPOSIT_EXTRA_KEYS) {
+    if (params[key]) extras[key] = params[key];
+  }
+  return extras;
+}
+
+export function resolveDepositChangeDirName(root: string, changeId: string): string {
+  const activeParent = path.join(root, 'specs', 'changes', 'active');
+  if (!fs.existsSync(activeParent)) return changeId;
+  const matched = fs
+    .readdirSync(activeParent, { withFileTypes: true })
+    .find((e) => e.isDirectory() && e.name.toLowerCase() === changeId.toLowerCase());
+  return matched ? matched.name : changeId;
+}
+
+export function mergeDepositSubgraph(
+  existing: ProductHandoff | null,
+  reqs?: string[],
+  ucs?: string[],
+  extras?: DepositSubgraphExtras
+): ProductHandoff['subgraph'] {
   const base = existing?.subgraph;
-  return {
+  const merged: ProductHandoff['subgraph'] = {
     ...(base || {}),
     requirements: reqs || base?.requirements || ['FR-001'],
     useCases: ucs || base?.useCases || ['UC-001'],
   };
+  if (extras) {
+    for (const key of DEPOSIT_EXTRA_KEYS) {
+      if (extras[key]) merged[key] = extras[key];
+    }
+  }
+  return merged;
 }
 
-export function buildDepositHandoff(change: string, title?: string, reqs?: string[], ucs?: string[], rootDir?: string): ProductHandoff {
+export function buildDepositHandoff(
+  change: string,
+  title?: string,
+  reqs?: string[],
+  ucs?: string[],
+  rootDir?: string,
+  extras?: DepositSubgraphExtras
+): ProductHandoff {
   const existing = rootDir ? loadProductHandoffSidecar(path.join(rootDir, 'specs', 'changes', 'active', change)) : null;
   return {
     id: `HOF-${change.toUpperCase()}`,
@@ -235,7 +304,7 @@ export function buildDepositHandoff(change: string, title?: string, reqs?: strin
     changeId: change,
     version: existing?.version || '1.0.0',
     createdAt: existing?.createdAt || resolveDeterministicDate(rootDir).toISOString(),
-    subgraph: mergeDepositSubgraph(existing, reqs, ucs),
+    subgraph: mergeDepositSubgraph(existing, reqs, ucs, extras),
     ...(existing?.citations ? { citations: existing.citations } : {}),
     ...(existing?.escalations ? { escalations: existing.escalations } : {}),
   };
@@ -244,15 +313,22 @@ export function buildDepositHandoff(change: string, title?: string, reqs?: strin
 export function registerSddDepositTool(server: McpServer, options: RegisterToolsOptions): void {
   server.tool('sdd_deposit', 'Deposits or regenerates handoff.yaml sidecar.', SDD_DEPOSIT_SCHEMA, async (params) => {
     return executeSecuredTool('sdd_deposit', params, options, (root) => {
-      assertSafeChangeId(params.change, root, 'change');
-      const handoff = buildDepositHandoff(params.change, params.title, params.requirements, params.useCases, root);
-      const depositedPath = depositProductHandoffSidecar({
+      const changeId = params.changeId || params.change || '';
+      assertSafeChangeId(changeId, root, 'change');
+      const extras = extractDepositExtras(params);
+      validateDepositIdArrays([params.requirements, params.useCases, ...Object.values(extras)]);
+      const resolvedDirName = resolveDepositChangeDirName(root, changeId);
+      const handoff = buildDepositHandoff(resolvedDirName, params.title, params.requirements, params.useCases, root, extras);
+      handoff.id = `HOF-${changeId.toUpperCase()}`;
+      handoff.changeId = changeId;
+      const rawDepositedPath = depositProductHandoffSidecar({
         rootDir: root,
-        changeId: params.change,
+        changeId: resolvedDirName,
         framework: params.framework || 'openspec',
         handoff,
       });
-      return { data: { success: true, depositedPath, handoffId: handoff.id, changeId: params.change }, root };
+      const depositedPath = path.relative(root, rawDepositedPath).replace(/\\/g, '/');
+      return { data: { success: true, depositedPath, handoffId: handoff.id, changeId }, root };
     });
   });
 }

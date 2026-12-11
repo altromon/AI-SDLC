@@ -13,11 +13,11 @@ subgraph:
     - UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
 citations:
   - id: UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
-    digest: sha256:5e8cd400de85f554ab7e27d7b10adc38a7c265261cddc65a143eb348a6280476
+    digest: sha256:f08675d2a100e9a31ce854a0dcef0a8f425cf98097e550d272ba8a4f54f03942
     comment: Citación de use-case (Multi-Language Code Graph Symbol & Edge Resolution)
   - id: FR-066-MULTILANG-GRAPH-RESOLUTION-001
-    digest: sha256:625f779c860559642cb441ef972becec2571aa7203710428a53b002436b15ce0
+    digest: sha256:560db345ff073a5ef6412eda9395e5cbadd41cc4b6fc1f64df676786bb645524
     comment: Requerimiento derivado de UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
-    digest: sha256:5cf40306721e5451b974cffc5cf8cc9a1a440da2292c8ff9a3b91311d923372c
+    digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
     comment: Componente de arquitectura hexagonal extendido para resolución multi-lenguaje

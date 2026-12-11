@@ -11,5 +11,5 @@ subgraph:
     - UC-047-MCP-SERVER-HARDENING-DLP
 citations:
   - id: FR-047-MCP-SERVER-HARDENING-DLP-001
-    digest: sha256:4755ec78751e2cbd12ee2ad39629ac5a5248949b1c3ea43fd5443dbc30e94780
+    digest: sha256:cc88ec82a8cae505a249368ca67a3fe482d01d0e56482e9a9ce6cca4f38ce03c
     comment: Requerimiento funcional canónico asociado (Génesis CHG-047-MCP-SERVER-HARDENING-DLP)

@@ -10,7 +10,7 @@ Canonical Reference: [`process/01_governance_and_roles.md`](../../process/01_gov
 
 ## Purpose & Trigger
 Use this skill whenever a user or upstream workflow (including a handoff from [`aisdlc-inspector`](../aisdlc-inspector/SKILL.md)) requests to **audit, stress-test, red-team, or challenge any single element or set of elements** on demand without running a full SDD lifecycle:
-- **Product & Vision:** `ARCH-INTRO-*`, `ACT-*`, `JRN-*`, `UC-*`, `FR-*`, `QR-*`, `BR-*`.
+- **Product & Vision:** `ARCH-INTRO-*`, `ACT-*`, `JRN-*`, `UC-*`, `TERM-*`, `LC-*`, `SB-*`, `CON-*`, `FR-*`, `QR-*`, `BR-*`.
 - **Cybersecurity & Privacy:** `ACT-THREAT-*`, `ABUSE-*`, `SEC-REQ-*`, `DATA-ASSET-*`, `PRIV-ROPA-*`, `PRIV-REQ-*`.
 - **Architecture & Decisions:** `CMP-*`, `ADR-*`, `ARCH-DEP-*`, `SEC-ENC-*`.
 - **SDD Changes & Tasks:** `CHG-*`, `HOF-*`, `TSK-*`.

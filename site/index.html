@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI-SDLC v5.0 — Industrial-grade software lifecycle for humans & AI agents</title>
-  <meta name="description" content="AI-SDLC v5.0: a deterministic, spec-driven polyglot development and governance framework (11 stacks) where humans and 10 AI agents collaborate with 2-checkpoint transversal verification, SemVer friction profiles, task rework KPIs, and 13 quality gates.">
-  <meta property="og:title" content="AI-SDLC v5.0 — Hybrid Software Lifecycle for Humans and AI Agents">
-  <meta property="og:description" content="Spec-driven polyglot delivery across 11 stacks, 10 specialized agents, 2-checkpoint transversal verification, executable strict coding rules with anti-bypass, SemVer friction profiles, and 13 deterministic quality gates.">
+  <title>AI-SDLC v6.0.0 — Industrial-grade software lifecycle for humans & AI agents</title>
+  <meta name="description" content="AI-SDLC v6.0.0: a deterministic, spec-driven polyglot development and governance framework (11 stacks, PDaC v0.3) where humans and 10 AI agents collaborate with 2-checkpoint transversal verification, SemVer friction profiles, Operational Manuals, and 14 quality gates.">
+  <meta property="og:title" content="AI-SDLC v6.0.0 — Hybrid Software Lifecycle for Humans and AI Agents">
+  <meta property="og:description" content="Spec-driven polyglot delivery across 11 stacks, PDaC v0.3 (UC -> TERM -> LC -> SB, CON), 10 specialized agents, 9 playbook skills, 2-checkpoint transversal verification, Operational Manuals, and 14 deterministic quality gates.">
   <meta name="theme-color" content="#07080d">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><path d='M9 22l7-12 7 12M12 18h8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -479,7 +479,7 @@
     <div class="wrap">
       <a class="logo" href="#top" aria-label="AI-SDLC home">
         <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M9 22l7-12 7 12M12 18h8" stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        AI-SDLC <span class="badge-v4">v4.18</span>
+        AI-SDLC <span class="badge-v4">v6.0.0</span>
       </a>
       <ul>
         <li><a href="#pillars">7 Pillars</a></li>
@@ -505,9 +505,9 @@
     <header class="hero">
       <div class="wrap">
         <div>
-          <span class="eyebrow">● Spec-Driven · Polyglot (11 Stacks) · Open Source · v4.18.0</span>
+          <span class="eyebrow">● Spec-Driven · PDaC v0.3 · Polyglot (11 Stacks) · v6.0.0</span>
           <h1>Let AI agents write code.<br><span class="grad-text">Keep industrial engineering rigor.</span></h1>
-          <p class="lead">AI-SDLC is a hybrid software lifecycle where humans and 10 specialized AI agents collaborate on a single, cryptographically traceable source of truth — governed by a streamlined 2-checkpoint architecture, executable strict coding rules with polyglot anti-bypass across 11 stacks, SemVer friction profiles, and 13 deterministic quality gates.</p>
+          <p class="lead">AI-SDLC is a hybrid software lifecycle where humans and 10 specialized AI agents collaborate on a single, cryptographically traceable source of truth — governed by PDaC v0.3 (<code>UC → TERM → LC → SB</code>, <code>CON</code>), a 2-checkpoint architecture, 9 playbook skills, Operational Manuals, and 14 deterministic quality gates.</p>
           <div class="install" role="group" aria-label="Install command">
             <span><span class="p">$</span> npx @aisdlc/cli init</span>
             <button type="button" data-copy="npx @aisdlc/cli init">Copy</button>
@@ -518,12 +518,12 @@
             <a class="btn" href="https://github.com/altromon/AI-SDLC" target="_blank" rel="noopener">★ Star on GitHub</a>
           </div>
           <div class="chips">
+            <span class="chip highlight">PDaC v0.3 (UC → TERM → LC → SB)</span>
+            <span class="chip highlight">14 Quality Gates (Gate 14: AISDLC007)</span>
+            <span class="chip highlight">Operational Manuals (100%)</span>
             <span class="chip highlight">11-Stack Polyglot Engine</span>
-            <span class="chip highlight">Anti-Bypass Strict Rules</span>
-            <span class="chip highlight">SemVer Friction Profiles</span>
-            <span class="chip highlight">Code Graph Read-First</span>
+            <span class="chip">aisdlc pr sync</span>
             <span class="chip">2-Checkpoint Verif</span>
-            <span class="chip">Task Rework KPIs</span>
             <span class="chip">ProductShape</span>
             <span class="chip">arc42 + NAF v4</span>
             <span class="chip">STRIDE / GDPR</span>
@@ -532,7 +532,7 @@
         </div>
 
         <div class="term" aria-label="Animated terminal showing an AI-SDLC workflow">
-          <div class="term-bar"><i></i><i></i><i></i><span>~/sentinel-core — v4.18.0</span><button type="button" id="termToggle" aria-pressed="false">❚❚ pause</button></div>
+          <div class="term-bar"><i></i><i></i><i></i><span>~/sentinel-core — v6.0.0</span><button type="button" id="termToggle" aria-pressed="false">❚❚ pause</button></div>
           <div class="term-body" id="term" aria-live="off"></div>
         </div>
       </div>
@@ -543,10 +543,10 @@
       <div class="wrap stats-grid">
         <div class="stat reveal"><b class="grad-text" data-count="10">10</b><span>Specialized AI agents</span></div>
         <div class="stat reveal"><b class="grad-text" data-count="2">2</b><span>Transversal Checkpoints</span></div>
-        <div class="stat reveal"><b class="grad-text" data-count="13">13</b><span>Deterministic quality gates</span></div>
-        <div class="stat reveal"><b class="grad-text" data-count="34">34</b><span>JSON Schemas (2020-12)</span></div>
-        <div class="stat reveal"><b class="grad-text" data-count="62">62</b><span>Canonical templates</span></div>
-        <div class="stat reveal"><b class="grad-text" data-count="31">31</b><span>MCP tools for your IDE</span></div>
+        <div class="stat reveal"><b class="grad-text" data-count="14">14</b><span>Deterministic quality gates</span></div>
+        <div class="stat reveal"><b class="grad-text" data-count="45">45</b><span>JSON Schemas (2020-12)</span></div>
+        <div class="stat reveal"><b class="grad-text" data-count="67">67</b><span>Canonical templates</span></div>
+        <div class="stat reveal"><b class="grad-text" data-count="33">33</b><span>MCP tools for your IDE</span></div>
       </div>
     </div>
 
@@ -576,7 +576,7 @@
           <p class="lead">Each pillar is a set of Markdown artifacts with YAML frontmatter, validated by JSON Schemas and linked by canonical SHA-256 citations.</p>
         </div>
         <div class="grid g3" style="margin-top:3rem">
-          <article class="card reveal"><span class="num">01</span><div class="icon">🧭</div><h3>Product Definition</h3><p>ProductShape &amp; NAF v4 vision: actors, journeys, use cases, business rules and requirements with Gherkin acceptance.</p><span class="tag">ACT · UC · FR · QR · BR</span></article>
+          <article class="card reveal"><span class="num">01</span><div class="icon">🧭</div><h3>Product Definition (PDaC v0.3)</h3><p>ProductShape &amp; NAF v4 vision: actors, journeys, use cases, domain terms, lifecycles, structured behaviours, and constraints with Gherkin acceptance.</p><span class="tag">UC → TERM → LC → SB · CON</span></article>
           <article class="card reveal"><span class="num">02</span><div class="icon">🛡️</div><h3>Security by Design</h3><p>STRIDE threat actors, abuse cases and OWASP ASVS requirements bound to Zero Trust enclaves.</p><span class="tag">ABUSE · SEC-REQ · SEC-ENC</span></article>
           <article class="card reveal"><span class="num">03</span><div class="icon">🔏</div><h3>Privacy by Design</h3><p>LINDDUN, GDPR Art. 30 RoPA and ISO 27701 modelled as code, enforced by a PII-SAST scanner.</p><span class="tag">DATA-ASSET · PRIV-ROPA · DPIA</span></article>
           <article class="card reveal"><span class="num">04</span><div class="icon">⚖️</div><h3>License Governance</h3><p>Permissive vs commercial vs viral. Dynamic SCA scan, CycloneDX 1.5 SBOM and third-party notices.</p><span class="tag">license-policy.yaml</span></article>
@@ -592,7 +592,7 @@
           <div class="step" role="listitem" style="--i:3"><div class="dot">🏛️</div><h4>Architecture</h4><small>arc42 · NAF</small></div>
           <div class="step" role="listitem" style="--i:4"><div class="dot">🧪</div><h4>Red tests</h4><small>BDD · TDD</small></div>
           <div class="step" role="listitem" style="--i:5"><div class="dot">🤖</div><h4>Implement</h4><small>agent-developer</small></div>
-          <div class="step" role="listitem" style="--i:6"><div class="dot">🚦</div><h4>13 Gates</h4><small>verify all</small></div>
+          <div class="step" role="listitem" style="--i:6"><div class="dot">🚦</div><h4>14 Gates</h4><small>verify all</small></div>
           <div class="step" role="listitem" style="--i:7"><div class="dot">✅</div><h4>Integrate</h4><small>sdd integrate</small></div>
         </div>
       </div>
@@ -657,7 +657,7 @@
         <div class="gates-wrap">
           <div>
             <span class="eyebrow">Deterministic CI/CD</span>
-            <h2>13 quality gates.<br><span class="grad-text">Zero hand-waving.</span></h2>
+            <h2>14 quality gates.<br><span class="grad-text">Zero hand-waving.</span></h2>
             <p class="lead">One command — <code>aisdlc verify all</code> — evaluates every gate locally or in CI, with machine-readable <code>--json</code> output that agents can act on. CI templates ship for GitHub Actions, GitLab CI, Azure DevOps and Bitbucket.</p>
             <div class="gate-actions">
               <button class="btn sm primary" type="button" id="runGates">▶ Run verify all</button>
@@ -753,7 +753,7 @@
         <div>
           <span class="eyebrow">Native MCP server</span>
           <h2>Full lifecycle control <span class="grad-text">from your IDE chat</span>.</h2>
-          <p class="lead">Run <code>npx @aisdlc/mcp</code> and your assistant gets 31 typed tools and 6 canonical resources. <code>aisdlc init</code> writes the MCP configs for you.</p>
+          <p class="lead">Run <code>npx @aisdlc/mcp</code> and your assistant gets 33 typed tools and 6 canonical resources. <code>aisdlc init</code> writes the MCP configs for you.</p>
           <ul class="list-check">
             <li><span><b>Scaffold</b> changes with SHA-256 handoff sidecars</span></li>
             <li><span><b>Verify</b> quality, security, privacy, licenses &amp; traceability</span></li>
@@ -768,8 +768,8 @@
             <div class="msg tool">⚙ ai-sdlc.verify_traceability()<br><span class="ok">✔</span> HOF-052 → CMP-FRAMEWORK-SIMPLIFICATION → full 360° matrix</div>
             <div class="msg tool">⚙ ai-sdlc.verify_security({ diff: true })<br><span class="ok">✔</span> 0 secrets · 0 SAST findings</div>
             <div class="msg tool">⚙ ai-sdlc.kpi_pr({ json: true })<br><span class="ok">✔</span> Code churn: 4.2% · Fix commits: 0 · FTR: 100%</div>
-            <div class="msg tool">⚙ ai-sdlc.verify({ gate: "all", json: true })<br><span class="ok">✔</span> 13/13 gates passed · exit 0</div>
-            <div class="msg bot">Yes ✅ Traceability is complete, zero regressions or churn spikes, and all 13 gates pass. TSK-001 has Task-ID trailers attached and is ready for PR merge!</div>
+            <div class="msg tool">⚙ ai-sdlc.verify({ gate: "all", json: true })<br><span class="ok">✔</span> 14/14 gates passed · exit 0</div>
+            <div class="msg bot">Yes ✅ Traceability is complete, zero regressions or churn spikes, and all 14 gates pass. TSK-001 has Task-ID trailers attached and is ready for PR merge!</div>
           </div>
         </div>
       </div>
@@ -790,8 +790,8 @@
           </article>
           <article class="card reveal">
             <div class="icon">🛡️</div>
-            <h3>12 Verification Gates</h3>
-            <p>Run the full suite or target individual AST, schema, security, privacy &amp; license gates.</p>
+            <h3>14 Verification Gates</h3>
+            <p>Run the full suite or target individual AST, schema, mutation (<code>AISDLC007</code>), security, privacy &amp; license gates.</p>
             <span class="tag">verify · verify_quality · verify_security · verify_*</span>
           </article>
           <article class="card reveal">
@@ -816,7 +816,7 @@
         <div class="topology-container">
           <div class="branch-box reveal">
             <h3>Streamlined 2-Tier Model <span class="branch-badge">Default &amp; Recommended</span></h3>
-            <p style="color:var(--muted);font-size:.9rem">Features branch directly off <code>main</code>. Developers and AI agents work freely on the feature branch while Git hooks automatically append traceable metadata trailers to every commit.</p>
+            <p style="color:var(--muted);font-size:.9rem">Features branch directly off <code>main</code>. Developers and AI agents work freely on the feature branch while Git hooks append traceable metadata trailers and <code>aisdlc pr sync</code> keeps PR descriptions synchronized.</p>
             <div class="trailer-snippet">
               <span class="c">feat(core): implement task rework calculation</span><br><br>
               <span class="k">Task-ID:</span> <span class="v">TSK-001</span><br>
@@ -862,7 +862,7 @@
             </p>
             <div style="display:flex;gap:.8rem;flex-wrap:wrap">
               <a class="btn primary" href="dashboard.html" target="_blank">Open Live Graph Dashboard ↗</a>
-              <span class="mono" style="font-size:.84rem;color:var(--muted);display:flex;align-items:center">Updated for v4.18.0</span>
+              <span class="mono" style="font-size:.84rem;color:var(--muted);display:flex;align-items:center">Updated for v6.0.0 · PDaC v0.3 · Manuals 100%</span>
             </div>
           </div>
 
@@ -917,41 +917,41 @@
             </div>
           </div>
         </div>
-        <!-- ================= WHAT'S NEW IN v4.18 ================= -->
+        <!-- ================= WHAT'S NEW IN v6.0.0 ================= -->
         <div style="margin-top:4rem">
           <div class="center">
-            <span class="eyebrow">What's New in v4.15 – v4.18</span>
-            <h2>Polyglot Enforcement <span class="grad-text">&amp; Anti-Bypass Hardening</span></h2>
-            <p class="lead">Recent releases turn AI-SDLC into a full 11-stack polyglot engine with executable strict rules, anti-bypass verification, and incremental Code Graph hydration.</p>
+            <span class="eyebrow">What's New in v6.0.0</span>
+            <h2>PDaC v0.3, Gate 14 <span class="grad-text">&amp; Operational Manuals</span></h2>
+            <p class="lead">v6.0.0 introduces the PDaC v0.3 domain specification model, Gate 14 Mutation Testing (<code>AISDLC007</code>), automated PR sync, and 100%-verified English Operational Manuals.</p>
           </div>
           <div class="grid g2" style="margin-top:2.2rem">
             <article class="card reveal">
-              <span class="num">v4.16</span>
-              <div class="icon">🌐</div>
-              <h3>11-Stack Polyglot Engine &amp; Linters</h3>
-              <p>Unified registry across <code>dotnet</code>, <code>typescript</code>, <code>javascript</code>, <code>angular</code>, <code>python</code>, <code>java</code>, <code>kotlin</code>, <code>rust</code>, <code>go</code>, <code>c</code>, and <code>cpp</code> — with per-feature BDD scaffolding and real linter/compiler execution in <code>aisdlc verify all</code>.</p>
-              <span class="tag">Polyglot BDD + Linters</span>
+              <span class="num">PDaC</span>
+              <div class="icon">🧬</div>
+              <h3>PDaC v0.3 (<code>UC → TERM → LC → SB</code>, <code>CON</code>)</h3>
+              <p>Closed <code>v1alpha2</code> domain schemas for terms (<code>TERM</code>), lifecycles (<code>LC</code>), structured behaviours (<code>SB</code>), and constraints (<code>CON</code>), compiled deterministically to Gherkin via <code>aisdlc gherkin extract</code> and verified via <code>aisdlc pdac recite</code>.</p>
+              <span class="tag">45 JSON Schemas · 67 Templates</span>
             </article>
             <article class="card reveal">
-              <span class="num">v4.17</span>
-              <div class="icon">🛡️</div>
-              <h3>Polyglot Anti-Bypass &amp; Friction Sync</h3>
-              <p>Deterministic <code>[CODING-RULES-BYPASS]</code> detection across all 11 stacks (transitive <code>tsconfig</code> chains, symlink-safe scanning) plus synchronized <code>PROTECTED_BYPASS_PATTERNS</code> across <code>verify friction</code> and <code>guard-branch.cjs</code>.</p>
-              <span class="tag">11-Stack Anti-Bypass + Symlink Guard</span>
+              <span class="num">DOCS</span>
+              <div class="icon">📘</div>
+              <h3>Operational Manuals (100% Coverage)</h3>
+              <p>Canonical English manuals (<code>MAN-USER-AISDLC</code> &amp; <code>MAN-PROD-AISDLC</code>) covering 100% of active journeys, use cases, components, enclaves, and all 58 canonical diagnostic codes — verified by <code>verifyManuals({ strict: true })</code> (<code>@aisdlc/core</code>) &amp; <code>aisdlc report dashboard</code>.</p>
+              <span class="tag">verifyManuals · 100%</span>
             </article>
             <article class="card reveal">
-              <span class="num">v4.15</span>
-              <div class="icon">🎚️</div>
-              <h3>SemVer Friction Profiles</h3>
-              <p>Explicit <code>patch</code>, <code>minor</code>, and <code>major</code> increment profiles with fail-closed branch guards, highest-precedence SemVer bumps, and fast-track Checkpoint 1 verification (<code>verify:checkpoint-1</code>).</p>
-              <span class="tag">SemVer Profiles · patch | minor | major</span>
+              <span class="num">G14</span>
+              <div class="icon">🧪</div>
+              <h3>Gate 14: Mutation Testing (<code>AISDLC007</code>)</h3>
+              <p>Deterministic mutation-testing verification integrated into <code>aisdlc verify all</code> alongside the 13 existing quality, AST, security, privacy, license, and polyglot linter gates.</p>
+              <span class="tag">14 Quality Gates · AISDLC007</span>
             </article>
             <article class="card reveal">
-              <span class="num">v4.15</span>
-              <div class="icon">🧠</div>
-              <h3>Self-Maintaining Code Graph &amp; Token Savings</h3>
-              <p>An incremental, self-maintaining code &amp; dependency graph (<code>.aisdlc/cache/code-graph.json</code>) automatically indexes symbols and edges so agents hydrate k-hop context via MCP (<code>get_task_context</code>, <code>query_code_graph</code>, <code>search_specs</code>) — dramatically cutting search token consumption.</p>
-              <span class="tag">MCP Context Pack · Low-Token</span>
+              <span class="num">SYNC</span>
+              <div class="icon">🔄</div>
+              <h3><code>aisdlc pr sync</code> &amp; 33 MCP Tools</h3>
+              <p>Synchronize Pull Request bodies with SDD change telemetry, rework KPIs, and verification evidence directly from the CLI or any of the 33 native MCP tools and 9 playbook skills.</p>
+              <span class="tag">aisdlc pr sync · 33 MCP Tools</span>
             </article>
           </div>
         </div>
@@ -1050,7 +1050,7 @@
               <div>
                 <div class="skill-meta">
                   <span class="skill-tag">patch | minor | major</span>
-                  <span class="skill-tag cy">2 Checkpoints · 13 Gates</span>
+                  <span class="skill-tag cy">2 Checkpoints · 14 Gates</span>
                 </div>
                 <p class="skill-desc">Delivers bounded features and bugfixes: scope triage, upstream Product/Security/Privacy delta, Hexagonal design, Checkpoint 1, Red-Green-Refactor TDD, Checkpoint 2, and SemVer baseline integration.</p>
                 <div class="skill-prompt">
@@ -1157,7 +1157,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© AI-SDLC contributors · MIT License · v4.18.0</span>
+      <span>© AI-SDLC contributors · MIT License · v6.0.0</span>
       <span class="mono">npx @aisdlc/cli init</span>
     </div>
   </footer>
@@ -1207,8 +1207,8 @@
     /* ---------- Hero terminal ---------- */
     const SCRIPT = [
       ['cmd', 'npx @aisdlc/cli init'],
-      ['ok', '✔ 34 JSON schemas · 62 templates · 3 policies'],
-      ['ok', '✔ 10 agent skills · 31 MCP tools · GitHub Actions CI'],
+      ['ok', '✔ 45 JSON schemas · 67 templates · 3 policies'],
+      ['ok', '✔ 10 agent skills · 33 MCP tools · GitHub Actions CI'],
       ['cmd', 'npx aisdlc change new "Real-Time Alerts" --from UC-STREAM-TELEMETRY'],
       ['cy', '  specs/changes/active/chg-052-real-time-alerts/'],
       ['dim', '  ├─ proposal.md  spec.md  design.md  tasks.md'],
@@ -1217,7 +1217,9 @@
       ['dim', '  ✔ Streamlined 2-tier: git hooks will inject Task-ID trailers'],
       ['cmd', 'npx aisdlc verify all'],
       ['gates'],
-      ['ok', '✔ 13/13 gates passed · exit 0'],
+      ['ok', '✔ 14/14 gates passed · exit 0'],
+      ['cmd', 'npx aisdlc report dashboard -o site/dashboard.html'],
+      ['ok', '✔ MAN-USER-AISDLC & MAN-PROD-AISDLC · 100% coverage'],
       ['cmd', 'npx aisdlc kpi pr --json'],
       ['ok', '✔ Churn: 3.8% · Fix commits: 0 · Rework tokens: 0.0% · FTR: 100%'],
       ['cmd', 'npx aisdlc sdd integrate --auto'],
@@ -1229,7 +1231,7 @@
       ['Test Coverage', 'reqs & tasks'], ['Gherkin Sync', '.feature hashes'], ['Licenses & SCA', 'SBOM CycloneDX'],
       ['PDaC Integrity', 'SHA-256 drift'], ['JSON Schemas', 'Draft 2020-12'], ['Duplicates', 'shift-left'],
       ['Progressive Friction', 'risk profile'], ['Security', 'secrets · SAST'], ['Privacy', 'PII-SAST'],
-      ['Polyglot Linters', 'tsc · eslint · ruff'],
+      ['Polyglot Linters', 'tsc · eslint · ruff'], ['Mutation Testing', 'AISDLC007'],
     ];
     const term = document.getElementById('term');
     const termToggle = document.getElementById('termToggle');
@@ -1386,7 +1388,7 @@
             ['dim', '  Wave 0 (seq): CHG-001 Core + Presentation Host + agent-devops CI'],
             ['dim', '  Wave 1 (par): feat/CHG-002 ∥ feat/CHG-003 (isolated worktrees)'],
             ['cmd', 'npx aisdlc sdd integrate --auto && npx aisdlc kpi release'],
-            ['ok', '✔ Release v1.0.0 · SBOM + dashboard + 13/13 gates green'],
+            ['ok', '✔ Release v1.0.0 · SBOM + dashboard + 14/14 gates green'],
           ]},
         ],
       },
@@ -1441,11 +1443,11 @@
             ['bad', '  ✕ RED: tests/steps/fr-052.steps.ts + E2E UI specs failing'],
             ['ok', '✔ npx aisdlc verify testing — 100% reqs have failing tests'],
           ]},
-          { title: 'Green & Refactor (4-Step Order)', sub: 'agent-developer · 13/13 Quality Gates', badge: 'Step 5', lines: [
+          { title: 'Green & Refactor (4-Step Order)', sub: 'agent-developer · 14/14 Quality Gates', badge: 'Step 5', lines: [
             ['cy', '▸ agent-developer: get_task_context → Ports → Impl (4 UI states) → Unit'],
             ['dim', '  git commit -m "feat(TSK-001): alert engine" (Task-ID trailer)'],
             ['cmd', 'npx aisdlc check --fix && npx aisdlc verify all'],
-            ['ok', '✔ 13/13 Quality Gates passed · CC ≤ 10 · MI ≥ 50 · exit 0'],
+            ['ok', '✔ 14/14 Quality Gates passed · CC ≤ 10 · MI ≥ 50 · exit 0'],
           ]},
           { title: 'Checkpoint 2 & Baseline Merge', sub: 'expert-user · kpi pr · sdd integrate', badge: 'Gate 2', lines: [
             ['am', '⚡ Checkpoint 2: agent-expert-user + agent-auditor ∥ agent-adversary'],

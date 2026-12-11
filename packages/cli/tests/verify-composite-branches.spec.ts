@@ -7,6 +7,12 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  buildVerificationEvidence,
+  contentDigestFile,
+  extractGherkinFeatures,
+  writeVerificationEvidence,
+} from '@aisdlc/core';
+import {
   runVerifyDuplicates,
   runVerifyFriction,
   runVerifyGherkin,
@@ -166,6 +172,64 @@ describe('CLI verify composite flow branches (Happy / Sad / Boundary / Malformed
   it('individual CLI verify gates: exercises JSON & text pass branches across all 9 non-quality sync gates', () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    // Seed minimal compliant structured-behaviour, feature, implemented steps, and verification-evidence.json (AISDLC005/AISDLC006)
+    fs.mkdirSync(path.join(tmpDir, 'product'), { recursive: true });
+    const sbPath = path.join(tmpDir, 'product', 'SB-OK-001.md');
+    fs.writeFileSync(
+      sbPath,
+      [
+        '---',
+        'id: SB-OK-001',
+        'type: structured-behaviour',
+        'title: Nominal Ok Flow',
+        'status: active',
+        'illustrates: [UC-OK-001]',
+        'given:',
+        '  - ok module is ready',
+        'when: ok runs',
+        'then:',
+        '  - ok returns 1',
+        '---',
+        '## Intent',
+        '[COVERS: NOMINAL]',
+        '',
+        '## Boundaries',
+        'Nominal.',
+        '',
+      ].join('\n'),
+      'utf-8'
+    );
+    extractGherkinFeatures({ rootDir: tmpDir });
+    fs.mkdirSync(path.join(tmpDir, 'tests', 'steps'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, 'tests', 'steps', 'sb-ok-001.steps.ts'),
+      [
+        "import { BddStepRegistry } from '@aisdlc/core';",
+        'export function registerSteps(registry: BddStepRegistry): void {',
+        "  registry.given('ok module is ready', () => { expect(true).toBe(true); });",
+        "  registry.when('ok runs', () => { expect(true).toBe(true); });",
+        "  registry.then('ok returns 1', () => { expect(true).toBe(true); });",
+        '}',
+        '',
+      ].join('\n'),
+      'utf-8'
+    );
+    const sbDigest = contentDigestFile(sbPath);
+    const evidenceDoc = buildVerificationEvidence({
+      rootDir: tmpDir,
+      results: [
+        {
+          'test-id': 'verify-branches-sb-001',
+          level: 'integration',
+          outcome: 'passed',
+          citations: [{ id: 'SB-OK-001', digest: sbDigest }],
+        },
+      ],
+    });
+    writeVerificationEvidence(evidenceDoc, path.join(tmpDir, 'reports', 'verification-evidence.json'), {
+      rootDir: tmpDir,
+    });
 
     const gates: Array<[string, (json: boolean) => boolean]> = [
       ['traceability', (json) => runVerifyTraceability({ root: tmpDir, json, silent: false })],

@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Creación de plantilla estandarizada templates/product/user-design-feedback.template.md
     complexity: LOW
     risk-level: LOW
@@ -22,7 +22,7 @@ tasks:
       command-or-criteria: pnpm run verify:schemas
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Incorporación de agent-expert-user en gobernanza y protocolos de agentes
     complexity: LOW
     risk-level: LOW
@@ -32,7 +32,7 @@ tasks:
       command-or-criteria: pnpm run verify:governance
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Configuración nativa Antigravity y suite anti-deriva
     complexity: LOW
     risk-level: LOW
@@ -42,7 +42,7 @@ tasks:
       command-or-criteria: pnpm test agent-native-configs-drift
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-004
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Verificación determinista completa de Quality Gates y apertura de Pull Request
     complexity: MEDIUM
     risk-level: MEDIUM
@@ -54,6 +54,7 @@ tasks:
     status: COMPLETED
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-029-EXPERT-USER-AGENT

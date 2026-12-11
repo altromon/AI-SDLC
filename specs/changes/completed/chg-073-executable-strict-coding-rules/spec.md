@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-073-EXECUTABLE-STRICT-CODING-RULES"
   - "@automated"
+citations:
+  - id: UC-073-EXECUTABLE-STRICT-CODING-RULES
+    digest: sha256:57b76641328f79b3640710a97aa46d2174d09f3ca5839d9026cf17b42cb8b057
+  - id: FR-073-EXECUTABLE-STRICT-CODING-RULES-001
+    digest: sha256:6505581277e655bb3e3362d02bbca79b4ece74a011aff8a25fabb5cc307905b8
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-073-EXECUTABLE-STRICT-CODING-RULES

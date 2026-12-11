@@ -9,7 +9,7 @@ Canonical Reference: [`process/06_spec_driven_development.md`](../../process/06_
 
 ## Purpose & Trigger
 Use this skill whenever a user or agent requests to **inspect, search semantically, explain, trace, or navigate** any element or concept of the system:
-- **Requirements & Product:** `UC-*`, `FR-*`, `QR-*`, `BR-*`, `BC-*`, `ABUSE-*`, `DATA-ASSET-*`, `PRIV-ROPA-*`, `ARCH-INTRO-*`.
+- **Requirements & Product:** `UC-*`, `TERM-*`, `LC-*`, `SB-*`, `CON-*`, `FR-*`, `QR-*`, `BR-*`, `BC-*`, `ABUSE-*`, `DATA-ASSET-*`, `PRIV-ROPA-*`, `ARCH-INTRO-*`.
 - **Architecture & Decisions:** `CMP-*`, `ADR-*`, `SEC-ENC-*`.
 - **SDD & Tasks:** `TSK-*`, `CHG-*`, `HOF-*`.
 - **Source Code Files & AST Symbols:** `src/**/*.ts`, `packages/**/*.ts`, or exported function/class/interface names (e.g., `sanitizeDlpText`, `verifyQualityGate`).

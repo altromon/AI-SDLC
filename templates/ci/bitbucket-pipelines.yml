@@ -19,6 +19,24 @@ definitions:
           - npx @aisdlc/cli check
           - pnpm test
           - npx @aisdlc/cli verify all
+          - |
+            if find . -maxdepth 3 \( -name "*.csproj" -o -name "*.sln" -o -name "*.slnx" \) | grep -q .; then
+              command -v dotnet-stryker >/dev/null 2>&1 || dotnet tool install -g dotnet-stryker
+              export PATH="$HOME/.dotnet/tools:$PATH"
+            fi
+            if find . -maxdepth 3 \( -name "pyproject.toml" -o -name "setup.cfg" -o -name "requirements.txt" -o -name "Pipfile" \) | grep -q .; then
+              command -v mutmut >/dev/null 2>&1 || pip install --user mutmut
+              export PATH="$HOME/.local/bin:$PATH"
+            fi
+            if find . -maxdepth 3 -name "Cargo.toml" | grep -q .; then
+              command -v cargo-mutants >/dev/null 2>&1 || cargo install cargo-mutants
+              export PATH="$HOME/.cargo/bin:$PATH"
+            fi
+            if find . -maxdepth 3 -name "go.mod" | grep -q .; then
+              command -v gremlins >/dev/null 2>&1 || go install github.com/go-gremlins/gremlins/cmd/gremlins@latest
+              export PATH="$(go env GOPATH)/bin:$PATH"
+            fi
+          - npx @aisdlc/cli verify mutation --run --ratchet
 
     - step: &sdd-integrate
         name: SDD Canonical Integration

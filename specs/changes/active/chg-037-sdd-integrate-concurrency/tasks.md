@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Actualizar definición de grupo de concurrencia y bucle de reintento con backoff en workflows y plantillas
     complexity: LOW
     risk-level: LOW
@@ -22,7 +22,7 @@ tasks:
       command-or-criteria: pnpm test packages/core/tests/sdd-integration-ci.spec.ts
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Sincronizar plantillas embebidas de starter-templates con scripts/generate-starters.ts
     complexity: LOW
     risk-level: LOW
@@ -32,7 +32,7 @@ tasks:
       command-or-criteria: pnpm run build
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Agregar tests automatizados para validar grupo de concurrencia y lógica de reintentos
     complexity: LOW
     risk-level: LOW
@@ -42,7 +42,7 @@ tasks:
       command-or-criteria: pnpm test packages/core/tests/sdd-integration-ci.spec.ts
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-004
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Verificación de Quality Gates completa (verify all) y creación de Pull Request
     complexity: LOW
     risk-level: LOW
@@ -52,6 +52,7 @@ tasks:
       command-or-criteria: node packages/cli/bin/aisdlc.js verify all
     assigned-to: agent-developer
     status: COMPLETED
+pdac-scope: none
 ---
 
 # Tareas Verificables: CHG-037-SDD-INTEGRATE-CONCURRENCY

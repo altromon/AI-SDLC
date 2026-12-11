@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-034-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Actualización de directivas canónicas y plantillas de agent-qa-engineer
     complexity: LOW
     risk-level: LOW
@@ -26,7 +26,7 @@ tasks:
       - CMP-CORE
     satisfies-requirements:
       - FR-026-AGENT-NATIVE-CONFIGS-001
-  - id: TSK-034-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Sincronización multi-IDE y aserciones anti-deriva para herramientas externas Playwright/FlatUI
     complexity: LOW
     risk-level: LOW
@@ -42,6 +42,7 @@ tasks:
       - FR-026-AGENT-NATIVE-CONFIGS-001
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-034-OPTIMIZE-QA-AGENT-WITH-MANDATORY-E2E-AND-UI-TESTING

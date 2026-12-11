@@ -6,11 +6,12 @@ status: draft
 author: "agent-product-analyst / human-dev"
 citations:
   - id: UC-042-BOUNDED-CONTEXTS-AND-DOCS
-    digest: sha256:1f0ced71673f14590344d893121454fb448dd9f97fad0a61be60eebe3755e3ab
+    digest: sha256:405486c0811bb1cd30e550f99086f29c02db601cbe563cc3446cb347ad21207c
     comment: Citación de use-case
   - id: FR-042-BOUNDED-CONTEXTS-AND-DOCS-001
-    digest: sha256:9e6ab1adb4febad292593cbc98d7f5fc1ede0a81c3eadf0eb180d694f6e6638d
+    digest: sha256:953f31df512250f0211ca0a4b8cbe0254a43a9c9e16e7023a58074691a580e8b
     comment: Citación de requirement
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-042-BOUNDED-CONTEXTS-AND-DOCS

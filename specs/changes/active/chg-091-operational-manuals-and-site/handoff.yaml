@@ -1,0 +1,51 @@
+id: HOF-CHG-091-OPERATIONAL-MANUALS-AND-SITE
+type: handoff
+title: Canonical Architecture and Product Handoff for v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard
+changeId: CHG-091-OPERATIONAL-MANUALS-AND-SITE
+version: 1.0.0
+createdAt: '2026-12-11T07:20:00.000Z'
+subgraph:
+  useCases:
+    - UC-091-OPERATIONAL-MANUALS-AND-SITE
+  businessRules:
+    - BR-SPEC-TRACEABILITY-INVARIANT
+  structuredBehaviours:
+    - SB-091-NOMINAL-MANUALS-AND-SITE
+    - SB-091-FAIL-1-MANUALS-COVERAGE-GUARD
+  requirements:
+    - UC-091-OPERATIONAL-MANUALS-AND-SITE
+  components:
+    - CMP-CORE
+    - CMP-CLI
+    - CMP-MCP-SERVER
+    - CMP-083-PDAC-V03-ENGINE
+  tasks:
+    - TSK-091-01
+    - TSK-091-02
+    - TSK-091-03
+    - TSK-091-04
+citations:
+  - id: UC-091-OPERATIONAL-MANUALS-AND-SITE
+    digest: sha256:df05c5a8e21cabad19dc086775026077a6494b34a2a21bd13d298429cb2b6977
+    comment: Primary Use Case for CHG-091 (GitHub Issue #255, 1 UC = 1 CHG)
+  - id: BR-SPEC-TRACEABILITY-INVARIANT
+    digest: sha256:7edac9050433a4e89b3c0c13689cdc81d6ce16937d08ab462c271ce4612867fe
+    comment: Canonical traceability invariant governing UC-091
+  - id: SB-091-NOMINAL-MANUALS-AND-SITE
+    digest: sha256:2679f7172086ddf880081cb6cc8e33a962d2ac6f7db59442faf7199ecb57adf0
+    comment: Nominal structured behaviour verifying 100% manual coverage, doc alignment, site dashboard, and 6.0.0 preservation
+  - id: SB-091-FAIL-1-MANUALS-COVERAGE-GUARD
+    digest: sha256:70e3bfed38ad3a4de8e498c8e8271b845c356b4a7c2bb21b3c60ad5d68b7b77d
+    comment: Failure scenario verifying coverage gap detection, diagnostic catalog completeness, and 6.0.0 version freeze
+  - id: CMP-CORE
+    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
+    comment: Core engine component owning verifyManuals, dashboard generator, and package README
+  - id: CMP-CLI
+    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
+    comment: CLI driving adapter exposing report dashboard, verify commands, and CLI README
+  - id: CMP-MCP-SERVER
+    digest: sha256:712112abd67def3509749804779698abd4dac6ce3a9b70dee530f057f3dfba31
+    comment: MCP server adapter documented across READMEs and operational manuals
+  - id: CMP-083-PDAC-V03-ENGINE
+    digest: sha256:bf28d50e9d044b04c737566d61df739c5fc724a7fcaeb42262c323119ac8a7b7
+    comment: PDaC v0.3 engine component owning PRODUCT001-113 and AISDLC001-008 diagnostic codes and TERM/LC/SB/CON graph nodes

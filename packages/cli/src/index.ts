@@ -17,6 +17,7 @@ import {
 } from './commands/git.js';
 import { promptForAgents, promptForArchitecture, promptForCi, runInit } from './commands/init.js';
 import { runKpiPr, runKpiRelease } from './commands/kpi.js';
+import { runPrSync } from './commands/pr.js';
 import { runMcpServer } from './commands/mcp.js';
 import { runReportCompliance, runReportDashboard, runReportQuality } from './commands/report.js';
 import { runReviewSubmit } from './commands/review.js';
@@ -24,6 +25,7 @@ import { runInspect } from './commands/inspect.js';
 import { runSearch } from './commands/search.js';
 import { runGraphIndex, runGraphQuery } from './commands/graph.js';
 import { runContextPack } from './commands/context.js';
+import { runPdacRecite } from './commands/pdac.js';
 import { parseDoctorTimeout, runDoctor } from './commands/doctor.js';
 import { runMigrate } from './commands/migrate.js';
 import { runChangeNew, runSddDeposit, runSddIntegrate, runSddVerify } from './commands/sdd.js';
@@ -35,6 +37,7 @@ import {
   runVerifyGherkin,
   runVerifyGovernance,
   runVerifyLicensesAsync,
+  runVerifyMutation,
   runVerifyPdac,
   runVerifyPrivacy,
   runVerifyQuality,
@@ -114,6 +117,7 @@ verifyCommand
   .option('--no-vuln', 'Disable dependency vulnerability scanning')
   .option('--skip-external-linters', 'Skip external polyglot linters and compilers')
   .option('--no-install-prompt', 'Do not prompt to install missing external tools')
+  .option('--with-mutation', 'Force evaluation of Mutation Testing Gate (AISDLC007)')
   .option('--json', 'Emit verification results in structured JSON format')
   .option('-F, --format <format>', 'Output format: text or json')
   .action(async (opts) => {
@@ -132,6 +136,43 @@ verifyCommand
       ratchet: opts.ratchet,
       skipExternalLinters: opts.skipExternalLinters,
       noInstallPrompt: opts.installPrompt === false,
+      withMutation: opts.withMutation,
+    });
+    process.exit(passed ? 0 : 1);
+  });
+
+verifyCommand
+  .command('mutation')
+  .description('Blocking Mutation Testing Gate (AISDLC007) with Polyglot Engines and CI Ratchet')
+  .option('-r, --root <path>', 'Project root directory')
+  .option('-p, --policy <path>', 'Path to quality-policy.yaml')
+  .option('--baseline <path>', 'Path to quality-baseline.json')
+  .option('--report <path>', 'Path to pre-generated mutation report')
+  .option('-e, --engine <engine>', 'Mutation engine override: stryker-js|stryker-net|pitest|mutmut|cargo-mutants|gremlins')
+  .option('-c, --config <path>', 'Path to Stryker config file (default: stryker.config.mjs)')
+  .option('--mutate <glob>', 'Comma-separated relative file globs to mutate')
+  .option('--incremental', 'Run Stryker in incremental mode')
+  .option('--update-baseline', 'Update mutation score baseline in quality-baseline.json')
+  .option('--ratchet', 'Enforce mutation score ratchet against baseline')
+  .option('--no-ratchet', 'Disable mutation score ratchet enforcement')
+  .option('--run', 'Force running mutation engine even when --report is specified')
+  .option('--json', 'Emit verification results in structured JSON format')
+  .option('-F, --format <format>', 'Output format: text or json')
+  .action((opts) => {
+    const passed = runVerifyMutation({
+      root: opts.root,
+      policy: opts.policy,
+      baseline: opts.baseline,
+      report: opts.report,
+      engine: opts.engine,
+      config: opts.config,
+      mutate: opts.mutate,
+      incremental: opts.incremental,
+      updateBaseline: opts.updateBaseline,
+      ratchet: opts.ratchet,
+      run: opts.run,
+      json: opts.json,
+      format: opts.format,
     });
     process.exit(passed ? 0 : 1);
   });
@@ -966,6 +1007,52 @@ contextCmd
   .action(async (taskId: string, opts) => {
     const code = await runContextPack(taskId, { root: opts.root, depth: opts.depth, json: opts.json });
     process.exit(code);
+  });
+
+const pdacCmd = program.command('pdac').description('Product Definition as Code (PDaC) commands');
+pdacCmd
+  .command('recite [target]')
+  .description('Explicitly recalculate PDaC citation digests on non-protected branches')
+  .option('-r, --root <path>', 'Repository root directory')
+  .option('--dry-run', 'Preview digest updates without modifying files')
+  .option('--json', 'Output result as deterministic JSON')
+  .action((target: string | undefined, opts) => {
+    const code = runPdacRecite(target, { root: opts.root, dryRun: opts.dryRun, json: opts.json });
+    process.exit(code);
+  });
+
+const prCmd = program.command('pr').description('Living Pull Request lifecycle tracker and resumption commands');
+prCmd
+  .command('sync')
+  .description('Render or idempotently synchronize the AI-SDLC PR lifecycle tracker block from on-disk SDD state')
+  .option('-c, --change <id>', 'Active change directory or CHG-* ID')
+  .option('--phase <phase>', 'Current lifecycle phase (step-0|step-1|step-2|checkpoint-1|step-4|step-5|checkpoint-2|step-6)')
+  .option('--task <taskId>', 'Active task ID override (TSK-* or NONE)')
+  .option('--checkpoint1 <status>', 'Checkpoint 1 status (pending|passed|blocked)')
+  .option('--checkpoint2 <status>', 'Checkpoint 2 status (pending|passed|blocked)')
+  .option('--next-role <role>', 'Next recommended specialist role')
+  .option('--branch <branch>', 'Working branch override')
+  .option('--stdin', 'Read existing PR body from stdin and emit merged PR body to stdout')
+  .option('-u, --update-file <path>', 'Workspace PR body or template file to update in-place')
+  .option('-f, --file <path>', 'Alias for --update-file')
+  .option('--json', 'Output structured JSON (PrLifecycleSyncResult)')
+  .option('-r, --root <path>', 'Project root directory')
+  .action((opts) => {
+    const ok = runPrSync({
+      change: opts.change,
+      phase: opts.phase,
+      task: opts.task,
+      checkpoint1: opts.checkpoint1,
+      checkpoint2: opts.checkpoint2,
+      nextRole: opts.nextRole,
+      branch: opts.branch,
+      stdin: opts.stdin,
+      updateFile: opts.updateFile,
+      file: opts.file,
+      json: opts.json,
+      root: opts.root,
+    });
+    process.exit(ok ? 0 : 1);
   });
 
 // Handle unknown commands gracefully

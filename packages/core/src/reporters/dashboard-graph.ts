@@ -5,7 +5,6 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
 import {
   CytoscapeEdgeData,
   CytoscapeElement,
@@ -14,6 +13,7 @@ import {
   GraphNodeStatus,
   TraceabilityRow,
 } from '../types/index.js';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import { verifyPdacGraph } from '../verifiers/pdac-graph.js';
 import { verifyTraceability } from '../verifiers/traceability.js';
 import { walkMdFiles } from '../utils/fs.js';
@@ -36,7 +36,7 @@ export interface ScannedArtifact {
 }
 
 const NON_GRAPH_TYPES = new Set([
-  'term', 'handoff', 'agent-handoff', 'tasks', 'task-plan',
+  'handoff', 'agent-handoff', 'tasks', 'task-plan',
   'spec-change-proposal', 'proposal', 'spec-design', 'spec-change-design',
   'design', 'delivery-spec', 'spec', 'pre-merge-audit-report',
   'user-design-feedback', 'release-kpis', 'session-telemetry',
@@ -44,12 +44,21 @@ const NON_GRAPH_TYPES = new Set([
   'architecture-glossary', 'dpia-request', 'privacy-policy',
 ]);
 
+const POISONED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+export function isSafeGraphId(id: string): boolean {
+  return Boolean(id) && !POISONED_KEYS.has(id);
+}
+
 const PREFIX_MAP: Record<string, { type: string; layer: GraphNodeLayer }> = {
   'ARCH-INTRO': { type: 'architecture-introduction', layer: 'product' },
   'JRN': { type: 'journey', layer: 'product' },
   'ACT-THREAT': { type: 'threat-actor', layer: 'product' },
   'ACT': { type: 'actor', layer: 'product' },
   'UC': { type: 'use-case', layer: 'product' },
+  'TERM': { type: 'domain-term', layer: 'product' },
+  'LC': { type: 'domain-lifecycle', layer: 'product' },
+  'SB': { type: 'structured-behaviour', layer: 'product' },
   'BR': { type: 'business-rule', layer: 'product' },
   'BC': { type: 'bounded-context', layer: 'product' },
   'ABUSE': { type: 'abuse-case', layer: 'product' },
@@ -59,6 +68,7 @@ const PREFIX_MAP: Record<string, { type: string; layer: GraphNodeLayer }> = {
   'SEC-ENC': { type: 'security-enclave', layer: 'architecture' },
   'CMP': { type: 'component', layer: 'architecture' },
   'ADR': { type: 'adr', layer: 'architecture' },
+  'CON': { type: 'constraint', layer: 'requirement' },
   'SEC-REQ': { type: 'security-requirement', layer: 'requirement' },
   'PRIV-REQ': { type: 'privacy-requirement', layer: 'requirement' },
 };
@@ -70,6 +80,9 @@ const TYPE_LOOKUP: Record<string, { type: string; layer: GraphNodeLayer }> = {
   'actor': { type: 'actor', layer: 'product' },
   'use-case': { type: 'use-case', layer: 'product' },
   'usecase': { type: 'use-case', layer: 'product' },
+  'domain-term': { type: 'domain-term', layer: 'product' },
+  'domain-lifecycle': { type: 'domain-lifecycle', layer: 'product' },
+  'structured-behaviour': { type: 'structured-behaviour', layer: 'product' },
   'business-rule': { type: 'business-rule', layer: 'product' },
   'bounded-context': { type: 'bounded-context', layer: 'product' },
   'rule': { type: 'business-rule', layer: 'product' },
@@ -81,6 +94,7 @@ const TYPE_LOOKUP: Record<string, { type: string; layer: GraphNodeLayer }> = {
   'component': { type: 'component', layer: 'architecture' },
   'architecture-decision-record': { type: 'adr', layer: 'architecture' },
   'adr': { type: 'adr', layer: 'architecture' },
+  'constraint': { type: 'constraint', layer: 'requirement' },
   'security-requirement': { type: 'security-requirement', layer: 'requirement' },
   'privacy-requirement': { type: 'privacy-requirement', layer: 'requirement' },
 };
@@ -89,7 +103,7 @@ export function classifyArtifactLayerAndType(
   id: string,
   declaredType: string
 ): { type: string; layer: GraphNodeLayer } | null {
-  if (NON_GRAPH_TYPES.has(declaredType) || /^(TERM|HOF|AHOF|CHG|DSG|SPEC|TSK|UDF|AUDIT|DPIA)-/.test(id)) {
+  if (!isSafeGraphId(id) || NON_GRAPH_TYPES.has(declaredType) || /^(HOF|AHOF|CHG|DSG|SPEC|TSK|UDF|AUDIT|DPIA)-/.test(id)) {
     return null;
   }
   for (const [prefix, mapping] of Object.entries(PREFIX_MAP)) {
@@ -99,21 +113,17 @@ export function classifyArtifactLayerAndType(
   return { type: declaredType || 'product', layer: 'product' };
 }
 
-function extractFrontmatter(fileContent: string): Record<string, unknown> | null {
-  const match = fileContent.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-  try {
-    return (yaml.load(match[1]) as Record<string, unknown>) || null;
-  } catch {
-    return null;
-  }
+function extractFrontmatter(fileContent: string, filePath = 'unknown'): Record<string, unknown> | null {
+  const res = parseSafeYamlFrontmatter(fileContent, filePath);
+  if (!res.ok || !res.data) return null;
+  return res.data;
 }
 
 function toScannedArtifact(filePath: string, relPath: string): ScannedArtifact | null {
   const fileContent = fs.readFileSync(filePath, 'utf-8');
-  const fm = extractFrontmatter(fileContent);
+  const fm = extractFrontmatter(fileContent, relPath);
   const id = typeof fm?.id === 'string' ? fm.id.trim() : '';
-  if (!id) return null;
+  if (!isSafeGraphId(id)) return null;
 
   const declaredType = typeof fm?.type === 'string' ? fm.type.trim() : '';
   const classified = classifyArtifactLayerAndType(id, declaredType);
@@ -157,14 +167,24 @@ export function scanWorkspaceArtifacts(rootDir: string) {
   return { scannedArtifactsMap, archViewByBasename };
 }
 
+const UPSTREAM_PREFIX_TYPES: ReadonlyArray<readonly [string, string]> = [
+  ['ARCH-INTRO-', 'architecture-introduction'],
+  ['ACT-', 'actor'],
+  ['UC-', 'use-case'],
+  ['TERM-', 'domain-term'],
+  ['LC-', 'domain-lifecycle'],
+  ['SB-', 'structured-behaviour'],
+  ['CON-', 'constraint'],
+  ['BR-', 'business-rule'],
+  ['ABUSE-', 'abuse-case'],
+  ['DATA-ASSET-', 'data-asset'],
+  ['PRIV-ROPA-', 'privacy-ropa'],
+];
+
 function resolveUpstreamType(u: string): string {
-  if (u.startsWith('ARCH-INTRO-')) return 'architecture-introduction';
-  if (u.startsWith('ACT-')) return 'actor';
-  if (u.startsWith('UC-')) return 'use-case';
-  if (u.startsWith('BR-')) return 'business-rule';
-  if (u.startsWith('ABUSE-')) return 'abuse-case';
-  if (u.startsWith('DATA-ASSET-')) return 'data-asset';
-  if (u.startsWith('PRIV-ROPA-')) return 'privacy-ropa';
+  for (const [prefix, type] of UPSTREAM_PREFIX_TYPES) {
+    if (u.startsWith(prefix)) return type;
+  }
   return 'product';
 }
 
@@ -271,27 +291,29 @@ function addTraceTestEdges(
   }
 }
 
+export function resolveReqNodeType(id: string): string {
+  if (id.startsWith('SEC-REQ-')) return 'security-requirement';
+  if (id.startsWith('PRIV-REQ-')) return 'privacy-requirement';
+  return id.startsWith('CON-') ? 'constraint' : 'requirement';
+}
+
+export function splitTraceList(raw: string): string[] {
+  return raw.split(',').map((s) => s.trim()).filter(Boolean);
+}
+
 function buildReqNode(r: TraceabilityRow, status: GraphNodeStatus): CytoscapeNodeData {
-  const reqType = r.id.startsWith('SEC-REQ-')
-    ? 'security-requirement'
-    : r.id.startsWith('PRIV-REQ-')
-      ? 'privacy-requirement'
-      : 'requirement';
   return {
     id: r.id,
     label: r.id,
     title: r.title,
-    type: reqType,
+    type: resolveReqNodeType(r.id),
     layer: 'requirement',
     status,
     content: r.content,
     filePath: r.filePath,
     details: { productStatus: r.productStatus, archStatus: r.archStatus, testStatus: r.testStatus, hofId: r.hofId },
-    upstream: r.productTraces.split(',').map((s) => s.trim()).filter(Boolean),
-    downstream: [
-      ...r.archTraces.split(',').map((s) => s.trim()).filter(Boolean),
-      ...r.testTraces.split(',').map((s) => s.trim()).filter(Boolean),
-    ],
+    upstream: splitTraceList(r.productTraces),
+    downstream: [...splitTraceList(r.archTraces), ...splitTraceList(r.testTraces)],
   };
 }
 
@@ -352,6 +374,7 @@ function ensureNodeExists(
   fallbackType?: string,
   fallbackLayer: GraphNodeLayer = 'product'
 ): void {
+  if (!isSafeGraphId(id)) return;
   if (!nodeMap.has(id)) {
     const classification = classifyArtifactLayerAndType(id, fallbackType || '');
     const type = classification?.type || fallbackType || 'product';
@@ -376,10 +399,12 @@ function connectTargets(
   defaultType?: string,
   defaultLayer: GraphNodeLayer = 'product'
 ): void {
+  if (!isSafeGraphId(sourceId)) return;
   const list = Array.isArray(rawTargets) ? rawTargets : (typeof rawTargets === 'string' ? [rawTargets] : []);
   for (const item of list) {
     if (typeof item === 'string' && item.trim()) {
       const targetId = item.trim();
+      if (!isSafeGraphId(targetId)) continue;
       ensureNodeExists(sourceId, nodeMap, defaultType, defaultLayer);
       ensureNodeExists(targetId, nodeMap, defaultType, defaultLayer);
       addEdge({ id: `edge-${sourceId}-${targetId}`, source: sourceId, target: targetId, label: relation, relation, status: 'COMPLIANT' });
@@ -410,18 +435,29 @@ function connectIntroRelationships(
   }
 }
 
+export function resolveJourneyPersona(fm: Record<string, unknown>): string | undefined {
+  if (typeof fm['primary-actor'] === 'string') return fm['primary-actor'];
+  if (typeof fm.persona === 'string') return fm.persona;
+  return typeof fm.actor === 'string' ? fm.actor : undefined;
+}
+
+export function resolveJourneyUseCases(fm: Record<string, unknown>): unknown {
+  const stepUcs = Array.isArray(fm.steps)
+    ? fm.steps.map((s) => (typeof s === 'string' ? s : String((s as Record<string, unknown>)?.['use-case'] ?? ''))).filter(Boolean)
+    : [];
+  return fm['related-use-cases'] || fm['use-cases'] || (stepUcs.length > 0 ? stepUcs : undefined);
+}
+
 function connectJourneyRelationships(
   art: ScannedArtifact,
   nodeMap: Map<string, CytoscapeNodeData>,
   addEdge: (e: CytoscapeEdgeData) => void
 ): void {
-  const fm = art.frontmatter;
-  const persona = typeof fm.persona === 'string' ? fm.persona : (typeof fm.actor === 'string' ? fm.actor : undefined);
+  const persona = resolveJourneyPersona(art.frontmatter);
   if (persona) {
     connectTargets(persona, [art.id], 'pursues', nodeMap, addEdge, 'actor', 'product');
   }
-  const relatedUcs = fm['related-use-cases'] || fm['use-cases'];
-  connectTargets(art.id, relatedUcs, 'decomposes-into', nodeMap, addEdge, 'use-case', 'product');
+  connectTargets(art.id, resolveJourneyUseCases(art.frontmatter), 'decomposes-into', nodeMap, addEdge, 'use-case', 'product');
 }
 
 function toList(val: unknown): string[] {
@@ -454,18 +490,42 @@ function connectUseCaseRelationships(
   }
   connectActors(fm['supporting-actors'] || fm['secondary-actors'], art.id, nodeMap, addEdge);
   connectRules(fm['governed-by'] || fm['business-rules'], art.id, nodeMap, addEdge);
+  connectTargets(art.id, fm['uses-terms'], 'uses-term', nodeMap, addEdge, 'domain-term', 'product');
 }
 
 function connectBusinessRuleRelationships(
   art: ScannedArtifact,
+  nodeMap: Map<string, CytoscapeNodeData>,
   addEdge: (e: CytoscapeEdgeData) => void
 ): void {
   for (const tgt of toList(art.frontmatter['governs'] || art.frontmatter['applies-to'])) {
     const t = tgt.trim();
-    if (t) {
+    if (t && isSafeGraphId(t)) {
       addEdge({ id: `edge-${art.id}-${t}`, source: art.id, target: t, label: 'governs', relation: 'governs', status: 'COMPLIANT' });
     }
   }
+  connectTargets(art.id, art.frontmatter['uses-terms'], 'uses-term', nodeMap, addEdge, 'domain-term', 'product');
+}
+
+export function connectLifecycleRelationships(
+  art: ScannedArtifact,
+  nodeMap: Map<string, CytoscapeNodeData>,
+  addEdge: (e: CytoscapeEdgeData) => void
+): void {
+  const fm = art.frontmatter;
+  connectTargets(art.id, fm.subject, 'governs-term', nodeMap, addEdge, 'domain-term', 'product');
+  connectTargets(art.id, fm['uses-terms'], 'uses-term', nodeMap, addEdge, 'domain-term', 'product');
+}
+
+export function connectStructuredBehaviourRelationships(
+  art: ScannedArtifact,
+  nodeMap: Map<string, CytoscapeNodeData>,
+  addEdge: (e: CytoscapeEdgeData) => void
+): void {
+  const fm = art.frontmatter;
+  connectTargets(art.id, fm.illustrates, 'illustrates', nodeMap, addEdge, 'requirement', 'requirement');
+  connectTargets(art.id, fm['covers-transition'], 'covers-transition', nodeMap, addEdge, 'domain-lifecycle', 'product');
+  connectTargets(art.id, fm['uses-terms'], 'uses-term', nodeMap, addEdge, 'domain-term', 'product');
 }
 
 function connectSecondaryThreatActors(actors: unknown, targetId: string, nodeMap: Map<string, CytoscapeNodeData>, addEdge: (e: CytoscapeEdgeData) => void): void {
@@ -541,29 +601,47 @@ function connectPrivacyRopaRelationships(
   }
 }
 
+export function connectVerificationScenarios(
+  art: ScannedArtifact,
+  nodeMap: Map<string, CytoscapeNodeData>,
+  addEdge: (e: CytoscapeEdgeData) => void
+): void {
+  const verif = art.frontmatter.verification;
+  if (!Array.isArray(verif)) return;
+  for (const v of verif) {
+    const ref = v && typeof v === 'object' ? (v as Record<string, unknown>)['scenario-ref'] : undefined;
+    if (typeof ref === 'string') {
+      connectTargets(art.id, ref, 'verified-by-scenario', nodeMap, addEdge, 'structured-behaviour', 'product');
+    }
+  }
+}
+
+export function connectReverseRequirementLinks(
+  artId: string,
+  rawIds: unknown,
+  relation: string,
+  targetType: string,
+  nodeMap: Map<string, CytoscapeNodeData>,
+  addEdge: (e: CytoscapeEdgeData) => void
+): void {
+  for (const item of toList(rawIds)) {
+    const id = item.trim();
+    if (id) connectTargets(id, [artId], relation, nodeMap, addEdge, targetType, 'product');
+  }
+}
+
 function connectRequirementMitigations(
   art: ScannedArtifact,
   nodeMap: Map<string, CytoscapeNodeData>,
   addEdge: (e: CytoscapeEdgeData) => void
 ): void {
-  for (const ab of toList(art.frontmatter['mitigates-abuse-case'])) {
-    const id = ab.trim();
-    if (id) {
-      connectTargets(id, [art.id], 'mitigated-by', nodeMap, addEdge, 'abuse-case', 'product');
-    }
-  }
-  for (const ropa of toList(art.frontmatter['governs-ropa'])) {
-    const id = ropa.trim();
-    if (id) {
-      connectTargets(id, [art.id], 'mitigated-by', nodeMap, addEdge, 'privacy-ropa', 'product');
-    }
-  }
-  for (const asset of toList(art.frontmatter['protects-data-assets'])) {
-    const id = asset.trim();
-    if (id) {
-      connectTargets(id, [art.id], 'governs', nodeMap, addEdge, 'data-asset', 'product');
-    }
-  }
+  const fm = art.frontmatter;
+  connectTargets(art.id, fm['uses-terms'], 'uses-term', nodeMap, addEdge, 'domain-term', 'product');
+  connectTargets(art.id, fm['derived-from'] || fm['derives-from'], 'derived-from', nodeMap, addEdge, 'use-case', 'product');
+  connectVerificationScenarios(art, nodeMap, addEdge);
+  connectReverseRequirementLinks(art.id, fm['mitigates-abuse-case'], 'mitigated-by', 'abuse-case', nodeMap, addEdge);
+  connectReverseRequirementLinks(art.id, fm['governs-ropa'], 'mitigated-by', 'privacy-ropa', nodeMap, addEdge);
+  connectReverseRequirementLinks(art.id, fm['protects-data-assets'], 'governs', 'data-asset', nodeMap, addEdge);
 }
 
 function connectAdrRelationships(art: ScannedArtifact, nodeMap: Map<string, CytoscapeNodeData>, addEdge: (e: CytoscapeEdgeData) => void): void {
@@ -575,16 +653,20 @@ function connectAdrRelationships(art: ScannedArtifact, nodeMap: Map<string, Cyto
   }
 }
 
+export function resolveBcComponentIds(art: ScannedArtifact): string[] {
+  const cmps = toList(art.frontmatter['components-involved'] || art.frontmatter.components);
+  if (cmps.length > 0) return cmps;
+  return Array.from(new Set((art.content || '').match(/\bCMP-[A-Z0-9]+(?:-[A-Z0-9]+)*\b/g) || []));
+}
+
 function connectBoundedContextRelationships(
   art: ScannedArtifact,
   nodeMap: Map<string, CytoscapeNodeData>,
   addEdge: (e: CytoscapeEdgeData) => void
 ): void {
-  for (const cmp of toList(art.frontmatter['components-involved'] || art.frontmatter.components)) {
+  for (const cmp of resolveBcComponentIds(art)) {
     const id = cmp.trim();
-    if (id) {
-      connectTargets(art.id, [id], 'encompasses', nodeMap, addEdge, 'component', 'architecture');
-    }
+    if (id) connectTargets(art.id, [id], 'encompasses', nodeMap, addEdge, 'component', 'architecture');
   }
 
   const cm = art.frontmatter['context-mapping'] as Record<string, unknown> | undefined;
@@ -613,10 +695,13 @@ const CONNECTOR_MAP: Record<string, ConnectorFn> = {
   'architecture-introduction': connectIntroRelationships,
   'journey': connectJourneyRelationships,
   'use-case': connectUseCaseRelationships,
-  'business-rule': (art, _map, addEdge) => connectBusinessRuleRelationships(art, addEdge),
+  'domain-lifecycle': connectLifecycleRelationships,
+  'structured-behaviour': connectStructuredBehaviourRelationships,
+  'business-rule': connectBusinessRuleRelationships,
   'abuse-case': connectAbuseCaseRelationships,
   'data-asset': connectDataAssetRelationships,
   'privacy-ropa': connectPrivacyRopaRelationships,
+  'constraint': connectRequirementMitigations,
   'requirement': connectRequirementMitigations,
   'security-requirement': connectRequirementMitigations,
   'privacy-requirement': connectRequirementMitigations,

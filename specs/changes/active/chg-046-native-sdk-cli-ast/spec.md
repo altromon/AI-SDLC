@@ -7,6 +7,10 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-046-NATIVE-SDK-CLI-AST"
   - "@automated"
+citations:
+  - id: FR-046-NATIVE-SDK-CLI-AST-001
+    digest: sha256:33a1dac3339cdf0b812a6081544e8a6ff35c90f195741f3f934e61832db5211b
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-046-NATIVE-SDK-CLI-AST

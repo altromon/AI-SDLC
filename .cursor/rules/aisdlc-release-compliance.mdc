@@ -18,7 +18,7 @@ Use this skill when **closing a release milestone (`release/vX.Y.Z`), preparing 
 2. Generate CycloneDX 1.5 SBOM and legal attributions: `npx aisdlc verify licenses --sbom reports/sbom.cdx.json --notices THIRD_PARTY_NOTICES.md`.
 
 ### Step 2: Regulatory Compliance Evidence Bundle
-1. Generate the deterministic evidence bundle (EU AI Act, ISO 42001, NIST SSDF, OSCAL, in-toto provenance) via `npx aisdlc report compliance --strict --offline` (use `--dry-run` to preview, `--keyless` for OIDC attestation claims).
+1. Generate the deterministic evidence bundle (EU AI Act, ISO 42001, NIST SSDF, OSCAL, in-toto provenance) via `npx aisdlc report compliance --strict --offline` (use `--dry-run` to preview, `--keyless` for OIDC attestation claims) alongside `reports/verification-evidence.json` (`pdac-verification-evidence/v1alpha1`) and `npx aisdlc pdac recite`.
 2. Verify `reports/audit-evidence-bundle.json` is valid and free of unmasked PII/secrets (DLP sanitized).
 
 ### Step 3: Release KPIs, Reports & Highest-Precedence SemVer
@@ -28,8 +28,8 @@ Use this skill when **closing a release milestone (`release/vX.Y.Z`), preparing 
 4. Open the Release PR for human Tech Lead approval and SemVer tagging (never auto-approve or auto-merge).
 # Release Compliance & SemVer Reference
 
-## Regulatory Compliance Evidence Bundle
-`npx aisdlc report compliance --strict --offline` generates `reports/audit-evidence-bundle.json` mapping all 12 Quality Gates to EU AI Act, ISO 42001, NIST SSDF, OSCAL, and in-toto provenance.
+## Regulatory Compliance & Verification Evidence Bundle
+`npx aisdlc report compliance --strict --offline` generates `reports/audit-evidence-bundle.json` mapping all 12 Quality Gates to EU AI Act, ISO 42001, NIST SSDF, OSCAL, and in-toto provenance, complemented by `reports/verification-evidence.json` (`pdac-verification-evidence/v1alpha1`) and `npx aisdlc pdac recite`.
 
 ## Highest-Precedence SemVer Rule
 When consolidating multiple increments in a single release or PR, apply **only one** version bump matching the highest friction profile:

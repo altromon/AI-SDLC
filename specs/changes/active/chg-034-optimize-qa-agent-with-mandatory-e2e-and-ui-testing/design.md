@@ -12,11 +12,12 @@ status: approved
 contracts: []
 citations:
   - id: UC-026-AGENT-NATIVE-CONFIGS
-    digest: sha256:36b9a61c13c5fc0ca219251871049de03a2c4ebfcd32405e134c51a21265fe37
+    digest: sha256:44a9c9629e38d6b8509400ce4a72435e20ee1855f9a70b15b8fc8f99a8bef527
     comment: Citación de use-case (Configuración Nativa y Prevención de Deriva para Agentes)
   - id: FR-026-AGENT-NATIVE-CONFIGS-001
-    digest: sha256:150eac6d377c0af3a7668f11b320d127bf3244b3da3623f3747b4c3eec358c31
+    digest: sha256:f761025e4059eefe7e5d2b2762bb1ebef5d16961806c802c2c37ac693f2f3ca9
     comment: Requerimiento derivado de UC-026-AGENT-NATIVE-CONFIGS
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-034-OPTIMIZE-QA-AGENT-WITH-MANDATORY-E2E-AND-UI-TESTING
