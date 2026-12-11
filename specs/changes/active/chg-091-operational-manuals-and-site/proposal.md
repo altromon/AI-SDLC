@@ -1,37 +1,38 @@
 ---
 id: CHG-091-OPERATIONAL-MANUALS-AND-SITE
 type: spec-change-proposal
-title: "Maintain v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard"
+title: Maintain v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard
 status: draft
-author: "agent-system-architect"
-handoff: "HOF-CHG-091-OPERATIONAL-MANUALS-AND-SITE"
+author: agent-system-architect
+handoff: HOF-CHG-091-OPERATIONAL-MANUALS-AND-SITE
 pdac-scope: cited
 citations:
   - id: UC-091-OPERATIONAL-MANUALS-AND-SITE
-    digest: sha256:1dd94b7a59c3775bc21ddc72bd08f7c12faee352626081237b3e08b8806adcf5
-    comment: Primary Use Case for CHG-091 (GitHub Issue #255, 1 UC = 1 CHG)
+    digest: sha256:df05c5a8e21cabad19dc086775026077a6494b34a2a21bd13d298429cb2b6977
+    comment: Primary Use Case for CHG-091 (GitHub Issue
   - id: BR-SPEC-TRACEABILITY-INVARIANT
     digest: sha256:7edac9050433a4e89b3c0c13689cdc81d6ce16937d08ab462c271ce4612867fe
     comment: Canonical traceability invariant governing UC-091
   - id: SB-091-NOMINAL-MANUALS-AND-SITE
-    digest: sha256:5b7499fc81cbc9717dbe4003ab4ed41cb05ff86e68f7aa675e922760c1411fa5
+    digest: sha256:2679f7172086ddf880081cb6cc8e33a962d2ac6f7db59442faf7199ecb57adf0
     comment: Nominal structured behaviour verifying 100% manual coverage, doc alignment, site dashboard, and 6.0.0 preservation
   - id: SB-091-FAIL-1-MANUALS-COVERAGE-GUARD
-    digest: sha256:9a186b8a12d29464c1b714888e0f0b90ef8b4174f466c9ffde14ff14ab04c8c7
+    digest: sha256:70e3bfed38ad3a4de8e498c8e8271b845c356b4a7c2bb21b3c60ad5d68b7b77d
     comment: Failure scenario verifying detection of manual coverage gaps, missing diagnostic codes, and version drift from 6.0.0
   - id: CMP-CORE
-    digest: sha256:231c580d2a929e08a8aa3fb08263b570d12d4d0cb5c3b8231aaf06d1c354d188
+    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
     comment: Core engine component owning verifyManuals, dashboard generator, and diagnostic registries
   - id: CMP-CLI
-    digest: sha256:d3c762bfd60e71a512179e0fb0ea2bafc73bba84ec55377defa849f56470688e
+    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
     comment: CLI driving adapter exposing report dashboard, verify commands, and manuals workflows
   - id: CMP-MCP-SERVER
-    digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
+    digest: sha256:712112abd67def3509749804779698abd4dac6ce3a9b70dee530f057f3dfba31
     comment: MCP server adapter documented across READMEs and operational manuals
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:1ccbfb95b45a9b42cf7a7050a68ba7151eb57cc9d19459f54f60ef35a98fee3a
+    digest: sha256:bf28d50e9d044b04c737566d61df739c5fc724a7fcaeb42262c323119ac8a7b7
     comment: PDaC v0.3 engine component owning PRODUCT001-113 and AISDLC001-008 diagnostic registries and TERM/LC/SB/CON graph nodes
 ---
+
 
 # Change Proposal: CHG-091-OPERATIONAL-MANUALS-AND-SITE (GitHub Issue #255)
 

@@ -2,7 +2,7 @@
 id: SB-091-FAIL-1-MANUALS-COVERAGE-GUARD
 type: structured-behaviour
 title: Detect Incomplete Manual Coverage, Missing Diagnostic Codes, or Unintended Version Bump Beyond 6.0.0
-status: draft
+status: active
 illustrates:
   - UC-091-OPERATIONAL-MANUALS-AND-SITE
 given:
@@ -13,6 +13,7 @@ then:
   - the dashboard Operational Manuals tab reflects the coverage gap rather than reporting 100%
   - version consistency verification flags any manifest drift away from 6.0.0
 ---
+
 
 
 ## Intent

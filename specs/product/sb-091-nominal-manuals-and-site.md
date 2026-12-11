@@ -2,7 +2,7 @@
 id: SB-091-NOMINAL-MANUALS-AND-SITE
 type: structured-behaviour
 title: Generate Complete v6.0.0 Operational Manuals, Align Documentation, and Regenerate GitHub Pages Dashboard
-status: draft
+status: active
 illustrates:
   - UC-091-OPERATIONAL-MANUALS-AND-SITE
 given:
@@ -16,6 +16,7 @@ then:
   - site/index.html is updated and site/dashboard.html renders PDaC v0.3 nodes (TERM, LC, SB, CON) and the Operational Manuals tab at 100% coverage
   - all version manifests remain at 6.0.0 without bumping to 7.0.0
 ---
+
 
 
 ## Intent

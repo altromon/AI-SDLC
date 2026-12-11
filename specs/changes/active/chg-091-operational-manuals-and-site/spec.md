@@ -15,13 +15,13 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-091-OPERATIONAL-MANUALS-AND-SITE
-    digest: sha256:1dd94b7a59c3775bc21ddc72bd08f7c12faee352626081237b3e08b8806adcf5
+    digest: sha256:df05c5a8e21cabad19dc086775026077a6494b34a2a21bd13d298429cb2b6977
   - id: BR-SPEC-TRACEABILITY-INVARIANT
     digest: sha256:7edac9050433a4e89b3c0c13689cdc81d6ce16937d08ab462c271ce4612867fe
   - id: SB-091-NOMINAL-MANUALS-AND-SITE
-    digest: sha256:5b7499fc81cbc9717dbe4003ab4ed41cb05ff86e68f7aa675e922760c1411fa5
+    digest: sha256:2679f7172086ddf880081cb6cc8e33a962d2ac6f7db59442faf7199ecb57adf0
   - id: SB-091-FAIL-1-MANUALS-COVERAGE-GUARD
-    digest: sha256:9a186b8a12d29464c1b714888e0f0b90ef8b4174f466c9ffde14ff14ab04c8c7
+    digest: sha256:70e3bfed38ad3a4de8e498c8e8271b845c356b4a7c2bb21b3c60ad5d68b7b77d
 ---
 
 # Delivery Specification: CHG-091-OPERATIONAL-MANUALS-AND-SITE

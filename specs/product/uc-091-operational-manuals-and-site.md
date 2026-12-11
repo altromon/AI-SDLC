@@ -2,7 +2,7 @@
 id: UC-091-OPERATIONAL-MANUALS-AND-SITE
 type: use-case
 title: Maintain v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard
-status: draft
+status: active
 primary-actor: ACT-HUMAN-ENGINEER
 supporting-actors:
   - ACT-AI-AGENT
@@ -10,6 +10,7 @@ supporting-actors:
 governed-by:
   - BR-SPEC-TRACEABILITY-INVARIANT
 ---
+
 
 
 # UC-091-OPERATIONAL-MANUALS-AND-SITE: Maintain v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard

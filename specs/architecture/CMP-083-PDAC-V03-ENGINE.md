@@ -14,6 +14,7 @@ implements-use-cases:
   - UC-083-PDAC-V03-CORE
   - UC-084-GHERKIN-SB-LC-COMPILER
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
+  - UC-091-OPERATIONAL-MANUALS-AND-SITE
 satisfies-requirements:
   - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
   - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
@@ -81,6 +82,7 @@ citations:
 
 
 
+
 # CMP-083-PDAC-V03-ENGINE: Deterministic PDaC v0.3 Core Validation, Digest, and Policy Engine
 
 ## 1. Responsibility and Hexagonal Boundaries (Ports & Adapters)
@@ -135,6 +137,7 @@ flowchart TD
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-091-operational-manuals-and-site | chg-091-operational-manuals-and-site |
 | **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |
 | **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-084-gherkin-sb-lc-compiler | chg-084-gherkin-sb-lc-compiler |
 | **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |

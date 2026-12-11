@@ -21,7 +21,7 @@ tasks:
       method: command-verification
       command-or-criteria: node packages/cli/dist/index.js verify schemas && pnpm test -- manuals
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-083-PDAC-V03-ENGINE
@@ -42,7 +42,7 @@ tasks:
       method: file-inspection
       command-or-criteria: node packages/cli/dist/index.js verify governance && node packages/cli/dist/index.js verify friction chg-091-operational-manuals-and-site
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -59,7 +59,7 @@ tasks:
       method: command-verification
       command-or-criteria: node packages/cli/dist/index.js report dashboard -o site/dashboard.html
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
@@ -79,7 +79,7 @@ tasks:
       method: cucumber-bdd
       command-or-criteria: pnpm test && pnpm run test:bdd && pnpm run verify:all && pnpm run typecheck
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     implements-components:
       - CMP-CORE
       - CMP-CLI
