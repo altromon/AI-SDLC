@@ -13,7 +13,7 @@ governance-summary:
   high-risk-manual-count: 0
 tasks:
   - id: TSK-091-01
-    title: Author English operational manuals (manuals/man-user-aisdlc.md with 100% JRN/UC + PRODUCT001-113 & AISDLC001-008 catalog; manuals/man-prod-aisdlc.md with 100% CMP & SEC-ENC) and align examples/sentinel-core/manuals/ for v6.0.0 / PDaC v0.3
+    title: "Author English operational manuals (manuals/man-user-aisdlc.md with 100% JRN/UC + all 58 canonical diagnostic codes: 50 active PRODUCT* across PRODUCT001-113 with reserved gaps noted & 8 AISDLC001-008; manuals/man-prod-aisdlc.md with 100% CMP & SEC-ENC) and align examples/sentinel-core/manuals/ for v6.0.0 / PDaC v0.3"
     complexity: MEDIUM
     risk-level: MEDIUM
     autonomy-mode: HUMAN_REVIEW_PLAN
@@ -48,8 +48,6 @@ tasks:
       - CMP-CLI
       - CMP-MCP-SERVER
       - CMP-083-PDAC-V03-ENGINE
-    implements-contracts:
-      - DocsAlignmentContract.verifyVersionFreeze600
     satisfies-requirements:
       - UC-091-OPERATIONAL-MANUALS-AND-SITE
   - id: TSK-091-03
@@ -67,12 +65,13 @@ tasks:
       - CMP-CLI
       - CMP-083-PDAC-V03-ENGINE
     implements-contracts:
-      - DashboardReporterContract.generateDashboardHtml
+      - DashboardReporterContract.generateDashboardReport
+      - DashboardReporterContract.renderDashboardHtml
       - ManualsVerificationContract.verifyManuals
     satisfies-requirements:
       - UC-091-OPERATIONAL-MANUALS-AND-SITE
   - id: TSK-091-04
-    title: Implement executable BDD step definitions and verification tests for SB-091-NOMINAL-MANUALS-AND-SITE and SB-091-FAIL-1-MANUALS-COVERAGE-GUARD verifying strict 100% manuals coverage (root & sentinel-core), diagnostic code catalog completeness, and 6.0.0 version freeze
+    title: Implement executable BDD step definitions (sb-091-nominal, sb-091-fail-1, and spec-chg-091-operational-manuals-and-site.steps.ts) and verification tests asserting strict 100% manuals coverage (root & sentinel-core), all 58 canonical diagnostic codes, and 6.0.0 version freeze
     complexity: MEDIUM
     risk-level: LOW
     autonomy-mode: AUTONOMOUS
@@ -89,8 +88,8 @@ tasks:
     implements-contracts:
       - ManualsVerificationContract.scanManualsInWorkspace
       - ManualsVerificationContract.verifyManuals
-      - DashboardReporterContract.generateDashboardHtml
-      - DocsAlignmentContract.verifyVersionFreeze600
+      - DashboardReporterContract.generateDashboardReport
+      - DashboardReporterContract.renderDashboardHtml
     satisfies-requirements:
       - UC-091-OPERATIONAL-MANUALS-AND-SITE
       - BR-SPEC-TRACEABILITY-INVARIANT
@@ -121,7 +120,7 @@ superseded-by: null
 - **Components**: `CMP-CORE`, `CMP-083-PDAC-V03-ENGINE`, `CMP-CLI`, `CMP-MCP-SERVER`
 - **Requirements**: `UC-091-OPERATIONAL-MANUALS-AND-SITE`, `BR-SPEC-TRACEABILITY-INVARIANT`
 - **Scope**:
-  - Author `manuals/man-user-aisdlc.md` (`id: MAN-USER-AISDLC`, `type: user-manual`) in English covering 100% of active `JRN-*` and `UC-*` artifacts plus the complete `PRODUCT001`–`PRODUCT113` and `AISDLC001`–`AISDLC008` error/warning diagnostic catalog.
+  - Author `manuals/man-user-aisdlc.md` (`id: MAN-USER-AISDLC`, `type: user-manual`) in English covering 100% of active `JRN-*` and `UC-*` artifacts plus all **58 canonical implemented diagnostic codes** cross-checked against `packages/core/src/`: the **50** active `PRODUCT*` codes spanning `PRODUCT001`–`PRODUCT113` (explicitly noting reserved/unassigned numeric gaps) plus all **8** `AISDLC001`–`AISDLC008` codes.
   - Author `manuals/man-prod-aisdlc.md` (`id: MAN-PROD-AISDLC`, `type: production-manual`) in English covering 100% of active `CMP-*` components and any active `SEC-ENC-*` enclaves.
   - Update `examples/sentinel-core/manuals/MAN-USER-SENTINELCORE.md` and `examples/sentinel-core/manuals/MAN-PROD-SENTINELCORE.md` for v6.0.0 and PDaC v0.3 alignment.
 - **Verification**: `node packages/cli/dist/index.js verify schemas && pnpm test -- manuals`
@@ -153,7 +152,7 @@ superseded-by: null
 - **Components**: `CMP-CORE`, `CMP-CLI`, `CMP-MCP-SERVER`, `CMP-083-PDAC-V03-ENGINE`
 - **Requirements**: `UC-091-OPERATIONAL-MANUALS-AND-SITE`, `BR-SPEC-TRACEABILITY-INVARIANT`
 - **Scope**:
-  - Implement executable Cucumber BDD step definitions for `SB-091-NOMINAL-MANUALS-AND-SITE` and `SB-091-FAIL-1-MANUALS-COVERAGE-GUARD` plus automated verification tests asserting `verifyManuals({ strict: true })` at 100% for both root and `examples/sentinel-core`, complete `PRODUCT001`–`113` and `AISDLC001`–`008` catalog coverage, dashboard Operational Manuals coverage, and `6.0.0` version preservation.
+  - Implement executable Cucumber BDD step definitions across all three `CHG-091` step files (`tests/steps/sb-091-nominal-manuals-and-site.steps.ts`, `tests/steps/sb-091-fail-1-manuals-coverage-guard.steps.ts`, and `tests/steps/spec-chg-091-operational-manuals-and-site.steps.ts` for full `AISDLC005` compliance) plus automated verification tests asserting `verifyManuals({ strict: true })` at 100% for both root and `examples/sentinel-core`, complete coverage of all 58 canonical diagnostic codes (50 active `PRODUCT*` across `PRODUCT001`–`113` with reserved gaps noted + 8 `AISDLC001`–`008`) cross-checked against `packages/core/src/`, dashboard Operational Manuals coverage, and `6.0.0` version preservation across all package manifests and `.aisdlc.json`.
   - Emit fresh `reports/verification-evidence.json` and confirm full test, BDD, typecheck, and Quality Gate compliance.
 - **Verification**: `pnpm test && pnpm run test:bdd && pnpm run verify:all && pnpm run typecheck`
 
@@ -164,3 +163,4 @@ superseded-by: null
 | Version | Date | Author / Agent | Change Description | Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **1.0.0** | 2026-12-11 | agent-system-architect | Complete verifiable task plan (TSK-091-01..04) under `profile: major` with `6.0.0` version-freeze constraint | CHG-091-OPERATIONAL-MANUALS-AND-SITE |
+| **1.1.0** | 2026-12-11 | agent-system-architect | Checkpoint 1 Remediation (Round 1): aligned `implements-contracts` with `generateDashboardReport`/`renderDashboardHtml`, removed `DocsAlignmentContract.verifyVersionFreeze600`, clarified 58 canonical diagnostic codes (50 active `PRODUCT*` + 8 `AISDLC*`), and included `spec-chg-091-operational-manuals-and-site.steps.ts` in `TSK-091-04` | CHG-091-OPERATIONAL-MANUALS-AND-SITE |

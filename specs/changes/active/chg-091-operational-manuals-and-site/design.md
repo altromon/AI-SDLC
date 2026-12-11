@@ -18,8 +18,8 @@ pdac-scope: cited
 contracts:
   - ManualsVerificationContract.scanManualsInWorkspace
   - ManualsVerificationContract.verifyManuals
-  - DashboardReporterContract.generateDashboardHtml
-  - DocsAlignmentContract.verifyVersionFreeze600
+  - DashboardReporterContract.generateDashboardReport
+  - DashboardReporterContract.renderDashboardHtml
 citations:
   - id: UC-091-OPERATIONAL-MANUALS-AND-SITE
     digest: sha256:1dd94b7a59c3775bc21ddc72bd08f7c12faee352626081237b3e08b8806adcf5
@@ -59,7 +59,7 @@ citations:
   - `packages/core/src/verifiers/manuals.ts` (`scanManualsInWorkspace` and `verifyManuals`) scans `manuals/`, `specs/manuals/`, and `docs/manuals/` for `MAN-USER-*` (`type: user-manual`) and `MAN-PROD-*` (`type: production-manual`) documents.
   - Because `CHG-091` uses `profile: major`, `verifyManuals` automatically activates `STRICT_RELEASE` enforcement (`isStrictEnforcement` returns `true` when `profile === 'major'`), turning any uncovered `JRN-*`, `UC-*`, `CMP-*`, or `SEC-ENC-*` into a blocking violation.
   - Authoring `manuals/man-user-aisdlc.md` (`id: MAN-USER-AISDLC`) and `manuals/man-prod-aisdlc.md` (`id: MAN-PROD-AISDLC`) in **English** directly under `manuals/` guarantees deterministic discovery by both `verifyManuals` and the dashboard generator.
-  - `manuals/man-user-aisdlc.md` includes frontmatter `journeys-covered` and `use-cases-covered` covering 100% of active `JRN-*` and `UC-*` artifacts, plus a complete English reference catalog of all `PRODUCT001`–`PRODUCT113` and `AISDLC001`–`AISDLC008` diagnostic codes sourced from `CMP-083-PDAC-V03-ENGINE`.
+  - `manuals/man-user-aisdlc.md` includes frontmatter `journeys-covered` and `use-cases-covered` covering 100% of active `JRN-*` and `UC-*` artifacts, plus a complete English reference catalog of all **58 canonical implemented diagnostic codes** found in `packages/core/src/`: the **50** active `PRODUCT*` codes spanning `PRODUCT001`–`PRODUCT113` (explicitly noting reserved/unassigned numeric gaps) plus all **8** `AISDLC001`–`AISDLC008` codes, cross-checked directly against `packages/core/src/` (`CMP-083-PDAC-V03-ENGINE`).
   - `manuals/man-prod-aisdlc.md` includes frontmatter `components-covered` and `enclaves-involved` covering 100% of active `CMP-*` components (from both `architecture/components/` and `specs/architecture/`) and any active `SEC-ENC-*` enclaves, plus v6.0.0 operational runbooks for `CMP-CORE`, `CMP-CLI`, `CMP-MCP-SERVER`, and `CMP-083-PDAC-V03-ENGINE`.
   - `examples/sentinel-core/manuals/MAN-USER-SENTINELCORE.md` and `examples/sentinel-core/manuals/MAN-PROD-SENTINELCORE.md` are updated for v6.0.0 / PDaC v0.3 alignment and must pass `verifyManuals({ rootDir: 'examples/sentinel-core', strict: true })` at 100%.
 - **Package & Process Documentation (`CMP-CORE`, `CMP-CLI`, `CMP-MCP-SERVER`, `CMP-083-PDAC-V03-ENGINE`)**:
@@ -97,7 +97,7 @@ flowchart TD
 
     subgraph Verification["BDD & Strict Gates (TSK-091-04)"]
         VMAN["verifyManuals({ strict: true }) (CMP-CORE)"]
-        BDD["tests/steps/sb-091-*.steps.ts & verification tests"]
+        BDD["tests/steps/sb-091-*.steps.ts & spec-chg-091-*.steps.ts"]
         VFREEZE["Version Freeze Guard (6.0.0 preserved)"]
     end
 
@@ -146,10 +146,10 @@ sequenceDiagram
 2. **`ManualsVerificationContract.verifyManuals`**:
    - Executes in strict mode (`{ strict: true }`, also auto-enabled by `profile: major`), verifying `userCoveragePct === 100`, `productionCoveragePct === 100`, `uncoveredJourneys.length === 0`, `uncoveredUseCases.length === 0`, `uncoveredComponents.length === 0`, `uncoveredEnclaves.length === 0`, and `violations.length === 0`.
    - Fails closed with explicit `violations` when any manual is missing or any active `JRN-*`, `UC-*`, `CMP-*`, or `SEC-ENC-*` is omitted.
-3. **`DashboardReporterContract.generateDashboardHtml`**:
+3. **`DashboardReporterContract.generateDashboardReport` & `DashboardReporterContract.renderDashboardHtml`**:
    - Regenerates `site/dashboard.html` embedding PDaC v0.3 node types (`TERM`, `LC`, `SB`, `CON`) and the Operational Manuals tab reporting 100% coverage (and reflecting coverage gaps when manuals are incomplete).
-4. **`DocsAlignmentContract.verifyVersionFreeze600`**:
-   - Verifies root `package.json`, `packages/core/package.json`, `packages/cli/package.json`, `packages/mcp/package.json`, and `.aisdlc.json` remain pinned at `6.0.0` with no `.changeset/*.md` bumping to `7.0.0`, and verifies `manuals/man-user-aisdlc.md` documents every canonical `PRODUCT001`–`PRODUCT113` and `AISDLC001`–`AISDLC008` code.
+4. **Executable BDD Step Coverage (`AISDLC005`) & `6.0.0` Version-Freeze Verification**:
+   - `TSK-091-04` implements executable Cucumber step definitions across all three generated step files (`tests/steps/sb-091-nominal-manuals-and-site.steps.ts`, `tests/steps/sb-091-fail-1-manuals-coverage-guard.steps.ts`, and `tests/steps/spec-chg-091-operational-manuals-and-site.steps.ts`) plus automated tests verifying: (a) root `package.json`, `packages/core/package.json`, `packages/cli/package.json`, `packages/mcp/package.json`, and `.aisdlc.json` remain pinned at `6.0.0` with no `.changeset/*.md` bumping to `7.0.0`, and (b) `manuals/man-user-aisdlc.md` documents all 58 canonical implemented diagnostic codes (50 active `PRODUCT*` codes across `PRODUCT001`–`PRODUCT113` with reserved/unassigned gaps explicitly noted, plus all 8 `AISDLC001`–`AISDLC008` codes) cross-checked against `packages/core/src/`.
 
 ---
 
@@ -164,3 +164,4 @@ sequenceDiagram
 | Version | Date | Author | Change Description | Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **1.0.0** | 2026-12-11 | agent-system-architect | Initial technical design for CHG-091 (v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard under `profile: major` with `6.0.0` version freeze) | CHG-091-OPERATIONAL-MANUALS-AND-SITE |
+| **1.1.0** | 2026-12-11 | agent-system-architect | Checkpoint 1 Remediation (Round 1): aligned contracts with real `@aisdlc/core` exports (`generateDashboardReport`, `renderDashboardHtml`), removed non-existent `verifyVersionFreeze600` contract, specified exact 58 canonical diagnostic codes (50 active `PRODUCT*` across `001`–`113` with gaps noted + 8 `AISDLC001`–`008`), and explicitly included `tests/steps/spec-chg-091-operational-manuals-and-site.steps.ts` for `AISDLC005` compliance | CHG-091-OPERATIONAL-MANUALS-AND-SITE |
