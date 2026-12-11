@@ -83,6 +83,9 @@ jobs:
       - name: Build Monorepo Packages (@aisdlc/core & @aisdlc/cli)
         run: pnpm run build
 
+      - name: Refresh BDD Verification Evidence
+        run: pnpm run test:bdd
+
       - name: Restore Stryker Incremental Mutation Cache (PR)
         if: github.event_name == 'pull_request'
         uses: actions/cache@v4

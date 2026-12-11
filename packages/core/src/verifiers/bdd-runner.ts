@@ -703,23 +703,45 @@ export function appendVerificationEvidenceResults(
   const rootDir = options.rootDir || process.cwd();
   const targetPath = options.outputPath || path.join(rootDir, 'reports', 'verification-evidence.json');
   const confinedPath = assertConfinedOutputPath(rootDir, targetPath);
-  const existing = loadExistingEvidenceDocument(confinedPath);
+  const lockPath = `${confinedPath}.lock`;
 
-  const byTestId = new Map<string, VerificationEvidenceResultEntry>();
-  if (Array.isArray(existing?.results)) {
-    for (const entry of existing.results) {
-      if (entry && typeof entry['test-id'] === 'string') byTestId.set(entry['test-id'], entry);
+  let lockFd: number | undefined;
+  for (let attempt = 0; attempt < 500 && lockFd === undefined; attempt += 1) {
+    try {
+      lockFd = fs.openSync(lockPath, 'wx');
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== 'EEXIST') throw error;
+      const waitUntil = Date.now() + 10;
+      while (Date.now() < waitUntil) {
+        // Deliberate bounded wait for the cross-process evidence lock.
+      }
     }
   }
-  for (const entry of options.results) {
-    byTestId.set(entry['test-id'], entry);
-  }
 
-  const doc = buildVerificationEvidence({
-    rootDir,
-    provider: options.provider ?? existing?.provider,
-    runId: options.runId ?? existing?.['run-id'],
-    results: Array.from(byTestId.values()),
-  });
-  return writeVerificationEvidence(doc, confinedPath, { rootDir });
+  if (lockFd === undefined) throw new Error(`Could not acquire verification evidence lock: ${lockPath}`);
+
+  try {
+    const existing = loadExistingEvidenceDocument(confinedPath);
+    const byTestId = new Map<string, VerificationEvidenceResultEntry>();
+    if (Array.isArray(existing?.results)) {
+      for (const entry of existing.results) {
+        if (entry && typeof entry['test-id'] === 'string') byTestId.set(entry['test-id'], entry);
+      }
+    }
+    for (const entry of options.results) {
+      byTestId.set(entry['test-id'], entry);
+    }
+
+    const doc = buildVerificationEvidence({
+      rootDir,
+      provider: options.provider ?? existing?.provider,
+      runId: options.runId ?? existing?.['run-id'],
+      results: Array.from(byTestId.values()),
+    });
+    return writeVerificationEvidence(doc, confinedPath, { rootDir });
+  } finally {
+    fs.closeSync(lockFd);
+    fs.unlinkSync(lockPath);
+  }
 }
