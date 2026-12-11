@@ -696,15 +696,7 @@ export function loadExistingEvidenceDocument(confinedPath: string): Partial<Veri
   }
 }
 
-/** Merges new verification results into an existing evidence file and atomically replaces it. */
-export function appendVerificationEvidenceResults(
-  options: AppendVerificationEvidenceOptions
-): string {
-  const rootDir = options.rootDir || process.cwd();
-  const targetPath = options.outputPath || path.join(rootDir, 'reports', 'verification-evidence.json');
-  const confinedPath = assertConfinedOutputPath(rootDir, targetPath);
-  const lockPath = `${confinedPath}.lock`;
-
+export function acquireVerificationEvidenceLock(lockPath: string): number {
   let lockFd: number | undefined;
   for (let attempt = 0; attempt < 500 && lockFd === undefined; attempt += 1) {
     try {
@@ -718,30 +710,48 @@ export function appendVerificationEvidenceResults(
       }
     }
   }
-
   if (lockFd === undefined) throw new Error(`Could not acquire verification evidence lock: ${lockPath}`);
+  return lockFd;
+}
 
+export function releaseVerificationEvidenceLock(lockFd: number, lockPath: string): void {
+  fs.closeSync(lockFd);
+  fs.unlinkSync(lockPath);
+}
+
+export function mergeVerificationEvidenceResults(
+  existing: Partial<VerificationEvidenceDocument> | null,
+  results: readonly VerificationEvidenceResultEntry[]
+): VerificationEvidenceResultEntry[] {
+  const byTestId = new Map<string, VerificationEvidenceResultEntry>();
+  if (Array.isArray(existing?.results)) {
+    for (const entry of existing.results) {
+      if (entry && typeof entry['test-id'] === 'string') byTestId.set(entry['test-id'], entry);
+    }
+  }
+  for (const entry of results) byTestId.set(entry['test-id'], entry);
+  return Array.from(byTestId.values());
+}
+
+/** Merges new verification results into an existing evidence file and atomically replaces it. */
+export function appendVerificationEvidenceResults(
+  options: AppendVerificationEvidenceOptions
+): string {
+  const rootDir = options.rootDir || process.cwd();
+  const targetPath = options.outputPath || path.join(rootDir, 'reports', 'verification-evidence.json');
+  const confinedPath = assertConfinedOutputPath(rootDir, targetPath);
+  const lockPath = `${confinedPath}.lock`;
+  const lockFd = acquireVerificationEvidenceLock(lockPath);
   try {
     const existing = loadExistingEvidenceDocument(confinedPath);
-    const byTestId = new Map<string, VerificationEvidenceResultEntry>();
-    if (Array.isArray(existing?.results)) {
-      for (const entry of existing.results) {
-        if (entry && typeof entry['test-id'] === 'string') byTestId.set(entry['test-id'], entry);
-      }
-    }
-    for (const entry of options.results) {
-      byTestId.set(entry['test-id'], entry);
-    }
-
     const doc = buildVerificationEvidence({
       rootDir,
       provider: options.provider ?? existing?.provider,
       runId: options.runId ?? existing?.['run-id'],
-      results: Array.from(byTestId.values()),
+      results: mergeVerificationEvidenceResults(existing, options.results),
     });
     return writeVerificationEvidence(doc, confinedPath, { rootDir });
   } finally {
-    fs.closeSync(lockFd);
-    fs.unlinkSync(lockPath);
+    releaseVerificationEvidenceLock(lockFd, lockPath);
   }
 }

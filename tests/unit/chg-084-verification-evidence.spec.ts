@@ -113,6 +113,40 @@ describe('@FR-084-03 @TSK-084-03 @TSK-084-04: Verification Evidence Emission & A
     }
   });
 
+  it('serializes evidence lock access and merges results without losing prior test IDs', () => {
+    const lockPath = path.join(tmpDir, 'verification-evidence.json.lock');
+    const lockFd = bddRunner.acquireVerificationEvidenceLock(lockPath);
+    expect(fs.existsSync(lockPath)).toBe(true);
+    bddRunner.releaseVerificationEvidenceLock(lockFd, lockPath);
+    expect(fs.existsSync(lockPath)).toBe(false);
+
+    const merged = bddRunner.mergeVerificationEvidenceResults(
+      {
+        format: 'pdac-verification-evidence/v1alpha1',
+        provider: 'vitest-bdd',
+        'run-id': 'run',
+        revision: '0'.repeat(40),
+        results: [
+          {
+            'test-id': 'test-a',
+            level: 'integration',
+            outcome: 'passed',
+            citations: [],
+          },
+        ],
+      },
+      [
+        {
+          'test-id': 'test-b',
+          level: 'integration',
+          outcome: 'passed',
+          citations: [],
+        },
+      ]
+    );
+    expect(merged.map((entry) => entry['test-id']).sort()).toEqual(['test-a', 'test-b']);
+  });
+
   it('builds and atomically writes pdac-verification-evidence/v1alpha1 conforming to verification-evidence.schema.json with zero PII', () => {
     const contract = getEvidenceContract();
     const sbPath = writeSbSpec(tmpDir, 'SB-084-01-TEST');
