@@ -115,16 +115,16 @@ citations:
     digest: sha256:9808f2e89e52f8a71f7f1089f2270ea9bb1eebc8e678621e5bb83b4108201a4f
     comment: Privacy control for repoRoot-relative POSIX paths and zero PII leakage across migration, graph, MCP, and guard
   - id: CMP-CORE
-    digest: sha256:231c580d2a929e08a8aa3fb08263b570d12d4d0cb5c3b8231aaf06d1c354d188
+    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
     comment: Core engine component owning SDD adapters, dashboard graph, inspector, traceability, context packer, migration, and init templates
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:1ccbfb95b45a9b42cf7a7050a68ba7151eb57cc9d19459f54f60ef35a98fee3a
+    digest: sha256:bf28d50e9d044b04c737566d61df739c5fc724a7fcaeb42262c323119ac8a7b7
     comment: PDaC v0.3 engine component owning closed v1alpha2 schemas, safe YAML parsing, and bilingual section rules
   - id: CMP-CLI
-    digest: sha256:d3c762bfd60e71a512179e0fb0ea2bafc73bba84ec55377defa849f56470688e
+    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
     comment: CLI adapter component exposing migrate, sync, inspect, report dashboard, and verify commands
   - id: CMP-MCP-SERVER
-    digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
+    digest: sha256:712112abd67def3509749804779698abd4dac6ce3a9b70dee530f057f3dfba31
     comment: MCP server adapter component exposing sdd_deposit, sdd_change_new, sdd_integrate, and verification tools
   - id: ADR-085-01-SDD-GRAPH-MCP-MIGRATE-V5-AND-AGENTS-SYNC
     digest: sha256:5836e30391a7c3ad52d1e2f365ff39082bf3dc792343a5cb542fd4076aef04d6

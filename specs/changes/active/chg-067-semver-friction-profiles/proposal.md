@@ -12,7 +12,7 @@ citations:
     digest: sha256:87c2a0857c419bfcf7517f5583185ea30372c32bf0ede0d1e4d05474d789694d
     comment: Requisito funcional derivado de UC-061-INCREMENT-PROFILE-AND-SEMVER-GUARD
   - id: CMP-CORE
-    digest: sha256:231c580d2a929e08a8aa3fb08263b570d12d4d0cb5c3b8231aaf06d1c354d188
+    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
     comment: Componente arquitectónico central (@aisdlc/core)
 pdac-scope: cited
 ---

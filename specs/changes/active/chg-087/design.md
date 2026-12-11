@@ -74,9 +74,9 @@ citations:
   - id: SEC-REQ-087-02-SAFE-POLYGLOT-REPORT-PARSING-AND-PER-ENGINE-RATCHET
     digest: sha256:67f7cd4d5ac0e7c88453c4ec770ff6c64c6345d3249c29fa95b1892f605c894f
   - id: CMP-CORE
-    digest: sha256:231c580d2a929e08a8aa3fb08263b570d12d4d0cb5c3b8231aaf06d1c354d188
+    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
   - id: CMP-CLI
-    digest: sha256:d3c762bfd60e71a512179e0fb0ea2bafc73bba84ec55377defa849f56470688e
+    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
 ---
 
 # Technical Design: CHG-087
