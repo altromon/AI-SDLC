@@ -232,7 +232,7 @@ describe('CHG-073: Executable Strict Coding Rules Per Stack', () => {
       const results = await eslint.lintFiles(['.']);
       const errorCount = results.reduce((sum, r) => sum + r.errorCount, 0);
       expect(errorCount).toBe(0);
-    }, 15_000);
+    });
   });
 
   describe('TSK-073-03: JVM Maven vs Gradle differentiation and GO_GOLANGCI_YML v2', () => {
