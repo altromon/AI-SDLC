@@ -99,16 +99,16 @@ citations:
     digest: sha256:5cd9ad7f81110fe1706a25b51f40e97eb145eaba4fba4ac9d2343e210ea12474
     comment: Privacy control for POSIX-relative paths, zero err.data scalar echo, and gitignored backups
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:1ccbfb95b45a9b42cf7a7050a68ba7151eb57cc9d19459f54f60ef35a98fee3a
+    digest: sha256:bf28d50e9d044b04c737566d61df739c5fc724a7fcaeb42262c323119ac8a7b7
     comment: Architecture component for PDaC v0.3 Domain and Validation Core
   - id: CMP-053-MIGRATE-ENGINE
     digest: sha256:7d41fafdf3cecc1d315c9f0c8788ef023c4daee05d3284227e201273c745305d
     comment: Architecture component for deterministic schema and PDaC v5 artifact migration
   - id: CMP-CLI
-    digest: sha256:d3c762bfd60e71a512179e0fb0ea2bafc73bba84ec55377defa849f56470688e
+    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
     comment: Driving CLI component for aisdlc pdac recite, verify, check, and migrate
   - id: CMP-MCP-SERVER
-    digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
+    digest: sha256:712112abd67def3509749804779698abd4dac6ce3a9b70dee530f057f3dfba31
     comment: Driving MCP server component enforcing sdd_check_fix and verify_pdac anti-silent-recite parity
   - id: ADR-083-PDAC-V03-DETERMINISTIC-CORE
     digest: sha256:6518469164e54fd3879dd21de21274d5595d54bf399a683a69fccdbf41c897e5

@@ -1,8 +1,8 @@
-# 11. Git Branching Model & Lifecycle (Streamlined 2-Tier & Hierarchical Extensions)
+# 11. Git Branching Model & Lifecycle (v6.0.0 / PDaC v0.3 — Streamlined 2-Tier & Hierarchical Extensions)
 
 ## 1. Principles of the Branching Model
 
-To govern collaborative development between humans and AI agents with maximum stability, traceability, and minimal friction, the AI-SDLC framework implements a **Streamlined 2-Tier Git branching model by default**, with optional extensions for release milestones and parallel worktrees:
+To govern collaborative development between humans and AI agents with maximum stability, traceability, and minimal friction, the AI-SDLC v6.0.0 framework implements a **Streamlined 2-Tier Git branching model by default** aligned with **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, with optional extensions for release milestones and parallel worktrees:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -77,7 +77,7 @@ gitGraph
     commit id: "feat(TSK-002): Green adapter [push]"
     commit id: "verify all + Checkpoint 2 OK [PR Ready]"
     checkout main
-    merge feat/CHG-001-telemetry id: "PR: CHG-001 (12 Gates Green)"
+    merge feat/CHG-001-telemetry id: "PR: CHG-001 (14 Gates Green)"
     commit id: "Tag v1.1.0"
 ```
 
@@ -108,7 +108,7 @@ gitGraph
 
 | Merge Level | Source ➔ Destination | Mandatory Merge Authorization Requirements |
 | :--- | :--- | :--- |
-| **Streamlined PR (Default)** | `feat/*` / `fix/*` ➔ `main` | 1. Verification of all 12 Quality Gates (`npx aisdlc verify all`).<br>2. Transversal Checkpoints 1 & 2 passed with 0 blocking defects.<br>3. Plan Execution Matrix (`[X]` vs `[O]`) completed in PR body.<br>4. Unit, BDD, and E2E test suites 100% green.<br>5. License and privacy policies compliant (`verify:licenses`, `verify:privacy`).<br>6. Mandatory human Tech Lead sign-off (no auto-merge).<br>7. SemVer tag bump (`patch` for fixes, `minor` for new features, `major` for breaking changes). |
+| **Streamlined PR (Default)** | `feat/*` / `fix/*` ➔ `main` | 1. Verification of all 14 Quality Gates (`npx aisdlc verify all`, including Mutation Gate `AISDLC007` via `aisdlc verify mutation`).<br>2. Transversal Checkpoints 1 & 2 passed with 0 blocking defects.<br>3. Section 0 Living PR Tracker (`aisdlc pr sync`) and Plan Execution Matrix (`[X]` vs `[O]`) completed in PR body.<br>4. Unit, BDD, and E2E test suites 100% green.<br>5. License, privacy, and strict manuals policies compliant (`verify:licenses`, `verify:privacy`, `verifyManuals({ strict: true })` via `@aisdlc/core` / `aisdlc report dashboard` for `major`).<br>6. Mandatory human Tech Lead sign-off (no auto-merge).<br>7. SemVer tag bump (`patch` for fixes, `minor` for new features, `major` for breaking changes). |
 | **Milestone PR (Optional)** | `release/*` ➔ `main` | 1. 360° Traceability matrix at 100% across all batched increments.<br>2. Consolidated release quality report (`report:quality`).<br>3. CycloneDX/SPDX SBOM generated and cryptographically signed.<br>4. Release KPI report generated (`kpi:release`).<br>5. Formal approval from Product Owner and Release Manager. |
 
 ---
@@ -126,7 +126,7 @@ gitGraph
 3. **Mandatory Pre-Change Draft PR/MR (When Remote Exists) & Ready-for-Review Gate**:
    - **Draft PR/MR Before Any Changes**: Whenever a remote repository is configured (`git remote` / `origin`), after switching to the working branch at the start of a skill and **before** modifying or creating any files, the agent MUST check if an open PR/MR already exists for the branch (`gh pr view` / `gh pr list --head <branch>` on GitHub; `glab mr view` / `glab mr list --source-branch <branch>` on GitLab). If none exists, the agent MUST create an empty bootstrap commit (`git commit --allow-empty -m "chore(<ID>): open draft PR"`), push (`git push -u origin <branch>`), and open a **Draft PR/MR** initialized from `.github/PULL_REQUEST_TEMPLATE.md` (`gh pr create --draft` on GitHub; `glab mr create --draft` or `git push -o merge_request.create -o merge_request.draft` on GitLab). Subsequent phase commits (specs, Checkpoint 1 design, Step 4 Red tests, Step 5 Green implementation, Checkpoint 2 fixes) are pushed incrementally to this Draft PR/MR. (If no remote repository exists, the agent works locally on the working branch.)
    - **Living PR Lifecycle Tracker & Cross-IDE Resumption (`aisdlc pr sync`)**: Keep Section 0 (`<!-- AI-SDLC-LIFECYCLE-START -->` ... `<!-- AI-SDLC-LIFECYCLE-END -->`) of the Draft PR synchronized at every phase transition so any human engineer or cloud/local AI agent in another IDE can resume seamlessly from disk. Run `gh pr view --json body -q .body | aisdlc pr sync --stdin | gh pr edit --body-file -` (or `aisdlc pr sync --update-file <path>`) to update only the marker-bounded block while preserving Sections 1–8 byte-for-byte.
-   - **Ready for Review Gate (`gh pr ready` / `glab mr update --ready`)**: An agent MUST NOT mark a PR/MR as Ready for Review or present it for merge until Checkpoint 1 (Design), TDD Red-Green implementation, Checkpoint 2 (Pre-PR Quality & Mutation), and all 12 Quality Gates are completed and green.
+   - **Ready for Review Gate (`gh pr ready` / `glab mr update --ready`)**: An agent MUST NOT mark a PR/MR as Ready for Review or present it for merge until Checkpoint 1 (Design), TDD Red-Green implementation, Checkpoint 2 (Pre-PR Quality & Mutation `AISDLC007`), and all 14 Quality Gates are completed and green.
    - **CI Draft Guard**: CI workflows skip heavy verification/test jobs while a PR/MR is in `draft` state (GitHub: `github.event.pull_request.draft == false` with `ready_for_review` trigger; GitLab: `$CI_MERGE_REQUEST_TITLE !~ /^(Draft:|WIP:)/`) so intentional TDD Red commits do not trigger false CI failures or waste runner minutes.
 
 ---

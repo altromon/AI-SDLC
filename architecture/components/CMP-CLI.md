@@ -28,6 +28,7 @@ implements-use-cases:
   - UC-086-MUTATION-TESTING-GATE-AND-RATCHET
   - UC-087-POLYGLOT-MUTATION-ENGINES
   - UC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+  - UC-091-OPERATIONAL-MANUALS-AND-SITE
 satisfies-requirements:
   - FR-025-STRUCTURED-JSON-VERIFY-001
   - FR-027-ENV-OUTPUT-JSON-001
@@ -102,6 +103,7 @@ superseded-by: null
 
 
 
+
 # CMP-CLI: Interfaz de Línea de Comandos AI-SDLC
 
 ## 1. Responsabilidad y Límites
@@ -120,6 +122,7 @@ graph LR
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-091-operational-manuals-and-site | chg-091-operational-manuals-and-site |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-084-gherkin-sb-lc-compiler | chg-084-gherkin-sb-lc-compiler |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |

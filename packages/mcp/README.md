@@ -1,6 +1,6 @@
-# @aisdlc/mcp
+# @aisdlc/mcp (v6.0.0)
 
-MCP integration for **AI-SDLC**, enabling AI-SDLC capabilities to be exposed through the Model Context Protocol.
+MCP integration for **AI-SDLC v6.0.0**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 14 deterministic Quality Gates to be exposed through the Model Context Protocol.
 
 ## What is AI-SDLC?
 
@@ -105,15 +105,17 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 
 ## Available MCP Tools
 
-`@aisdlc/mcp` provides 24 deterministic tools divided into 4 functional categories:
+`@aisdlc/mcp` provides 33 deterministic tools divided into 4 functional categories:
 
 ### 1. Workflow & Scaffolding Tools (Consolidated Entrypoints)
 
 | Tool | Description | Parameters |
 | --- | --- | --- |
 | `new` | Initializes a new project or configures AI-SDLC governance and structure in an existing repository (policies, templates, hooks, and optional CI). | `targetDir` *(string)*, `ci` *(enum: github, gitlab, azure, bitbucket)*, `dryRun` *(boolean)*, `agents` *(string)*, `architecture` *(enum: minimal, full, complete, none)* |
-| `verify` | Executes deterministic AI-SDLC Quality Gates (all 12 gates in `full` profile, or essential gates [quality, security, licenses] in `lite` profile) in a consolidated run and returns overall repository health. | `root` *(string)*, `profile` *(enum: full, lite)* |
-| `report` | Generates all AI-SDLC reports combined: interactive web dashboard with PDaC graph (HTML) and formal code quality report (Markdown). | `root` *(string)*, `dashboardOutput` *(string)*, `qualityPolicy` *(string)* |
+| `migrate` | Safely upgrades schemas, templates, policies, and skills with backup and policy-ratchet protection. | `root` *(string)*, `dryRun` *(boolean)* |
+| `verify` | Executes deterministic AI-SDLC Quality Gates (all 14 gates in `full` profile, or essential gates [quality, security, licenses] in `lite` profile) in a consolidated run and returns overall repository health. | `root` *(string)*, `profile` *(enum: full, lite)* |
+| `report` | Generates all AI-SDLC reports combined: interactive web dashboard with PDaC v0.3 graph (HTML) and formal code quality report (Markdown). | `root` *(string)*, `dashboardOutput` *(string)*, `qualityPolicy` *(string)* |
+| `doctor` | Diagnoses AI-SDLC environment health, Git hooks, and security/analysis binaries. | `root` *(string)* |
 
 ### 2. Spec-Driven Development (SDD) Tools
 
@@ -123,7 +125,12 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 | `sdd_check_fix` | Deterministically synchronizes Gherkin scenarios to `.feature` files and updates PDaC SHA-256 digests without touching source code. | `root` *(string)* |
 | `sdd_deposit` | Deposits or regenerates the canonical `handoff.yaml` (`HOF-*`) sidecar in an active SDD change. | `change` *(string, required)*, `title` *(string)*, `framework` *(enum: openspec, speckit)*, `requirements` *(string[])*, `useCases` *(string[])*, `root` *(string)* |
 | `sdd_integrate` | Integrates and promotes a completed SDD change to the canonical baseline and archives its directory to `completed/`. | `change` *(string)*, `auto` *(boolean)*, `author` *(string)*, `root` *(string)* |
-| `get_active_handoff` | Queries in-memory PDaC subgraph and contents of an active change for surgical context injection into the agent. | `change` *(string, required)*, `root` *(string)* |
+| `get_active_handoff` | Queries in-memory PDaC v0.3 subgraph and contents of an active change for surgical context injection into the agent. | `change` *(string, required)*, `root` *(string)* |
+| `review_submit` | Submits structured review findings or checkpoint verdicts for an active SDD change. | `change` *(string)*, `verdict` *(string)*, `root` *(string)* |
+| `inspect_element` | Inspects any canonical artifact (`UC-*`, `TERM-*`, `LC-*`, `SB-*`, `FR-*`, `CMP-*`, `TSK-*`, `src/...`) with upstream/downstream traceability. | `id` *(string, required)*, `root` *(string)* |
+| `search_specs` | Searches across product, security, privacy, architecture, and SDD specifications. | `query` *(string, required)*, `root` *(string)* |
+| `query_code_graph` | Queries bounded k-hop import/symbol subgraph for Read-First architecture & impact analysis. | `target` *(string, required)*, `hops` *(number)*, `root` *(string)* |
+| `get_task_context` | Packs minimal cited spec summaries and k-hop code subgraph for QA/Dev Read-First execution. | `taskId` *(string, required)*, `root` *(string)* |
 
 ### 3. Granular Verification Tools (Quality Gates)
 
@@ -139,7 +146,9 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 | `verify_licenses` | Audits Open Source license compliance against `license-policy.yaml`. | `root` *(string)*, `policy` *(string)*, `depth` *(enum: direct, transitive)* |
 | `verify_duplicates` | Audits identifier collisions, redundant normative statements, and specification overlaps. | `root` *(string)* |
 | `verify_friction` | Evaluates progressive friction rules and anti-bypass guardrails (prevents patch-profile changes from modifying protected paths). | `change` *(string)*, `diffFiles` *(string[])*, `root` *(string)* |
-| `verify_pdac` | Audits the product graph (Product Definition as Code) and deterministically verifies the absence of cryptographic drift in citations. | `root` *(string)*, `autoSync` *(boolean)* |
+| `verify_pdac` | Audits the PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`) graph and deterministically verifies the absence of cryptographic drift in citations. | `root` *(string)*, `autoSync` *(boolean)* |
+| `verify_gherkin` | Verifies `.feature` files match specification Gherkin scenarios with identical SHA-256 digests. | `root` *(string)* |
+| `verify_skills` | Audits `.agent/skills/` integrity and skill execution evidence. | `root` *(string)*, `skill` *(string)* |
 
 ### 4. Reporting & Telemetry Tools
 

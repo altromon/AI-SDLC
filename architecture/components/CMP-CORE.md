@@ -34,6 +34,7 @@ implements-use-cases:
   - UC-086-MUTATION-TESTING-GATE-AND-RATCHET
   - UC-087-POLYGLOT-MUTATION-ENGINES
   - UC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
+  - UC-091-OPERATIONAL-MANUALS-AND-SITE
 satisfies-requirements:
   - FR-025-STRUCTURED-JSON-VERIFY-001
   - FR-026-AGENT-NATIVE-CONFIGS-001
@@ -95,6 +96,7 @@ superseded-by: null
 
 
 
+
 # CMP-CORE: Motor Central AI-SDLC
 
 ## 1. Responsabilidad y Límites
@@ -115,6 +117,7 @@ graph TD
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-091-operational-manuals-and-site | chg-091-operational-manuals-and-site |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-084-gherkin-sb-lc-compiler | chg-084-gherkin-sb-lc-compiler |
 | **1.0.0** | 2026-11-27 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-078-inspector-code-graph | chg-078-inspector-code-graph |

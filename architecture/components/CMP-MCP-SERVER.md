@@ -18,6 +18,7 @@ implements-use-cases:
   - UC-078-INSPECTOR-CODE-GRAPH
   - UC-083-PDAC-V03-CORE
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
+  - UC-091-OPERATIONAL-MANUALS-AND-SITE
 satisfies-requirements:
   - FR-028-NATIVE-MCP-SERVER-001
   - FR-050-IDE-AGENT-TOOLS-MCP-001
@@ -70,6 +71,7 @@ superseded-by: null
 
 
 
+
 # CMP-MCP-SERVER: Servidor Model Context Protocol
 
 ## 1. Responsabilidad y Límites
@@ -90,6 +92,7 @@ graph LR
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-091-operational-manuals-and-site | chg-091-operational-manuals-and-site |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |
 | **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |
 | **1.0.0** | 2026-11-27 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-078-inspector-code-graph | chg-078-inspector-code-graph |
