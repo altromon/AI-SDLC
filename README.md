@@ -1,6 +1,6 @@
-# AI-SDLC: Hybrid Software Development Lifecycle for Humans and AI Agents
+# AI-SDLC v6.0.0: Hybrid Software Development Lifecycle for Humans and AI Agents
 
-> **Next-Generation Software Lifecycle based on Git, "As-Code", ProductShape, NAF v4, arc42, End-to-End Cybersecurity, Data Protection & Privacy-by-Design, and Open Source License Governance.**
+> **Next-Generation Software Lifecycle based on Git, "As-Code", PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`), ProductShape, NAF v4, arc42, End-to-End Cybersecurity, Data Protection & Privacy-by-Design, Operational Manuals (`MAN-USER-*` / `MAN-PROD-*`), and Open Source License Governance.**
 
 ---
 
@@ -25,11 +25,11 @@ In the age of AI-assisted engineering, the speed of code authoring is no longer 
 │                   AI-SDLC: PROCESS ARCHITECTURE                        │
 └────────────────────────────────────────────────────────────────────────┘
 
- [1. PRODUCT DEFINITION] (ProductShape - PDaC)
+ [1. PRODUCT DEFINITION] (ProductShape - PDaC v0.3 / v1alpha2)
   ├── Vision & Goals (ARCH-INTRO-* / NAF v4 Enterprise & Capability)
-  ├── Actors (ACT-*) & Journeys (JRN-*)
-  ├── Use Cases (UC-*) & Business Rules (BR-*)
-  └── Bounded Contexts (BC-*) & Requirements (FR-*, QR-*, CON-*)
+  ├── Actors (ACT-*), Journeys (JRN-*), & Bounded Contexts (BC-*)
+  ├── Use Cases (UC-*) ➔ Domain Terms (TERM-*) ➔ Lifecycles (LC-*) ➔ Structured Behaviours (SB-*)
+  └── Business Rules (BR-*), Constraints (CON-*), & Requirements (FR-*, QR-*)
                             │
                             ▼ (Canonical citation: id + SHA256 digest + anchor)
  [2. CYBERSECURITY BY DESIGN] (STRIDE / ASVS / NAF Security)
@@ -67,7 +67,7 @@ In the age of AI-assisted engineering, the speed of code authoring is no longer 
   ├── Bounded Increments (Changes: Proposal, Spec, Design, Tasks)
   ├── Gherkin Acceptance Criteria & Cucumber BDD Tests
   ├── AI Agent Authoring + Unit & Mitigation Tests
-  └── Deterministic CI/CD Gates: 13 Quality Gates (AST, SAST, PII-SAST, SCA, SBOM, RTM, Linters)
+  └── Deterministic CI/CD Gates: 14 Quality Gates (AST, RTM, Gherkin, SAST, PII-SAST, SCA, SBOM, Linters, Mutation AISDLC007)
 ```
 
 ---
@@ -87,23 +87,27 @@ AI-SDLC/
 │   └── cli/                                  # @aisdlc/cli: Binary CLI executable (npx aisdlc)
 │
 ├── process/                                  # Normative Process Specification
-│   ├── README.md                             # Process index, 10 agents workflow, and 13 Quality Gates
+│   ├── README.md                             # Process index, 10 agents workflow, and 14 Quality Gates
 │   ├── 00_principles_and_manifesto.md        # Manifesto and core principles
 │   ├── 01_governance_and_roles.md            # Human-Agent RACI matrix and authorization levels
-│   ├── 02_product_definition.md              # ProductShape guide (Actors, Use Cases, Requirements)
+│   ├── 02_product_definition.md              # ProductShape & PDaC v0.3 guide (UC -> TERM -> LC -> SB)
 │   ├── 03_security_by_design.md              # Threat modeling, Abuse Cases, and Security Requirements
 │   ├── 04_open_source_license_compliance.md  # License classification, free usage, and commercial acquisition
 │   ├── 04b_data_protection_and_privacy.md    # Privacy-by-Design as Code (LINDDUN, GDPR, DATA-ASSET, PRIV-ROPA, PRIV-REQ)
 │   ├── 05_architecture_arc42_nafv4.md        # arc42 structure augmented with NAF v4 grid
 │   ├── 06_spec_driven_development.md         # SDD delivery lifecycle citing Product and Architecture
-│   ├── 07_security_and_license_validation.md # CI/CD Gates (13 Gates): SAST, Secrets, Privacy PII-SAST, SBOM, Licenses & Linters
+│   ├── 07_security_and_license_validation.md # CI/CD Gates (14 Gates): SAST, Secrets, Privacy PII-SAST, SBOM, Licenses, Linters & Mutation
 │   ├── 08_citation_contract_and_drift.md     # Anti-drift cryptographic citation protocol
 │   ├── 09_agent_protocols.md                 # Prompts, skill contracts, and guardrails for LLMs (10 Agents)
-│   ├── 10_quality_management_and_release_gates.md # Coding rules, Cyclomatic Complexity, and Release Gates
-│   └── 11_git_branching_and_lifecycle.md     # Streamlined 2-tier Git branching model (main ➔ feat/bug), task tracking via trailers, and optional 4-tier release extension
+│   ├── 10_quality_management_and_release_gates.md # Coding rules, Cyclomatic Complexity, Manuals, and Release Gates
+│   └── 11_git_branching_and_lifecycle.md     # Streamlined 2-tier Git branching model, Living PR sync, and optional 4-tier release extension
+
+├── manuals/                                  # Canonical English Operational Manuals (v6.0.0)
+│   ├── man-user-aisdlc.md                    # MAN-USER-AISDLC (100% JRN/UC + 58 canonical diagnostic codes)
+│   └── man-prod-aisdlc.md                    # MAN-PROD-AISDLC (100% CMP/SEC-ENC runbooks & release gates)
 │
-├── schemas/                                  # JSON Schemas (34 Deterministic Schemas - Draft 2020-12)
-│   ├── product/                              # Schemas: actor, use-case, requirement, business-rule, bounded-context
+├── schemas/                                  # JSON Schemas (45 Deterministic Schemas - Draft 2020-12)
+│   ├── product/                              # Schemas: actor, use-case, domain-term, domain-lifecycle, structured-behaviour, constraint, etc.
 │   ├── security/                             # Schemas: threat-actor, abuse-case, security-req, enclave
 │   ├── privacy/                              # Schemas: privacy-policy, data-asset, privacy-ropa, privacy-req
 │   ├── compliance/                           # Schemas: license-policy, dependency-manifest
@@ -111,7 +115,7 @@ AI-SDLC/
 │   ├── sdd/                                  # Schemas: tasks, handoff
 │   └── manuals/                              # Schemas: user-manual, production-manual
 │
-├── templates/                                # Standard Markdown templates with YAML frontmatter (40 Templates)
+├── templates/                                # Standard Markdown templates with YAML frontmatter (67 Templates)
 │   ├── product/                              # ACT, JRN, UC, BR, FR, QR, CON, BC templates
 │   ├── security/                             # THREAT, ABUSE, SEC-REQ, SEC-POL templates
 │   ├── privacy/                              # DATA-ASSET, PRIV-ROPA, PRIV-REQ, DPIA-REQUEST templates
@@ -161,7 +165,7 @@ This accelerated flow demonstrates how to create, implement, verify, and integra
 ### 2. Fast 7-Step Workflow with Simplified Commands
 
 ```bash
-# 0. Turnkey Bootstrapping: initialize 34 schemas, 40 starter templates, universal MCP, and CI/CD:
+# 0. Turnkey Bootstrapping: initialize 45 schemas, 67 starter templates, universal MCP, and CI/CD:
 npx @aisdlc/cli init
 
 # 1. Define canonical product (ProductShape / PDaC) upstream in specs/product/
@@ -185,7 +189,7 @@ pnpm run git:checkout TSK-001 --streamlined
 pnpm run check:fix
 # or via npx: npx aisdlc check --fix
 
-# 6. Execute consolidated CI/CD suite (all 13 quality and governance gates)
+# 6. Execute consolidated CI/CD suite (all 14 quality and governance gates)
 pnpm run verify:all
 # or via npx: npx aisdlc verify all
 # or with structured JSON output for AI agents / CI pipelines: npx aisdlc verify all --json
@@ -202,7 +206,7 @@ npx aisdlc sdd integrate --auto
 
 | CLI Tool / Command | Equivalent pnpm Command | Lifecycle Phase | Output / Action Performed |
 |---|---|---|---|
-| `npx aisdlc init [dir] [options]` | - | **Repository Initialization** | Bootstraps repository with all 34 JSON schemas (Draft 2020-12), 40 canonical starter templates, Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent rules (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configs (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Injects standard npm scripts into consumer `package.json`. Interactive TTY wizard prompts for CI/CD provider, Architecture granularity, and AI Agents. Supports `--dry-run`, `--json`, and `-F, --format <format>` |
+| `npx aisdlc init [dir] [options]` | - | **Repository Initialization** | Bootstraps repository with all 45 JSON schemas (Draft 2020-12), 67 canonical templates, Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent rules (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configs (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Injects standard npm scripts into consumer `package.json`. Interactive TTY wizard prompts for CI/CD provider, Architecture granularity, and AI Agents. Supports `--dry-run`, `--json`, and `-F, --format <format>` |
 | `npx aisdlc migrate [options]` | - | **Safe Framework Upgrade** | Upgrades schemas, templates, policies, and skills with automatic backups and policy-ratchet protection |
 | `npx aisdlc git hook install` | `pnpm run git:hook:install` | **Git Telemetry Setup** | Installs `prepare-commit-msg` hook for zero-friction commit trailer injection |
 | `npx aisdlc doctor` | - | **Environment & Hooks Check** | Verifies Git hooks, toolchain, and security/analysis binaries at session or increment start |
@@ -217,9 +221,13 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc git plan` | `pnpm run git:plan` | **Git Planning** | Renders visual branch hierarchy tree before starting work |
 | `npx aisdlc git checkout <TSK-ID> [--streamlined]` | `pnpm run git:checkout <TSK-ID>` | **Git Branching** | Resolves version and switches to feature branch (`feat/CHG-*`) by default, or cascade-creates 4-tier hierarchy |
 | `npx aisdlc git validate <branch>` | `pnpm run git:validate <branch>` | **Git Governance** | Validates strict naming rules for any branch according to its Tier (1 to 4) |
-| `npx aisdlc check [--fix]` | `pnpm run check` / `check:fix` | **Unified Pre-Flight** | Syncs Gherkin to `.feature`, updates PDaC SHA-256 digests, audits security & privacy, and checks all 13 Quality Gates |
+| `npx aisdlc check [--fix]` | `pnpm run check` / `check:fix` | **Unified Pre-Flight** | Syncs Gherkin to `.feature`, updates PDaC SHA-256 digests, audits security & privacy, and checks all 14 Quality Gates |
+| `npx aisdlc pdac recite` | - | **PDaC v0.3 Recitation** | Compiles and recites the `UC -> TERM -> LC -> SB` graph and emits `reports/verification-evidence.json` |
+| `npx aisdlc pr sync` | - | **Living PR Tracker** | Synchronizes Section 0 (`<!-- AI-SDLC-LIFECYCLE-START -->`) of Draft PRs/MRs (`--stdin` or `--update-file`) preserving Sections 1–8 |
 | `npx aisdlc verify schemas [--json]` | `pnpm run verify:schemas` | **Structural Compliance** | Validates Markdown artifacts and `handoff.yaml` sidecars against canonical JSON schemas (Draft 2020-12, `--json`) |
-| `npx aisdlc verify pdac [--json]` | `pnpm run verify:pdac` | **Cryptographic Integrity** | Detects drift in PDaC graph comparing SHA-256 hashes (`--json`) |
+| `npx aisdlc verify pdac [--json]` | `pnpm run verify:pdac` | **Cryptographic Integrity** | Detects drift in PDaC v0.3 graph comparing SHA-256 hashes and diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`, `--json`) |
+| `npx aisdlc verify manuals [--strict]` | - | **Operational Manuals** | Audits `MAN-USER-*` (`JRN-*`/`UC-*`) and `MAN-PROD-*` (`CMP-*`/`SEC-ENC-*`) coverage at 100% in strict mode |
+| `npx aisdlc verify mutation [--json]` | - | **Mutation Gate (Gate 14)** | Evaluates mutation testing score (`AISDLC007`) across TypeScript/JS, .NET, Python, and Go |
 | `npx aisdlc verify quality [--json]` | `pnpm run verify:quality` | **Code Release Gate** | Evaluates Cyclomatic Complexity ($\le 10$), Cognitive ($\le 15$), and Maintainability ($\ge 50$) with `--json` |
 | `npx aisdlc verify gherkin [--json]` | - | **BDD Synchronization** | Verifies `.feature` files match specification Gherkin scenarios with identical hashes (`--json`) |
 | `npx aisdlc verify security [options]` | `pnpm run verify:security` | **Shift-Left Security (Gate 11)** | Unified secret verification (Gitleaks) and deterministic SAST (OWASP Top 10, `--json`, exit code 4 on leaks) |
@@ -231,7 +239,7 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc verify governance [--json]` | `pnpm run verify:governance` | **Task Governance** | Audits task autonomy modes (`AUTONOMOUS`, `HUMAN_REVIEW_PLAN`, etc., supports `--json`) |
 | `npx aisdlc verify licenses [options]` | `pnpm run verify:licenses` | **IP / OSS Governance & SCA** | Dynamic dependency scan, CycloneDX 1.5 SBOM, vulnerability threshold audit (`--vuln`), and legal attribution against `license-policy.yaml` (`--json`) |
 | `npx aisdlc sdd verify` | - | **SDD Compliance** | Audits active changes for specification compliance and valid sidecars |
-| `npx aisdlc verify all [--json]` | `pnpm run verify:all` | **Consolidated CI/CD Suite** | Evaluates all 13 Quality Gates (supports deterministic `--json` without ANSI for autonomous agents) |
+| `npx aisdlc verify all [--json]` | `pnpm run verify:all` | **Consolidated CI/CD Suite** | Evaluates all 14 Quality Gates (supports deterministic `--json` without ANSI for autonomous agents) |
 | `npx tsx scripts/verify-checkpoint-1.ts [--with-licenses]` | `pnpm run verify:checkpoint-1` | **Checkpoint 1 Pre-Code Gates** | Runs shift-left deterministic gates before coding: `schemas` (8), `duplicates` (9), `gherkin` (4), `pdac` (7), `governance` (3), `friction` (10), `privacy` (12), `secrets` (11), and optional `licenses` (6) |
 | `npx aisdlc kpi pr [options]` | `pnpm run kpi:pr` | **Pull Request Metrics** | Computes aggregated KPI table (time, tokens, authorship, and task-level rework & churn breakdown) for PRs (supports `--json`) |
 | `npx aisdlc sdd integrate [--auto]` | - | **Baseline Promotion** | Promotes requirements to `active`, links architecture, marks proposal `applied`, and archives change |
@@ -560,12 +568,12 @@ Verify code meets quality thresholds in `quality-policy.yaml`:
    - **Architecture (Midstream)**: arc42 / NAF v4 views (`CMP-*`, `ADR-*`, `SEC-ENC-*`).
    - **Testing (Downstream)**: BDD/Gherkin suites (`.feature`) and unit tests.
 
-2. **Consolidated CI/CD Suite Execution (All 13 Quality Gates)**:
+2. **Consolidated CI/CD Suite Execution (All 14 Quality Gates)**:
    ```bash
    pnpm run verify:all
    # or: npx aisdlc verify all
    ```
-   *Gates evaluated*: 1) Quality Gate (AST Complexity & Cleanliness), 2) 360° Traceability (RTM), 3) Task Governance & Autonomy, 4) Test Coverage (Reqs & Tasks), 5) BDD Gherkin Synchronization, 6) Open Source Licenses & SCA, 7) PDaC Cryptographic Integrity & Drift, 8) JSON Schemas Compliance (including `handoff.yaml` sidecars), 9) Duplicate Check (Shift-Left Gate), 10) Progressive Friction (Risk Profile Gates), 11) Shift-Left Security (Secret Scanning & SAST), 12) Data Protection & Privacy (GDPR/PII-SAST), 13) Polyglot Linters & Compilers.
+   *Gates evaluated*: 1) Quality Gate (AST Complexity & Cleanliness), 2) 360° Traceability (RTM), 3) Task Governance & Autonomy, 4) Test Coverage (Reqs & Tasks), 5) BDD Gherkin Synchronization, 6) Open Source Licenses & SCA, 7) PDaC Cryptographic Integrity & Drift, 8) JSON Schemas Compliance (including `handoff.yaml` sidecars), 9) Duplicate Check (Shift-Left Gate), 10) Progressive Friction (Risk Profile Gates), 11) Shift-Left Security (Secret Scanning & SAST), 12) Data Protection & Privacy (GDPR/PII-SAST), 13) Polyglot Linters & Compilers, 14) Mutation Testing Gate (`AISDLC007`).
 
 3. **Pull Request and Human Approval**:
    - PR is opened from task branch to feature branch, and onward to release branch.
@@ -789,7 +797,7 @@ AI-SDLC bundles an official **Model Context Protocol (MCP)** server in `@aisdlc/
 
 ### 1. High-Level Workflows
 - **`new`**: Initializes a project or adopts AI-SDLC in an existing repo, configuring folders, schemas, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and CI templates (`github`, `gitlab`, `azure`, `bitbucket`).
-- **`verify`**: Runs all 13 deterministic Quality Gates simultaneously (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `linters`).
+- **`verify`**: Runs all 14 deterministic Quality Gates simultaneously (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `polyglotLinters`, and conditional `mutation`).
 - **`report`**: Concurrently generates interactive HTML dashboard (`reports/dashboard.html`) and Markdown quality report (`reports/QUALITY_REPORT.md`).
 
 ### 2. Complete Tools (33 Tools) and Resources (6 Resources)

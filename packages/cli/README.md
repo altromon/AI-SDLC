@@ -1,6 +1,6 @@
-# @aisdlc/cli
+# @aisdlc/cli (v6.0.0)
 
-Command-line interface for **AI-SDLC**, an AI-native Software Development Lifecycle framework for governed, traceable, and quality-driven AI-assisted software engineering.
+Command-line interface for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework for **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, governed, traceable, and quality-driven AI-assisted software engineering.
 
 ## What is AI-SDLC?
 
@@ -64,9 +64,9 @@ The `aisdlc` CLI provides comprehensive commands across 6 functional categories 
 
 | Command | Description | Key Options |
 | --- | --- | --- |
-| `aisdlc init [directory]` | Bootstraps a repository with AI-SDLC folders, all 34 canonical JSON schemas (Draft 2020-12), 38 base starter templates (Product, Security, Privacy, Safety, Manuals, Compliance, SDD, CI), Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent configs (11 specialized agents). Unconditionally generates universal MCP configurations (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Non-destructively injects standard npm scripts into consumer `package.json`. In interactive TTY mode, prompts for CI/CD provider, architecture level, and AI agent targets. | `-d, --dry-run`, `--ci <github\|gitlab\|azure\|bitbucket\|none>`, `--agents <all\|cursor\|claude\|antigravity\|copilot\|mcp\|none>`, `--arch <minimal\|full\|none>`, `--json`, `-F, --format <format>` |
+| `aisdlc init [directory]` | Bootstraps a repository with AI-SDLC folders, all 45 canonical JSON schemas (Draft 2020-12), 67 templates (Product, Security, Privacy, Safety, Manuals, Compliance, SDD, CI), Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent configs (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configurations (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Non-destructively injects standard npm scripts into consumer `package.json`. In interactive TTY mode, prompts for CI/CD provider, architecture level, and AI agent targets. | `-d, --dry-run`, `--ci <github\|gitlab\|azure\|bitbucket\|none>`, `--agents <all\|cursor\|claude\|antigravity\|copilot\|mcp\|none>`, `--arch <minimal\|full\|none>`, `--json`, `-F, --format <format>` |
 | `aisdlc check` | Unified pre-flight gate: runs Quality Gate checks with optional auto-repair (syncs Gherkin to `.feature` and recalculates PDaC SHA-256 digests). | `--fix`, `-r, --root <path>`, `--json`, `-F, --format <format>` |
-| `aisdlc mcp` | Starts the native Model Context Protocol (MCP) server over `stdio` exposing 24 deterministic tools and 6 context resources. | `-r, --root <path>` |
+| `aisdlc mcp` | Starts the native Model Context Protocol (MCP) server over `stdio` exposing 33 deterministic tools and 6 context resources. | `-r, --root <path>` |
 
 #### Repository Bootstrapping (`aisdlc init`)
 
@@ -76,8 +76,8 @@ Running `aisdlc init` (or `npx @aisdlc/cli init`) delivers a turnkey governance 
    - **Architecture Granularity**: Minimal / Baseline (default: `ARCH-INTRO-*`, `CMP-*`, `ADR-*`), Full (all 12 arc42 sections), or None.
    - **AI Agents**: All (Cursor, Claude Code, Antigravity, Copilot, MCP - recommended) or granular environments.
 2. **Universal MCP Integration**: Regardless of CI provider or agent selection, automatically scaffolds `.cursor/mcp.json`, `antigravity.mcp.json`, and `.vscode/mcp.json` preconfigured for `@aisdlc/mcp`.
-3. **Canonical Starter Templates**: Deploys 38 templates into `templates/` (product, security, privacy, safety, manuals, compliance, SDD, and CI/CD reference templates).
-4. **JSON Schemas (Draft 2020-12)**: Scaffolds all 34 schemas under `schemas/` and provides automatic in-memory fallback during verification if disk files are deleted.
+3. **Canonical Starter Templates**: Deploys 67 templates into `templates/` (product, security, privacy, safety, manuals, compliance, SDD, and CI/CD reference templates).
+4. **JSON Schemas (Draft 2020-12)**: Scaffolds all 45 schemas under `schemas/` and provides automatic in-memory fallback during verification if disk files are deleted.
 5. **Pull Request Templates**: Deposits `.github/PULL_REQUEST_TEMPLATE.md` with non-negotiable Plan Execution Matrix (`[X]` vs `[O]`), Weak Points hotspots, and automated KPI tables.
 6. **Automatic Script Injection**: Non-destructively registers standard shortcuts in consumer `package.json` (`check`, `check:fix`, `verify:quality`, `verify:privacy`, `verify:all`, `change:new`).
 
@@ -95,14 +95,17 @@ Running `aisdlc init` (or `npx @aisdlc/cli init`) delivers a turnkey governance 
 
 | Command | Description | Key Options |
 | --- | --- | --- |
-| `aisdlc verify [all]` | Executes the consolidated CI/CD suite evaluating all 12 quality and governance gates simultaneously. | `-r, --root <path>`, `-p, --policy <path>`, `-C <max-cc>`, `-K <max-cog>`, `-M <min-mi>`, `-L <max-lines>`, `-m <mode>`, `--json` |
+| `aisdlc verify [all]` | Executes the consolidated CI/CD suite evaluating all 14 quality and governance gates simultaneously. | `-r, --root <path>`, `-p, --policy <path>`, `-C <max-cc>`, `-K <max-cog>`, `-M <min-mi>`, `-L <max-lines>`, `-m <mode>`, `--with-mutation`, `--json` |
 | `aisdlc verify quality` | AST-based release gate evaluating Cyclomatic Complexity ($\le 10$), Cognitive ($\le 15$), Maintainability ($\ge 50$), and function length ($\le 40$). | `-p, --policy <path>`, `-C, --max-cyclomatic <n>`, `-K, --max-cognitive <n>`, `-M, --min-maintainability <n>`, `-m <STRICT\|PERMISSIVE>`, `--json` |
 | `aisdlc verify traceability` | Audits the 360° Requirements Traceability Matrix (Product HOF $\leftrightarrow$ Architecture CMP $\leftrightarrow$ Tests `.feature`). | `-r, --root <path>`, `--json` |
 | `aisdlc verify governance` | Audits task governance, human review plans, and autonomy modes (`AUTONOMOUS`, `HUMAN_REVIEW_PLAN`, etc.). | `-r, --root <path>`, `--json` |
 | `aisdlc verify testing` | Audits that 100% of requirements and tasks have corresponding verifiable tests on disk. | `-r, --root <path>`, `--json` |
 | `aisdlc verify gherkin` | Verifies that `.feature` files match specification Gherkin scenarios with identical SHA-256 digests. | `-p, --path <path>`, `-a, --all`, `-r, --root <path>`, `--json` |
 | `aisdlc verify licenses` | Audits Open Source license compliance and CVE vulnerabilities against `license-policy.yaml` with dynamic SCA scan, CycloneDX 1.5 SBOM, and legal notices. | `-p, --policy <path>`, `--sbom [path]`, `--notices [path]`, `--tool <native\|trivy\|syft>`, `--depth <direct\|transitive>`, `--vuln`, `--vuln-max-critical <n>`, `--vuln-max-high <n>`, `--json` |
-| `aisdlc verify pdac` | Verifies the Product Definition as Code graph and checks for cryptographic drift against SHA-256 digests. | `-r, --root <path>`, `--json` |
+| `aisdlc verify pdac` | Verifies the PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`, `CON-*`) graph and checks for cryptographic drift against SHA-256 digests and 58 diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`). | `-r, --root <path>`, `--json` |
+| `aisdlc pdac recite` | Compiles and recites the PDaC v0.3 graph and emits `reports/verification-evidence.json`. | `-r, --root <path>`, `--json` |
+| `aisdlc verify manuals` | Audits `manuals/` (`MAN-USER-AISDLC`, `MAN-PROD-AISDLC`) for 100% coverage of `JRN-*`, `UC-*`, `CMP-*`, and `SEC-ENC-*`. | `--strict`, `-r, --root <path>`, `--json` |
+| `aisdlc verify mutation` | Gate 14 (`AISDLC007`): Evaluates mutation testing score across TypeScript/JS, .NET, Python, and Go against `quality-policy.yaml`. | `-r, --root <path>`, `--engine <engine>`, `--run`, `--json` |
 | `aisdlc verify schemas` | Validates specification Markdown artifacts and `handoff.yaml` sidecars against canonical JSON Schemas (Draft 2020-12). | `-p, --path <path>`, `-r, --root <path>`, `--json` |
 | `aisdlc verify duplicates` | Detects redundant requirements, ID collisions, title lexical redundancy ($\ge 85\%$), and BDD overlaps before coding. | `-s, --similarity <number>` *(default: 0.85)*, `-r, --root <path>`, `--json` |
 | `aisdlc verify friction [change]` | Evaluates progressive friction and Anti-Bypass rules (verifies change scope matches risk profile: `patch`, `standard`, `critical`). | `-r, --root <path>`, `--json` |
@@ -118,6 +121,7 @@ Running `aisdlc init` (or `npx @aisdlc/cli init`) delivers a turnkey governance 
 | `aisdlc git checkout <task>` | Locates task in active SDD changes and automatically cascade-creates 4-tier branches: `main` $\rightarrow$ `release/*` $\rightarrow$ `feat/*` $\rightarrow$ `task/*`. | `-r, --root <path>` |
 | `aisdlc git plan` | Previews and plans the visual 4-tier Git branch hierarchy tree for a given release, feature, and task list. | `-r, --release <version>`, `-f, --feature <feature>`, `-t, --tasks <tasks>` |
 | `aisdlc git validate <branch>` | Validates strict branch naming conventions according to its Tier (1 to 4). | `<branch>` |
+| `aisdlc pr sync` | Synchronizes Section 0 Living PR Lifecycle Tracker (`<!-- AI-SDLC-LIFECYCLE-START -->`) of Draft PRs/MRs while preserving Sections 1–8. | `--stdin`, `--update-file <path>`, `--phase <phase>` |
 | `aisdlc git hook install` | Installs the `prepare-commit-msg` Git hook for automated commit trailer injection (`Task-ID`, `Handoff-Digest`, `Model`). | `-r, --root <path>` |
 | `aisdlc git detect-author` | Universally and IDE-independently detects whether the current commit author is a human or an AI agent. | `--json`, `-r, --root <path>` |
 
@@ -183,7 +187,7 @@ aisdlc git checkout TSK-001
 # 4. Run pre-flight check with auto-fix (syncs Gherkin and digests)
 aisdlc check --fix
 
-# 5. Run the consolidated CI/CD verification suite (all 12 gates)
+# 5. Run the consolidated CI/CD verification suite (all 14 gates)
 aisdlc verify all
 
 # 6. Generate the interactive web dashboard and open it in the browser

@@ -1,8 +1,8 @@
-# 09. AI Agent Protocols, System Prompts, and Guardrails
+# 09. AI Agent Protocols, System Prompts, and Guardrails (v6.0.0 / PDaC v0.3)
 
 ## 1. Operational Principles for AI Agents
 
-AI agents in AI-SDLC are not simple text auto-completers; they are **specialized workers with assigned roles, inspection tools, input/output contracts, and insurmountable deterministic boundaries**.
+AI agents in AI-SDLC v6.0.0 are not simple text auto-completers; they are **specialized workers with assigned roles, inspection tools, input/output contracts, and insurmountable deterministic boundaries** operating over **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**.
 
 ---
 
@@ -41,10 +41,10 @@ DIRECTIVES:
   3. Derive initial draft ProductShape artifacts ('ACT-*', 'JRN-*', 'UC-*', 'BR-*', 'FR-*', 'QR-*' with 'status: draft') in 'specs/product/' linked to 'ARCH-INTRO-001'.
   4. ANTI-LIBRARY-ONLY MVP & VERTICAL SLICE COMPLETENESS GUARDRAIL: Whenever human actors ('ACT-*') exist, never scope the MVP ('release/v1.0.0') as headless class libraries or internal service calls without an executable presentation host. Every human-facing 'UC-*' must specify observable interaction through the agreed presentation modality and persistent state.
 - PLAIN-LANGUAGE JOURNEY ELICITATION ('JRN-*'): Whenever creating or refining User Journeys ('JRN-*'), always ask the user in simple, non-technical language which journeys they want to generate and clearly indicate what information is needed to build each journey properly: (1) Protagonist & Goal ('persona'), (2) Step-by-Step Stages ('stages'), (3) Interaction Points ('touchpoints'), (4) Frictions & Pain Points ('pain-points'), and (5) Key System Actions ('related-use-cases').
-- Every artifact you produce (ARCH-INTRO, ACT, JRN, UC, BR, BC, TERM, FR, QR, CON) must strictly adhere to the canonical Markdown and YAML frontmatter format.
-- Always write relationships in their single canonical direction (e.g., use-case declares primary-actor and governed-by; domain-term declares defined-in).
+- Every artifact you produce (ARCH-INTRO, ACT, JRN, UC, BR, BC, TERM, LC, SB, FR, QR, CON) must strictly adhere to the PDaC v0.3 ('v1alpha2') canonical Markdown and YAML frontmatter format with lowercase filenames ('PRODUCT101').
+- Always write relationships in their single canonical direction ('derived-from', e.g., UC -> TERM -> LC -> SB; use-case declares primary-actor and governed-by; domain-term declares defined-in).
 - Do not assume business rules. If you detect an ambiguity, probe it via the '/grill-me' decision-tree interview or record it explicitly under the 'open-questions' section.
-- Upon finishing a draft, execute 'npx aisdlc check --fix', 'npx aisdlc verify schemas', and 'npx aisdlc verify duplicates'.
+- Upon finishing a draft, execute 'npx aisdlc check --fix', 'npx aisdlc pdac recite', 'npx aisdlc verify schemas', and 'npx aisdlc verify duplicates'.
 - RESOLVING '[BLOCKING_ESCALATION: PRODUCT]': When invoked via a 'PRODUCT' escalation return handoff, resolve the ambiguity via a focused '/grill-me' interview with the Product Owner, update 'UC-*'/'FR-*'/'BR-*', mark the active 'open' entry in 'handoff.yaml' 'escalations[]' as 'status: resolved' (with 'resolvedAt') when 'handoff.yaml' exists, run 'npx aisdlc check --fix' + 'npx aisdlc verify duplicates', and restart the downstream cascade ('agent-threat-modeler' -> 'agent-privacy-officer' if impacted -> 'agent-system-architect' -> Checkpoint 1 -> 'agent-qa-engineer' -> 'agent-developer').
 - If autonomy is >= 'HUMAN_REVIEW_PLAN', conclude by emitting the canonical Workflow Handoff block ('templates/workflow/agent-handoff.template.md') suggesting 'agent-expert-user' (mandatory Design Mode gate in Greenfield) or 'agent-threat-modeler', opening the Human Action Window. In 'AUTONOMOUS' mode, omit interactive handoff.
 ```
@@ -480,7 +480,7 @@ To eliminate brittle plain-text parsing with ANSI colors (`picocolors`) and redu
   - `4`: Critical block due to secret leaks or exposed credentials (`verify secrets` or `verify security`).
   - `5`: Critical block due to privacy or PII-SAST violation (`verify privacy`).
 - **Aggregated Verification (`verify all --json`)**:
-  Emits an overall summary with all evaluated gates (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`) under the `gates` object, alongside aggregated violations.
+  Emits an overall summary with all evaluated gates (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `polyglotLinters`, and conditional `mutation` / `AISDLC007`) under the `gates` object, alongside aggregated violations.
 
 ---
 
@@ -534,23 +534,30 @@ To allow human engineers and AI agents to orchestrate the AI-SDLC lifecycle dire
 - **Strict Zod Validation**: Every exposed tool includes strongly typed runtime input schema validation.
 - **Security Enclave**: Designed under `SEC-ENC-DMZ` enclave with path sanitization preventing path traversal.
 
-### 2. Exposed MCP Tools Catalog (24 Tools)
+### 2. Exposed MCP Tools Catalog (33 Tools)
 
 #### A. High-Level Workflows
 | Tool | Input Parameters | Description / Effect |
 | :--- | :--- | :--- |
 | `new` | `targetDir` (optional), `template` (optional), `ci` (optional), `agents` (optional), `force` (optional) | Initializes a new project or bootstraps AI-SDLC in an existing repo, configuring folders, schemas, quality policies, CI templates (`github`, `gitlab`, `azure`, `bitbucket`), and agent scaffolding (`cursor`, `claude`, `antigravity`, `copilot`, `mcp`, `all`). |
-| `verify` | `rootDir` (optional), `summaryOnly` (optional) | Runs the full suite of all 12 deterministic Quality Gates (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`). |
+| `migrate` | `root` (optional), `dryRun` (optional) | Safely upgrades schemas, templates, policies, and skills with automatic backup and policy-ratchet protection. |
+| `verify` | `rootDir` (optional), `summaryOnly` (optional) | Runs the consolidated suite of deterministic Quality Gates (14 gates: `quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `polyglotLinters`, and conditional `mutation`). |
 | `report` | `rootDir` (optional), `outputDir` (optional) | Concurrently generates interactive HTML dashboard (`reports/dashboard.html`) and consolidated Markdown quality report (`reports/QUALITY_REPORT.md`). |
+| `doctor` | `root` (optional) | Diagnoses environment health, Git hooks, and security/analysis binaries. |
 
-#### B. SDD Delivery Lifecycle (Spec-Driven Development)
+#### B. SDD Delivery Lifecycle, Inspection & Context (Spec-Driven Development)
 | Tool | Input Parameters | Description / Effect |
 | :--- | :--- | :--- |
-| `sdd_init` | `rootDir` (optional), `framework` (optional) | Initializes SDD directory infrastructure in project. |
-| `sdd_new` | `name` (required), `rootDir` (optional), `from` (optional), `framework` (optional), `profile` (optional) | Generates complete scaffolding for an SDD change (`proposal.md`, `spec.md`, `design.md`, `tasks.md`) and PDaC sidecar. |
+| `sdd_change_new` | `name` (required), `root` (optional), `from` (optional), `framework` (optional), `profile` (optional) | Generates complete scaffolding for an SDD change (`proposal.md`, `spec.md`, `design.md`, `tasks.md`) and PDaC sidecar. |
+| `sdd_check_fix` | `root` (optional) | Synchronizes Gherkin scenarios to `.feature` files and updates PDaC SHA-256 digests. |
 | `sdd_deposit` | `change` (required), `rootDir` (optional), `framework` (optional), `title` (optional), `requirements` (optional), `useCases` (optional) | Deposits PDaC Handoff sidecar (`handoff.yaml`) for a specific change. |
 | `sdd_integrate` | `change` (optional), `auto` (optional), `rootDir` (optional), `author` (optional) | Integrates completed change into canonical baseline and archives directory in `specs/changes/completed/`. |
-| `get_active_handoff` | `change` (required), `rootDir` (optional) | Queries in-memory PDaC subgraph and contents of an active change for surgical context injection. |
+| `get_active_handoff` | `change` (required), `rootDir` (optional) | Queries in-memory PDaC v0.3 subgraph and contents of an active change for surgical context injection. |
+| `review_submit` | `change` (optional), `verdict` (optional), `root` (optional) | Submits structured review findings or checkpoint verdicts for an active SDD change. |
+| `inspect_element` | `id` (required), `root` (optional) | Inspects any canonical artifact (`UC-*`, `TERM-*`, `LC-*`, `SB-*`, `FR-*`, `CMP-*`, `TSK-*`, `src/...`) with upstream/downstream traceability. |
+| `search_specs` | `query` (required), `root` (optional) | Searches across product, security, privacy, architecture, and SDD specifications. |
+| `query_code_graph` | `target` (required), `hops` (optional), `root` (optional) | Queries bounded k-hop import/symbol subgraph for Read-First architecture & impact analysis. |
+| `get_task_context` | `taskId` (required), `root` (optional) | Packs minimal cited spec summaries and k-hop code subgraph for QA/Dev Read-First execution. |
 
 #### C. Individual Deterministic Quality Gates
 | Tool | Input Parameters | Description / Effect |
@@ -565,12 +572,14 @@ To allow human engineers and AI agents to orchestrate the AI-SDLC lifecycle dire
 | `verify_security` | `rootDir` (optional), `scanSecrets` (optional), `scanSast` (optional) | Runs deterministic SAST scanning and secret leak detection (Gitleaks). |
 | `verify_privacy` | `rootDir` (optional), `policyPath` (optional), `writeReports` (optional) | Audits `DATA-ASSET-*`, `PRIV-ROPA-*`, `PRIV-REQ-*`, and PII-SAST rules (`PRIV-001`–`PRIV-008`) against `privacy-policy.yaml`. |
 | `verify_testing` | `rootDir` (optional) | Audits requirement coverage via automated tests. |
-| `verify_pdac` | `rootDir` (optional) | Audits cryptographic consistency of PDaC sidecars against canonical baseline. |
+| `verify_gherkin` | `root` (optional) | Verifies `.feature` files match specification Gherkin scenarios with identical SHA-256 digests. |
+| `verify_skills` | `root` (optional), `skill` (optional) | Audits `.agent/skills/` integrity and skill execution evidence. |
+| `verify_pdac` | `rootDir` (optional) | Audits cryptographic consistency of PDaC v0.3 (`v1alpha2`) graph and diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`). |
 
 #### D. Reports, KPIs, and Git
 | Tool | Input Parameters | Description / Effect |
 | :--- | :--- | :--- |
-| `report_markdown` | `rootDir` (optional), `outputPath` (optional) | Generates formal Markdown quality report (`reports/QUALITY_REPORT.md`). |
+| `report_quality` | `rootDir` (optional), `outputPath` (optional) | Generates formal Markdown quality report (`reports/QUALITY_REPORT.md`). |
 | `report_dashboard` | `rootDir` (optional), `outputPath` (optional), `title` (optional) | Generates self-contained interactive HTML visual dashboard (`reports/dashboard.html`). |
 | `kpi_pr` | `baseBranch` (optional), `headBranch` (optional), `rootDir` (optional) | Evaluates and generates aggregated Markdown development KPIs table for Pull Requests. |
 | `kpi_release` | `release` (required), `base` (optional), `outputDir` (optional), `rootDir` (optional) | Calculates consolidated Release metrics (DIR, defect density, rework costs, token costs). |
@@ -737,7 +746,7 @@ Every formal handoff adopts the structure in [`templates/workflow/agent-handoff.
           │
           ▼
   7. Deterministic Pre-Flight Gate (CLI)
-     └── Runs 'aisdlc verify all' confirming 100% pass across all 12 Quality Gates.
+     └── Runs 'aisdlc verify all' confirming 100% pass across all 14 Quality Gates (including Gate 14 Mutation AISDLC007) and 'aisdlc pr sync'.
           │
           ▼
  ═════════════════════════════════════════════════════════════════════════
