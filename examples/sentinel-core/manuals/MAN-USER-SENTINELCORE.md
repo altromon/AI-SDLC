@@ -3,9 +3,9 @@ id: MAN-USER-SENTINELCORE
 type: user-manual
 title: "Manual de Usuario: SentinelCore Drone Surveillance Platform"
 status: active
-version: "1.0.0"
+version: "6.0.0"
 schema-version: "1.0"
-applies-to-version: "v1.0.0"
+applies-to-version: "v6.0.0"
 target-audience:
   - ACT-DRONE-OPERATOR
   - ACT-AUTONOMOUS-UAV
@@ -29,7 +29,7 @@ superseded-by: null
 El sistema garantiza la ingestión en tiempo real de ráfagas cinemáticas (cada 100ms) emitidas por los UAVs sobre canales cifrados mTLS, validando su coherencia física y proyectando la posición a los operadores de misión con latencia sub-segundo (< 250ms conforme a `QR-LATENCY-REALTIME`).
 
 - **Plataforma**: SentinelCore SaaS & Edge Ingest
-- **Versión Oficial**: `v1.0.0`
+- **Versión Oficial**: `v6.0.0` (Alineado con **AI-SDLC 6.0.0** y **PDaC v0.3**)
 - **Audiencia Principal**: Operadores de vuelo (`ACT-DRONE-OPERATOR`) y subsistemas de aviónica embarcados (`ACT-AUTONOMOUS-UAV`).
 
 ---
@@ -128,7 +128,8 @@ telemetry:
 
 ### 5.1 `JRN-UAV-SURVEILLANCE`: Vigilancia y Monitoreo Telemétrico Continuo de Flota UAV
 
-- **Caso de Uso Central**: `UC-STREAM-TELEMETRY`
+- **Caso de Uso Central**: `UC-STREAM-TELEMETRY` (Modelo **PDaC v0.3**: `UC -> TERM -> LC -> SB`)
+- **Dominio PDaC v0.3**: `bc-telemetry-ingest`, `term-telemetry-frame`, `lc-telemetry-stream-lifecycle`, `sb-telemetry-handshake-nominal`, `sb-telemetry-nominal-ingest`, `sb-mtls-stream-auth`, `sb-telemetry-fail-kinematics`
 - **Requerimientos Satisfechos**: `FR-TELEMETRY-STREAM-001`, `QR-LATENCY-REALTIME`, `SEC-REQ-MTLS-STREAM`
 - **Regla de Negocio Vinculante**: `BR-TELEMETRY-VALIDITY`
 - **Roles Autorizados**:
@@ -198,3 +199,4 @@ telemetry:
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **1.0.0** | 2026-09-15 | Carlos Mendoza (Lead Architect) | Creación canónica del Manual de Usuario de SentinelCore | CHG-009 |
+| **6.0.0** | 2026-12-11 | `agent-developer` | Alineación con AI-SDLC `6.0.0` y **PDaC v0.3** (`UC -> TERM -> LC -> SB`, `verification-evidence.json`, `aisdlc verify all`) | CHG-091 (TSK-091-01) |
