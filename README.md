@@ -226,7 +226,7 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc pr sync` | - | **Living PR Tracker** | Synchronizes Section 0 (`<!-- AI-SDLC-LIFECYCLE-START -->`) of Draft PRs/MRs (`--stdin` or `--update-file`) preserving Sections 1–8 |
 | `npx aisdlc verify schemas [--json]` | `pnpm run verify:schemas` | **Structural Compliance** | Validates Markdown artifacts and `handoff.yaml` sidecars against canonical JSON schemas (Draft 2020-12, `--json`) |
 | `npx aisdlc verify pdac [--json]` | `pnpm run verify:pdac` | **Cryptographic Integrity** | Detects drift in PDaC v0.3 graph comparing SHA-256 hashes and diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`, `--json`) |
-| `npx aisdlc verify manuals [--strict]` | - | **Operational Manuals** | Audits `MAN-USER-*` (`JRN-*`/`UC-*`) and `MAN-PROD-*` (`CMP-*`/`SEC-ENC-*`) coverage at 100% in strict mode |
+| `npx aisdlc report dashboard` | - | **Operational Manuals** | Invokes `verifyManuals` (`@aisdlc/core`) to audit `MAN-USER-*` (`JRN-*`/`UC-*`) and `MAN-PROD-*` (`CMP-*`/`SEC-ENC-*`) coverage and render the Operational Manuals tab |
 | `npx aisdlc verify mutation [--json]` | - | **Mutation Gate (Gate 14)** | Evaluates mutation testing score (`AISDLC007`) across TypeScript/JS, .NET, Python, and Go |
 | `npx aisdlc verify quality [--json]` | `pnpm run verify:quality` | **Code Release Gate** | Evaluates Cyclomatic Complexity ($\le 10$), Cognitive ($\le 15$), and Maintainability ($\ge 50$) with `--json` |
 | `npx aisdlc verify gherkin [--json]` | - | **BDD Synchronization** | Verifies `.feature` files match specification Gherkin scenarios with identical hashes (`--json`) |

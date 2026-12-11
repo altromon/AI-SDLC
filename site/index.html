@@ -936,8 +936,8 @@
               <span class="num">DOCS</span>
               <div class="icon">📘</div>
               <h3>Operational Manuals (100% Coverage)</h3>
-              <p>Canonical English manuals (<code>MAN-USER-AISDLC</code> &amp; <code>MAN-PROD-AISDLC</code>) covering 100% of active journeys, use cases, components, enclaves, and all 58 canonical diagnostic codes — enforced by <code>aisdlc verify manuals --strict</code>.</p>
-              <span class="tag">verify manuals --strict · 100%</span>
+              <p>Canonical English manuals (<code>MAN-USER-AISDLC</code> &amp; <code>MAN-PROD-AISDLC</code>) covering 100% of active journeys, use cases, components, enclaves, and all 58 canonical diagnostic codes — verified by <code>verifyManuals({ strict: true })</code> (<code>@aisdlc/core</code>) &amp; <code>aisdlc report dashboard</code>.</p>
+              <span class="tag">verifyManuals · 100%</span>
             </article>
             <article class="card reveal">
               <span class="num">G14</span>
@@ -1218,7 +1218,7 @@
       ['cmd', 'npx aisdlc verify all'],
       ['gates'],
       ['ok', '✔ 14/14 gates passed · exit 0'],
-      ['cmd', 'npx aisdlc verify manuals --strict'],
+      ['cmd', 'npx aisdlc report dashboard -o site/dashboard.html'],
       ['ok', '✔ MAN-USER-AISDLC & MAN-PROD-AISDLC · 100% coverage'],
       ['cmd', 'npx aisdlc kpi pr --json'],
       ['ok', '✔ Churn: 3.8% · Fix commits: 0 · Rework tokens: 0.0% · FTR: 100%'],

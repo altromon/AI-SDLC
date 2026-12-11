@@ -144,7 +144,7 @@ flowchart TD
 
 ### 4.1 Mandatory Documentary Release Deliverables (Manuals As-Code)
 
-Before a release candidate is approved for production deployment by the Tech Lead or Release Manager, the repository must contain up-to-date English operational manuals in `manuals/` (`MAN-USER-AISDLC` in `manuals/man-user-aisdlc.md` and `MAN-PROD-AISDLC` in `manuals/man-prod-aisdlc.md`) compliant with JSON schemas (`schemas/manuals/`), verified deterministically via `npx aisdlc verify manuals --strict` (automatically enforced under `profile: major` at **100%** coverage of active `JRN-*`, `UC-*`, `CMP-*`, and `SEC-ENC-*` artifacts):
+Before a release candidate is approved for production deployment by the Tech Lead or Release Manager, the repository must contain up-to-date English operational manuals in `manuals/` (`MAN-USER-AISDLC` in `manuals/man-user-aisdlc.md` and `MAN-PROD-AISDLC` in `manuals/man-prod-aisdlc.md`) compliant with JSON schemas (`schemas/manuals/`), verified deterministically via `verifyManuals({ strict: true })` from `@aisdlc/core` and rendered via `npx aisdlc report dashboard` (automatically enforced under `profile: major` at **100%** coverage of active `JRN-*`, `UC-*`, `CMP-*`, and `SEC-ENC-*` artifacts):
 
 1. **User Manual (`MAN-USER-*`)**:
    - **User Role Catalog**: Canonical definition of authorized roles (`allowed-roles`), access levels, and RBAC matrix.

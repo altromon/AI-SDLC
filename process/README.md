@@ -13,7 +13,7 @@ This directory hosts the deterministic governance, verification gates (14 Qualit
   - Mutation Gate (Gate 14, `AISDLC007`): `npx aisdlc verify mutation`
   - BDD Testing: `npx aisdlc verify testing` & `npx aisdlc verify gherkin`
   - PDaC v0.3 Recitation: `npx aisdlc pdac recite` (emits `reports/verification-evidence.json`)
-  - Operational Manuals: `npx aisdlc verify manuals --strict` (`MAN-USER-AISDLC` & `MAN-PROD-AISDLC` in `manuals/`)
+  - Operational Manuals: `npx aisdlc report dashboard` / `verifyManuals({ strict: true })` from `@aisdlc/core` (`MAN-USER-AISDLC` & `MAN-PROD-AISDLC` in `manuals/`)
   - Traceability: `npx aisdlc verify traceability`
   - Licenses: `npx aisdlc verify licenses`
   - Privacy & Data Protection: `npx aisdlc verify privacy`

@@ -82,7 +82,7 @@ superseded-by: null
 
 ## 1. System Purpose and Audience
 
-The **AI-SDLC Framework (`v6.0.0`)** is a deterministic, polyglot **Spec-Driven Development (SDD)** and **Product Definition as Code (PDaC v0.3)** governance platform. It bridges human product owners, software engineers, tech leads, and autonomous AI coding agents through machine-verifiable specifications, cryptographic SHA-256 citation digests, deterministic Gherkin BDD compilation, and 12 automated Quality Gates.
+The **AI-SDLC Framework (`v6.0.0`)** is a deterministic, polyglot **Spec-Driven Development (SDD)** and **Product Definition as Code (PDaC v0.3)** governance platform. It bridges human product owners, software engineers, tech leads, and autonomous AI coding agents through machine-verifiable specifications, cryptographic SHA-256 citation digests, deterministic Gherkin BDD compilation, and 14 automated Quality Gates.
 
 - **Application / System**: AI-SDLC Framework (`@aisdlc/core`, `@aisdlc/cli`, `@aisdlc/mcp`)
 - **Software Version**: `v6.0.0` (PDaC `v0.3` / `v1alpha2` schemas)
@@ -170,7 +170,7 @@ aisdlc doctor
 | `aisdlc gherkin extract` | Compile `SB-*` and `LC-*` specifications into deterministic `.feature` files under `tests/features/`. |
 | `aisdlc gherkin scaffold` | Generate RED (failing) step definitions across TypeScript, Python, Go, Rust, C#, Java, and C++. |
 | `aisdlc check` / `aisdlc check --fix` | Run pre-flight checks and auto-fix Gherkin sync and SHA-256 citation digests. |
-| `aisdlc verify all` | Execute all 12 Quality Gates (`quality`, `schemas`, `security`, `traceability`, `governance`, `skills`, `testing`, `licenses`, `duplicates`, `friction`, `pdac`, `privacy`, `gherkin`, `manuals`, `mutation`). |
+| `aisdlc verify all` | Execute all 14 Quality Gates (`quality`, `schemas`, `security`, `traceability`, `governance`, `skills`, `testing`, `licenses`, `duplicates`, `friction`, `pdac`, `privacy`, `gherkin`, `manuals`, `mutation`). |
 | `aisdlc sdd change new <slug>` | Create a new SDD increment (`proposal.md`, `spec.md`, `design.md`, `tasks.md`) under `specs/changes/active/`. |
 | `aisdlc sdd integrate <chg-id>` | Promote completed increment specs into the canonical baseline. |
 | `aisdlc pr sync` | Synchronize Living PR body, checklist, and verification evidence (`UC-089`). |

@@ -174,7 +174,7 @@ flowchart LR
     B --> C["pnpm run build && typecheck"]
     C --> D["pnpm test && pnpm run test:bdd"]
     D --> E["pnpm run verify:all (12+ Gates)"]
-    E --> F["aisdlc verify manuals (STRICT on release/*)"]
+    E --> F["verifyManuals({ strict: true }) (@aisdlc/core)"]
     F --> G["aisdlc verify mutation --ratchet"]
     G --> H["aisdlc report dashboard -o site/dashboard.html"]
     H --> I["Publish npm + GitHub Pages"]
