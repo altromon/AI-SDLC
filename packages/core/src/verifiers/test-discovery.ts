@@ -130,7 +130,7 @@ export function escapeRegexChars(raw: string): string {
 
 export function globToRegex(pattern: string): RegExp {
   const norm = pattern.replace(/\\/g, '/').trim();
-  if (!norm) return /^(?!)$/;
+  if (!norm) return /\b\B/;
   if (!norm.includes('*') && !norm.includes('/') && !norm.includes('?')) {
     return new RegExp(`${escapeRegexChars(norm)}$`);
   }
