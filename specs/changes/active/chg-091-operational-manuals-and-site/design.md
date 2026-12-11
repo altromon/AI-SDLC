@@ -1,0 +1,166 @@
+---
+id: DSG-CHG-091-OPERATIONAL-MANUALS-AND-SITE
+type: spec-design
+change-id: CHG-091-OPERATIONAL-MANUALS-AND-SITE
+title: "Technical Design: v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard"
+version: "1.0.0"
+schema-version: "1.0"
+handoff: "HOF-CHG-091-OPERATIONAL-MANUALS-AND-SITE"
+architecture-component: "CMP-CORE"
+architecture-components:
+  - "CMP-CORE"
+  - "CMP-CLI"
+  - "CMP-MCP-SERVER"
+  - "CMP-083-PDAC-V03-ENGINE"
+enclave: "SEC-ENC-DMZ"
+status: draft
+pdac-scope: cited
+contracts:
+  - ManualsVerificationContract.scanManualsInWorkspace
+  - ManualsVerificationContract.verifyManuals
+  - DashboardReporterContract.generateDashboardHtml
+  - DocsAlignmentContract.verifyVersionFreeze600
+citations:
+  - id: UC-091-OPERATIONAL-MANUALS-AND-SITE
+    digest: sha256:1dd94b7a59c3775bc21ddc72bd08f7c12faee352626081237b3e08b8806adcf5
+    comment: Primary Use Case for CHG-091 (GitHub Issue #255)
+  - id: BR-SPEC-TRACEABILITY-INVARIANT
+    digest: sha256:7edac9050433a4e89b3c0c13689cdc81d6ce16937d08ab462c271ce4612867fe
+    comment: Canonical traceability invariant governing UC-091
+  - id: SB-091-NOMINAL-MANUALS-AND-SITE
+    digest: sha256:5b7499fc81cbc9717dbe4003ab4ed41cb05ff86e68f7aa675e922760c1411fa5
+    comment: Nominal structured behaviour verifying 100% manual coverage, doc alignment, site dashboard, and 6.0.0 preservation
+  - id: SB-091-FAIL-1-MANUALS-COVERAGE-GUARD
+    digest: sha256:9a186b8a12d29464c1b714888e0f0b90ef8b4174f466c9ffde14ff14ab04c8c7
+    comment: Failure scenario verifying coverage gap detection, diagnostic catalog completeness, and 6.0.0 version freeze
+  - id: CMP-CORE
+    digest: sha256:231c580d2a929e08a8aa3fb08263b570d12d4d0cb5c3b8231aaf06d1c354d188
+    comment: Core engine component owning verifyManuals, dashboard generator, and package README
+  - id: CMP-CLI
+    digest: sha256:d3c762bfd60e71a512179e0fb0ea2bafc73bba84ec55377defa849f56470688e
+    comment: CLI driving adapter exposing report dashboard, verify commands, and CLI README
+  - id: CMP-MCP-SERVER
+    digest: sha256:7f9c424f4ff6383fa4433c944fc0f454cca6553cb3339688c529a4c144cc5098
+    comment: MCP server adapter documented across READMEs and operational manuals
+  - id: CMP-083-PDAC-V03-ENGINE
+    digest: sha256:1ccbfb95b45a9b42cf7a7050a68ba7151eb57cc9d19459f54f60ef35a98fee3a
+    comment: PDaC v0.3 engine component owning PRODUCT001-113 and AISDLC001-008 diagnostic codes and TERM/LC/SB/CON graph nodes
+---
+
+# Technical Design: CHG-091-OPERATIONAL-MANUALS-AND-SITE
+
+> **Version Freeze Constraint**: Friction profile is `major` (enforcing strict `verifyManuals` 100% coverage) with **NO version bump** — keep `6.0.0` across root `package.json`, `packages/*/package.json`, and `.aisdlc.json`, and do **NOT** create any `.changeset/*.md` file that would bump to `7.0.0`.
+
+## 1. Architectural Mapping & Component Reuse (Simplicity First / YAGNI)
+
+`CHG-091` reuses the existing architecture building blocks (`CMP-CORE`, `CMP-CLI`, `CMP-MCP-SERVER`, `CMP-083-PDAC-V03-ENGINE`) with **zero new `CMP-*` files** and **zero new external dependencies**:
+
+- **Operational Manuals Discovery & Strict Verification (`CMP-CORE` & `CMP-083-PDAC-V03-ENGINE`)**:
+  - `packages/core/src/verifiers/manuals.ts` (`scanManualsInWorkspace` and `verifyManuals`) scans `manuals/`, `specs/manuals/`, and `docs/manuals/` for `MAN-USER-*` (`type: user-manual`) and `MAN-PROD-*` (`type: production-manual`) documents.
+  - Because `CHG-091` uses `profile: major`, `verifyManuals` automatically activates `STRICT_RELEASE` enforcement (`isStrictEnforcement` returns `true` when `profile === 'major'`), turning any uncovered `JRN-*`, `UC-*`, `CMP-*`, or `SEC-ENC-*` into a blocking violation.
+  - Authoring `manuals/man-user-aisdlc.md` (`id: MAN-USER-AISDLC`) and `manuals/man-prod-aisdlc.md` (`id: MAN-PROD-AISDLC`) in **English** directly under `manuals/` guarantees deterministic discovery by both `verifyManuals` and the dashboard generator.
+  - `manuals/man-user-aisdlc.md` includes frontmatter `journeys-covered` and `use-cases-covered` covering 100% of active `JRN-*` and `UC-*` artifacts, plus a complete English reference catalog of all `PRODUCT001`–`PRODUCT113` and `AISDLC001`–`AISDLC008` diagnostic codes sourced from `CMP-083-PDAC-V03-ENGINE`.
+  - `manuals/man-prod-aisdlc.md` includes frontmatter `components-covered` and `enclaves-involved` covering 100% of active `CMP-*` components (from both `architecture/components/` and `specs/architecture/`) and any active `SEC-ENC-*` enclaves, plus v6.0.0 operational runbooks for `CMP-CORE`, `CMP-CLI`, `CMP-MCP-SERVER`, and `CMP-083-PDAC-V03-ENGINE`.
+  - `examples/sentinel-core/manuals/MAN-USER-SENTINELCORE.md` and `examples/sentinel-core/manuals/MAN-PROD-SENTINELCORE.md` are updated for v6.0.0 / PDaC v0.3 alignment and must pass `verifyManuals({ rootDir: 'examples/sentinel-core', strict: true })` at 100%.
+- **Package & Process Documentation (`CMP-CORE`, `CMP-CLI`, `CMP-MCP-SERVER`, `CMP-083-PDAC-V03-ENGINE`)**:
+  - Synchronize all 5 `README.md` files (root `README.md`, `packages/core/README.md`, `packages/cli/README.md`, `packages/mcp/README.md`, `process/README.md`) to reflect v6.0.0 capabilities, PDaC v0.3 (`UC -> TERM -> LC -> SB`, `v1alpha2`, `PRODUCT001`–`113`, `AISDLC001`–`008`), `aisdlc pr sync`, and operational manuals.
+  - Synchronize `process/09_agent_protocols.md`, `process/10_quality_management_and_release_gates.md`, and `process/11_git_branching_and_lifecycle.md` with v6.0.0 / PDaC v0.3 workflows, strict manuals verification, and Living PR lifecycle sync.
+- **GitHub Pages & Live Traceability Dashboard (`CMP-CLI` & `CMP-CORE`)**:
+  - Update `site/index.html` to showcase v6.0.0 and PDaC v0.3 capabilities, linking directly to the refreshed traceability dashboard and operational manuals.
+  - Regenerate `site/dashboard.html` via `node packages/cli/dist/index.js report dashboard -o site/dashboard.html` so it renders PDaC v0.3 graph nodes (`TERM`, `LC`, `SB`, `CON`) and displays **100% coverage** in the Operational Manuals tab.
+
+### Component Interaction & Artifact Flow Diagram (Mermaid)
+
+```mermaid
+flowchart TD
+    subgraph Specs["Canonical v6.0.0 / PDaC v0.3 Baselines"]
+        PROD["specs/product/ (JRN-*, UC-*, TERM-*, LC-*, SB-*, CON-*)"]
+        ARCH["architecture/components/ & specs/architecture/ (CMP-*, SEC-ENC-*)"]
+        CODES["CMP-083-PDAC-V03-ENGINE (PRODUCT001-113, AISDLC001-008)"]
+    end
+
+    subgraph Manuals["English Operational Manuals (TSK-091-01)"]
+        MAN_USER["manuals/man-user-aisdlc.md (MAN-USER-AISDLC)"]
+        MAN_PROD["manuals/man-prod-aisdlc.md (MAN-PROD-AISDLC)"]
+        SENTINEL["examples/sentinel-core/manuals/"]
+    end
+
+    subgraph Docs["Package & Process Docs (TSK-091-02)"]
+        READMES["5 README.md (root, core, cli, mcp, process)"]
+        PROC["process/09, 10, 11 guides"]
+    end
+
+    subgraph Site["GitHub Pages & Dashboard (TSK-091-03)"]
+        IDX["site/index.html"]
+        DASH["site/dashboard.html (report dashboard)"]
+    end
+
+    subgraph Verification["BDD & Strict Gates (TSK-091-04)"]
+        VMAN["verifyManuals({ strict: true }) (CMP-CORE)"]
+        BDD["tests/steps/sb-091-*.steps.ts & verification tests"]
+        VFREEZE["Version Freeze Guard (6.0.0 preserved)"]
+    end
+
+    PROD --> MAN_USER
+    CODES --> MAN_USER
+    ARCH --> MAN_PROD
+    MAN_USER --> VMAN
+    MAN_PROD --> VMAN
+    SENTINEL --> VMAN
+    VMAN --> DASH
+    PROD --> DASH
+    ARCH --> DASH
+    READMES --> IDX
+    PROC --> IDX
+    VMAN --> BDD
+    DASH --> BDD
+    VFREEZE --> BDD
+```
+
+### Verification Sequence Diagram (Mermaid)
+
+```mermaid
+sequenceDiagram
+    actor Dev as ACT-HUMAN-ENGINEER / ACT-AI-AGENT
+    participant CLI as aisdlc CLI (CMP-CLI)
+    participant Core as verifyManuals & Dashboard (CMP-CORE)
+    participant BDD as Cucumber / Vitest Suite (TSK-091-04)
+
+    Dev->>CLI: node packages/cli/dist/index.js report dashboard -o site/dashboard.html
+    CLI->>Core: scanManualsInWorkspace + buildGraph + verifyManuals({ strict: true })
+    Core-->>CLI: 100% Operational Manuals + PDaC v0.3 nodes (TERM, LC, SB, CON)
+    CLI-->>Dev: Updated site/dashboard.html
+    Dev->>BDD: pnpm test && pnpm run test:bdd
+    BDD->>Core: Assert root & sentinel-core verifyManuals({ strict: true }) === 100%
+    BDD->>Core: Assert PRODUCT001-113 & AISDLC001-008 catalog completeness
+    BDD->>Core: Assert negative coverage-gap & version-drift (> 6.0.0) guards fail closed
+    BDD-->>Dev: Pass + fresh reports/verification-evidence.json
+```
+
+---
+
+## 2. Verification Contracts (`design.md` -> `tasks.md`)
+
+1. **`ManualsVerificationContract.scanManualsInWorkspace`**:
+   - Discovers `manuals/man-user-aisdlc.md` (`id: MAN-USER-AISDLC`, `type: user-manual`) and `manuals/man-prod-aisdlc.md` (`id: MAN-PROD-AISDLC`, `type: production-manual`) in root, and `MAN-USER-SENTINELCORE` / `MAN-PROD-SENTINELCORE` in `examples/sentinel-core/manuals/`.
+2. **`ManualsVerificationContract.verifyManuals`**:
+   - Executes in strict mode (`{ strict: true }`, also auto-enabled by `profile: major`), verifying `userCoveragePct === 100`, `productionCoveragePct === 100`, `uncoveredJourneys.length === 0`, `uncoveredUseCases.length === 0`, `uncoveredComponents.length === 0`, `uncoveredEnclaves.length === 0`, and `violations.length === 0`.
+   - Fails closed with explicit `violations` when any manual is missing or any active `JRN-*`, `UC-*`, `CMP-*`, or `SEC-ENC-*` is omitted.
+3. **`DashboardReporterContract.generateDashboardHtml`**:
+   - Regenerates `site/dashboard.html` embedding PDaC v0.3 node types (`TERM`, `LC`, `SB`, `CON`) and the Operational Manuals tab reporting 100% coverage (and reflecting coverage gaps when manuals are incomplete).
+4. **`DocsAlignmentContract.verifyVersionFreeze600`**:
+   - Verifies root `package.json`, `packages/core/package.json`, `packages/cli/package.json`, `packages/mcp/package.json`, and `.aisdlc.json` remain pinned at `6.0.0` with no `.changeset/*.md` bumping to `7.0.0`, and verifies `manuals/man-user-aisdlc.md` documents every canonical `PRODUCT001`–`PRODUCT113` and `AISDLC001`–`AISDLC008` code.
+
+---
+
+## 3. License, Security & Privacy Compliance
+- **License Compliance (`license-policy.yaml`)**: Zero new third-party dependencies.
+- **Security & Privacy (`privacy-policy.yaml`)**: No runtime attack surface or PII data flows are added; all manuals, docs, and generated HTML contain strictly public technical documentation and repo-relative paths.
+
+---
+
+## 4. Revision History
+
+| Version | Date | Author | Change Description | Reference |
+| :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-11 | agent-system-architect | Initial technical design for CHG-091 (v6.0.0 Operational Manuals, Documentation Alignment, and GitHub Pages Dashboard under `profile: major` with `6.0.0` version freeze) | CHG-091-OPERATIONAL-MANUALS-AND-SITE |
