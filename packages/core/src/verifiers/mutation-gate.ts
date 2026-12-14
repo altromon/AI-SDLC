@@ -157,13 +157,12 @@ export function runStrykerMutation(
     const proc = spawnSync(process.execPath, spawnArgs, {
       cwd: realRoot,
       shell: false,
-      stdio: 'pipe',
-      encoding: 'utf-8',
+      stdio: 'inherit',
     });
     const exitCode = proc.status ?? 1;
     const ok = exitCode === 0 && !proc.error;
     if (ok) return { ok: true, exitCode: 0 };
-    const errMsg = proc.error?.message || (proc.stderr || `Stryker exited with code ${exitCode}`).trim();
+    const errMsg = proc.error?.message || `Stryker exited with code ${exitCode}`;
     return { ok: false, exitCode, error: errMsg };
   } catch (err) {
     return { ok: false, exitCode: 1, error: (err as Error).message };

@@ -9,7 +9,7 @@ const config = {
   },
   concurrency: 4,
   dryRunTimeoutMinutes: 20,
-  disableTypeChecks: false,
+  disableTypeChecks: '**/*.ts',
   coverageAnalysis: 'perTest',
   mutate: [
     'packages/core/src/**/*.ts',
@@ -19,7 +19,7 @@ const config = {
     '!**/*.spec.ts',
     '!**/*.test.ts',
   ],
-  reporters: ['json', 'clear-text', 'html'],
+  reporters: ['json', 'clear-text', 'progress', 'html'],
   jsonReporter: {
     fileName: 'reports/mutation/mutation.json',
   },

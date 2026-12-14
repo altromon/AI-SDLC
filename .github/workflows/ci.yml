@@ -60,6 +60,7 @@ jobs:
   mutation-testing:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 180
 
     steps:
       - name: Checkout Code
@@ -85,6 +86,15 @@ jobs:
 
       - name: Generate Fresh Verification Evidence for Current HEAD
         run: pnpm run test:bdd
+
+      - name: Clean Untrusted Mutation Artifacts Before Cache Restore
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -n "$(git ls-files reports/mutation)" ]; then
+            echo "::error::reports/mutation/ must not be tracked in git"
+            exit 1
+          fi
+          rm -rf reports/mutation
 
       - name: Restore Stryker Incremental Mutation Cache (PR)
         if: github.event_name == 'pull_request'
