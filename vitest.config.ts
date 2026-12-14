@@ -29,6 +29,7 @@ export default defineConfig({
             'packages/cli/tests/check.spec.ts',
             'packages/cli/tests/m1-cli-wiring.spec.ts',
             'packages/core/tests/m4-bdd-runner.spec.ts',
+            'packages/core/tests/executable-coding-rules.spec.ts',
           ],
         }
       : {}),

@@ -163,10 +163,7 @@ export function runStrykerMutation(
     const exitCode = proc.status ?? 1;
     const ok = exitCode === 0 && !proc.error;
     if (ok) return { ok: true, exitCode: 0 };
-    const stdoutTail = (proc.stdout || '').trim().slice(-2500);
-    const stderrText = (proc.stderr || '').trim();
-    const combined = [stdoutTail, stderrText].filter(Boolean).join('\n');
-    const errMsg = proc.error?.message || combined || `Stryker exited with code ${exitCode}`;
+    const errMsg = proc.error?.message || (proc.stderr || `Stryker exited with code ${exitCode}`).trim();
     return { ok: false, exitCode, error: errMsg };
   } catch (err) {
     return { ok: false, exitCode: 1, error: (err as Error).message };
