@@ -30,6 +30,7 @@ const config = {
   ignoreStatic: true,
   tempDirName: '.stryker-tmp',
   cleanTempDir: 'always',
+  fileLogLevel: 'info',
 };
 
 export default config;
