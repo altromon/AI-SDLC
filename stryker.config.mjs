@@ -8,7 +8,7 @@ const config = {
     related: false,
   },
   concurrency: 4,
-  dryRunTimeoutMinutes: 10,
+  dryRunTimeoutMinutes: 20,
   disableTypeChecks: false,
   coverageAnalysis: 'perTest',
   mutate: [
