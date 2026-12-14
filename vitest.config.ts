@@ -24,6 +24,9 @@ export default defineConfig({
             '**/dist/**',
             'packages/mcp/tests/mcp-server.spec.ts',
             'packages/core/tests/m4-gherkin.spec.ts',
+            'packages/cli/tests/cli.spec.ts',
+            'packages/cli/tests/verify-json.spec.ts',
+            'packages/cli/tests/check.spec.ts',
           ],
         }
       : {}),
