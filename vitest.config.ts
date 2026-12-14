@@ -27,6 +27,8 @@ export default defineConfig({
             'packages/cli/tests/cli.spec.ts',
             'packages/cli/tests/verify-json.spec.ts',
             'packages/cli/tests/check.spec.ts',
+            'packages/cli/tests/m1-cli-wiring.spec.ts',
+            'packages/core/tests/m4-bdd-runner.spec.ts',
           ],
         }
       : {}),
