@@ -41,7 +41,7 @@ describe('@aisdlc/cli change new Command Suite', () => {
         tmpDir,
         'specs',
         'product',
-        'FR-001-AUTENTICACION-BIOMETRICA-UAV-001.md'
+        'fr-001-autenticacion-biometrica-uav-001.md'
       );
       expect(fs.existsSync(productPath)).toBe(true);
 
