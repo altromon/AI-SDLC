@@ -5,10 +5,12 @@ const config = {
   testRunner: 'vitest',
   vitest: {
     configFile: 'vitest.config.ts',
-    related: false,
+    related: true,
   },
   concurrency: 4,
   dryRunTimeoutMinutes: 20,
+  timeoutMS: 10000,
+  timeoutFactor: 2,
   disableTypeChecks: '**/*.ts',
   coverageAnalysis: 'perTest',
   mutate: [

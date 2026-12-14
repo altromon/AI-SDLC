@@ -628,4 +628,14 @@ describe('Mutation Gate Internal Helpers Unit Coverage (TSK-086-01)', () => {
       expect(res.diagnostics.some((d) => d.code === 'AISDLC007' && /min_mutation_score/i.test(d.message))).toBe(true);
     }
   });
+
+  it('validates normalizeMutationReport input type guard and unrecognized gremlins schema', async () => {
+    const mn = await import('../src/verifiers/mutation-normalizers.js');
+    expect(() => mn.normalizeMutationReport('stryker-js', null as unknown as string)).toThrow(
+      `AISDLC007: stryker-js report exceeds ${mn.MAX_MUTATION_REPORT_BYTES} byte limit`
+    );
+    expect(() => mn.normalizeMutationReport('gremlins', '{"not":"gremlins"}')).toThrow(
+      'AISDLC007: Unrecognized gremlins JSON report schema'
+    );
+  });
 });
