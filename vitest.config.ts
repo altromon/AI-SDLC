@@ -31,6 +31,7 @@ export default defineConfig({
             'packages/core/tests/m4-bdd-runner.spec.ts',
             'packages/core/tests/executable-coding-rules.spec.ts',
             'packages/core/tests/chg-085-graph-inspector-export.spec.ts',
+            'packages/cli/tests/verify-licenses.spec.ts',
           ],
         }
       : {}),
