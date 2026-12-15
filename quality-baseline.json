@@ -7717,10 +7717,10 @@
     }
   ],
   "mutation": {
-    "score": 43.92017326732673,
-    "killed": 2835,
-    "survived": 2042,
-    "timeout": 4,
+    "score": 43.67264851485149,
+    "killed": 2821,
+    "survived": 2058,
+    "timeout": 2,
     "noCoverage": 1583,
     "totalMutants": 6464,
     "packages": {
@@ -7733,13 +7733,13 @@
         "totalMutants": 2716
       }
     },
-    "updatedAt": "2026-12-15T02:45:33.333Z",
+    "updatedAt": "2026-12-15T07:45:02.000Z",
     "engines": {
       "stryker-js": {
-        "score": 43.92017326732673,
-        "killed": 2835,
-        "survived": 2042,
-        "timeout": 4,
+        "score": 43.67264851485149,
+        "killed": 2821,
+        "survived": 2058,
+        "timeout": 2,
         "noCoverage": 1583,
         "totalMutants": 6464,
         "packages": {
@@ -7752,7 +7752,7 @@
             "totalMutants": 2716
           }
         },
-        "updatedAt": "2026-12-15T02:45:33.333Z"
+        "updatedAt": "2026-12-15T07:45:02.000Z"
       }
     }
   }
