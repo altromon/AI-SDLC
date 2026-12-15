@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-066-MULTILANG-CODE-GRAPH-RESOLUTION"
   - "@automated"
+citations:
+  - id: UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
+    digest: sha256:f08675d2a100e9a31ce854a0dcef0a8f425cf98097e550d272ba8a4f54f03942
+  - id: FR-066-MULTILANG-GRAPH-RESOLUTION-001
+    digest: sha256:560db345ff073a5ef6412eda9395e5cbadd41cc4b6fc1f64df676786bb645524
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-066-MULTILANG-CODE-GRAPH-RESOLUTION

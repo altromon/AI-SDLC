@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: security/requirements/SEC-REQ-052-RESILIENT-DIAGNOSTIC-TIMEOUTS-001.md
+# Origen: specs/security/requirements/sec-req-052-resilient-diagnostic-timeouts-001.md
 # ID Requerimiento: SEC-REQ-052-RESILIENT-DIAGNOSTIC-TIMEOUTS-001
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

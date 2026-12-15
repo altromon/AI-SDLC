@@ -7,6 +7,10 @@ version: "1.0.0"
 schema-version: "1.0"
 handoff: "HOF-001-TELEMETRY-INGESTION"
 status: approved
+pdac-scope: cited
+citations:
+  - id: UC-STREAM-TELEMETRY
+    digest: sha256:52382e79c6a0e4f439511de3b533c0162787423377693ad5838b5adf1f128896
 ---
 
 # Especificación de Entrega: CHG-001-TELEMETRY-INGESTION

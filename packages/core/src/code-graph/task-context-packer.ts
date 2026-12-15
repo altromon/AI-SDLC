@@ -4,7 +4,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import { assertConfinedPath, redactSensitiveText } from './cache/fs-code-graph-cache.js';
 import { DefaultCodeGraphService, validateDepth } from './code-graph-service.js';
 import {
@@ -20,14 +20,18 @@ const SPEC_ID_REGEX = /^[A-Z]+(?:-[A-Z0-9]+)+$/;
 
 const CANONICAL_SPEC_DIRS = [
   'specs/changes',
+  'specs/product',
   'specs/product/requirements',
   'product/requirements',
+  'specs/architecture',
   'specs/architecture/components',
   'architecture/components',
   'specs/architecture/decisions',
   'architecture/decisions',
+  'specs/security',
   'specs/security/requirements',
   'security/requirements',
+  'specs/privacy',
   'specs/privacy/requirements',
   'privacy/requirements',
 ];
@@ -42,14 +46,9 @@ export function collectMarkdownFiles(dir: string, out: string[]): void {
 }
 
 export function parseFrontmatter(content: string): { data: Record<string, unknown>; body: string } {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!match) return { data: {}, body: content };
-  try {
-    const parsed = yaml.load(match[1]);
-    return { data: parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {}, body: match[2] };
-  } catch {
-    return { data: {}, body: content };
-  }
+  const res = parseSafeYamlFrontmatter(content);
+  if (!res.ok || !res.data) return { data: {}, body: content };
+  return { data: res.data, body: res.body ?? '' };
 }
 
 export function extractBodySummary(body: string, repoRoot: string): string {

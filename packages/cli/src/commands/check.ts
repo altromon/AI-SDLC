@@ -29,7 +29,6 @@ import {
   readYamlPolicyLanguage,
   scaffoldLanguageMismatches,
   scaffoldMissingStepFiles,
-  syncPdacDigests,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -76,7 +75,6 @@ export interface CheckCommandOptions extends PreflightCheckOptions {
 export function runAutoFix(rootDir: string, silent?: boolean): { gherkinCount: number; digestsCount: number } {
   const gherkinRes = extractGherkinFeatures({ rootDir });
   const scaffoldedCount = autoScaffoldMissingSteps(rootDir);
-  const pdacRes = syncPdacDigests({ rootDir });
 
   if (!silent) {
     if (gherkinRes.features.length > 0) {
@@ -85,46 +83,54 @@ export function runAutoFix(rootDir: string, silent?: boolean): { gherkinCount: n
     if (scaffoldedCount > 0) {
       console.log(`  ${pc.cyan('🔧 [AUTO-FIX]')} Scaffolded ${pc.bold(String(scaffoldedCount))} deterministic step files in tests/steps/.`);
     }
-    if (pdacRes.syncedCount > 0) {
-      console.log(`  ${pc.cyan('🔧 [AUTO-FIX]')} Synchronized ${pc.bold(String(pdacRes.syncedCount))} SHA-256 digests across ${pdacRes.updatedFiles.length} files.`);
-    }
   }
 
-  return { gherkinCount: gherkinRes.features.length, digestsCount: pdacRes.syncedCount };
+  return { gherkinCount: gherkinRes.features.length, digestsCount: 0 };
 }
 
 export function buildGherkinFailedGate(
   totalOut: number,
   hasMissingSteps: boolean,
-  hasLanguageMismatch = false
+  hasLanguageMismatch = false,
+  hasStepBindingIssues = false
 ): PreflightGateSummary {
   const remediation = hasLanguageMismatch
     ? "STEP_LANGUAGE_MISMATCH: Run 'aisdlc gherkin scaffold <feature-file> [--lang <expected>] --fallback' or 'aisdlc check --fix' to generate matching step definitions."
     : hasMissingSteps
       ? "Run 'aisdlc gherkin scaffold <feature-file> [--lang <lang>] --fallback' to generate step definitions in tests/steps/."
-      : "Run 'aisdlc check --fix' to extract and regenerate .feature files, and remove orphan manual .feature files.";
+      : hasStepBindingIssues
+        ? "AISDLC005: Implement or fix pending/undefined/unsafe step definitions in tests/steps/ and re-run 'aisdlc verify gherkin'."
+        : "Run 'aisdlc check --fix' to extract and regenerate .feature files, and remove orphan manual .feature files.";
   return {
     name: 'BDD Synchronization (Gherkin -> .feature & steps)',
     status: 'FAILED',
-    message: `${totalOut} Gherkin sync/step-scaffold violation(s) detected`,
+    message: `${Math.max(totalOut, 1)} Gherkin sync/step-scaffold violation(s) detected`,
     remediation,
   };
 }
 
+export function countGherkinSyncIssues(syncCheck: ReturnType<typeof checkGherkinInSync>): number {
+  return (
+    syncCheck.missingFiles.length +
+    syncCheck.outOfSyncFiles.length +
+    (syncCheck.orphanFeatureFiles?.length ?? 0) +
+    (syncCheck.missingStepFiles?.length ?? 0) +
+    (syncCheck.stepLanguageMismatches?.length ?? 0) +
+    (syncCheck.compilerErrors?.length ?? 0) +
+    (syncCheck.stepBindingIssues?.length ?? 0)
+  );
+}
+
 export function auditGherkinGate(rootDir: string, wasAutoFixed: boolean): PreflightGateSummary {
   const syncCheck = checkGherkinInSync({ rootDir });
-  const orphans = syncCheck.orphanFeatureFiles ?? [];
-  const missingSteps = syncCheck.missingStepFiles ?? [];
-  const mismatches = syncCheck.stepLanguageMismatches ?? [];
-
-  if (!syncCheck.inSync) {
-    const totalOut =
-      syncCheck.missingFiles.length +
-      syncCheck.outOfSyncFiles.length +
-      orphans.length +
-      missingSteps.length +
-      mismatches.length;
-    return buildGherkinFailedGate(totalOut, missingSteps.length > 0, mismatches.length > 0);
+  const totalOut = countGherkinSyncIssues(syncCheck);
+  if (!syncCheck.inSync || totalOut > 0) {
+    return buildGherkinFailedGate(
+      totalOut,
+      (syncCheck.missingStepFiles?.length ?? 0) > 0,
+      (syncCheck.stepLanguageMismatches?.length ?? 0) > 0,
+      (syncCheck.stepBindingIssues?.length ?? 0) > 0
+    );
   }
   return {
     name: 'BDD Synchronization (Gherkin -> .feature & steps)',

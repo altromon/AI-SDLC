@@ -7,6 +7,10 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-045-PDAC-SCHEMA-FAIL-CLOSED"
   - "@automated"
+citations:
+  - id: FR-045-PDAC-SCHEMA-FAIL-CLOSED-001
+    digest: sha256:d5911e924122b7b49fe80332ff1f76866cbd5c84271ca13182fb48086336a4e0
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-045-PDAC-SCHEMA-FAIL-CLOSED

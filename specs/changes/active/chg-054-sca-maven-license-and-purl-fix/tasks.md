@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (sca-maven-license.spec.ts): dependencia sin licencia -> UNKNOWN, licencia en comentario XML descartada, version ${prop} sin resolver marcada UNKNOWN; luego eliminar defaultLic en parseMavenDepBlock/resolveMavenBlockLicense y rechazar pom con DOCTYPE/ENTITY mediante tokenizador XML estricto propio (sin dependencias)'
     complexity: LOW
     risk-level: LOW
@@ -27,7 +27,7 @@ tasks:
     satisfies-requirements:
       - FR-054-SCA-MAVEN-LICENSE-PURL-FIX-001
       - BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (sca-purl.spec.ts): crear sca/purl.ts buildPurl(ecosystem,namespace,name,version) con gramatica estricta, percent-encoding (@scope -> %40scope, + -> %2B) y pkg:generic con aviso para ecosistema desconocido; sin pkg:npm por defecto'
     complexity: LOW
     risk-level: LOW
@@ -42,7 +42,7 @@ tasks:
     satisfies-requirements:
       - FR-054-SCA-MAVEN-LICENSE-PURL-FIX-001
       - BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-  - id: TSK-003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (sca-sbom-purl.spec.ts): anadir ecosystem (y purl opcional) a ScaVulnerability; sbom.ts:31 (componente) y sbom.ts:75 (affects.ref) usan buildPurl; ref == purl del componente'
     complexity: MEDIUM
     risk-level: LOW
@@ -59,7 +59,7 @@ tasks:
     satisfies-requirements:
       - FR-054-SCA-MAVEN-LICENSE-PURL-FIX-001
       - BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-  - id: TSK-004
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (sca-purl-fallback.spec.ts): fallbacks de parseTrivyOutput (scanner.ts ~583) y parseSyftOutput (~631) dejan de usar pkg:npm y usan buildPurl (pkg:generic + aviso); las invocaciones a trivy/syft (argv, spawn) permanecen SIN cambios, verificado por test de argv'
     complexity: LOW
     risk-level: LOW
@@ -76,7 +76,7 @@ tasks:
     satisfies-requirements:
       - FR-054-SCA-MAVEN-LICENSE-PURL-FIX-001
       - BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
-  - id: TSK-005
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Regresion completa: typecheck, verify quality (CC<=10, funcion<=40 lineas) y suite SCA/SBOM existente; verificar salida SBOM publica reproducible'
     complexity: LOW
     risk-level: LOW
@@ -98,6 +98,7 @@ tasks:
 
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Plan de Tareas: CHG-054-SCA-MAVEN-LICENSE-AND-PURL-FIX

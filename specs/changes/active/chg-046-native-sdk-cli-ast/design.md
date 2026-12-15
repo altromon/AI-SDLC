@@ -12,8 +12,9 @@ status: draft
 contracts: []
 citations:
   - id: FR-046-NATIVE-SDK-CLI-AST-001
-    digest: sha256:c14d6fd829711a8e0205a8d21e2df2f9be69f6a75cbd22276e503d2d2bac6e95
+    digest: sha256:33a1dac3339cdf0b812a6081544e8a6ff35c90f195741f3f934e61832db5211b
     comment: Requerimiento funcional canónico asociado (Génesis CHG-046-NATIVE-SDK-CLI-AST)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-046-NATIVE-SDK-CLI-AST

@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-070-BDD-STEP-LANGUAGE-SYNC"
   - "@automated"
+citations:
+  - id: UC-070-BDD-STEP-LANGUAGE-SYNC
+    digest: sha256:972c10b6a329a121ca148c39a125a79fbbe2fbdad213a07809c8308462d08e9a
+  - id: FR-070-BDD-STEP-LANGUAGE-SYNC-001
+    digest: sha256:b589a0ec19eeb80f9eab219c0728c2bb09f91d648c33ae702c71c54860e08485
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-070-BDD-STEP-LANGUAGE-SYNC

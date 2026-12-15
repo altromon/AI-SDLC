@@ -6,11 +6,12 @@ status: draft
 author: "agent-developer / human-dev"
 citations:
   - id: UC-038-SECURITY-SUPPRESSION-AUDIT
-    digest: sha256:4bfdc0357beb279b2c3bc2c5002c8b2ccb585cb0a7ca4c61bb874abf6f6a5fd8
+    digest: sha256:be40b0c454c7053d7a399202e4715a3486995456de6d49666f3717123920aa3e
     comment: Citación de use-case (Supresiones Auditadas con Caducidad e Inventario de Excepciones de Seguridad)
   - id: FR-038-SECURITY-SUPPRESSION-AUDIT-001
-    digest: sha256:8f206bf10f28b7e1d0343e47efd957d0ef30bf1e528befbfe18f64f81876c907
+    digest: sha256:8921d17b9324dbb3833942fd17bb5395116b06477298a7c254897078bf9c07ad
     comment: Citación de requirement (Validación de Supresiones Auditadas con Expiración y Generación de SUPPRESSIONS_AUDIT.md)
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-038-SECURITY-SUPPRESSION-AUDIT

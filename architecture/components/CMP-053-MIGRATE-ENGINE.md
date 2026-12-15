@@ -11,12 +11,22 @@ parent-component: CMP-CORE
 implementation-type: dll
 implements-use-cases:
   - UC-053-CLI-MIGRATE
+  - UC-083-PDAC-V03-CORE
 satisfies-requirements:
   - FR-053-CLI-MIGRATE-001
   - SEC-REQ-053-PATH-TRAVERSAL-DEFENSE-001
   - SEC-REQ-053-NON-DESTRUCTIVE-BACKUP-001
   - SEC-REQ-053-ATOMIC-ROLLBACK-001
   - SEC-REQ-053-POLICY-RATCHET-PRESERVATION-001
+  - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
+  - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
+  - FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS
+  - FR-083-04-LIFECYCLE-TOPOLOGY-TRACEABILITY-AND-ZERO-HEURISTICS
+  - FR-083-05-MECHANICAL-MIGRATION-AND-SHRINK-ONLY-RATCHET
+  - SEC-REQ-083-01-SAFE-YAML-FRONTMATTER-PARSING
+  - SEC-REQ-083-02-RAW-LF-DIGEST-AND-EXPLICIT-RECITE-GUARD
+  - SEC-REQ-083-03-SHRINK-ONLY-RATCHET-AND-FS-CONFINEMENT
+  - PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
 hosted-in-enclave: SEC-ENC-DMZ
 interfaces:
   - name: Migration Engine In-Process API
@@ -28,6 +38,7 @@ interfaces:
 supersedes: null
 superseded-by: null
 ---
+
 
 
 # CMP-053-MIGRATE-ENGINE: Motor Determinista de Migración y Sincronización de Esquemas, Plantillas y Políticas
@@ -181,5 +192,6 @@ graph TD
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **1.0.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-083-pdac-v03-core | chg-083-pdac-v03-core |
 | **1.0.0** | 2026-11-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-053-cli-migrate | chg-053-cli-migrate |
 | **1.0.0** | 2026-11-11 | agent-system-architect | Diseño arquitectónico inicial de CMP-053-MIGRATE-ENGINE con Arquitectura Hexagonal | CHG-053-CLI-MIGRATE |

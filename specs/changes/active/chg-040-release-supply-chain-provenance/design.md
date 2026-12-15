@@ -8,8 +8,9 @@ status: draft
 change-id: CHG-040-RELEASE-SUPPLY-CHAIN-PROVENANCE
 citations:
   - id: FR-040-RELEASE-SUPPLY-CHAIN-PROVENANCE-001
-    digest: sha256:35af146dc483e76559bdba42db0de10b84c475f72df0de17d9900408e9a5544e
+    digest: sha256:25bf9ecfd7cf0c385ce2d9d8a9fe99de8d1188821e18cb84c04e82804ebebdba
     comment: Citación de requirement
+pdac-scope: cited
 ---
 
 # Diseño de Implementación: CHG-040-RELEASE-SUPPLY-CHAIN-PROVENANCE

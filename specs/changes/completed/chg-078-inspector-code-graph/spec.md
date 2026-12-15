@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-078-INSPECTOR-CODE-GRAPH"
   - "@automated"
+citations:
+  - id: UC-078-INSPECTOR-CODE-GRAPH
+    digest: sha256:e836e31312052d239a9190b0ce050486e270fe9368bf8d2b3b357378e1865198
+  - id: FR-078-INSPECTOR-CODE-GRAPH-001
+    digest: sha256:246a171837f896689dad76df88aaa28ee011a4e5ee3bdea34725d6f5e6819c63
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-078-INSPECTOR-CODE-GRAPH

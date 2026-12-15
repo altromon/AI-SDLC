@@ -5,8 +5,9 @@ title: "Diseño Estructural de Plantillas de Arquitectura arc42 y NAF v4"
 status: draft
 citations:
   - id: FR-033-ARCHITECTURE-TEMPLATES-001
-    digest: sha256:bb8be59a9942b7d4d0519753c0c129536c900b7c84e65a79b337e810a2826ecb
+    digest: sha256:00ad52d182e13a0a63802151873394addcc9ca50f9fbd1d70a6f4f5769e70b4b
     comment: Requerimiento funcional canónico asociado (Génesis CHG-033-ARCHITECTURE-TEMPLATES)
+pdac-scope: cited
 ---
 
 # Diseño de Arquitectura: CHG-033-ARCHITECTURE-TEMPLATES

@@ -11,7 +11,6 @@ import {
   formatSemanticSearchMarkdown,
   inspectElement,
   searchSpecifications,
-  syncPdacDigests,
   type SastSeverity,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
@@ -216,13 +215,9 @@ export function registerVerifyPdacTool(server: McpServer, options: RegisterTools
   server.tool(
     'verify_pdac',
     'Audits product graph and cryptographic drift.',
-    { root: z.string().optional(), autoSync: z.boolean().optional() },
+    { root: z.string().optional() },
     async (params) => {
       return executeSecuredTool('verify_pdac', params, options, (root) => {
-        if (params.autoSync) {
-          const syncResult = syncPdacDigests({ rootDir: root });
-          return { data: syncResult, isError: !syncResult.success, root };
-        }
         const result = verifyPdacGraph({ rootDir: root });
         return { data: result, isError: !result.success, root };
       });

@@ -150,7 +150,22 @@ describe('@FR-070-BDD-STEP-LANGUAGE-SYNC-001: CLI & Checkpoint 1 BDD step langua
 
     const stepsDir = path.join(tmpDir, 'tests', 'steps');
     const generatedFiles = fs.existsSync(stepsDir) ? fs.readdirSync(stepsDir) : [];
-    expect(generatedFiles.some((f) => f.endsWith('Steps.cs'))).toBe(true);
+    const csFile = generatedFiles.find((f) => f.endsWith('Steps.cs'));
+    expect(csFile).toBeDefined();
+
+    // Newly scaffolded RED stubs must fail auditGherkinGate with AISDLC005 until implemented
+    const pendingGate = auditGherkinGate(tmpDir, false);
+    expect(pendingGate.status).toBe('FAILED');
+    expect(pendingGate.remediation).toContain('AISDLC005');
+
+    // Implement the C# step bodies and remove the superseded mismatched .steps.ts file
+    const csPath = path.join(stepsDir, csFile!);
+    const csContent = fs
+      .readFileSync(csPath, 'utf-8')
+      .replace(/=>\s*throw new (?:NotImplementedException|PendingStepException)\([^)]*\);/g, '{ var ok = true; }');
+    fs.writeFileSync(csPath, csContent, 'utf-8');
+    const tsFile = generatedFiles.find((f) => f.endsWith('.steps.ts'));
+    if (tsFile) fs.unlinkSync(path.join(stepsDir, tsFile));
 
     const passedGate = auditGherkinGate(tmpDir, false);
     expect(passedGate.status).toBe('PASSED');

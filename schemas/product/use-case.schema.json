@@ -1,144 +1,55 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ai-sdlc.org/schemas/product/use-case.schema.json",
-  "title": "ProductShape Use Case Schema (Versionable)",
+  "$id": "urn:aisdlc:schema:product:use-case:v1alpha2",
+  "title": "Use case frontmatter",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "id",
     "type",
     "title",
     "status",
-    "version",
     "primary-actor"
   ],
   "properties": {
     "id": {
-      "type": "string",
-      "pattern": "^UC-[A-Z0-9]+(-[A-Z0-9]+)*$"
+      "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/useCaseId"
     },
     "type": {
-      "type": "string",
       "const": "use-case"
     },
-    "version": {
-      "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$",
-      "description": "Use case semantic version (SemVer)."
-    },
-    "schema-version": {
-      "type": "string",
-      "description": "Template schema version."
-    },
     "title": {
-      "type": "string",
-      "minLength": 3
+      "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/title"
     },
     "status": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "active",
-        "deprecated",
-        "retired"
-      ]
+      "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/artifactStatus"
     },
     "primary-actor": {
-      "type": "string",
-      "pattern": "^ACT-[A-Z0-9]+(-[A-Z0-9]+)*$"
+      "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/actorId"
     },
     "supporting-actors": {
       "type": "array",
       "items": {
-        "type": "string",
-        "pattern": "^ACT-[A-Z0-9]+(-[A-Z0-9]+)*$"
+        "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/actorId"
       }
+    },
+    "bounded-context": {
+      "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/boundedContextId"
     },
     "governed-by": {
       "type": "array",
       "items": {
-        "type": "string",
-        "pattern": "^BR-[A-Z0-9]+(-[A-Z0-9]+)*$"
+        "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/businessRuleId"
       }
     },
     "uses-terms": {
       "type": "array",
       "items": {
-        "type": "string",
-        "pattern": "^TERM-[A-Z0-9]+(-[A-Z0-9]+)*$"
+        "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/domainTermId"
       }
     },
-    "in-context": {
-      "type": "string",
-      "pattern": "^BC-[A-Z0-9]+(-[A-Z0-9]+)*$"
-    },
-    "alternative-flows": {
-      "type": "array",
-      "items": {
-        "oneOf": [
-          {
-            "type": "string",
-            "minLength": 1
-          },
-          {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ]
-      },
-      "description": "Declared alternative flows that must be covered by tests."
-    },
-    "exception-flows": {
-      "type": "array",
-      "items": {
-        "oneOf": [
-          {
-            "type": "string",
-            "minLength": 1
-          },
-          {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ]
-      },
-      "description": "Declared exception flows that must be covered by tests."
-    },
-    "supersedes": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "pattern": "^UC-[A-Z0-9]+(-[A-Z0-9]+)*$"
-    },
-    "superseded-by": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "pattern": "^UC-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    "provenance": {
+      "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/provenance"
     }
-  },
-  "additionalProperties": false
+  }
 }

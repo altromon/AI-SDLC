@@ -40,6 +40,7 @@ When proposing or creating branches, respect the strict hierarchical structure:
 
 Before concluding any intervention or suggesting a commit:
 - **Context Budget Rule (MCP-First)**: Hydrate task context via `get_task_context` (`npx aisdlc context pack <TSK-ID>`), explore code with `query_code_graph`, and search specs with `search_specs` first. Treat `process/*.md` as on-demand reference only — never bulk-read them upfront.
+- **PDaC v0.3 (`v1alpha2`) Domain Model**: Author product specifications in `UC -> TERM -> LC -> SB` (`derived-from`, closed `v1alpha2` schemas, lowercase `PRODUCT101` filenames; compile `SB-*`/`LC-*` into `.feature` via `npx aisdlc gherkin extract`, recite via `npx aisdlc pdac recite`, and emit `reports/verification-evidence.json`).
 - **Unified pre-flight with auto-fix**: `pnpm run check:fix` (or `npx aisdlc check --fix`).
 - **Complete Quality Gates verification**: `pnpm run verify:all` (or `npx aisdlc verify all`).
 - **Unit test suite**: `pnpm test`.

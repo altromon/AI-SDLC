@@ -337,7 +337,7 @@ describe('M3.2 Init Subsystem Unit & Regression Suite', () => {
       expect(rels).toContain('license-policy.yaml');
       expect(rels).toContain('privacy-policy.yaml');
       expect(rels).toContain('templates/coding-rules/dotnet/Directory.Build.props');
-      expect(rels.filter((r) => r.startsWith('schemas/'))).toHaveLength(34);
+      expect(rels.filter((r) => r.startsWith('schemas/'))).toHaveLength(45);
 
       expect(collectArchitectureTemplateFiles('minimal')).toHaveLength(3);
       expect(collectArchitectureTemplateFiles('full')).toHaveLength(13);
@@ -352,12 +352,34 @@ describe('M3.2 Init Subsystem Unit & Regression Suite', () => {
       expect(starterGithub.some((f) => f.relPath === '.github/PULL_REQUEST_TEMPLATE.md')).toBe(
         true
       );
+      expect(
+        starterGithub.some((f) => f.relPath === '.gitlab/merge_request_templates/Default.md')
+      ).toBe(false);
 
       const starterGitlab = collectStarterFiles('gitlab', [], 'none', ['dotnet']);
       expect(starterGitlab.some((f) => f.relPath === '.github/PULL_REQUEST_TEMPLATE.md')).toBe(
         false
       );
+      expect(
+        starterGitlab.some((f) => f.relPath === '.gitlab/merge_request_templates/Default.md')
+      ).toBe(true);
       expect(starterGitlab.some((f) => f.relPath === 'Directory.Build.props')).toBe(true);
+
+      const starterAzure = collectStarterFiles('azure', [], 'none', []);
+      expect(
+        starterAzure.some((f) => f.relPath === '.azuredevops/pull_request_template.md')
+      ).toBe(true);
+      expect(starterAzure.some((f) => f.relPath === '.github/PULL_REQUEST_TEMPLATE.md')).toBe(
+        false
+      );
+
+      const starterBitbucket = collectStarterFiles('bitbucket', [], 'none', []);
+      expect(
+        starterBitbucket.some((f) => f.relPath === 'templates/sdd/pull-request.template.md')
+      ).toBe(true);
+      expect(
+        starterBitbucket.some((f) => f.relPath === '.github/PULL_REQUEST_TEMPLATE.md')
+      ).toBe(false);
     });
   });
 

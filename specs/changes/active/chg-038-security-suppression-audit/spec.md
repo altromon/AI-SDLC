@@ -9,11 +9,12 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: FR-038-SECURITY-SUPPRESSION-AUDIT-001
-    digest: sha256:8f206bf10f28b7e1d0343e47efd957d0ef30bf1e528befbfe18f64f81876c907
+    digest: sha256:8921d17b9324dbb3833942fd17bb5395116b06477298a7c254897078bf9c07ad
     comment: Citación de requirement (Validación de Supresiones Auditadas con Expiración y Generación de SUPPRESSIONS_AUDIT.md)
 verification:
   method: automated-test
   command: pnpm test packages/core/tests/security-suppressions.spec.ts
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-038-SECURITY-SUPPRESSION-AUDIT

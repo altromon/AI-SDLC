@@ -11,8 +11,9 @@ enclave: "SEC-ENC-DMZ"
 status: draft
 citations:
   - id: FR-026-AGENT-NATIVE-CONFIGS-001
-    digest: sha256:150eac6d377c0af3a7668f11b320d127bf3244b3da3623f3747b4c3eec358c31
+    digest: sha256:f761025e4059eefe7e5d2b2762bb1ebef5d16961806c802c2c37ac693f2f3ca9
     comment: Requerimiento funcional canónico asociado (Génesis CHG-026-AGENT-NATIVE-CONFIGS)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-026-AGENT-NATIVE-CONFIGS

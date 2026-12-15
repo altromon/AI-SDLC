@@ -3,26 +3,31 @@ id: PRIV-REQ-MASKING-001
 type: privacy-requirement
 title: Mandatory Pseudonymization and Log Redaction of Operator PII
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-privacy-principle: data-minimization # data-minimization, purpose-limitation, storage-limitation, accuracy, integrity-and-confidentiality, transparency-and-consent, data-subject-rights-arco, pseudonymization-anonymization
-linddun-category: identifiability # linkability, identifiability, non-repudiation, detectability, disclosure-of-information, unawareness, non-compliance
+version: 1.0.0
+schema-version: '1.0'
+privacy-principle: data-minimization
+linddun-category: identifiability
 governs-ropa:
   - PRIV-ROPA-USER-AUTH-001
 protects-data-assets:
   - DATA-ASSET-USER-PROFILE-001
 enforced-in-enclave: SEC-ENC-DMZ-001
 compliance-references:
-  - "GDPR-Art-25-Privacy-by-Design"
-  - "GDPR-Art-32-Pseudonymization"
-  - "ISO-27701-A.7.4"
+  - GDPR-Art-25-Privacy-by-Design
+  - GDPR-Art-32-Pseudonymization
+  - ISO-27701-A.7.4
 acceptance-format: gherkin
 cucumber-tags:
-  - "@PRIV-REQ-MASKING-001"
-  - "@privacy"
-  - "@linddun"
+  - '@PRIV-REQ-MASKING-001'
+  - '@privacy'
+  - '@linddun'
 supersedes: null
 superseded-by: null
+quality-attribute: privacy
+applies-to:
+  - UC-ACTION-001
+verification:
+  - scenario-ref: SB-CONTROL-001
 ---
 
 # PRIV-REQ-MASKING-001: Mandatory Pseudonymization and Log Redaction of Operator PII

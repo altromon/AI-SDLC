@@ -1,40 +1,21 @@
 ---
 id: QR-LATENCY-REALTIME
-type: requirement
-title: Latencia de Procesamiento e Ingesta Sub-100ms
+type: quality-requirement
+title: Latencia de Procesamiento e Ingesta Sub-50ms
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-category: quality
-
-# 1. TRAZABILIDAD A PRODUCTO (Upstream)
-derives-from:
+quality-attribute: performance-latency
+applies-to:
   - UC-STREAM-TELEMETRY
-
-# 2. MÉTODO DE VERIFICACIÓN
-verifiable-by: performance-benchmark
-
-supersedes: null
-superseded-by: null
+verification:
+  - scenario-ref: SB-TELEMETRY-NOMINAL-INGEST
+uses-terms:
+  - TERM-TELEMETRY-FRAME
 ---
 
-# QR-LATENCY-REALTIME: Latencia de Ingesta Sub-100ms
+## Requisito
 
-## 1. Enunciado Normativo
-El 99.9% de los paquetes telemétricos (p99.9) recibidos en el gateway de ingesta DEBEN ser procesados, validados y enrutados hacia la memoria de estado del espacio aéreo en menos de 50 milisegundos desde su recepción en el socket.
+El 99.9% de los paquetes telemétricos (`TERM-TELEMETRY-FRAME`) recibidos en el gateway de ingesta DEBEN ser procesados, validados y enrutados hacia el bus de eventos en menos de 50 milisegundos desde su recepción.
 
----
+## Justificación
 
-## 2. Trazabilidad Ascendente (Upstream)
-
-| Dimensión | Artefacto / Archivo | Estado |
-| :--- | :--- | :--- |
-| **Producto** | `UC-STREAM-TELEMETRY` | Conforme |
-
----
-
-## 3. Historial de Revisiones
-
-| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1.0.0** | 2026-09-03 | Carlos Mendoza (Lead) | Definición del objetivo no funcional y enlace a benchmark | CHG-INIT-001 |
+Garantiza visibilidad táctica en tiempo real para el `ACT-DRONE-OPERATOR` durante maniobras a 10 Hz sin degradar la detección de conflictos.

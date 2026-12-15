@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: security/requirements/SEC-REQ-055-SAFE-EXEC-HARDENING-001.md
+# Origen: specs/security/requirements/sec-req-055-safe-exec-hardening-001.md
 # ID Requerimiento: SEC-REQ-055-SAFE-EXEC-HARDENING-001
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

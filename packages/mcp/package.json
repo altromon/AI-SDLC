@@ -1,6 +1,6 @@
 {
   "name": "@aisdlc/mcp",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "Model Context Protocol (MCP) native server for AI-SDLC tools, resources, and governance",
   "license": "Apache-2.0",
   "author": "Alfonso Troyano Montes",

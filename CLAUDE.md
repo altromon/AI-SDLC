@@ -20,6 +20,7 @@ This repository implements the **AI-SDLC** framework (Spec-Driven Development, d
 ## 2. Essential Execution, Context Budget & Pre-Flight Commands
 
 - **Context Budget Rule (MCP-First)**: Hydrate task context via `get_task_context` (`npx aisdlc context pack <TSK-ID>`), explore code with `query_code_graph`, and search specs with `search_specs` first. Treat `process/*.md` as on-demand reference only — never bulk-read them upfront.
+- **PDaC v0.3 (`v1alpha2`) Domain Model**: Author product specifications in `UC -> TERM -> LC -> SB` (`derived-from`, closed `v1alpha2` schemas, lowercase `PRODUCT101` filenames; compile `SB-*`/`LC-*` into `.feature` via `npx aisdlc gherkin extract`, recite via `npx aisdlc pdac recite`, and emit `reports/verification-evidence.json`).
 
 ```bash
 # 1. Pre-flight with deterministic auto-fix (Gherkin & SHA-256 digests)
@@ -47,7 +48,7 @@ npx tsx packages/cli/src/index.ts sdd integrate --change <chg-id>
 
 | Role | Mission (summary) |
 | :--- | :--- |
-| `agent-product-analyst` | Phase 0 NAF v4 Vision (`ARCH-INTRO-*`, `/grill-me` Socratic decision-tree discovery interview of up to 15 questions — 1–2 per turn with `(Recommended)` options — defining UI modality & CRUD prerequisites) + ProductShape (`ACT-*`, `UC-*`, `FR-*`, `QR-*`, `BR-*`); `status` starts `draft`. |
+| `agent-product-analyst` | Phase 0 NAF v4 Vision (`ARCH-INTRO-*`, `/grill-me` Socratic decision-tree discovery interview of up to 15 questions — 1–2 per turn with `(Recommended)` options — defining UI modality & CRUD prerequisites) + PDaC v0.3 ProductShape (`ACT-*`, `UC-*`, `TERM-*`, `LC-*`, `SB-*`, `CON-*`, `FR-*`, `QR-*`, `BR-*` with `derived-from` & closed `v1alpha2` schemas); `status` starts `draft`. |
 | `agent-threat-modeler` | STRIDE/OWASP threat triad (`ACT-THREAT-*`, `ABUSE-*`, `SEC-REQ-*`); hands off to `agent-privacy-officer`. |
 | `agent-privacy-officer` | LINDDUN & GDPR/LOPDGDD privacy triad (`DATA-ASSET-*`, `PRIV-ROPA-*`, `PRIV-REQ-*`) + Pre-Merge `verify:privacy`. |
 | `agent-system-architect` | Modular arc42 + NAF v4 architecture (`CMP-*`, `ARCH-DEP-001`, Mermaid diagrams, `ADR-*`). |

@@ -6,11 +6,12 @@ status: applied
 author: agent-system-architect
 citations:
   - id: UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
-    digest: sha256:a2a242d3050d7627f9e7d010f69627b5e3cb704cc4b46f0ee0531e4ce8130397
+    digest: sha256:9941e79b269875f7401c1d52a4e1c88a45e18d8a6ded5fab36e6da667f09b0b6
     comment: Citación de use-case (Unify Upstream Cryptographic Citations into YAML Frontmatter)
   - id: FR-081-UNIFY-YAML-FRONTMATTER-CITATIONS-001
-    digest: sha256:a3ec47b4829f5c26ae709d6442144a7bf715769601d68adc410fac344cf64481
+    digest: sha256:4bf9281b79458d680ecf1b01e555fcd013de29160b930c8e3cfec188618c9970
     comment: Requerimiento derivado de UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
+pdac-scope: cited
 ---
 
 

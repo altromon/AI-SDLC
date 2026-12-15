@@ -20,8 +20,8 @@ export const SKILL_REFERENCES: Record<string, readonly SkillReferenceFile[]> = {
 6. **Master Data CRUD**: Foundational catalogs/entities needed to operate core flows without manual DB seeding.
 7. **MVP Use Cases (\`UC-*\`) & Quality Goals (\`QR-*\`)**: Strict MVP core vs. roadmap backlog.
 
-## Upstream Artifact Chain
-\`ARCH-INTRO-001\` -> \`ACT-*\` / \`JRN-*\` / \`UC-*\` / \`BR-*\` / \`FR-*\` / \`QR-*\` -> \`agent-expert-user\` (Design Mode) -> \`ACT-THREAT-*\` / \`ABUSE-*\` / \`SEC-REQ-*\` -> \`DATA-ASSET-*\` / \`PRIV-ROPA-*\` / \`PRIV-REQ-*\` -> \`CMP-*\` / \`ARCH-DEP-001\` / \`ADR-*\` -> Checkpoint 1 (\`agent-auditor\` || \`agent-adversary\`).
+## Upstream Artifact Chain (PDaC v0.3 \`UC -> TERM -> LC -> SB\`)
+\`ARCH-INTRO-001\` -> \`ACT-*\` / \`JRN-*\` / \`UC-*\` / \`TERM-*\` / \`LC-*\` / \`SB-*\` / \`BR-*\` / \`CON-*\` / \`FR-*\` / \`QR-*\` (\`derived-from\`, closed \`v1alpha2\` schemas, lowercase \`PRODUCT101\` filenames) -> \`agent-expert-user\` (Design Mode) -> \`ACT-THREAT-*\` / \`ABUSE-*\` / \`SEC-REQ-*\` -> \`DATA-ASSET-*\` / \`PRIV-ROPA-*\` / \`PRIV-REQ-*\` -> \`CMP-*\` / \`ARCH-DEP-001\` / \`ADR-*\` -> \`npx aisdlc pdac recite\` & Checkpoint 1 (\`agent-auditor\` || \`agent-adversary\`) -> \`reports/verification-evidence.json\`.
 `,
     },
   ],
@@ -35,10 +35,10 @@ export const SKILL_REFERENCES: Record<string, readonly SkillReferenceFile[]> = {
 - Secrets & SAST: \`npx aisdlc verify security\` (exit code 4 = halt & rotate secrets immediately)
 - Privacy & PII: \`npx aisdlc verify privacy\` (exit code 5 = PII in logs/prompts/seeds)
 
-## Bounded Retro-Inception Rules
-- Document only the system boundary (\`ARCH-INTRO-001\`, core \`CMP-*\`) and the specific domain under active evolution (\`UC-*\`, \`FR-*\`).
+## Bounded Retro-Inception Rules (PDaC v0.3)
+- Document only the system boundary (\`ARCH-INTRO-001\`, core \`CMP-*\`) and the specific domain under active evolution (\`UC-*\`, \`TERM-*\`, \`LC-*\`, \`SB-*\`, \`FR-*\` with \`derived-from\` and closed \`v1alpha2\` schemas).
 - **Zero Drive-By Rewrites**: Never mass-refactor untouched legacy modules. Apply the Strangler / Boy Scout rule via governed SDD tasks (\`TSK-*\`).
-- **Characterization First**: Capture existing behavior in \`FR-*\` Gherkin scenarios before modifying logic.
+- **Characterization First**: Capture existing behavior in \`SB-*\` / \`LC-*\` scenarios (never fenced Gherkin in \`FR-*\`), run \`npx aisdlc pdac recite\`, and upgrade legacy v4 specs with \`npx aisdlc migrate\` v5.0.0 before modifying logic.
 `,
     },
   ],
@@ -57,8 +57,8 @@ export const SKILL_REFERENCES: Record<string, readonly SkillReferenceFile[]> = {
 \`task/<PARENT-ID>/<TSK-ID>-<slug>\` -> \`feat/<CHG-ID>-<slug>\` -> \`release/vX.Y.Z\` -> \`main\`
 Commit trailers: \`Author-Type: agent\`, \`AI-Model: <model>\`, \`AI-Reasoning-Effort: <level>\`, \`Task-ID: TSK-XXX\`, \`Change-ID: CHG-XXX\`.
 
-## Single-Use-Case Rule
-Enforce \`1 UC-* = 1 CHG-*\` and 100% coverage of \`design.md\` & \`handoff.yaml\` in \`tasks.md\`.
+## Single-Use-Case Rule & PDaC v0.3 Alignment
+Enforce \`1 UC-* = 1 CHG-*\`, \`UC -> TERM -> LC -> SB\` (\`derived-from\`, closed \`v1alpha2\` schemas, lowercase \`PRODUCT101\` filenames), \`npx aisdlc pdac recite\`, \`reports/verification-evidence.json\`, and 100% coverage of \`design.md\` & \`handoff.yaml\` in \`tasks.md\`.
 `,
     },
   ],
@@ -73,9 +73,9 @@ Enforce \`1 UC-* = 1 CHG-*\` and 100% coverage of \`design.md\` & \`handoff.yaml
 - \`DRIFT\`: Upstream SHA-256 citation digest no longer matches the referenced artifact.
 
 ## Query Modes Supported by \`inspect_element\` / \`aisdlc inspect\`
-- **Exact ID / Path**: \`FR-001\`, \`CMP-CORE\`, \`TSK-001\`, \`packages/core/src/inspector/index.ts\`.
+- **Exact ID / Path**: \`TERM-001\`, \`LC-001\`, \`SB-001\`, \`CON-001\`, \`FR-001\`, \`CMP-CORE\`, \`TSK-001\`, \`packages/core/src/inspector/index.ts\`.
 - **AST Code Symbol**: Exported function, class, type, or interface name (e.g., \`sanitizeDlpText\`, \`verifyQualityGate\`).
-- **Semantic Concept Query**: Multi-word query ranked across AST symbols, file paths, and PDaC specification nodes (e.g., \`"dlp sanitization"\`, \`"cyclomatic ratchet"\`).
+- **Semantic Concept Query**: Multi-word query ranked across AST symbols, file paths, and PDaC v0.3 (\`UC -> TERM -> LC -> SB\`) specification nodes (e.g., \`"dlp sanitization"\`, \`"cyclomatic ratchet"\`).
 
 ## UX Rule (Report First, Question After)
 Always render the full technical report (Header, File Location, Summary, Semantic Ranking when applicable, Upstream ↗️, Downstream ↘️, Numbered Items) before prompting for the next navigation step.
@@ -93,10 +93,11 @@ Always render the full technical report (Header, File Location, Summary, Semanti
 - \`LOCAL_OVERRIDE_PRESERVED\`: Local customization detected; preserved with exit code \`1\` unless \`--force\` is passed.
 - \`CONFLICT\`: Structural corruption detected (exit code \`2\`).
 
-## Safety Guardrails
+## Safety Guardrails (\`aisdlc migrate\` v5.0.0)
 - Mutating migrations are blocked on protected branches (\`main\`, \`master\`, \`release/*\`) with \`ERR_PROTECTED_BRANCH_MIGRATION\`.
-- Backups are written to \`.backup/migration-<timestamp>-<rand>/\` with automatic rollback on failure.
+- Backups are written to gitignored \`.backup/migration-<timestamp>-<rand>/\` with \`LC-085\` lifecycle (\`LEGACY-V4 -> BACKED-UP -> MIGRATED-V5\`), two-step lowercase \`PRODUCT101\` renames, closed \`v1alpha2\` rewrites, and automatic rollback on failure.
 - Policy Ratchet blocks relaxing stricter thresholds in \`quality-policy.yaml\` / \`privacy-policy.yaml\` without \`--allow-policy-downgrade\`.
+- Run \`npx aisdlc pdac recite\` and \`npx aisdlc verify pdac\` after migration to verify the \`UC -> TERM -> LC -> SB\` model.
 `,
     },
   ],
@@ -105,8 +106,8 @@ Always render the full technical report (Header, File Location, Summary, Semanti
       filename: 'regulatory-bundles-and-semver.md',
       content: `# Release Compliance & SemVer Reference
 
-## Regulatory Compliance Evidence Bundle
-\`npx aisdlc report compliance --strict --offline\` generates \`reports/audit-evidence-bundle.json\` mapping all 12 Quality Gates to EU AI Act, ISO 42001, NIST SSDF, OSCAL, and in-toto provenance.
+## Regulatory Compliance & Verification Evidence Bundle
+\`npx aisdlc report compliance --strict --offline\` generates \`reports/audit-evidence-bundle.json\` mapping all 12 Quality Gates to EU AI Act, ISO 42001, NIST SSDF, OSCAL, and in-toto provenance, complemented by \`reports/verification-evidence.json\` (\`pdac-verification-evidence/v1alpha1\`) and \`npx aisdlc pdac recite\`.
 
 ## Highest-Precedence SemVer Rule
 When consolidating multiple increments in a single release or PR, apply **only one** version bump matching the highest friction profile:
@@ -119,9 +120,10 @@ When consolidating multiple increments in a single release or PR, apply **only o
       filename: 'security-and-license-gates.md',
       content: `# Security, Privacy & License Triage Reference
 
-## Deterministic Exit Codes
+## Deterministic Exit Codes & PDaC v0.3 Alignment
 - Exit Code \`4\`: Gate 11 (Secrets) or Gate 12 (SAST) CRITICAL/HIGH failure.
 - Exit Code \`5\`: Gate 8 (Privacy/PII) CRITICAL/HIGH failure.
+- Verify \`QR\`-aligned \`SEC-REQ-*\` / \`PRIV-REQ-*\` coverage via \`npx aisdlc pdac recite\` and \`reports/verification-evidence.json\`.
 
 ## SPDX License Policy Categories (\`license-policy.yaml\`)
 - \`ALLOW\`: \`MIT\`, \`Apache-2.0\`, \`BSD-2-Clause\`, \`BSD-3-Clause\`, \`ISC\`, \`Unlicense\`, \`CC0-1.0\`, \`0BSD\`.
@@ -143,10 +145,11 @@ When consolidating multiple increments in a single release or PR, apply **only o
 - \`rs\`: Rust (cucumber-rs)
 - \`cs\`: C# / .NET (Reqnroll / SpecFlow)
 
-## Mandatory Commands
-1. Extract: \`npx aisdlc gherkin extract --all\`
-2. Scaffold RED steps: \`npx aisdlc gherkin scaffold <feature-file> [--lang <ts|py|go|rs|cs>] --fallback\` (optional \`--lang\`; auto-inferred when omitted)
-3. Verify sync: \`npx aisdlc verify gherkin\` (or \`npx aisdlc verify gherkin --features-only\` for pre-code declarative Checkpoint 1)
+## Mandatory Commands (PDaC v0.3 \`SB-*\` / \`LC-*\`)
+1. Author scenarios in \`SB-*\` (\`structured-behaviour\`) / \`LC-*\` (\`domain-lifecycle\`) specs (never embed fenced Gherkin in \`FR-*\`).
+2. Extract: \`npx aisdlc gherkin extract --all\` and \`npx aisdlc pdac recite\`
+3. Scaffold RED steps: \`npx aisdlc gherkin scaffold <feature-file> [--lang <ts|py|go|rs|cs>] --fallback\` (optional \`--lang\`; auto-inferred when omitted)
+4. Verify sync & evidence: \`npx aisdlc verify gherkin\` (or \`npx aisdlc verify gherkin --features-only\` for pre-code declarative Checkpoint 1) and emit \`reports/verification-evidence.json\` (\`pdac-verification-evidence/v1alpha1\`).
 `,
     },
   ],
@@ -158,7 +161,7 @@ When consolidating multiple increments in a single release or PR, apply **only o
 ## Layer-to-Verifier & Owner Role Routing
 | Target Element / Layer | Deterministic Pre-Checks | \`agent-auditor\` Focus (Quality / YAGNI) | \`agent-adversary\` Focus (Red Team / PoC) | Return Handoff Owner Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **Product** (\`UC-*\`, \`FR-*\`, \`QR-*\`, \`BR-*\`, \`JRN-*\`, \`ARCH-INTRO-*\`) | \` inspect_element\`, \`verify_schemas\`, \`verify_duplicates\`, \`verify_pdac\` | Ambiguity, missing Gherkin \`@nominal\`/\`@boundary\`/\`@invalid\`, anti-library-only MVP & CRUD completeness | Contradictory rules, unreachable states, logic traps, unhandled exception flows | \`agent-product-analyst\` (or \`agent-expert-user\`) |
+| **Product** (\`UC-*\`, \`TERM-*\`, \`LC-*\`, \`SB-*\`, \`CON-*\`, \`FR-*\`, \`QR-*\`, \`BR-*\`, \`JRN-*\`, \`ARCH-INTRO-*\`) | \`inspect_element\`, \`verify_schemas\`, \`verify_duplicates\`, \`verify_pdac\`, \`aisdlc pdac recite\` | Ambiguity, \`UC -> TERM -> LC -> SB\` completeness, \`derived-from\` lineage, anti-library-only MVP & CRUD completeness | Contradictory rules, unreachable states, logic traps, unhandled exception flows | \`agent-product-analyst\` (or \`agent-expert-user\`) |
 | **Cybersecurity** (\`ACT-THREAT-*\`, \`ABUSE-*\`, \`SEC-REQ-*\`) | \`inspect_element\`, \`verify_schemas\`, \`verify_pdac\` | STRIDE/OWASP ASVS completeness, Zero Trust enclave binding (\`SEC-ENC-*\`) | Bypass vectors, unmitigated abuse paths, missing \`@security @mitigation\` negative BDD | \`agent-threat-modeler\` |
 | **Privacy** (\`DATA-ASSET-*\`, \`PRIV-ROPA-*\`, \`PRIV-REQ-*\`) | \`inspect_element\`, \`verify_schemas\`, \`verify_privacy\` | LINDDUN / GDPR Art. 30 completeness, retention & erasure strategy, DPIA gate | PII leakage vectors in logs/LLM prompts, re-identification / linkability attacks | \`agent-privacy-officer\` |
 | **Architecture** (\`CMP-*\`, \`ADR-*\`, \`ARCH-DEP-*\`, \`SEC-ENC-*\`) | \`inspect_element\`, \`verify_schemas\`, \`verify_traceability\` | Hexagonal Ports & Adapters, YAGNI, Contract-First DTOs, persistent \`CMP-OBSERVABILITY\` | SPOFs, race conditions, cascading failures, resource exhaustion, enclave boundary bypass | \`agent-system-architect\` |

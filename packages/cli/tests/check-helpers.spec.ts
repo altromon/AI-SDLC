@@ -137,7 +137,7 @@ describe('CLI check.ts helper and gate auditor unit suite (100% function coverag
 
     const fixRes = applyAutoFix(tmpDir, false, true);
     expect(fixRes.gherkinCount).toBe(2);
-    expect(fixRes.digestsCount).toBe(1);
+    expect(fixRes.digestsCount).toBe(0);
     expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('[AUTO-FIX]'));
 
     logSpy.mockClear();
@@ -150,7 +150,7 @@ describe('CLI check.ts helper and gate auditor unit suite (100% function coverag
     expect(stepFail.remediation).toContain('aisdlc gherkin scaffold');
 
     const syncFail = buildGherkinFailedGate(0, false);
-    expect(syncFail.message).toContain('0 Gherkin sync');
+    expect(syncFail.message).toContain('1 Gherkin sync');
     expect(syncFail.remediation).toContain('aisdlc check --fix');
   });
 

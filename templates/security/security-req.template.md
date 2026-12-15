@@ -3,28 +3,27 @@ id: SEC-REQ-CONTROL-001
 type: security-requirement
 title: Security Mitigation Control Title
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
-security-domain: authentication # authentication, authorization, cryptography, input-validation, audit-logging, communication-security, data-protection
-
-# 1. TRACEABILITY TO PRODUCT / SECURITY (Upstream)
+version: 1.0.0
+schema-version: '1.0'
+security-domain: authentication
 mitigates-abuse-case:
   - ABUSE-NAME-001
-
 enforced-in-enclave: SEC-ENC-DMZ-001
 compliance-references:
-  - "OWASP-ASVS-V2.1"
-  - "ISO-27001-A.9"
-
-# 2. MITIGATION METHOD AND CRITERIA
+  - OWASP-ASVS-V2.1
+  - ISO-27001-A.9
 acceptance-format: gherkin
 cucumber-tags:
-  - "@SEC-REQ-CONTROL-001"
-  - "@security"
-  - "@mitigation"
-
+  - '@SEC-REQ-CONTROL-001'
+  - '@security'
+  - '@mitigation'
 supersedes: null
 superseded-by: null
+quality-attribute: security
+applies-to:
+  - UC-ACTION-001
+verification:
+  - scenario-ref: SB-CONTROL-001
 ---
 
 # SEC-REQ-CONTROL-001: Security Mitigation Control Title

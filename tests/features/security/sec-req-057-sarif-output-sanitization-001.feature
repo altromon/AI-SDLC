@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: security/requirements/SEC-REQ-057-SARIF-OUTPUT-SANITIZATION-001.md
+# Origen: specs/security/requirements/sec-req-057-sarif-output-sanitization-001.md
 # ID Requerimiento: SEC-REQ-057-SARIF-OUTPUT-SANITIZATION-001
 # Versión: 0.2.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

@@ -3,7 +3,7 @@
  * Deterministic domain verification, compliance, and governance engine for AI-SDLC
  */
 
-export { ALL_QUALITY_GATES, VALID_AUTONOMY_MODES, VALID_CHANGE_PROFILES } from './types/index.js';
+export { ALL_QUALITY_GATES, MUTATION_ENGINE_IDS, VALID_AUTONOMY_MODES, VALID_CHANGE_PROFILES } from './types/index.js';
 export type {
   SemanticSearchMatch,
   SemanticSearchOptions,
@@ -27,6 +27,7 @@ export type { IndexedSpecDocument, SparseVector } from './verifiers/semantic-sim
 export type {
   ActiveTaskMatch,
   AnalysisResult,
+  AppendVerificationEvidenceOptions,
   ArtifactFrontmatter,
   ArtifactSchemaOptions,
   ArtifactSchemaResult,
@@ -45,6 +46,7 @@ export type {
   BranchHierarchyPlan,
   BranchValidationError,
   BranchValidationSuccess,
+  BuildVerificationEvidenceOptions,
   CategoryReport,
   CategoryResult,
   ChangeDetectionOptions,
@@ -97,6 +99,9 @@ export type {
   GherkinScaffoldStatus,
   GherkinStepLanguageMismatch,
   GherkinSyncCheckResult,
+  StepBindingDefectKind,
+  StepBindingDiagnostic,
+  StepVerifierLanguage,
   GitCheckoutTaskOptions,
   GitCheckoutTaskResult,
   GovernanceOptions,
@@ -136,6 +141,18 @@ export type {
   MigrationResult,
   MigrationStatus,
   MigrationSummary,
+  MutationBaseline,
+  MutationDiagnostic,
+  MutationEngineId,
+  MutationEngineResult,
+  MutationEngineTarget,
+  MutationGateOptions,
+  MutationGateResult,
+  MutationPackageBaseline,
+  MutationPackageScore,
+  MutationReportSummary,
+  MutationTestingPolicy,
+  PerEngineMutationBaseline,
   OscalAssessmentResultsDocument,
   OscalFinding,
   OscalResult,
@@ -230,6 +247,11 @@ export type {
   UntestedFunctionItem,
   UntestedUiComponentItem,
   UseCaseFlowAuditItem,
+  VerificationEvidenceCitation,
+  VerificationEvidenceDocument,
+  VerificationEvidenceLevel,
+  VerificationEvidenceOutcome,
+  VerificationEvidenceResultEntry,
   VexAnalysisJustification,
   VexAnalysisState,
   VexStatement,
@@ -259,6 +281,43 @@ export {
   walkDir,
   writeQualityBaseline,
 } from './verifiers/quality-gate.js';
+export {
+  confineWorkspacePath,
+  parseStrykerMutationReport,
+  resolveEngineBaselineScore,
+  runStrykerMutation,
+  validateMutatePatterns,
+  validatePerEngineBaselines,
+  verifyMutationGate,
+  writeMutationBaseline,
+  writePerEngineMutationBaseline,
+} from './verifiers/mutation-gate.js';
+export {
+  MAX_MUTATION_REPORT_BYTES,
+  assertValidMutationEngineId,
+  normalizeMutationReport,
+  parseCargoMutantsReport,
+  parseGremlinsReport,
+  parseMutmutReport,
+  parsePitestXmlReport,
+  readConfinedMutationReport,
+} from './verifiers/mutation-normalizers.js';
+export {
+  MUTATION_ENGINE_REGISTRY,
+  buildSafeMutationEnvironment,
+  detectMutationEngineTargets,
+  detectMutationEngines,
+  probeMutationEngineAvailability,
+  resolveMutationEngineReportPath,
+  resolveSafeMutationBinary,
+  runMutationEngine,
+  shouldRunMutationEngine,
+} from './verifiers/mutation-runner.js';
+export type {
+  MutationEngineSpec,
+  MutationRunResult,
+  MutationToolProbeResult,
+} from './verifiers/mutation-runner.js';
 export {
   SUPPORTED_COVERAGE_FORMATS_HINT,
   parseCoberturaXmlCoverage,
@@ -313,12 +372,18 @@ export {
 } from './verifiers/testing-coverage.js';
 export {
   BddStepRegistry,
+  appendVerificationEvidenceResults,
+  buildVerificationEvidence,
   computeLfSha256,
   executeBddFeature,
   parseFeatureDocument,
+  parseTableRowCells,
+  resetVerificationEvidence,
   resolveCurrentGitCommit,
+  resolveGitRevision,
   verifyBddReportAttestation,
   writeCucumberJsonReport,
+  writeVerificationEvidence,
 } from './verifiers/bdd-runner.js';
 export type {
   ParsedFeatureDocument,
@@ -330,11 +395,16 @@ export type {
 } from './verifiers/bdd-runner.js';
 export {
   GHERKIN_GENERATOR_SPECS,
+  LEGACY_PRE_084_FENCED_STEP_IDS,
+  assertConfinedOutputPath,
   autoScaffoldMissingSteps,
   buildFeatureFileContent,
   checkFeatureStepLanguageParity,
   checkGherkinInSync,
   collectManifestDirs,
+  compileLifecycleSneakPathFeature,
+  compileStructuredBehaviourFeature,
+  computeLifecycleSneakPaths,
   detectAuxiliaryLanguageInDir,
   detectDefaultScaffoldLanguage,
   detectLanguageInDir,
@@ -342,24 +412,40 @@ export {
   disambiguateCMake,
   disambiguateGradleKts,
   enqueueChildDirs,
+  escapeGherkinTableCell,
   extractGherkinBlock,
   extractGherkinFeatures,
   getPresentStepLanguages,
   hasAnyFile,
   hasDotnetProjectFiles,
   hasSubtreeExtension,
+  isSafeStepRegex,
   matchesSubtreeEntry,
   normalizeScaffoldLanguages,
   parseMarkdownFrontmatter,
+  parsePolyglotStepDefinitions,
   readConfiguredScaffoldLanguage,
   readJsonConfigLanguage,
   readYamlPolicyLanguage,
   resolveFeatureFilePath,
   resolveFeatureTargetLanguages,
+  resolvePolyglotLanguage,
   resolveTargetFiles,
+  sanitizeGherkinLine,
   scaffoldGherkinSteps,
   scaffoldLanguageMismatches,
   scaffoldMissingStepFiles,
+  verifyFeatureStepBindings,
+} from './verifiers/gherkin.js';
+export type {
+  CompiledFeatureLanguage,
+  CompiledFeatureOutput,
+  LifecycleSneakPathInput,
+  LifecycleStateInput,
+  LifecycleTransitionInput,
+  ParsedStepDefinition,
+  SneakPathPair,
+  StructuredBehaviourInput,
 } from './verifiers/gherkin.js';
 export {
   evaluateCompoundLicense,
@@ -422,11 +508,30 @@ export {
   extractSemanticContent,
   generatePdacReportMarkdown,
   parseFrontmatterId,
+  recitePdacCitations,
   syncPdacDigests,
   updateCitationsInContent,
   validateAnchorExistence,
   verifyPdacGraph,
 } from './verifiers/pdac-graph.js';
+export type { PdacReciteOptions, PdacReciteResult } from './verifiers/pdac-graph.js';
+export * from './pdac/schema-registry.js';
+export * from './pdac/diagnostics.js';
+export * from './pdac/yaml-frontmatter.js';
+export * from './pdac/bilingual-sections.js';
+export * from './pdac/digest.js';
+export { PRODUCT_PREFIX_BY_KIND, validateBaselineArtifacts } from './pdac/validators-baseline.js';
+export type { ParsedProductArtifact } from './pdac/validators-baseline.js';
+export { validateChangesAndConfig } from './pdac/validators-changes-config.js';
+export {
+  EVIDENCE_ALLOWED_TARGET_KINDS,
+  validateCitationsAndEvidence,
+  verifyVerificationEvidenceFile,
+} from './pdac/validators-citations-evidence.js';
+export * from './pdac/verify-model.js';
+export { validateAisdlcPolicies, validatePdacPolicies } from './pdac/validators-aisdlc-policy.js';
+export * from './pdac/v5-ratchet.js';
+export * from './migrate/pdac-v5-artifact-migrator.js';
 export {
   TYPE_TO_SCHEMA_MAP,
   extractFrontmatter,
@@ -639,6 +744,7 @@ export {
   scanAllProductHandoffs,
   slugify,
   submitReviewReport,
+  validateCanonicalArtifactId,
   verifySddIntegration,
 } from './adapters/sdd/index.js';
 export type {
@@ -878,6 +984,7 @@ export {
   DoctorReporter,
   DoctorService,
   GitHooksHealthCheck,
+  MutationToolsHealthCheck,
   NativeFileSystemProbeAdapter,
   SafeProcessRunnerAdapter,
   SchemasPdacHealthCheck,
@@ -924,3 +1031,21 @@ export type {
   PolyglotLinterResult,
   PolyglotLinterStack,
 } from './verifiers/polyglot-linter-runner.js';
+export {
+  PR_LIFECYCLE_END_TAG,
+  PR_LIFECYCLE_START_TAG,
+  PrLifecycleValidationError,
+  formatPrLifecycleMarkdown,
+  injectLifecycleIntoPrBody,
+  resolveActivePrLifecycleState,
+  sanitizeLifecycleField,
+  syncPrLifecycleFile,
+} from './reporters/pr-lifecycle.js';
+export type {
+  PrCheckpointStatus,
+  PrLifecycleErrorCode,
+  PrLifecyclePhaseId,
+  PrLifecycleState,
+  PrLifecycleSyncOptions,
+  PrLifecycleSyncResult,
+} from './reporters/pr-lifecycle.js';

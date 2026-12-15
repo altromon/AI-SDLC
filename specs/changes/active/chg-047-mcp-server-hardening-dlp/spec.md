@@ -7,6 +7,10 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-047-MCP-SERVER-HARDENING-DLP"
   - "@automated"
+citations:
+  - id: FR-047-MCP-SERVER-HARDENING-DLP-001
+    digest: sha256:cc88ec82a8cae505a249368ca67a3fe482d01d0e56482e9a9ce6cca4f38ce03c
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-047-MCP-SERVER-HARDENING-DLP

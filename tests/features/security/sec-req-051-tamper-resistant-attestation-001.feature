@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: security/requirements/SEC-REQ-051-TAMPER-RESISTANT-ATTESTATION-001.md
+# Origen: specs/security/requirements/sec-req-051-tamper-resistant-attestation-001.md
 # ID Requerimiento: SEC-REQ-051-TAMPER-RESISTANT-ATTESTATION-001
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

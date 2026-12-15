@@ -14,11 +14,12 @@ status: completed
 contracts: []
 citations:
   - id: UC-036-QUALITY-BASELINE-RATCHET
-    digest: sha256:022415409631ea2aa30b006af1a686cf320229821c850e13da74d5f1044da5ba
+    digest: sha256:ab9e3cdc1cda790d0efc517cc8b725b62874d49ed061064e46bc6c4b4f1604bc
     comment: Citación de use-case (Mecanismo de Baseline y Modo Trinquete en Quality Gate para Código Heredado)
   - id: FR-036-QUALITY-BASELINE-RATCHET-001
-    digest: sha256:68a36742d09fdb9ab1b55b7f5257c8894eb8ac71e8ead0d916a654345e7b7236
+    digest: sha256:b353565c5d4a8fe941b6961819fafc9889b1efd4138f2c73e605bc77bf096d76
     comment: Citación de requirement (Mecanismo de Baseline (quality-baseline.json) y Modo Ratchet en Quality Gate)
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-036-QUALITY-BASELINE-RATCHET

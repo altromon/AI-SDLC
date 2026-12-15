@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-036-QUALITY-BASELINE-RATCHET"
   - "@automated"
+citations:
+  - id: UC-036-QUALITY-BASELINE-RATCHET
+    digest: sha256:ab9e3cdc1cda790d0efc517cc8b725b62874d49ed061064e46bc6c4b4f1604bc
+  - id: FR-036-QUALITY-BASELINE-RATCHET-001
+    digest: sha256:b353565c5d4a8fe941b6961819fafc9889b1efd4138f2c73e605bc77bf096d76
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-036-QUALITY-BASELINE-RATCHET

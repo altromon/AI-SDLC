@@ -344,8 +344,8 @@ describe('M4.2 testing-coverage unit suite', () => {
 
       const chunks = extractScenariosForReq(gherkin, 'FR-1');
       expect(chunks).toHaveLength(2);
-      expect(chunks[0]).toEqual({ tags: ' @fr-1 @nominal', header: 'Scenario: Valid payment', isOutline: false });
-      expect(chunks[1]).toEqual({ tags: ' @boundary', header: 'Esquema del escenario: Boundary limits', isOutline: true });
+      expect(chunks[0]).toEqual({ tags: ' @fr-1 @nominal', header: 'Scenario: Valid payment' });
+      expect(chunks[1]).toEqual({ tags: ' @boundary', header: 'Esquema del escenario: Boundary limits' });
 
       // R4-1 regressions: empty reqId and prefix substring collision (@FR-1 vs @FR-10 / @FR-1-AUTH)
       const gherkinPrefix = '@FR-10 @FR-1-AUTH\nFeature: Other\n  Scenario: S\n';
@@ -354,40 +354,39 @@ describe('M4.2 testing-coverage unit suite', () => {
       expect(extractScenariosForReq(gherkinPrefix, 'FR-10')).toHaveLength(1);
     });
 
-    it('isInvalidScenario detects invalid tags and keywords', () => {
-      const tagged: ScenarioChunk = { tags: ' @error', header: 'Scenario: S', isOutline: false };
+    it('isInvalidScenario detects invalid tags strictly without keyword heuristics', () => {
+      const tagged: ScenarioChunk = { tags: ' @error', header: 'Scenario: S' };
       expect(isInvalidScenario(tagged, ' @error Scenario: S')).toBe(true);
 
-      const keyworded: ScenarioChunk = { tags: '', header: 'Scenario: Empty input', isOutline: false };
-      expect(isInvalidScenario(keyworded, ' Scenario: Empty input')).toBe(true);
+      const untagged: ScenarioChunk = { tags: '', header: 'Scenario: Empty input' };
+      expect(isInvalidScenario(untagged, ' Scenario: Empty input')).toBe(false);
 
-      const nominal: ScenarioChunk = { tags: ' @nominal', header: 'Scenario: Login', isOutline: false };
+      const nominal: ScenarioChunk = { tags: ' @nominal', header: 'Scenario: Login' };
       expect(isInvalidScenario(nominal, ' @nominal Scenario: Login')).toBe(false);
     });
 
-    it('isBoundaryScenario detects boundary tags, keywords, and non-invalid outlines', () => {
-      const tagged: ScenarioChunk = { tags: ' @boundary', header: 'Scenario: S', isOutline: false };
+    it('isBoundaryScenario detects @boundary tag strictly without keyword/outline heuristics', () => {
+      const tagged: ScenarioChunk = { tags: ' @boundary', header: 'Scenario: S' };
       expect(isBoundaryScenario(tagged, ' @boundary Scenario: S', false)).toBe(true);
 
-      const keyworded: ScenarioChunk = { tags: '', header: 'Scenario: Max edge', isOutline: false };
-      expect(isBoundaryScenario(keyworded, ' Scenario: Max edge', false)).toBe(true);
+      const untagged: ScenarioChunk = { tags: '', header: 'Scenario: Max edge' };
+      expect(isBoundaryScenario(untagged, ' Scenario: Max edge', false)).toBe(false);
 
-      const outlineValid: ScenarioChunk = { tags: '', header: 'Scenario Outline: Table', isOutline: true };
-      expect(isBoundaryScenario(outlineValid, ' Scenario Outline: Table', false)).toBe(true);
-      expect(isBoundaryScenario(outlineValid, ' Scenario Outline: Table', true)).toBe(false);
+      const outlineUntagged: ScenarioChunk = { tags: '', header: 'Scenario Outline: Table' };
+      expect(isBoundaryScenario(outlineUntagged, ' Scenario Outline: Table', false)).toBe(false);
     });
 
-    it('classifyScenarioChunk updates nominal, boundary, and invalid flags correctly', () => {
+    it('classifyScenarioChunk updates nominal, boundary, and invalid flags strictly by tags', () => {
       const cov: BddVariantCoverage = { nominal: false, boundary: false, invalid: false, totalScenarios: 0 };
-      classifyScenarioChunk({ tags: '', header: 'Scenario: Plain step', isOutline: false }, cov);
-      expect(cov).toEqual({ nominal: true, boundary: false, invalid: false, totalScenarios: 0 });
+      classifyScenarioChunk({ tags: '', header: 'Scenario: Plain step' }, cov);
+      expect(cov).toEqual({ nominal: false, boundary: false, invalid: false, totalScenarios: 0 });
 
       const cov2: BddVariantCoverage = { nominal: false, boundary: false, invalid: false, totalScenarios: 0 };
-      classifyScenarioChunk({ tags: ' @nominal @boundary', header: 'Scenario: Range', isOutline: false }, cov2);
+      classifyScenarioChunk({ tags: ' @nominal @boundary', header: 'Scenario: Range' }, cov2);
       expect(cov2).toEqual({ nominal: true, boundary: true, invalid: false, totalScenarios: 0 });
 
       const cov3: BddVariantCoverage = { nominal: false, boundary: false, invalid: false, totalScenarios: 0 };
-      classifyScenarioChunk({ tags: ' @invalid', header: 'Scenario: Bad', isOutline: false }, cov3);
+      classifyScenarioChunk({ tags: ' @invalid', header: 'Scenario: Bad' }, cov3);
       expect(cov3).toEqual({ nominal: false, boundary: false, invalid: true, totalScenarios: 0 });
     });
 
@@ -493,7 +492,7 @@ describe('M4.2 testing-coverage unit suite', () => {
         'specs/fr-010.md',
         false,
         reqMap,
-        ['@FR-010\nFeature: F\n  Scenario: Only nominal\n'],
+        ['@FR-010\nFeature: F\n  @nominal\n  Scenario: Only nominal\n'],
         { enforceBddVariants: true }
       );
       expect(missingVar.isError).toBe(true);

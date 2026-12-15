@@ -191,8 +191,11 @@ describe('@FR-051-GHERKIN-POLYGLOT-SCAFFOLD-001 @CHG-051-GHERKIN-POLYGLOT-SCAFFO
           expect(lastResult!.errorCode).toBe(errorCode);
         });
 
-      const featureFile = path.join(repoRoot, 'tests', 'features', 'fr-051-gherkin-polyglot-scaffold-001.feature');
-      const report = await executeBddFeature(featureFile, registry, { rootDir: repoRoot });
+      const featureFile = path.join(repoRoot, 'tests', 'features', 'sb-051b-nominal-gherkin-polyglot-scaffold.feature');
+      const { registerSteps } = await import('../../../tests/steps/sb-051b-nominal-gherkin-polyglot-scaffold.steps.js');
+      const sbRegistry = new BddStepRegistry();
+      registerSteps(sbRegistry);
+      const report = await executeBddFeature(featureFile, sbRegistry, { rootDir: repoRoot });
       expect(report.passed).toBe(true);
       expect(report.scenarios.every((s) => s.status === 'passed')).toBe(true);
     });

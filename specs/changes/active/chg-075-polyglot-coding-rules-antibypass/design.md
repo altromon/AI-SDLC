@@ -16,14 +16,15 @@ contracts:
   - "scripts/guard-branch.cjs"
 citations:
   - id: UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
-    digest: sha256:4a6cd0f32aa6a0a6efd0422b1bbad8863ca8171eb98d04878e9340e9db2b109b
+    digest: sha256:68d635986d8f7885fcd8f984f5fddeea0477350509ba3a80bfd97905dbc13ad6
     comment: Citación de use-case (Polyglot Coding Rules Anti-Bypass Detection and Protected Path Alignment in Verify Friction)
   - id: FR-075-POLYGLOT-CODING-RULES-ANTIBYPASS-001
-    digest: sha256:aef4160179f579c3301a3196d87f208f38dcebf0cd0e802dcb7dea2fd3fbbe82
+    digest: sha256:3b3ce9137c43f39c2814e6b769477ec31b097fadeae8ec3afd7e833c19314a8c
     comment: Requerimiento derivado de UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
   - id: CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS
-    digest: sha256:fefd77038d322c831fa52ed4225485de6cc4553bf37f36196808e5db4a7a6fd0
+    digest: sha256:c58d45fb5ad4a75c25372ac2e65a40429a365b32ed71436d36da14552de5d1cf
     comment: Componente arquitectónico de detección anti-bypass políglota y alineación de rutas protegidas
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-075-POLYGLOT-CODING-RULES-ANTIBYPASS

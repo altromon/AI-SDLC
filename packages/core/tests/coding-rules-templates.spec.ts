@@ -37,6 +37,7 @@ describe('Polyglot Immutable Coding Rules & Agent Guardrails Suite', () => {
     expect(fs.existsSync(path.join(tempDir, 'templates/coding-rules/typescript/tsconfig.strict.json'))).toBe(true);
     expect(fs.existsSync(path.join(tempDir, 'templates/coding-rules/typescript/eslint.config.mjs'))).toBe(true);
     expect(fs.existsSync(path.join(tempDir, 'templates/coding-rules/angular/tsconfig.strict.json'))).toBe(true);
+    expect(fs.existsSync(path.join(tempDir, 'templates/coding-rules/angular/eslint.config.mjs'))).toBe(true);
     expect(fs.existsSync(path.join(tempDir, 'templates/coding-rules/python/ruff.toml'))).toBe(true);
     expect(fs.existsSync(path.join(tempDir, 'templates/coding-rules/python/mypy.ini'))).toBe(true);
     expect(fs.existsSync(path.join(tempDir, 'templates/coding-rules/jvm/aisdlc-strict.init.gradle.kts'))).toBe(true);

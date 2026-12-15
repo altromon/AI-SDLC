@@ -1,72 +1,21 @@
 ---
 id: FR-050-IDE-AGENT-TOOLS-MCP-001
-type: requirement
+type: functional-requirement
 title: "ide-agent-tools-mcp"
-status: draft
-version: "1.0.0"
-schema-version: "1.0"
-category: functional
-derives-from:
-  - UC-050-IDE-AGENT-TOOLS-MCP
-verifiable-by: cucumber-bdd
-acceptance-format: gherkin
-enforce-bdd-variants: true
-cucumber-tags:
-  - "@FR-050-IDE-AGENT-TOOLS-MCP-001"
-  - "@automated"
-supersedes: null
-superseded-by: null
+status: active
+derived-from:
+  - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
+verification:
+  - scenario-ref: SB-050-NOMINAL-IDE-AGENT-TOOLS-MCP
+  - scenario-ref: SB-050-FAIL-1-IDE-AGENT-TOOLS-MCP
+uses-terms:
+  - TERM-085-PDAC-ARTIFACT-GRAPH
 ---
 
-# FR-050-IDE-AGENT-TOOLS-MCP-001: ide-agent-tools-mcp
+## Requisito
 
-## 1. Enunciado Normativo
-El sistema DEBE implementar y soportar la capacidad de ide-agent-tools-mcp.
+El servidor MCP de AI-SDLC DEBE exponer herramientas tipadas y confinadas al workspace (`verify`, `inspect_element`, `query_code_graph`, `sdd_*`) consumibles de forma homogénea por todos los IDEs compatibles.
 
----
+## Justificación
 
-## 2. Criterios de Aceptación en Formato Gherkin (Cucumber)
-
-```gherkin
-@FR-050-IDE-AGENT-TOOLS-MCP-001 @automated @regression
-Feature: ide-agent-tools-mcp
-  As a user or client system
-  I want to execute the capability for ide-agent-tools-mcp
-  So that the expected outcome and value are achieved
-
-  @nominal
-  Scenario: Nominal successful flow
-    Given the system is in an operational state
-    When the operation for "ide-agent-tools-mcp" is executed
-    Then the operation completes successfully
-
-  @boundary
-  Scenario Outline: Boundary limits validation
-    Given the system receives boundary input "<boundary_input>"
-    When the operation for "ide-agent-tools-mcp" is evaluated at range limits
-    Then the system responds with expected boundary status "<expected_status>"
-
-    Examples:
-      | boundary_input | expected_status |
-      | min_bound      | 200             |
-      | max_bound      | 200             |
-
-  @invalid
-  Scenario Outline: Out-of-range and invalid payload rejection
-    Given the system receives invalid or out-of-range input "<invalid_input>"
-    When the operation for "ide-agent-tools-mcp" is invoked
-    Then the system rejects the request with error "<error_code>"
-
-    Examples:
-      | invalid_input | error_code       |
-      | empty_payload | ERR_INVALID_ARGS |
-      | overflow_val  | ERR_OUT_OF_RANGE |
-```
-
----
-
-## 3. Historial de Revisiones
-
-| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1.0.0** | 2026-11-03 | agent-developer | Definición inicial de requerimiento para CHG-050-IDE-AGENT-TOOLS-MCP | CHG-050-IDE-AGENT-TOOLS-MCP |
+Formaliza `FR-050-IDE-AGENT-TOOLS-MCP-001` bajo el modelo determinista PDaC v0.3 (`UC -> TERM -> LC -> SB`) derivado de `UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS`.

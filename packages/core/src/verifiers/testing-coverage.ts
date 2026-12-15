@@ -4,7 +4,8 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter, parseSafeYamlObject } from '../pdac/yaml-frontmatter.js';
+import { verifyVerificationEvidenceFile } from '../pdac/validators-citations-evidence.js';
 import {
   BddVariantCoverage,
   RequirementAuditItem,
@@ -77,18 +78,12 @@ export function parseGenericDoc(content: string): { frontmatter: GenericFrontmat
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return { frontmatter: {}, body: content };
 
-  let parsed: unknown;
-  try {
-    parsed = yaml.load(match[1]);
-  } catch {
+  const res = parseSafeYamlFrontmatter(content);
+  if (!res.ok || !res.data) {
     return { frontmatter: {}, body: content };
   }
 
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    return { frontmatter: {}, body: content };
-  }
-
-  const raw = parsed as Record<string, unknown>;
+  const raw = res.data;
   const rawTasks = Array.isArray(raw['tasks']) ? (raw['tasks'] as Record<string, unknown>[]) : [];
   const tasks = rawTasks.map(parseTaskItem);
 
@@ -247,15 +242,9 @@ export function scanAllTestArtifacts(rootDir: string, customPatterns?: readonly 
   return reqToTestsMap;
 }
 
-const NOMINAL_KEYWORDS = /\b(nominal|happy|valid|exitoso|normal|standard|flujo principal)\b/i;
-const BOUNDARY_KEYWORDS = /\b(boundary|limit|edge|min|max|l[ií]mite|borde|extremo|rango)\b/i;
-const INVALID_KEYWORDS =
-  /\b(invalid|out[- ]of[- ]range|error|null|empty|reject|fail|unauthorized|exception|inv[aá]lido|fuera de rango|rechaz|excepci[oó]n|fallo)\b/i;
-
 export interface ScenarioChunk {
   tags: string;
   header: string;
-  isOutline: boolean;
 }
 
 export function extractScenariosForReq(gherkinText: string, reqId: string): ScenarioChunk[] {
@@ -269,8 +258,7 @@ export function extractScenariosForReq(gherkinText: string, reqId: string): Scen
     if (line.startsWith('@')) {
       pendingTags += ' ' + line;
     } else if (/^(Scenario|Escenario|Scenario Outline|Esquema del escenario):/i.test(line)) {
-      const isOutline = /^(Scenario Outline|Esquema del escenario):/i.test(line);
-      chunks.push({ tags: pendingTags.toLowerCase(), header: line, isOutline });
+      chunks.push({ tags: pendingTags.toLowerCase(), header: line });
       pendingTags = '';
     }
   }
@@ -279,20 +267,18 @@ export function extractScenariosForReq(gherkinText: string, reqId: string): Scen
 
 const INVALID_TAG_RE = /@(invalid|error|out-of-range)\b/i;
 
-export function isInvalidScenario(chunk: ScenarioChunk, combined: string): boolean {
-  return INVALID_TAG_RE.test(chunk.tags) || INVALID_KEYWORDS.test(combined);
+export function isInvalidScenario(chunk: ScenarioChunk, _combined = ''): boolean {
+  return INVALID_TAG_RE.test(chunk.tags);
 }
 
-export function isBoundaryScenario(chunk: ScenarioChunk, combined: string, isInvalid: boolean): boolean {
-  if (chunk.tags.includes('@boundary') || BOUNDARY_KEYWORDS.test(combined)) return true;
-  return chunk.isOutline && !isInvalid;
+export function isBoundaryScenario(chunk: ScenarioChunk, _combined = '', _isInvalid = false): boolean {
+  return chunk.tags.includes('@boundary');
 }
 
 export function classifyScenarioChunk(chunk: ScenarioChunk, cov: BddVariantCoverage): void {
-  const combined = `${chunk.tags} ${chunk.header}`;
-  const isInvalid = isInvalidScenario(chunk, combined);
-  const isBoundary = isBoundaryScenario(chunk, combined, isInvalid);
-  const isNominal = chunk.tags.includes('@nominal') || NOMINAL_KEYWORDS.test(combined) || (!isInvalid && !isBoundary);
+  const isInvalid = isInvalidScenario(chunk);
+  const isBoundary = isBoundaryScenario(chunk);
+  const isNominal = chunk.tags.includes('@nominal');
 
   if (isNominal) cov.nominal = true;
   if (isBoundary) cov.boundary = true;
@@ -339,12 +325,19 @@ export function resolveRequirementMethod(declaredMethod: unknown, matchingTests:
   return matchingTests.some((t) => t.endsWith('.feature')) ? 'BDD_CUCUMBER' : 'TEST_EXECUTION';
 }
 
+export function hasPdacV03ScenarioRefs(frontmatter: GenericFrontmatter): boolean {
+  if (frontmatter.type !== 'functional-requirement' || !Array.isArray(frontmatter.verification)) return false;
+  return frontmatter.verification.some(
+    (v) => v && typeof v === 'object' && typeof (v as Record<string, unknown>)['scenario-ref'] === 'string'
+  );
+}
+
 export function shouldEnforceVariantsForReq(
   id: string,
   frontmatter: GenericFrontmatter,
   options: TestingCoverageOptions
 ): boolean {
-  if (!id.startsWith('FR-')) return false;
+  if (!id.startsWith('FR-') || hasPdacV03ScenarioRefs(frontmatter)) return false;
   return Boolean(options.enforceBddVariants || frontmatter['enforce-bdd-variants'] === true);
 }
 
@@ -612,6 +605,22 @@ export function resolveCucumberReport(
   return undefined;
 }
 
+export function evaluateEvidenceEnforcement(
+  rootDir: string,
+  options: TestingCoverageOptions
+): TestingCoverageResult['verificationEvidenceDiagnostics'] {
+  if (!options.enforceVerificationEvidence) return undefined;
+  return verifyVerificationEvidenceFile(rootDir, options.verificationEvidencePath);
+}
+
+export function resolveExecutionGates(rootDir: string, options: TestingCoverageOptions) {
+  const cucumberExecution = resolveCucumberReport(rootDir, options);
+  const verificationEvidenceDiagnostics = evaluateEvidenceEnforcement(rootDir, options);
+  const gatesPassed = (!cucumberExecution || cucumberExecution.passed)
+    && (!verificationEvidenceDiagnostics || verificationEvidenceDiagnostics.length === 0);
+  return { cucumberExecution, verificationEvidenceDiagnostics, gatesPassed };
+}
+
 export function assembleCoverageResult(
   reqAudit: RequirementAuditItem[],
   taskAudit: TaskAuditItem[],
@@ -620,9 +629,9 @@ export function assembleCoverageResult(
   taskErrors: number,
   ucErrors: number, rootDir: string, options: TestingCoverageOptions
 ): TestingCoverageResult {
-  const cucumberExecution = resolveCucumberReport(rootDir, options);
+  const { cucumberExecution, verificationEvidenceDiagnostics, gatesPassed } = resolveExecutionGates(rootDir, options);
   return {
-    success: reqErrors === 0 && taskErrors === 0 && ucErrors === 0 && (!cucumberExecution || cucumberExecution.passed),
+    success: reqErrors === 0 && taskErrors === 0 && ucErrors === 0 && gatesPassed,
     totalRequirements: reqAudit.length,
     passedRequirements: reqAudit.length - reqErrors,
     failedRequirements: reqErrors,
@@ -634,6 +643,7 @@ export function assembleCoverageResult(
     useCaseFlows,
     failedUseCaseFlows: ucErrors,
     ...(cucumberExecution ? { cucumberExecution } : {}),
+    ...(verificationEvidenceDiagnostics ? { verificationEvidenceDiagnostics } : {}),
     reportMarkdown: generateTestingCoverageReportMarkdown(reqAudit, taskAudit, reqErrors, taskErrors),
   };
 }
@@ -711,7 +721,8 @@ export function resolvePolicyTestPatterns(rootDir: string, options: TestingCover
   const policyFile = resolvePolicyFilePath(rootDir, options.policyPath);
   if (!fs.existsSync(policyFile)) return undefined;
   try {
-    return extractPatternsFromPolicyDoc(yaml.load(fs.readFileSync(policyFile, 'utf-8')));
+    const res = parseSafeYamlObject(fs.readFileSync(policyFile, 'utf-8'), policyFile);
+    return res.ok && res.data ? extractPatternsFromPolicyDoc(res.data) : undefined;
   } catch {
     return undefined;
   }
@@ -730,7 +741,8 @@ export function resolvePolicyEnforceBddVariants(rootDir: string, options: Testin
   const policyFile = resolvePolicyFilePath(rootDir, options.policyPath);
   if (!fs.existsSync(policyFile)) return false;
   try {
-    return extractEnforceBddVariantsFromPolicyDoc(yaml.load(fs.readFileSync(policyFile, 'utf-8')));
+    const res = parseSafeYamlObject(fs.readFileSync(policyFile, 'utf-8'), policyFile);
+    return res.ok && res.data ? extractEnforceBddVariantsFromPolicyDoc(res.data) : false;
   } catch {
     return false;
   }

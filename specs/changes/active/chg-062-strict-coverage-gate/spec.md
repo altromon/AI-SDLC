@@ -11,6 +11,10 @@ cucumber-tags:
 verification:
   method: automated-test
   command: pnpm test
+citations:
+  - id: UC-083-PDAC-V03-CORE
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
+pdac-scope: cited
 ---
 
 # Delivery Specification (Fast Patch): CHG-062-STRICT-COVERAGE-GATE

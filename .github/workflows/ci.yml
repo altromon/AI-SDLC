@@ -2,7 +2,7 @@ name: CI - AI-SDLC Quality Gates & Testing
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'release/*' ]
   pull_request:
     branches: [ main ]
     types: [ opened, synchronize, reopened, ready_for_review ]
@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -56,3 +58,87 @@ jobs:
         with:
           sarif_file: reports/security.sarif
           category: aisdlc-security
+
+  mutation-testing:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Install Dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm approve-builds --all
+
+      - name: Build Monorepo Packages (@aisdlc/core & @aisdlc/cli)
+        run: pnpm run build
+
+      - name: Generate Fresh Verification Evidence for Current HEAD
+        run: pnpm run test:bdd
+
+      - name: Clean Untrusted Mutation Artifacts Before Cache Restore
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -n "$(git ls-files reports/mutation)" ]; then
+            echo "::error::reports/mutation/ must not be tracked in git"
+            exit 1
+          fi
+          rm -rf reports/mutation
+
+      - name: Restore Stryker Incremental Mutation Cache
+        uses: actions/cache@v4
+        with:
+          path: reports/mutation/stryker-incremental.json
+          key: stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.mjs', 'vitest.config.*') }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.mjs', 'vitest.config.*') }}-${{ github.ref_name }}-
+            stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.mjs', 'vitest.config.*') }}-
+
+      - name: Run Incremental Mutation Testing Gate (PR / main / release/*)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags origin "${{ github.base_ref }}"
+            DIFF_RANGE="$(git merge-base "origin/${{ github.base_ref }}" HEAD)...HEAD"
+          else
+            DIFF_RANGE="HEAD~1..HEAD"
+          fi
+          CHANGED_FILES=$(git diff --name-only --diff-filter=ACMR "$DIFF_RANGE" -- 'packages/core/src' 'packages/cli/src' 'packages/mcp/src' 2>/dev/null | grep -E '\.ts$' | grep -vE '\.d\.ts$' || true)
+          TOTAL=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | wc -l)
+          MAX_COLD_FILES=10
+          if [ "$TOTAL" -eq 0 ]; then
+            MUTATE_LIST="packages/core/src/verifiers/mutation-normalizers.ts"
+          elif [ "$TOTAL" -gt "$MAX_COLD_FILES" ]; then
+            echo "Diff has $TOTAL changed files; capping to $MAX_COLD_FILES files."
+            MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | head -n "$MAX_COLD_FILES" | paste -sd, -)
+          else
+            MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | paste -sd, -)
+          fi
+          echo "Mutating targets: $MUTATE_LIST"
+          pnpm run verify:mutation --mutate "$MUTATE_LIST" --incremental --ratchet
+
+      - name: Print Stryker Failure Log
+        if: failure()
+        run: tail -n 120 stryker.log || true
+
+      - name: Upload Mutation Testing Report Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-report
+          path: reports/mutation/
+          if-no-files-found: ignore

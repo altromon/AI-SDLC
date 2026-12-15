@@ -8,6 +8,10 @@ cucumber-tags:
   - "@CHG-009-RUNTIME-OBSERVABILITY"
   - "@FR-009-RUNTIME-OBSERVABILITY-001"
   - "@automated"
+citations:
+  - id: UC-083-PDAC-V03-CORE
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-009-RUNTIME-OBSERVABILITY

@@ -57,17 +57,17 @@ describe('SDD Scaffold, MigrationService & GitHooksHealthCheck Paths (Happy / Sa
 
   it('MigrationService: preview, protected branch block, and non-git workspace migration (happy/sad/boundary)', async () => {
     const svc = new MigrationService();
-    const previewRes = await svc.preview({ rootDir: tmpDir });
+    const previewRes = await svc.preview({ root: tmpDir });
     expect(typeof previewRes.success).toBe('boolean');
 
-    const mainBlocked = await svc.migrate({ rootDir: tmpDir, branch: 'main' });
+    const mainBlocked = await svc.migrate({ root: tmpDir, branch: 'main' });
     expect(mainBlocked.success).toBe(false);
     expect(mainBlocked.details.some((d) => (d.message || '').includes('ERR_PROTECTED_BRANCH_MIGRATION'))).toBe(true);
 
-    const relBlocked = await svc.migrate({ rootDir: tmpDir, branch: 'release/v1.0.0' });
+    const relBlocked = await svc.migrate({ root: tmpDir, branch: 'release/v1.0.0' });
     expect(relBlocked.success).toBe(false);
 
-    const nonGitRes = await svc.migrate({ rootDir: tmpDir, dryRun: false });
+    const nonGitRes = await svc.migrate({ root: tmpDir, dryRun: false });
     expect(typeof nonGitRes.success).toBe('boolean');
   });
 

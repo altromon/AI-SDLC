@@ -1,3 +1,54 @@
+## 0. 🔄 AI-SDLC Lifecycle & Cross-IDE / Cloud Resumption State
+
+<!-- AI-SDLC-LIFECYCLE-START -->
+### Living PR Lifecycle Tracker
+
+#### Phase Progression
+
+| Status | Phase |
+| :---: | :--- |
+| `[>]` | Step 0: Scope & Draft PR |
+| `[ ]` | Step 1: Product / Security / Privacy |
+| `[ ]` | Step 2: SDD & Technical Design |
+| `[ ]` | Checkpoint 1 + Human Gate 1 |
+| `[ ]` | Step 4: Red QA (Failing Tests) |
+| `[ ]` | Step 5: Green & Refactor Dev |
+| `[ ]` | Checkpoint 2 (Pre-Merge Audit) |
+| `[ ]` | Step 6: Ready for Review & Integration |
+
+#### Active Change Metadata
+
+| Field | Value |
+| :--- | :--- |
+| **Change ID** | `CHG-XXX-<slug>` |
+| **Handoff ID** | `HOF-CHG-XXX-<slug>` |
+| **Use Cases** | `UC-XXX` |
+| **Friction Profile** | `minor` |
+| **Working Branch** | `feat/CHG-XXX-<slug>` |
+| **Active Task** | `TSK-XXX-01` |
+| **Task Progress** | 0 / 0 |
+| **Checkpoint 1** | `pending` |
+| **Checkpoint 2** | `pending` |
+| **Next Recommended Specialist Role** | `agent-product-analyst` |
+
+#### Cross-IDE / Cloud Agent Resumption Block
+
+```bash
+git fetch origin && git checkout feat/CHG-XXX-<slug> && git pull --ff-only origin feat/CHG-XXX-<slug>
+npx aisdlc context pack TSK-XXX-01
+```
+
+- **On-Disk SDD Specifications**:
+  - `specs/changes/active/<change-id>/spec.md`
+  - `specs/changes/active/<change-id>/design.md`
+  - `specs/changes/active/<change-id>/tasks.md`
+  - `specs/changes/active/<change-id>/handoff.yaml`
+- **MCP Hydration (Optional)**: Call `get_active_handoff` to resume directly from the canonical handoff graph.
+- **Sync Command**: `gh pr view --json body -q .body | aisdlc pr sync --stdin | gh pr edit --body-file -`
+<!-- AI-SDLC-LIFECYCLE-END -->
+
+---
+
 ## 1. SDD Identification and Traceability
 
 - **SDD Change Specification**: `specs/changes/active/<change-id>/` <!-- Link to active change directory -->

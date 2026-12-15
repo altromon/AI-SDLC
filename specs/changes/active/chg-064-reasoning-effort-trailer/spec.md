@@ -13,14 +13,15 @@ cucumber-tags:
   - "@reasoning-effort-trailer"
 citations:
   - id: UC-064-REASONING-EFFORT-TRAILER
-    digest: sha256:312057f2e4585bab504bb4fba3eb978f9b52ea1bc974323f714e33d1820acfa6
+    digest: sha256:b79a54aee173f2e8c020aa6f7682f195e2ef329e26cf3b9a09017eabca06ddef
     comment: Caso de uso para el registro del nivel de esfuerzo de razonamiento (AI-Reasoning-Effort) en trailers Git y su desglose en el Dashboard
   - id: FR-064-REASONING-EFFORT-TRAILER-001
-    digest: sha256:3ee1e3789dc244ed63c0acafa10b736806a2e9027c3f967823bdc3adb3d75506
+    digest: sha256:360d83d9b15e46ac3a49dad348ba8cd4f4c7015659c63d15ac20e7c60b743313
     comment: Requisito funcional para parsing/formateo de AI-Reasoning-Effort, detección en hooks y desglose en dashboard.html
   - id: CMP-064-REASONING-EFFORT-TRAILER
-    digest: sha256:80b617772035b46cfad1adead80b5a67b113f0a3cb6bac463eff5650a0567d2e
+    digest: sha256:140afac3557c3bcbfe471a6de1395c5d7bc958241416f2655fcba824939d154e
     comment: Componente arquitectónico para el trailer AI-Reasoning-Effort y desglose en el Dashboard
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-064-REASONING-EFFORT-TRAILER

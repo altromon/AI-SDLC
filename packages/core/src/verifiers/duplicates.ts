@@ -15,7 +15,7 @@ import { resolveDeterministicDate } from '../utils/time.js';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
-import yaml from 'js-yaml';
+import { parseSafeYamlFrontmatter } from '../pdac/yaml-frontmatter.js';
 import {
   ArtifactFrontmatter,
   DuplicateIssue,
@@ -51,10 +51,23 @@ const GENERIC_BDD_TAGS = new Set([
   'unit',
   'e2e',
   'integration',
+  'nominal',
+  'boundary',
+  'invalid',
+  'privacy',
+  'security',
 ]);
 
-const REQ_PREFIXES = ['FR-', 'QR-', 'CON-', 'SEC-REQ-', 'SAF-REQ-'];
-const REQ_TYPES = new Set(['requirement', 'security-requirement', 'safety-requirement']);
+const REQ_PREFIXES = ['FR-', 'QR-', 'CON-', 'SEC-REQ-', 'PRIV-REQ-', 'SAF-REQ-'];
+const REQ_TYPES = new Set([
+  'requirement',
+  'functional-requirement',
+  'quality-requirement',
+  'constraint',
+  'security-requirement',
+  'privacy-requirement',
+  'safety-requirement',
+]);
 const REQ_CATEGORIES = new Set(['functional', 'quality', 'constraint', 'security', 'safety']);
 
 export interface ScannedRequirement {
@@ -105,7 +118,7 @@ export function calculateJaccardSimilarity(setA: Set<string>, setB: Set<string>)
 
 export function extractNormativeText(body: string): string {
   const withoutGherkin = body.replace(/```[\s\S]*?```/g, ' ');
-  const secMatch = withoutGherkin.match(/##\s+1\.\s+([^\n]+)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##\s+2\.|\r?\n##|$)/);
+  const secMatch = withoutGherkin.match(/##\s+(?:1\.\s+)?(Requirement|Requisito|[^\n]+)\r?\n([\s\S]*?)(?=\r?\n---|\r?\n##\s+2\.|\r?\n##|$)/);
   if (secMatch) {
     return secMatch[2].trim().toLowerCase().replace(/\s+/g, ' ');
   }
@@ -141,18 +154,14 @@ function extractCucumberTags(raw: unknown): string[] {
 function extractParsedFrontmatter(content: string): { fm: ArtifactFrontmatter; matchLen: number } | null {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return null;
-  try {
-    const parsed = yaml.load(match[1]);
-    if (parsed && typeof parsed === 'object') {
-      const fm = parsed as ArtifactFrontmatter;
-      if (fm.id && isRequirementArtifact(fm)) {
-        return { fm, matchLen: match[0].length };
-      }
+  const res = parseSafeYamlFrontmatter(content);
+  if (res.ok && res.data) {
+    const fm = res.data as unknown as ArtifactFrontmatter;
+    if (fm.id && isRequirementArtifact(fm)) {
+      return { fm, matchLen: match[0].length };
     }
-    return null;
-  } catch {
-    return null;
   }
+  return null;
 }
 
 function buildSemanticTokensForReq(title: string, normative: string, gherkin: string) {

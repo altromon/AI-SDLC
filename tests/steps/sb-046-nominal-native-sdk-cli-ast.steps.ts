@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { BddStepRegistry } from "../../packages/core/src/index.js";
+import { searchSpecifications } from "../../packages/core/src/index.js";
+
+const ROOT_DIR = path.resolve(__dirname, "../..");
+
+export function registerSteps(registry: BddStepRegistry): void {
+  let matches = 0;
+
+  registry.given("un repositorio y entorno conformes para FR-046-NATIVE-SDK-CLI-AST-001", () => {
+    matches = 0;
+  });
+
+  registry.when("se valida FR-046-NATIVE-SDK-CLI-AST-001 con artefactos conformes", async () => {
+    const res = searchSpecifications(ROOT_DIR, { query: "PDaC", limit: 5 }); matches = res.matches.length;
+  });
+
+  registry.then("la validación de FR-046-NATIVE-SDK-CLI-AST-001 finaliza con éxito", () => {
+    assert.ok(matches > 0);
+  });
+}

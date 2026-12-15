@@ -6,8 +6,9 @@ status: applied
 author: agent-developer / human-dev
 citations:
   - id: FR-028-NATIVE-MCP-SERVER-001
-    digest: sha256:e27fc8af2aeefd69c6d83d261c6fae7891d32524733e42b4e7b1ff52b73669c1
+    digest: sha256:1bdd34d39d81f1042df393b006a1aedd1a3956a95ba4d071e147ba3989b6f9f2
     comment: Requerimiento funcional canónico asociado (Génesis CHG-028-NATIVE-MCP-SERVER)
+pdac-scope: cited
 ---
 
 

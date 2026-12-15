@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-065001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (code-graph-cache.spec.ts): definir contratos hexagonales y CODE_GRAPH_LIMITS en packages/core/src/code-graph/types.ts y CodeGraphCachePort en packages/core/src/code-graph/cache/fs-code-graph-cache.ts con FS-Jail estricto en repoRoot (ERR_PATH_TRAVERSAL_DETECTED, ERR_SYMLINK_ESCAPE_DETECTED), parseo seguro contra Prototype Pollution (Object.create(null)/Object.hasOwn, CWE-1321), escritura atómica con temp único (.pid.uuid.tmp) + retry Windows EPERM/EBUSY en .aisdlc/cache/code-graph.json y minimización/redacción de PII, emails y secretos'
     complexity: MEDIUM
     risk-level: LOW
@@ -30,7 +30,7 @@ tasks:
       - PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
     implements-contracts:
       - CodeGraphCachePort
-  - id: TSK-065002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (language-graph-adapters.spec.ts): implementar LanguageGraphAdapter en packages/core/src/code-graph/adapters/ con prioridad a toolchains nativos (TypeScript AST, Python -I -P con cwd temp, go list con GOFLAGS/GOPROXY/GOTOOLCHAIN/GOWORK separados, cargo metadata con purga RUSTC/CARGO_HOME y escaneo .cargo/config*/rust-toolchain*, compile_commands.json -I/-isystem + clang -MM con rechazo de -/@ y re-confinamiento de salidas) mediante shell false, resolveTrustedBinaryPath y fallback automático a polyglot-scanner'
     complexity: MEDIUM
     risk-level: LOW
@@ -48,7 +48,7 @@ tasks:
       - PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
     implements-contracts:
       - LanguageGraphAdapter
-  - id: TSK-065003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (code-graph-service.spec.ts): implementar CodeGraphService en packages/core/src/code-graph/code-graph-service.ts con indexación incremental (mtime + SHA-256), validación estricta de depth (0..5, default 1), recorrido BFS k-hop con detección de ciclos/symlinks, exclusión de .env/node_modules/.git/dist, tope de nodos/aristas (truncated) y normalización/redacción de rutas relativas'
     complexity: MEDIUM
     risk-level: LOW
@@ -67,7 +67,7 @@ tasks:
       - PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
     implements-contracts:
       - CodeGraphService
-  - id: TSK-065004
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (task-context-packer.spec.ts): implementar TaskContextPacker en packages/core/src/code-graph/task-context-packer.ts (y exportar en packages/core/src/index.ts) con validación ^TSK-[A-Z0-9-]+$, resolución de TSK-* y resúmenes mínimos de FR/CMP/ADR/SEC-REQ/PRIV-REQ citados, fusión con subgrafo k-hop, reporte de missingRefs y redacción de PII/rutas absolutas'
     complexity: MEDIUM
     risk-level: LOW
@@ -86,7 +86,7 @@ tasks:
       - PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
     implements-contracts:
       - TaskContextPacker
-  - id: TSK-065005
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (mcp-code-graph.spec.ts): exponer herramientas MCP query_code_graph y get_task_context en packages/mcp/src/tools/code-graph.ts y registrarlas en packages/mcp/src/tools/index.ts bajo executeSecuredTool y filtrado DLP'
     complexity: LOW
     risk-level: LOW
@@ -107,7 +107,7 @@ tasks:
       - PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
     implements-contracts:
       - McpCodeGraphTools
-  - id: TSK-065006
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: 'Red test primero (cli-code-graph.spec.ts): exponer comandos CLI graph query y context pack en packages/cli/src/commands/graph.ts, context.ts e index.ts con salida JSON determinista y ejecutar regresión completa (typecheck, test, verify:all)'
     complexity: LOW
     risk-level: LOW
@@ -130,6 +130,7 @@ tasks:
       - CliCodeGraphCommands
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-065-CODE-GRAPH-TASK-CONTEXT

@@ -12,14 +12,15 @@ status: draft
 contracts: []
 citations:
   - id: UC-060-DOCTOR-SECURITY-TOOLS
-    digest: sha256:220cb398fe11050f672ae05a16b9a7a8d8fd804b337983a1918b2304e0f92b83
+    digest: sha256:2e12097d215f94b115150befd4cae6e95b602990afaead73d4f2b6bfe23e4169
     comment: Caso de uso para diagnóstico de herramientas opcionales de seguridad en aisdlc doctor
   - id: FR-060-DOCTOR-SECURITY-TOOLS-001
-    digest: sha256:139b76c9d23414b6a301368225bf1093c5de32933a22a9052140f835e5b16fb7
+    digest: sha256:79dc72bbbd200e961cabe09b29cec4481653833ac10504033af1387ebbd5f5cd
     comment: Requerimiento funcional de diagnóstico no bloqueante para semgrep, trivy y gitleaks
   - id: CMP-060-DOCTOR-SECURITY-TOOLS
-    digest: sha256:afd9d2ee5585294f7df1c074a18a7322e743ac76a93aca7046ce894e40fcb040
+    digest: sha256:fdfe4c20a420dadb8a40901a872e10a6289f542acd72b07ebea1f69d73e3d835
     comment: Componente arquitectónico de diagnóstico de herramientas opcionales de seguridad
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-060-DOCTOR-SECURITY-TOOLS

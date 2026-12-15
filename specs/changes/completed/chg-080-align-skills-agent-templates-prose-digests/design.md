@@ -17,14 +17,15 @@ contracts:
   - "buildGherkinFailedGate"
 citations:
   - id: UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
-    digest: sha256:d316c33ebfd70736dce71bf7e0e574aec86bd2385170b8c1a488549e342729fd
+    digest: sha256:8332da5bf89f34a58f7be6b4a2d278f61715dbd566b11574b871e61483d03e9c
     comment: Citación de use-case (Align Skills, Agent Templates, CLI Remediation, Prose Citation Digests, and CHG-070 Integration)
   - id: FR-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS-001
-    digest: sha256:dd403d2370feec4ac52d47aa3908dabad5810d337724fe95c1decdf32cb14dfe
+    digest: sha256:fbb0e9eba93e4d55a4288839f66096c93ffd06aeba3a5ebab8a0bb9f741e5241
     comment: Requerimiento derivado de UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
   - id: CMP-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
-    digest: sha256:26756b5acf0e32f1140e0331b910980df2ec82cf1e5eaa4caeeda9a3b98f938d
+    digest: sha256:e22b34ac463a2e661885fb424bd3bbf957ee8f49eb595d7037f151a24bc5d815
     comment: Subcomponente arquitectónico en CMP-CORE para alineación de plantillas, remediación CLI, citaciones en prosa PDaC y cierre de CHG-070
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS

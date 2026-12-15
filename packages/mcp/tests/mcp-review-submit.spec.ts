@@ -161,7 +161,6 @@ describe('MCP review_submit: the only write channel for reviewer roles', () => {
       ['report_dashboard', {}],
       ['report_quality', {}],
       ['verify_quality', { updateBaseline: true }],
-      ['verify_pdac', { autoSync: true }],
       ['verify_privacy', { generateRopa: true }],
       ['verify_privacy', { ropaOutputPath: 'reports/ropa.md' }],
       ['verify_privacy', { reportOutputPath: 'reports/privacy.md' }],

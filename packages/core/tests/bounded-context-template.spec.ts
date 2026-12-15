@@ -29,10 +29,10 @@ describe('Bounded Context Template Suite (FR-041-BOUNDED-CONTEXT-TEMPLATE-001)',
 
     expect(content).toContain('id: BC-NAME-001');
     expect(content).toContain('type: bounded-context');
-    expect(content).toContain('domain-type: core');
-    expect(content).toContain('ubiquitous-language-terms:');
-    expect(content).toContain('context-mapping:');
-    expect(content).toContain('components-involved:');
+    expect(content).toContain('## 1. Context Purpose and Scope');
+    expect(content).toContain('## 2. Ubiquitous Language & Domain Invariants');
+    expect(content).toContain('## 3. Context Mapping & Integration Relationships');
+    expect(content).toContain('## 4. Architecture Mapping');
     expect(content).toContain('# BC-NAME-001: Bounded Context Name');
   });
 

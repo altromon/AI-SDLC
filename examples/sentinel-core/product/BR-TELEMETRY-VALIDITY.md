@@ -3,28 +3,16 @@ id: BR-TELEMETRY-VALIDITY
 type: business-rule
 title: Invariante de Coherencia Cinemática de Telemetría
 status: active
-version: "1.0.0"
-schema-version: "1.0"
-enforcement-level: strict-invariant
-defined-in: BC-AIRSPACE-SURVEILLANCE
+applies-to:
+  - BC-TELEMETRY-INGEST
 uses-terms:
-  - TERM-TELEMETRY-BURST
-supersedes: null
-superseded-by: null
+  - TERM-TELEMETRY-FRAME
 ---
 
-# BR-TELEMETRY-VALIDITY: Invariante de Coherencia Cinemática
+## Regla
 
-## 1. Definición de la Regla
-Ningún UAV puede reportar una aceleración física superior a 4G (39.2 m/s²) ni un desplazamiento geospacial entre dos tramas de 100ms que supere la velocidad máxima operativa del modelo (Mach 0.3 / 100 m/s).
+Ningún `ACT-AUTONOMOUS-UAV` puede reportar una aceleración física superior a 4G (39.2 m/s²) ni un desplazamiento geospacial entre dos tramas de 100 ms que supere la velocidad máxima operativa del modelo (Mach 0.3 / 100 m/s). Cualquier `TERM-TELEMETRY-FRAME` que infrinja este invariante debe descartarse inmediatamente y registrarse como anomalía física o intento de spoofing.
 
-## 2. Acción ante Violación
-Cualquier paquete que infrinja este invariante será descartado inmediatamente y registrado como anomalía física o intento de manipulación telemétrica (Spoofing).
+## Justificación
 
----
-
-## 3. Historial de Revisiones
-
-| Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1.0.0** | 2026-09-03 | Carlos Mendoza (Lead) | Definición del invariante cinemático de seguridad | CHG-INIT-001 |
+Previene la inyección de aeronaves fantasma y saltos imposibles en la consola del `ACT-DRONE-OPERATOR`, protegiendo la separación aérea en tiempo real.

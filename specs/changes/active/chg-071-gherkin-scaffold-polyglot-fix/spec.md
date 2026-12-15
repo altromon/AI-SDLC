@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX"
   - "@automated"
+citations:
+  - id: UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
+    digest: sha256:366ade44ab2e754d88b5366bc1c00e31cdb3eb6a0ccb7d0caf0c699ae0e8b499
+  - id: FR-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX-001
+    digest: sha256:afc3ffe1bcd28d842571ffa7f9c20a6a2049ec9d0ca517a91d77bfa80b7bc2c1
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX

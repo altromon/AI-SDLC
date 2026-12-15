@@ -90,7 +90,7 @@ describe('Core Orchestrator Error Branches Batch 2 (Inspector, QualityGate, Dash
 
     const graph = buildGraphElements(tmpDir);
     const nodeIds = graph.elements.filter((e) => e.group === 'nodes').map((e) => (e.data as { id: string }).id);
-    expect(nodeIds).not.toContain('TERM-001');
+    expect(nodeIds).toContain('TERM-001');
     expect(nodeIds).toContain('SEC-REQ-1');
     expect(nodeIds).toContain('PRIV-REQ-1');
 

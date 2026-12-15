@@ -175,7 +175,7 @@ export class SpecKitAdapter implements SddAdapter {
     const content =
       options.format === 'json'
         ? JSON.stringify(handoff, null, 2)
-        : yaml.dump(handoff, { indent: 2, lineWidth: -1 });
+        : yaml.dump(handoff, { indent: 2, lineWidth: -1, noRefs: true });
 
     fs.writeFileSync(filePath, content, 'utf-8');
 

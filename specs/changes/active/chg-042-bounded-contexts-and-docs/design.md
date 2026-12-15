@@ -8,8 +8,9 @@ status: draft
 change-id: CHG-042-BOUNDED-CONTEXTS-AND-DOCS
 citations:
   - id: FR-042-BOUNDED-CONTEXTS-AND-DOCS-001
-    digest: sha256:9e6ab1adb4febad292593cbc98d7f5fc1ede0a81c3eadf0eb180d694f6e6638d
+    digest: sha256:953f31df512250f0211ca0a4b8cbe0254a43a9c9e16e7023a58074691a580e8b
     comment: Citación de requirement
+pdac-scope: cited
 ---
 
 # Diseño de Implementación: CHG-042-BOUNDED-CONTEXTS-AND-DOCS

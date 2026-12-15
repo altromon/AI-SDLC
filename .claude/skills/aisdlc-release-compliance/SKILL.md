@@ -17,7 +17,7 @@ Use this skill when **closing a release milestone (`release/vX.Y.Z`), preparing 
 2. Generate CycloneDX 1.5 SBOM and legal attributions: `npx aisdlc verify licenses --sbom reports/sbom.cdx.json --notices THIRD_PARTY_NOTICES.md`.
 
 ### Step 2: Regulatory Compliance Evidence Bundle
-1. Generate the deterministic evidence bundle (EU AI Act, ISO 42001, NIST SSDF, OSCAL, in-toto provenance) via `npx aisdlc report compliance --strict --offline` (use `--dry-run` to preview, `--keyless` for OIDC attestation claims).
+1. Generate the deterministic evidence bundle (EU AI Act, ISO 42001, NIST SSDF, OSCAL, in-toto provenance) via `npx aisdlc report compliance --strict --offline` (use `--dry-run` to preview, `--keyless` for OIDC attestation claims) alongside `reports/verification-evidence.json` (`pdac-verification-evidence/v1alpha1`) and `npx aisdlc pdac recite`.
 2. Verify `reports/audit-evidence-bundle.json` is valid and free of unmasked PII/secrets (DLP sanitized).
 
 ### Step 3: Release KPIs, Reports & Highest-Precedence SemVer

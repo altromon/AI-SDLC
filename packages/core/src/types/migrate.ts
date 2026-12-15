@@ -25,11 +25,23 @@ export interface MigrationOptions {
 
 export interface MigrationItemReport {
   file: string;
-  category: 'schema' | 'template' | 'policy' | 'agent';
+  category: 'schema' | 'template' | 'policy' | 'agent' | 'spec';
   status: MigrationFileStatus;
   currentDigest?: string;
   targetDigest?: string;
   message?: string;
+}
+
+export type MigrationLifecycleState =
+  | 'LEGACY-V4'
+  | 'BACKED-UP'
+  | 'MIGRATED-V5'
+  | 'MIGRATION-FAILED';
+
+export interface V5MigrationSummary {
+  renamedFiles: string[];
+  normalizedArtifacts: string[];
+  strippedLegacyKeys: string[];
 }
 
 export type MigrationPlanItem = MigrationItemReport;
@@ -44,8 +56,10 @@ export interface MigrationSummary {
 export interface MigrationResult {
   success: boolean;
   exitCode: 0 | 1 | 2;
+  lifecycleState?: MigrationLifecycleState;
   summary: MigrationSummary;
   backupPath?: string;
+  v5Migration?: V5MigrationSummary;
   details: MigrationItemReport[];
 }
 

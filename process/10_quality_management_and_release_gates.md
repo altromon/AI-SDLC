@@ -1,10 +1,10 @@
-# 10. Quality Management, Coding Rules, and Release Gates
+# 10. Quality Management, Coding Rules, and Release Gates (v6.0.0 / PDaC v0.3)
 
 ## 1. Quality Management in AI-SDLC: Software Quality as Code
 
 The exponential speed with which AI agents generate code introduces severe risks of rapid structural degradation unless strict controls are enforced.
 
-**In the AI-SDLC framework, software quality is not a subjective aspiration; it is an auditable, declarative policy enforced through deterministic tooling (`quality-policy.yaml`)**.
+**In the AI-SDLC v6.0.0 framework, software quality is not a subjective aspiration; it is an auditable, declarative policy enforced through deterministic tooling (`quality-policy.yaml`) and PDaC v0.3 (`v1alpha2`) verification evidence (`reports/verification-evidence.json`)**.
 
 The quality model is structured into **three lines of defense**:
 1. **Coding Rules**: Prevention at design and authoring time.
@@ -144,7 +144,7 @@ flowchart TD
 
 ### 4.1 Mandatory Documentary Release Deliverables (Manuals As-Code)
 
-Before a release candidate is approved for production deployment by the Tech Lead or Release Manager, the repository must contain up-to-date documentation compliant with JSON schemas (`schemas/manuals/`):
+Before a release candidate is approved for production deployment by the Tech Lead or Release Manager, the repository must contain up-to-date English operational manuals in `manuals/` (`MAN-USER-AISDLC` in `manuals/man-user-aisdlc.md` and `MAN-PROD-AISDLC` in `manuals/man-prod-aisdlc.md`) compliant with JSON schemas (`schemas/manuals/`), verified deterministically via `verifyManuals({ strict: true })` from `@aisdlc/core` and rendered via `npx aisdlc report dashboard` (automatically enforced under `profile: major` at **100%** coverage of active `JRN-*`, `UC-*`, `CMP-*`, and `SEC-ENC-*` artifacts):
 
 1. **User Manual (`MAN-USER-*`)**:
    - **User Role Catalog**: Canonical definition of authorized roles (`allowed-roles`), access levels, and RBAC matrix.
@@ -164,7 +164,7 @@ Before a release candidate is approved for production deployment by the Tech Lea
    - **Zero Trust Network Enclaves (`SEC-ENC-*`)**: Compliant with `schemas/security/enclave.schema.json`, delimiting trust zones, boundary rules, and inbound/outbound components.
    - **Operational Hazards and Risk Analysis (`HAZ-*`)**: Compliant with `schemas/safety/hazard.schema.json`, categorizing severity, probability, and Fault Tolerant Time Interval (FTTI).
    - **User and Operator Journeys (`JRN-*`)**: Compliant with `schemas/product/journey.schema.json`, mapping stages, touchpoints, and linked use cases.
-   - **Ubiquitous Language Glossary Terms (`TERM-*`)**: Compliant with `schemas/product/term.schema.json`, binding canonical definitions by bounded context.
+   - **PDaC v0.3 Domain Model (`TERM-*`, `LC-*`, `SB-*`, `CON-*`)**: Compliant with `schemas/product/` (`v1alpha2`, `UC -> TERM -> LC -> SB`), compiled and recited via `npx aisdlc pdac recite` into `reports/verification-evidence.json` and audited against the 58 canonical diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`).
 
 ### 4.2 Progressive Friction Quality Gates
 
@@ -225,19 +225,22 @@ npx aisdlc check --fix
 1. **Automated Non-Destructive Pre-Synchronization**:
    - **BDD Extraction**: Detects if ` ```gherkin ` blocks in product or security specifications differ from `.feature` files on disk and automatically synchronizes them.
    - **PDaC Anti-Drift Sync**: Synchronizes SHA-256 cryptographic digests of canonical citations (`citations: - id: ... digest: ...`) if target content exists and is valid.
-2. **Consolidated Quality Gate Execution**:
-   - Deterministically executes all 11 master verifiers:
-     - Code quality (CC $\le 10$, MI $\ge 50$, LOC $\le 40$).
-     - 360° reverse RTM traceability (zero orphan requirements).
-     - Task governance and autonomy modes (`tasks.md`).
-     - Test coverage across requirements and tasks.
-     - BDD Gherkin synchronization against specifications.
-     - Open source license compliance with `license-policy.yaml`.
-     - PDaC cryptographic integrity free of digest drift.
-     - Formal JSON schema compliance (Draft 2020-12, including `handoff.yaml` sidecars).
-     - Duplicate requirement and title collision detection.
-     - Progressive friction and anti-bypass guardrails.
-     - Shift-left security (secrets and SAST).
+2. **Consolidated Quality Gate Execution (`aisdlc verify all`, 14 Gates)**:
+   - Deterministically executes all 14 master verifiers:
+     - Gate 1: Code quality (CC $\le 10$, MI $\ge 50$, LOC $\le 40$).
+     - Gate 2: 360° reverse RTM traceability (zero orphan requirements).
+     - Gate 3: Task governance and autonomy modes (`tasks.md`).
+     - Gate 4: Test coverage across requirements and tasks.
+     - Gate 5: BDD Gherkin synchronization against specifications.
+     - Gate 6: Open source license compliance with `license-policy.yaml`.
+     - Gate 7: PDaC v0.3 cryptographic integrity free of digest drift (`PRODUCT001`–`113`, `AISDLC001`–`008`).
+     - Gate 8: Formal JSON schema compliance (Draft 2020-12, including `handoff.yaml` sidecars and `schemas/manuals/`).
+     - Gate 9: Duplicate requirement and title collision detection.
+     - Gate 10: Progressive friction and anti-bypass guardrails.
+     - Gate 11: Shift-left security (secrets and SAST).
+     - Gate 12: Data protection & privacy (GDPR/PII-SAST `PRIV-001`–`PRIV-008`).
+     - Gate 13: Polyglot linters & compilers.
+     - Gate 14: Mutation Testing Gate (`AISDLC007`, via `aisdlc verify mutation` or `--with-mutation`).
 3. **Actionable Console Dashboard**:
    - Outputs a visual summary of gate statuses (`PASSED`, `AUTO-FIXED`, `FAILED`).
    - If non-recoverable blocking errors occur, details root causes and remediation commands with deterministic exit codes (0 on success, 1 on violations).

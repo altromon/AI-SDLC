@@ -7,11 +7,13 @@ import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import yaml from 'js-yaml';
-import { canonicalSort, isSafeWithinRoot, safeRealpath } from '../utils/fs.js';
+import { canonicalSort, isPlainJsonObject, isSafeWithinRoot, safeRealpath } from '../utils/fs.js';
 import { resolveDeterministicDate } from '../utils/time.js';
 import {
   AnalysisResult,
   FunctionMetrics,
+  MutationBaseline,
+  MutationTestingPolicy,
   QualityBaseline,
   QualityBaselineEntry,
   QualityGateOptions,
@@ -154,6 +156,20 @@ export function applyTestEnforcement(policy: QualityPolicy, raw: unknown): void 
   }
 }
 
+export function applyMutationTestingThresholds(policy: QualityPolicy, raw: unknown): void {
+  if (!raw || typeof raw !== 'object') return;
+  const mt = raw as Record<string, unknown>;
+  const next: MutationTestingPolicy = { ...(policy.mutation_testing ?? {}) };
+  if (mt.min_mutation_score !== undefined) {
+    next.min_mutation_score = typeof mt.min_mutation_score === 'number' ? mt.min_mutation_score : Number.NaN;
+  }
+  if (typeof mt.break_on_regression === 'boolean') next.break_on_regression = mt.break_on_regression;
+  if (typeof mt.report_path === 'string') next.report_path = mt.report_path;
+  if (typeof mt.incremental === 'boolean') next.incremental = mt.incremental;
+  if (Array.isArray(mt.packages)) next.packages = mt.packages.map(String);
+  policy.mutation_testing = next;
+}
+
 export function applySectionThresholds(policy: QualityPolicy, s: Record<string, unknown>): void {
   const cc = (s.cyclomatic_complexity as Record<string, unknown>)?.max_per_function;
   const cog = (s.cognitive_complexity as Record<string, unknown>)?.max_per_function;
@@ -166,6 +182,7 @@ export function applySectionThresholds(policy: QualityPolicy, s: Record<string, 
   if (loc !== undefined) policy.max_function_lines = Number(loc);
   applyCoverageThresholds(policy, s.test_coverage);
   applyTestEnforcement(policy, s.test_enforcement);
+  applyMutationTestingThresholds(policy, s.mutation_testing);
 }
 
 export function applyDocThresholds(policy: QualityPolicy, doc: Record<string, unknown>): void {
@@ -1076,18 +1093,42 @@ export function loadQualityBaseline(baselineFile: string): QualityBaseline | nul
   }
 }
 
+const FORBIDDEN_BASELINE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+export function readPreservedMutationBlock(baselineFile: string): MutationBaseline | undefined {
+  if (!fs.existsSync(baselineFile)) return undefined;
+  const parsed: unknown = JSON.parse(fs.readFileSync(baselineFile, 'utf-8'), (key, value: unknown) => {
+    if (FORBIDDEN_BASELINE_KEYS.has(key)) {
+      throw new Error(`AISDLC007: Forbidden key "${key}" in ${baselineFile}`);
+    }
+    return value;
+  });
+  if (!isPlainJsonObject(parsed)) return undefined;
+  return isPlainJsonObject(parsed.mutation) ? (parsed.mutation as unknown as MutationBaseline) : undefined;
+}
+
 export function writeQualityBaseline(
   baselineFile: string,
   entries: QualityBaselineEntry[]
 ): QualityBaseline {
+  const existingMutation = readPreservedMutationBlock(baselineFile);
   const baseline: QualityBaseline = {
-    version: "1.0",
+    version: '1.0',
     generatedAt: resolveDeterministicDate(path.dirname(baselineFile)).toISOString(),
     totalViolations: entries.length,
     violations: entries,
+    ...(existingMutation ? { mutation: existingMutation } : {}),
   };
-  fs.mkdirSync(path.dirname(baselineFile), { recursive: true });
-  fs.writeFileSync(baselineFile, JSON.stringify(baseline, null, 2) + "\n", "utf-8");
+  const dir = path.dirname(baselineFile);
+  fs.mkdirSync(dir, { recursive: true });
+  const tmpFile = path.join(dir, `.quality-baseline.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`);
+  try {
+    fs.writeFileSync(tmpFile, JSON.stringify(baseline, null, 2) + '\n', 'utf-8');
+    fs.renameSync(tmpFile, baselineFile);
+  } catch (err) {
+    if (fs.existsSync(tmpFile)) fs.rmSync(tmpFile, { force: true });
+    throw err;
+  }
   return baseline;
 }
 

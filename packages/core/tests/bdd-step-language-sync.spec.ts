@@ -270,13 +270,29 @@ describe('@FR-070-BDD-STEP-LANGUAGE-SYNC-001: resolveFeatureTargetLanguages & ch
       missingLanguages: ['cs'],
     });
 
-    // Now scaffold C# step file -> should pass
-    gherkinVerifier.scaffoldGherkinSteps({
+    // Now remove wrong .steps.ts and scaffold C# step file with implemented bodies -> should pass
+    fs.rmSync(path.join(tmpDir, 'tests', 'steps', 'fr-070-cs-parity-001.steps.ts'), { force: true });
+    const csScaffold = gherkinVerifier.scaffoldGherkinSteps({
       rootDir: tmpDir,
       featurePath: 'tests/features/fr-070-cs-parity-001.feature',
       lang: 'cs',
       allowFallback: true,
     });
+    const csStepFile = path.join(tmpDir, csScaffold.outputFile!);
+    fs.writeFileSync(
+      csStepFile,
+      [
+        'using Reqnroll;',
+        'using Xunit;',
+        '[Binding]',
+        'public class Fr070CsParity001Steps {',
+        '  [Given(@"a valid input")] public void GivenInput() { Assert.True(true); }',
+        '  [When(@"the action executes")] public void WhenExecutes() { Assert.True(true); }',
+        '  [Then(@"the expected result is produced")] public void ThenResult() { Assert.True(true); }',
+        '}',
+      ].join('\n'),
+      'utf-8'
+    );
 
     const syncedResult = gherkinVerifier.checkGherkinInSync({ rootDir: tmpDir }) as unknown as {
       inSync: boolean;

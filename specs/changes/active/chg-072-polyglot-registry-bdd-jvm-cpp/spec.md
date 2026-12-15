@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-072-POLYGLOT-REGISTRY-BDD-JVM-CPP"
   - "@automated"
+citations:
+  - id: UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
+    digest: sha256:8abac0853869c35d0ee9fd4857159fd1f41018811c5fa7c8b806915502f11ed3
+  - id: FR-072-POLYGLOT-REGISTRY-BDD-JVM-CPP-001
+    digest: sha256:6d527e25d85ebcf6a040d253946d539b1d64e39c258999028923c0540eaddc04
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-072-POLYGLOT-REGISTRY-BDD-JVM-CPP

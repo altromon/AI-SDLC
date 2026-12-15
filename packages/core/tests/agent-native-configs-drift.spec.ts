@@ -472,4 +472,20 @@ describe('Agent Native Configs & Anti-Drift Governance Suite', () => {
     expect(result.success).toBe(true);
     expect(result.checkedSkills).toBeGreaterThanOrEqual(16);
   });
+
+  it('verifies agent-auditor and agent-adversary enforce strict round-2 re-audit rules without downgrading blocking defects', async () => {
+    const { SPECIALIZED_AGENT_TEMPLATES } = await import('../src/init/index.js');
+    const auditor = SPECIALIZED_AGENT_TEMPLATES.find((a) => a.id === 'agent-auditor');
+    const adversary = SPECIALIZED_AGENT_TEMPLATES.find((a) => a.id === 'agent-adversary');
+    expect(auditor).toBeDefined();
+    expect(adversary).toBeDefined();
+    expect(auditor!.body).toMatch(/Round.?2|2nd round/i);
+    expect(auditor!.body).toMatch(/downgrade|degrade/i);
+    expect(adversary!.body).toMatch(/Round.?2|2nd round/i);
+
+    const deployedAuditor = fs.readFileSync(path.join(rootDir, '.agent/agents/agent-auditor.md'), 'utf-8');
+    const deployedAdversary = fs.readFileSync(path.join(rootDir, '.agent/agents/agent-adversary.md'), 'utf-8');
+    expect(deployedAuditor).toMatch(/Round.?2|2nd round/i);
+    expect(deployedAdversary).toMatch(/Round.?2|2nd round/i);
+  });
 });

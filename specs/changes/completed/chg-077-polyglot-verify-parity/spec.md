@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-077-POLYGLOT-VERIFY-PARITY"
   - "@automated"
+citations:
+  - id: UC-077-POLYGLOT-VERIFY-PARITY
+    digest: sha256:8f9a219cc82d9fc4786a0ea208a5d28cc5d12ee4598c2160cb8d7b26bb6ed71f
+  - id: FR-077-POLYGLOT-VERIFY-PARITY-001
+    digest: sha256:68b0809544f5b7b992c48920674926db7b46e4337ba7cfe3875039f1f27eb6d6
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-077-POLYGLOT-VERIFY-PARITY

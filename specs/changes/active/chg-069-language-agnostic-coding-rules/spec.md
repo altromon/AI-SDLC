@@ -7,6 +7,12 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-069-LANGUAGE-AGNOSTIC-CODING-RULES"
   - "@automated"
+citations:
+  - id: UC-069-LANGUAGE-AGNOSTIC-CODING-RULES
+    digest: sha256:b10317aa9952d9ea5541582c1a00cf0b3d824ff647fd19e5cb4924dd53a7a0d3
+  - id: FR-069-LANGUAGE-AGNOSTIC-CODING-RULES-001
+    digest: sha256:15b1ca5a01b1e2b9fa5913dff9f57ebf825af413767de23d534e838ff4b1555d
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-069-LANGUAGE-AGNOSTIC-CODING-RULES

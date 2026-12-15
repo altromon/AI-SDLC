@@ -69,6 +69,8 @@ pnpm-debug.log*
 # Test & Coverage Reports
 coverage/
 .nyc_output/
+.stryker-tmp/
+reports/mutation/
 
 # IDE & OS
 .DS_Store

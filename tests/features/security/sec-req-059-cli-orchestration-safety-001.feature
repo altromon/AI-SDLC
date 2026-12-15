@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: security/requirements/SEC-REQ-059-CLI-ORCHESTRATION-SAFETY-001.md
+# Origen: specs/security/requirements/sec-req-059-cli-orchestration-safety-001.md
 # ID Requerimiento: SEC-REQ-059-CLI-ORCHESTRATION-SAFETY-001
 # Versión: 0.1.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

@@ -245,6 +245,9 @@ The deterministic verification command (`aisdlc verify`) will **immediately bloc
 The Pull Request represents the final gate of assurance before code merges into stable branches. To eliminate hidden technical debt and silent AI hallucinations, governance is anchored on `.github/PULL_REQUEST_TEMPLATE.md`:
 
 ### A. Proposer Obligations (AI Agent or Human Engineer)
+0. **Living PR Lifecycle Tracker & Cross-IDE / Cloud Resumption Synchronization**:
+   - Initialize the Draft PR at Step 0 using `.github/PULL_REQUEST_TEMPLATE.md` so the marker-bounded `<!-- AI-SDLC-LIFECYCLE-START -->` ... `<!-- AI-SDLC-LIFECYCLE-END -->` section (Phase Progression, Active Change Metadata, and Cross-IDE / Cloud Agent Resumption Block) tracks live SDD state across sessions and IDEs.
+   - Synchronize the lifecycle block non-destructively at every phase transition via `gh pr view --json body -q .body | aisdlc pr sync --stdin | gh pr edit --body-file -` (or `aisdlc pr sync --update-file <path>` for local PR body files), preserving all human-edited Sections 1–8 verbatim.
 1. **Non-Negotiable Total Exhaustiveness in Plan Execution Matrix**:
    - Transcribe and include in the table **each and every** item identified for implementation in the delivery plan (from `tasks.md`, SDD spec, or issue acceptance criteria).
    - Grouping tasks into generic descriptions or presenting partial/selective lists is strictly forbidden.

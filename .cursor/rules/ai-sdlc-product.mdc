@@ -13,7 +13,7 @@ Every generated or modified artifact must follow canonical naming and satisfy it
 - Enterprise & Capability Vision (Phase 0): `ARCH-INTRO-[NUM3]` (`schemas/architecture/introduction-and-goals.schema.json`)
 - Product Actors: `ACT-[SUFFIX]` (`schemas/product/actor.schema.json`)
 - Use Cases: `UC-[SUFFIX]` (`schemas/product/use-case.schema.json`)
-- Functional Requirements: `FR-[SUFFIX]-[NUM3]` (`schemas/product/requirement.schema.json`)
+- **Functional Requirements & Structured Behaviour**: `FR-[SUFFIX]-[NUM3]`, `TERM-[SUFFIX]`, `LC-[SUFFIX]`, `SB-[SUFFIX]`, `CON-[SUFFIX]` (`schemas/product/`, closed `v1alpha2` schemas, lowercase `PRODUCT101` filenames).
 - Quality Requirements: `QR-[SUFFIX]` (`schemas/product/requirement.schema.json`)
 - Business Rules: `BR-[SUFFIX]` (`schemas/product/business-rule.schema.json`)
 - Threat Actors: `ACT-THREAT-[SUFFIX]` (`schemas/security/threat-actor.schema.json`)
@@ -26,7 +26,7 @@ Every generated or modified artifact must follow canonical naming and satisfy it
 ## 2. "AI as Scribe" Protocol Rules
 - **Phase 0 & Incremental Discovery (`/grill-me` Socratic Decision-Tree Interview)**: When starting a new product or resolving open product decisions, conduct a `/grill-me` Socratic decision-tree discovery interview of up to 15 questions (1–2 focused questions per turn with `(Recommended)` options, Read-First codebase inspection, constructive pushback, and No-Premature-Drafting Gate until the product scope and target UI modality — Web, Desktop, Console/CLI, Mobile, or API/SDK — are completely clear), instantiate `ARCH-INTRO-001` (`naf-perspective: "Enterprise & Capability"`) in `draft`, and derive `ACT-*`, `UC-*`, `BR-*`, `FR-*`, and `QR-*` (including runnable UI/CLI requirements and master-entity CRUD prerequisites when human actors exist).
 - **Initial Status**: Every new artifact strictly starts with `status: draft`. Creating artifacts directly as `active` or `approved` is forbidden.
-- **Gherkin Acceptance Criteria**: In every `FR-*` requirement, include a ```gherkin block with tags `@<ID> @automated @regression` and at least one `Scenario Outline` with an `Examples` data table.
+- **Gherkin Acceptance Criteria (PDaC v0.3 `UC -> TERM -> LC -> SB`)**: Author Gherkin scenarios inside `SB-*` (`structured-behaviour`) and lifecycle transitions in `LC-*` (`domain-lifecycle`) using `derived-from` (never embed fenced ```gherkin blocks inside `FR-*`), and run `npx aisdlc pdac recite` + `npx aisdlc gherkin extract` to compile `.feature` files and emit `reports/verification-evidence.json`.
 - **Security & Privacy Mitigations**: Every `SEC-REQ-*` must include negative Gherkin tests (`@security @mitigation`) and every `PRIV-REQ-*` must include Gherkin privacy scenarios (`@privacy @gdpr`).
 - **Use Cases (User Story Structure)**: In every `UC-*`, the `1. Intent and Outcome` section must be written using the standard English structure: `As a <ACT-ID>... I want <action>... To <outcome>...`.
 - **Deterministic Validation**: Run `pnpm run verify:schemas`, `pnpm run verify:duplicates`, and `pnpm run verify:privacy` before presenting the draft to the human reviewer.

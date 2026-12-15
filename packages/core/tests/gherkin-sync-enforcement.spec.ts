@@ -47,6 +47,19 @@ describe('Deterministic Gherkin & Step Scaffold Enforcement (checkGherkinInSync)
       lang: 'ts',
       allowFallback: true,
     });
+    const stepFile = path.join(tmpDir, 'tests', 'steps', 'fr-001-sample.steps.ts');
+    fs.writeFileSync(
+      stepFile,
+      [
+        "import { BddStepRegistry } from '@aisdlc/core';",
+        'export function registerSteps(registry: BddStepRegistry): void {',
+        "  registry.given('a valid input', () => { expect(true).toBe(true); });",
+        "  registry.when('the action runs', () => { expect(true).toBe(true); });",
+        "  registry.then('it succeeds', () => { expect(true).toBe(true); });",
+        '}',
+      ].join('\n'),
+      'utf-8'
+    );
 
     const result = checkGherkinInSync({ rootDir: tmpDir });
     expect(result.inSync).toBe(true);

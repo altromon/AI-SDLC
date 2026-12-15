@@ -9,7 +9,10 @@ handoff: "HOF-CHG-030-INIT-AGENT-SCAFFOLDING"
 architecture-component: "CMP-CORE"
 enclave: "SEC-ENC-DMZ"
 status: draft
-citations: []
+citations:
+  - id: UC-083-PDAC-V03-CORE
+    digest: sha256:e36fc5becfefc5507aee3d442ae5568c5434559ae133f20fb05604016b69eaf7
+pdac-scope: cited
 ---
 
 # Diseño Técnico: CHG-030-INIT-AGENT-SCAFFOLDING

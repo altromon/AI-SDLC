@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Extensión de initProject en @ai-sdlc/core con plantillas de agentes y salvaguarda no-clobber
     complexity: LOW
     risk-level: LOW
@@ -22,7 +22,7 @@ tasks:
       command-or-criteria: pnpm run typecheck
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Integración en CLI (prompt interactivo TTY y flag --agents) y tool new de MCP
     complexity: MEDIUM
     risk-level: MEDIUM
@@ -32,7 +32,7 @@ tasks:
       command-or-criteria: pnpm run typecheck
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Suite de pruebas unitarias init-agents.spec.ts y actualización de protocolos
     complexity: LOW
     risk-level: LOW
@@ -42,7 +42,7 @@ tasks:
       command-or-criteria: pnpm test packages/core/tests/init-agents.spec.ts
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-004
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Verificación determinista de Quality Gates, changeset y apertura de Pull Request
     complexity: LOW
     risk-level: LOW
@@ -54,6 +54,7 @@ tasks:
     status: COMPLETED
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-030-INIT-AGENT-SCAFFOLDING

@@ -11,8 +11,8 @@ subgraph:
     - UC-043-SARIF-SECURITY-REPORTING
 citations:
   - id: UC-043-SARIF-SECURITY-REPORTING
-    digest: sha256:4b471a7ae1b01f41f53947211715ff443c40e8f4bffd2af904a8212c2a3114a5
+    digest: sha256:d2443ec13c348deb858d37834be4016095198f2b7b98d02e964b9f46e15ad00c
     comment: Citación de use-case (Generación de Reportes de Seguridad SAST y Secretos en Estándar OASIS SARIF 2.1.0)
   - id: FR-043-SARIF-SECURITY-REPORTING-001
-    digest: sha256:c7d6f547af0c384b4708ea530b5859b257610e7ea483ddb0f22fefb515af6f45
+    digest: sha256:84367a4aa0b0140c79e46d6ef899ed40df92acaeb8966755c9c191997f7f4ca4
     comment: Citación de requirement (Generación de Reportes SARIF 2.1.0 para Verificaciones de Seguridad SAST y Secretos)

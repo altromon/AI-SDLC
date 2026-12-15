@@ -1,0 +1,86 @@
+id: HOF-CHG-086
+type: handoff
+title: Canonical Architecture and Product Handoff for Blocking Mutation Testing Gate (AISDLC007) with Stryker and CI Ratchet
+changeId: CHG-086
+version: 1.0.0
+createdAt: '2026-12-08T19:15:00.000Z'
+subgraph:
+  useCases:
+    - UC-086-MUTATION-TESTING-GATE-AND-RATCHET
+  businessRules:
+    - BR-086-01-MUTATION-RATCHET-AND-LICENSE-CONTRACT
+  domainTerms:
+    - TERM-086-MUTATION-SCORE-BASELINE
+    - TERM-086-INCREMENTAL-MUTATION-CACHE
+  domainLifecycles:
+    - LC-086-MUTATION-GATE-LIFECYCLE
+  structuredBehaviours:
+    - SB-086-NOMINAL-MUTATION-GATE-PASS-AND-BASELINE
+    - SB-086-FAIL-1-MUTATION-SCORE-REGRESSION-AISDLC007
+    - SB-086-FAIL-2-MISSING-OR-INVALID-MUTATION-REPORT
+    - SB-086-FAIL-3-LICENSE-VIOLATION-OR-BASELINE-WRITE-ERROR
+  requirements:
+    - FR-086-01-MUTATION-TESTING-GATE-AND-RATCHET
+    - FR-086-02-CLI-VERIFY-MUTATION-AND-VERIFY-ALL
+    - FR-086-03-STRYKER-CONFIG-LICENSES-AND-CI-CACHE
+  abuseCases:
+    - ABUSE-086-01-MUTATION-CLI-INJECTION-AND-PATH-TRAVERSAL
+  securityRequirements:
+    - SEC-REQ-086-01-SAFE-MUTATION-EXECUTION-AND-PATH-CONFINEMENT
+  components:
+    - CMP-CORE
+    - CMP-CLI
+  tasks:
+    - TSK-086-01
+    - TSK-086-02
+    - TSK-086-03
+    - TSK-086-04
+citations:
+  - id: UC-086-MUTATION-TESTING-GATE-AND-RATCHET
+    digest: sha256:f3fa7692d88689705f218b3633b6b44df466f9bb61ba51b008d279ef6e243239
+    comment: Primary Use Case for CHG-086 (GitHub Issue #253)
+  - id: BR-086-01-MUTATION-RATCHET-AND-LICENSE-CONTRACT
+    digest: sha256:ccb92d91e25e0d4921a742e3594bf697ea9a21f5d39ee12043fbd53adddc2d46
+    comment: Business rule governing blocking mutation ratchet, baseline preservation, fast local verify all, and license compliance
+  - id: TERM-086-MUTATION-SCORE-BASELINE
+    digest: sha256:c6acee3fcc154f7dc920b02c5d218d535d40898fce31fe97586624144c6197db
+    comment: Domain term defining the mutation score floor persisted in quality-baseline.json
+  - id: TERM-086-INCREMENTAL-MUTATION-CACHE
+    digest: sha256:d8f1a6a4fe6a8a3b3beb7feffdc3692176db9b7461073f47f8d29c0b00233124
+    comment: Domain term defining Stryker incremental mutation cache used in PR CI runs
+  - id: LC-086-MUTATION-GATE-LIFECYCLE
+    digest: sha256:a5c78608f86e7c0d1093dd3dbe941a4738ca0b12a199dbe66d11941eb5f3d698
+    comment: Domain lifecycle state machine governing gate AISDLC007 evaluation
+  - id: SB-086-NOMINAL-MUTATION-GATE-PASS-AND-BASELINE
+    digest: sha256:ed1cc903bcf2deadbe909bbbf15b90cf2d89e15956e5a278f18695de02a6637c
+    comment: Nominal structured behaviour for gate AISDLC007 pass, baseline preservation, verify all, and CI cache
+  - id: SB-086-FAIL-1-MUTATION-SCORE-REGRESSION-AISDLC007
+    digest: sha256:ac04a9e3b4638239e59f5b41d0167ccaeea3c011e6b3fa5247f0aa49f78354bd
+    comment: Failure scenario for mutation score regression under ratchet mode
+  - id: SB-086-FAIL-2-MISSING-OR-INVALID-MUTATION-REPORT
+    digest: sha256:91efd736015185c164c94983b879ebaf83a9025883cdb04467b0c9fd0c5a9a47
+    comment: Failure scenario for missing or malformed Stryker mutation report
+  - id: SB-086-FAIL-3-LICENSE-VIOLATION-OR-BASELINE-WRITE-ERROR
+    digest: sha256:17cb25acd263796f247334166e3fe5cb0b04aa107320ac1967d3c6131b14219d
+    comment: Failure scenario for transitive license violation or unsafe baseline persistence failure
+  - id: FR-086-01-MUTATION-TESTING-GATE-AND-RATCHET
+    digest: sha256:9f5e055d8765b7f5bcf44182c069fd2158b9f6947dffb3e09b8b5cc1300ec680
+    comment: Core mutation testing gate AISDLC007 and baseline ratchet engine
+  - id: FR-086-02-CLI-VERIFY-MUTATION-AND-VERIFY-ALL
+    digest: sha256:43227f9e55894fd845fcb476710a4ea5265d8558490c14dab9056562ababb7ff
+    comment: CLI verify mutation subcommand and conditional verify all integration
+  - id: FR-086-03-STRYKER-CONFIG-LICENSES-AND-CI-CACHE
+    digest: sha256:fb07910b584becec26c8cde60a523b75b0c44bae4d2a6fdd57d6b50222aa73a0
+    comment: Stryker workspace configuration, transitive license audit, and CI incremental cache workflow
+  - id: ABUSE-086-01-MUTATION-CLI-INJECTION-AND-PATH-TRAVERSAL
+    digest: sha256:dff71657c587a3a7a49ea4589519a419d11cab6f2f2fa28b3573db06cb089208
+    comment: STRIDE abuse case for Stryker CLI injection, path traversal, and malformed JSON ratchet bypass
+  - id: SEC-REQ-086-01-SAFE-MUTATION-EXECUTION-AND-PATH-CONFINEMENT
+    digest: sha256:b3001368dfebad4147fe18e23fff5777d71be2bede5a7b0ceeb161192637b5a0
+    comment: Security control for shell-free Stryker execution, workspace path confinement, and fail-closed mutation JSON parsing
+  - id: CMP-CORE
+    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
+    comment: Core engine component owning mutation-gate verifier, policy/baseline types, and non-destructive baseline writer
+  - id: CMP-CLI
+    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
+    comment: CLI adapter component exposing aisdlc verify mutation and conditional aisdlc verify all integration

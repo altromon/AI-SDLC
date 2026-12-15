@@ -3,16 +3,15 @@
  * Cites: CMP-053-MIGRATE-ENGINE, FR-053-CLI-MIGRATE-001
  */
 
-import * as crypto from 'crypto';
+import { contentDigestBytes } from '../pdac/digest.js';
 
 export class DiffDetector {
   /**
-   * Normalizes content by converting Windows CRLF (\r\n) to Unix LF (\n)
-   * and computes a lowercase hex SHA-256 digest.
+   * Normalizes content by converting Windows CRLF/CR to Unix LF (\n)
+   * and computes a lowercase hex SHA-256 digest via RFC 0038.
    */
   public computeDigest(content: string): string {
-    const normalized = content.replace(/\r\n/g, '\n');
-    return crypto.createHash('sha256').update(normalized, 'utf-8').digest('hex');
+    return contentDigestBytes(Buffer.from(content, 'utf-8')).slice('sha256:'.length);
   }
 
   /**

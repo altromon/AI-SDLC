@@ -306,6 +306,15 @@ export const DASHBOARD_CLIENT_SCRIPT = `
     var lastMouseX = 0;
     var lastMouseY = 0;
 
+    function escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function renderMarkdown(md) {
       if (!md || !md.trim()) {
         return '<p style="color: var(--text-muted); font-style: italic;">Sin contenido detallado en el cuerpo del requisito.</p>';
@@ -840,6 +849,22 @@ export const DASHBOARD_CLIENT_SCRIPT = `
           typeBadgeColor = '#0369a1';
           typeTitle = 'USE CASE (UC)';
           typologyKey = 'use-case';
+        } else if (typeName === 'domain-term') {
+          typeBadgeColor = '#0f766e';
+          typeTitle = 'DOMAIN TERM (TERM)';
+          typologyKey = 'domain-term';
+        } else if (typeName === 'domain-lifecycle') {
+          typeBadgeColor = '#7c2d12';
+          typeTitle = 'DOMAIN LIFECYCLE (LC)';
+          typologyKey = 'domain-lifecycle';
+        } else if (typeName === 'structured-behaviour') {
+          typeBadgeColor = '#155e75';
+          typeTitle = 'STRUCTURED BEHAVIOUR (SB)';
+          typologyKey = 'structured-behaviour';
+        } else if (typeName === 'constraint') {
+          typeBadgeColor = '#9a3412';
+          typeTitle = 'CONSTRAINT (CON)';
+          typologyKey = 'constraint';
         } else if (typeName === 'business-rule' || typeName === 'rule') {
           typeBadgeColor = '#b45309';
           typeTitle = 'BUSINESS RULE (BR)';
@@ -870,21 +895,21 @@ export const DASHBOARD_CLIENT_SCRIPT = `
           typologyKey = 'test';
         }
 
-        var html = '<div class="sidebar-field"><strong>ID / Identifier:</strong> <code>' + data.id + '</code></div>';
-        html += '<div class="sidebar-field"><strong>Title:</strong> ' + (data.title || data.label || data.id) + '</div>';
-        html += '<div class="sidebar-field"><strong>Typology:</strong> <span class="badge" onclick="handleTypologyClick(event, \\'' + typologyKey + '\\')" title="Click to filter by ' + typologyKey + ' (Ctrl+Click for multi)" style="background:' + typeBadgeColor + '; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">' + typeTitle + '</span></div>';
-        html += '<div class="sidebar-field"><strong>Status:</strong> <span class="badge ' + (isConform ? 'badge-green' : 'badge-amber') + '">' + (data.status || 'UNKNOWN') + '</span></div>';
+        var html = '<div class="sidebar-field"><strong>ID / Identifier:</strong> <code>' + escHtml(data.id) + '</code></div>';
+        html += '<div class="sidebar-field"><strong>Title:</strong> ' + escHtml(data.title || data.label || data.id) + '</div>';
+        html += '<div class="sidebar-field"><strong>Typology:</strong> <span class="badge" onclick="handleTypologyClick(event, \\'' + escHtml(typologyKey) + '\\')" title="Click to filter by ' + escHtml(typologyKey) + ' (Ctrl+Click for multi)" style="background:' + typeBadgeColor + '; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">' + escHtml(typeTitle) + '</span></div>';
+        html += '<div class="sidebar-field"><strong>Status:</strong> <span class="badge ' + (isConform ? 'badge-green' : 'badge-amber') + '">' + escHtml(data.status || 'UNKNOWN') + '</span></div>';
         if (data.filePath) {
-          var cleanMetaPath = data.filePath.split('\\\\').join('/');
+          var cleanMetaPath = String(data.filePath).split('\\\\').join('/');
           if (cleanMetaPath.indexOf('./') === 0) cleanMetaPath = cleanMetaPath.substring(2);
           var metaHref = (cleanMetaPath.indexOf('http://') === 0 || cleanMetaPath.indexOf('https://') === 0 || cleanMetaPath.indexOf('file://') === 0) ? cleanMetaPath : '../' + cleanMetaPath;
-          html += '<div class="sidebar-field"><strong>Physical File:</strong> <a href="' + metaHref + '" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;" title="Open file: ' + cleanMetaPath + '"><code>' + cleanMetaPath + ' ↗</code></a></div>';
+          html += '<div class="sidebar-field"><strong>Physical File:</strong> <a href="' + escHtml(metaHref) + '" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; text-decoration: underline;" title="Open file: ' + escHtml(cleanMetaPath) + '"><code>' + escHtml(cleanMetaPath) + ' ↗</code></a></div>';
         }
         if (data.upstream && data.upstream.length > 0) {
-          html += '<div class="sidebar-field"><strong>Upstream Traces (Product):</strong> ' + data.upstream.join(', ') + '</div>';
+          html += '<div class="sidebar-field"><strong>Upstream Traces (Product):</strong> ' + escHtml(data.upstream.join(', ')) + '</div>';
         }
         if (data.downstream && data.downstream.length > 0) {
-          html += '<div class="sidebar-field"><strong>Downstream Traces (Arch/Test):</strong> ' + data.downstream.join(', ') + '</div>';
+          html += '<div class="sidebar-field"><strong>Downstream Traces (Arch/Test):</strong> ' + escHtml(data.downstream.join(', ')) + '</div>';
         }
         if (data.content && data.content.trim()) {
           html += '<div class="sidebar-field" style="margin-top: 4px;"><strong>File Content / Specification:</strong>';
@@ -908,6 +933,10 @@ export const DASHBOARD_CLIENT_SCRIPT = `
       'journey': '.type-journey',
       'actor': '.type-actor, .type-threat-actor',
       'use-case': '.type-use-case, .type-usecase',
+      'domain-term': '.type-domain-term',
+      'domain-lifecycle': '.type-domain-lifecycle',
+      'structured-behaviour': '.type-structured-behaviour',
+      'constraint': '.type-constraint',
       'business-rule': '.type-business-rule, .type-rule',
       'bounded-context': '.type-bounded-context',
       'abuse-case': '.type-abuse-case, .type-threat-actor',

@@ -6,11 +6,12 @@ status: draft
 author: "Alfonso Troyano"
 citations:
   - id: UC-030-INIT-AGENT-SCAFFOLDING
-    digest: sha256:cab2aae26204d8a004f782c6a83535806d6cd9ca9aa8dc44152f136999d47f54
+    digest: sha256:08b3b9b846144b81f28e60ad680be06c641d034a09c6a5bba6b659582a770dc0
     comment: Citación de use-case (Scaffolding de Reglas de Agente en Inicialización de Proyecto)
   - id: FR-030-INIT-AGENT-SCAFFOLDING-001
-    digest: sha256:821870a5d179701d1d133519aa5ba061f0e162f143fabefd144871a3f5189aa1
+    digest: sha256:288a2cf2dd80c0b35a7671fd512b59ff6363679a6c89b55f548dabf6633c4338
     comment: Requerimiento derivado de UC-030-INIT-AGENT-SCAFFOLDING
+pdac-scope: cited
 ---
 
 # Propuesta de Cambio: CHG-049-NODE-LTS-RUNTIME-AND-CI

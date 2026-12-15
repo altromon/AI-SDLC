@@ -3,6 +3,10 @@ id: SPEC-CHG-027-ENV-OUTPUT-JSON
 type: delivery-spec
 change-id: CHG-027-ENV-OUTPUT-JSON
 profile: minor
+citations:
+  - id: FR-027-ENV-OUTPUT-JSON-001
+    digest: sha256:15f38a020f4890268447e97e7dad8eaa9ed323297bb89ecbdd02d13f45f61f83
+pdac-scope: cited
 ---
 
 # Especificación de Entrega: CHG-027-ENV-OUTPUT-JSON

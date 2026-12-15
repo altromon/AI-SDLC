@@ -97,6 +97,30 @@
           "items": {
             "type": "string"
           }
+        },
+        "domainTerms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "domainLifecycles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "structuredBehaviours": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": true

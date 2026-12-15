@@ -11,6 +11,7 @@ import * as os from 'os';
 import {
   verifyPdacGraph,
   computeCanonicalSha256,
+  computeRawSha256,
   extractCitations,
   validateArtifactSchema,
   parseQualityPolicy,
@@ -77,7 +78,7 @@ type: requirement
 Existing content.
 `;
       fs.writeFileSync(targetFile, targetContent, 'utf-8');
-      const targetDigest = computeCanonicalSha256(targetContent);
+      const targetDigest = computeRawSha256(targetContent);
 
       // Cites FR-TEST-001 with non-existent anchor
       fs.writeFileSync(
@@ -108,15 +109,81 @@ citations:
       fs.mkdirSync(productDir, { recursive: true });
       fs.mkdirSync(changesDir, { recursive: true });
 
-      const targetFile = path.join(productDir, 'FR-TEST-001.md');
+      fs.writeFileSync(
+        path.join(productDir, 'uc-test-001.md'),
+        `---
+id: UC-TEST-001
+type: use-case
+title: Test Use Case
+status: draft
+primary-actor: ACT-TEST-001
+---
+## Summary
+Test use case summary.
+
+## Main Flow
+1. Nominal flow.
+`,
+        'utf-8'
+      );
+      fs.writeFileSync(
+        path.join(productDir, 'sb-test-001.md'),
+        `---
+id: SB-TEST-001
+type: structured-behaviour
+title: Nominal Behaviour
+status: draft
+illustrates: [UC-TEST-001]
+given:
+  - active state
+when: verification runs
+then:
+  - it succeeds
+---
+## Intent
+Nominal behaviour for FR-TEST-001. [COVERS: NOMINAL]
+
+## Boundaries
+Covers nominal flow.
+`,
+        'utf-8'
+      );
+      fs.writeFileSync(
+        path.join(productDir, 'act-test-001.md'),
+        `---
+id: ACT-TEST-001
+type: actor
+title: Test Actor
+status: draft
+actor-kind: human
+---
+## Role
+Test role.
+
+## Responsibilities
+- Verify flow.
+`,
+        'utf-8'
+      );
+
+      const targetFile = path.join(productDir, 'fr-test-001.md');
       const targetContent = `---
 id: FR-TEST-001
-type: requirement
+type: functional-requirement
+title: Test Requirement
+status: draft
+derived-from: [UC-TEST-001]
+verification:
+  - scenario-ref: SB-TEST-001
 ---
 # FR-TEST-001: Test Requirement
 
-## 1. Enunciado Normativo
+## Requirement
+### 1. Enunciado Normativo
 The system MUST support secure verification.
+
+## Rationale
+Ensures fail-closed PDaC anchor verification.
 
 \`\`\`gherkin
 @nominal
@@ -125,17 +192,18 @@ Scenario: Nominal successful flow
 \`\`\`
 `;
       fs.writeFileSync(targetFile, targetContent, 'utf-8');
-      const targetDigest = computeCanonicalSha256(targetContent);
+      const targetDigest = computeRawSha256(targetContent);
 
       fs.writeFileSync(
         path.join(changesDir, 'proposal.md'),
         `---
 id: CHG-001
 type: spec-change-proposal
+pdac-scope: cited
 citations:
   - id: FR-TEST-001
     digest: sha256:${targetDigest}
-    anchor: "1-enunciado-normativo"
+    anchor: "1. Enunciado Normativo"
 ---
 # Proposal
 `,

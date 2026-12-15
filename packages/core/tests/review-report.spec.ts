@@ -8,6 +8,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { REVIEWER_ROLES, REVIEW_VERDICTS, submitReviewReport } from '../src/index.js';
+import { readPreviousRounds } from '../src/adapters/sdd/review-report.js';
 
 describe('submitReviewReport (reviewer write channel)', () => {
   let rootDir: string;
@@ -60,15 +61,37 @@ describe('submitReviewReport (reviewer write channel)', () => {
     expect(result.verdict).toBe('BLOCKING');
   });
 
-  it('overwrites a previous report of the same reviewer (re-review) with a new digest', () => {
-    const first = submit();
-    const second = submit({ verdict: 'COMPLIANT', body: 'All findings fixed.' });
+  it('appends subsequent rounds to the same reviewer report while updating latest verdict and digest', () => {
+    const first = submit({ date: '2026-12-10T10:00:00.000Z' });
+    const second = submit({
+      verdict: 'COMPLIANT',
+      body: 'All findings fixed (verified by tests).',
+      date: '2026-12-10T11:00:00.000Z',
+    });
+    const third = submit({
+      verdict: 'SUGGESTIONS',
+      body: '[ADVISORY] Minor naming tweak.',
+      date: '2026-12-10T12:00:00.000Z',
+    });
 
     expect(second.success).toBe(true);
     expect(second.reportPath).toBe(first.reportPath);
     expect(second.digest).not.toBe(first.digest);
-    const files = fs.readdirSync(path.join(rootDir, 'specs', 'changes', 'active', changeId, 'reviews'));
+    expect(third.digest).not.toBe(second.digest);
+
+    const reviewsDir = path.join(rootDir, 'specs', 'changes', 'active', changeId, 'reviews');
+    const files = fs.readdirSync(reviewsDir);
     expect(files).toEqual(['agent-code-reviewer.md']);
+
+    const content = fs.readFileSync(path.join(reviewsDir, 'agent-code-reviewer.md'), 'utf-8');
+    expect(content).toContain('- verdict: SUGGESTIONS');
+    expect(content).toContain('- round: 3');
+    expect(content).toContain('## Round 1');
+    expect(content).toContain('function exceeds 40 lines');
+    expect(content).toContain('## Round 2');
+    expect(content).toContain('All findings fixed (verified by tests).');
+    expect(content).toContain('## Round 3');
+    expect(content).toContain('[ADVISORY] Minor naming tweak.');
   });
 
   it('rejects a reviewer role that is not a reviewer and writes nothing', () => {
@@ -120,5 +143,21 @@ describe('submitReviewReport (reviewer write channel)', () => {
     const content = fs.readFileSync(path.join(rootDir, ...(result.reportPath as string).split('/')), 'utf-8');
     expect(content).not.toContain('SECRET_TOKEN_ABC123');
     expect(content).toContain('[REDACTED_CUSTOM-SECRET]');
+  });
+
+  it('readPreviousRounds returns round 1 when missing and upgrades legacy reports without round headers', () => {
+    const changeDir = path.join(rootDir, 'specs', 'changes', 'active', changeId);
+    expect(readPreviousRounds(changeDir, 'agent-auditor')).toEqual({ round: 1, history: '' });
+
+    fs.mkdirSync(path.join(changeDir, 'reviews'), { recursive: true });
+    fs.writeFileSync(
+      path.join(changeDir, 'reviews', 'agent-auditor.md'),
+      '# Review Report: agent-auditor\n\n- verdict: BLOCKING\n\n## Findings\n\nLegacy finding.\n'
+    );
+
+    const parsed = readPreviousRounds(changeDir, 'agent-auditor');
+    expect(parsed.round).toBe(2);
+    expect(parsed.history).toContain('## Round 1 (LEGACY)');
+    expect(parsed.history).toContain('Legacy finding.');
   });
 });

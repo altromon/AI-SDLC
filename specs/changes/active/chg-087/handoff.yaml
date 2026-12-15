@@ -1,0 +1,102 @@
+id: HOF-CHG-087
+type: handoff
+title: Canonical Architecture and Product Handoff for Polyglot Mutation Testing Engines (AISDLC007)
+changeId: CHG-087
+version: 1.0.0
+createdAt: '2026-12-10T10:30:00.000Z'
+subgraph:
+  useCases:
+    - UC-087-POLYGLOT-MUTATION-ENGINES
+  businessRules:
+    - BR-087-01-POLYGLOT-MUTATION-ENGINE-CONTRACT
+  domainTerms:
+    - TERM-087-MUTATION-ENGINE
+    - TERM-087-PER-ENGINE-MUTATION-BASELINE
+  domainLifecycles:
+    - LC-087-POLYGLOT-MUTATION-ENGINE-LIFECYCLE
+  structuredBehaviours:
+    - SB-087-NOMINAL-ENGINE-REPORT-NORMALIZATION
+    - SB-087-NOMINAL-MULTI-ENGINE-PER-ENGINE-RATCHET
+    - SB-087-NOMINAL-ENGINE-OVERRIDE
+    - SB-087-NOMINAL-LEGACY-MUTATION-BASELINE-COMPAT
+    - SB-087-FAIL-1-PER-ENGINE-REGRESSION
+    - SB-087-FAIL-2-MISSING-ENGINE-TOOL
+    - SB-087-FAIL-3-MALFORMED-ENGINE-REPORT
+  requirements:
+    - FR-087-01-ENGINE-REPORT-NORMALIZERS-AND-PER-ENGINE-RATCHET
+    - FR-087-02-ENGINE-SELECTION-EXECUTION-AND-DOCTOR
+  abuseCases:
+    - ABUSE-087-01-POLYGLOT-RUNNER-INJECTION-AND-PATH-ESCAPE
+    - ABUSE-087-02-POLYGLOT-REPORT-XXE-DOS-AND-RATCHET-POLLUTION
+  securityRequirements:
+    - SEC-REQ-087-01-SAFE-POLYGLOT-RUNNER-EXECUTION-AND-CONFINEMENT
+    - SEC-REQ-087-02-SAFE-POLYGLOT-REPORT-PARSING-AND-PER-ENGINE-RATCHET
+  components:
+    - CMP-CORE
+    - CMP-CLI
+  tasks:
+    - TSK-087-01
+    - TSK-087-02
+    - TSK-087-03
+    - TSK-087-04
+citations:
+  - id: UC-087-POLYGLOT-MUTATION-ENGINES
+    digest: sha256:1d6d5101fbc4f6d661dcb83f7ab78d474f0ccf5cefbb7077319f5ca9e827c53f
+    comment: Primary Use Case for CHG-087 (GitHub Issue #263)
+  - id: BR-087-01-POLYGLOT-MUTATION-ENGINE-CONTRACT
+    digest: sha256:a1932f7703c3eda0ee3cd2a1166b99818b998d9692bda4479eca26b9f37e4e9a
+    comment: Business rule governing engine selection, per-engine ratchet, fail-closed execution, deterministic normalization, and CHG-086 backward compatibility
+  - id: TERM-087-MUTATION-ENGINE
+    digest: sha256:18446030d5fccdbcb174e81066f4e9896b93c98b96b1cc79a70c2fe0703a3539
+    comment: Domain term defining the closed six-engine mutation taxonomy for gate AISDLC007
+  - id: TERM-087-PER-ENGINE-MUTATION-BASELINE
+    digest: sha256:f552a9656b6b1bcd946f741f1fe1cadc870a922a9d1e3e16b9093fd0a5b2d64f
+    comment: Domain term defining independent per-engine baselines under mutation.engines.<engine>
+  - id: LC-087-POLYGLOT-MUTATION-ENGINE-LIFECYCLE
+    digest: sha256:7e6d958cfb1bb6b42b50cdfb6a0d0840b4cdf82f85aa4bf7e1afc3c93b68746b
+    comment: Domain lifecycle state machine governing polyglot mutation engine evaluation
+  - id: SB-087-NOMINAL-ENGINE-REPORT-NORMALIZATION
+    digest: sha256:5225ff35f509d229327f9b6f7d373b91888e14e88d351c342ec14cc7c907eea8
+    comment: Nominal structured behaviour verifying deterministic normalization across all 6 engine fixtures
+  - id: SB-087-NOMINAL-MULTI-ENGINE-PER-ENGINE-RATCHET
+    digest: sha256:4fddbfe2fb78f02aa0abcefcaa36b952f2646e45fa5d12d1e1bc8bc0ab65710b
+    comment: Nominal structured behaviour verifying multi-stack auto-detection and per-engine ratchet persistence
+  - id: SB-087-NOMINAL-ENGINE-OVERRIDE
+    digest: sha256:42d7f09add1186614226d2c1de0f979e37b218c67f0c19d0dd8fce35715d928b
+    comment: Nominal structured behaviour verifying --engine override and rejection of unsupported ids
+  - id: SB-087-NOMINAL-LEGACY-MUTATION-BASELINE-COMPAT
+    digest: sha256:63bfd1539ee006e064e1e25894298c2689d14027d46dae9df2640f08a49b4d43
+    comment: Nominal structured behaviour verifying CHG-086 legacy top-level mutation baseline compatibility
+  - id: SB-087-FAIL-1-PER-ENGINE-REGRESSION
+    digest: sha256:1b502e4e4db1bd5f9fc826cc0842a73d6ed0abff73949bb8555576711df3d757
+    comment: Failure scenario verifying single-engine regression blocks without cross-engine compensation
+  - id: SB-087-FAIL-2-MISSING-ENGINE-TOOL
+    digest: sha256:618c4fc2ddc58996cf673be09106fb14eb84998b3e5214652e74e66df0f2dfef
+    comment: Failure scenario verifying fail-closed missing tool diagnostic and matching aisdlc doctor warning
+  - id: SB-087-FAIL-3-MALFORMED-ENGINE-REPORT
+    digest: sha256:4ca3fbc8683f5559ea8887b9dcc96394f69707abd4ff30e9ed5d8963a35a2e01
+    comment: Failure scenario verifying fail-closed handling on missing, malformed, or out-of-range engine reports
+  - id: FR-087-01-ENGINE-REPORT-NORMALIZERS-AND-PER-ENGINE-RATCHET
+    digest: sha256:5dafbe4810837d13320a29cd734d5d758e5cccd023a796f508f57a47d6fc8532
+    comment: Deterministic 6-engine report normalizers and per-engine mutation.engines.<engine> ratchet
+  - id: FR-087-02-ENGINE-SELECTION-EXECUTION-AND-DOCTOR
+    digest: sha256:9c94b73ed50648a6ea537940fa81146e6c573c601f3f858e5602652b86cd2119
+    comment: Stack auto-detection, --engine override, shell-free execution, and aisdlc doctor availability reporting
+  - id: ABUSE-087-01-POLYGLOT-RUNNER-INJECTION-AND-PATH-ESCAPE
+    digest: sha256:e8c39077dd59a1defac6417872f2bb45ede86fe7c9eb5e07d4c1760dae8d34aa
+    comment: STRIDE abuse case for polyglot runner command injection, PATH hijacking, and stack-root/report traversal
+  - id: ABUSE-087-02-POLYGLOT-REPORT-XXE-DOS-AND-RATCHET-POLLUTION
+    digest: sha256:dd85e3e6fcfe6b8d3c8008f43529c1fb15a26be041be642341da199c97c87ec4
+    comment: STRIDE abuse case for PITest XML XXE/Billion Laughs DoS, JSON prototype pollution, and ratchet bypass
+  - id: SEC-REQ-087-01-SAFE-POLYGLOT-RUNNER-EXECUTION-AND-CONFINEMENT
+    digest: sha256:f852851a3a5d132929f42ea1ff1dd1a93bedb417559aab3f93bcd76de1c76635
+    comment: Security control for closed 6-engine allowlist, shell-free trusted-PATH dispatch, and path confinement
+  - id: SEC-REQ-087-02-SAFE-POLYGLOT-REPORT-PARSING-AND-PER-ENGINE-RATCHET
+    digest: sha256:67f7cd4d5ac0e7c88453c4ec770ff6c64c6345d3249c29fa95b1892f605c894f
+    comment: Security control for XXE-free PITest XML parsing, prototype-safe JSON normalizers, and finite per-engine validation
+  - id: CMP-CORE
+    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
+    comment: Core engine component owning polyglot normalizers, safe runner, per-engine ratchet, and doctor mutation_tools check
+  - id: CMP-CLI
+    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
+    comment: CLI adapter component exposing --engine override, per-engine reporting, polyglot verify all, and doctor display

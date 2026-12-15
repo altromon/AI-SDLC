@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Normalizar CLAUDE.md con el set canónico completo de Antigravity
     complexity: LOW
     risk-level: LOW
@@ -22,7 +22,7 @@ tasks:
       command-or-criteria: Comparar secciones contra .agent/rules/ai-sdlc.md
     assigned-to: agent-developer
     status: PENDING
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Normalizar .cursor/rules/ (core, product, quality) con el set canónico
     complexity: LOW
     risk-level: LOW
@@ -32,7 +32,7 @@ tasks:
       command-or-criteria: Comparar secciones contra .agent/rules/ai-sdlc.md
     assigned-to: agent-developer
     status: PENDING
-  - id: TSK-003
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Normalizar .github/copilot-instructions.md con el set canónico completo
     complexity: LOW
     risk-level: LOW
@@ -42,7 +42,7 @@ tasks:
       command-or-criteria: Comparar secciones contra .agent/rules/ai-sdlc.md
     assigned-to: agent-developer
     status: PENDING
-  - id: TSK-004
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Ejecutar verify:all y confirmar que no hay regresiones
     complexity: LOW
     risk-level: LOW
@@ -54,6 +54,7 @@ tasks:
     status: PENDING
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-027-NORMALIZE-IDE-RULESETS

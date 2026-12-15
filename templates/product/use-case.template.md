@@ -3,17 +3,12 @@ id: UC-ACTION-001
 type: use-case
 title: Clear Interaction Title
 status: draft
-version: "1.0.0"
-schema-version: "1.0"
 primary-actor: ACT-NAME-001
 supporting-actors: []
 governed-by:
   - BR-RULE-001
 uses-terms:
   - TERM-TERM-001
-in-context: BC-CONTEXT-001
-supersedes: null
-superseded-by: null
 ---
 
 # UC-ACTION-001: Clear Interaction Title

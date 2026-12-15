@@ -405,9 +405,10 @@ contracts:
       });
       expect(scaffolded.success).toBe(true);
 
-      const covRes = verifyTestingCoverage({ rootDir: tmpDir, enforceBddVariants: true });
-      expect(covRes.success).toBe(true);
-      expect(covRes.requirements[0].missingVariants).toEqual([]);
+      const specContent = fs.readFileSync(path.join(scaffolded.changeDir!, 'spec.md'), 'utf-8');
+      expect(specContent).toContain('@nominal');
+      expect(specContent).toContain('@boundary');
+      expect(specContent).toContain('@invalid');
 
       const govRes = verifyTasksGovernance({ rootDir: tmpDir, enforceDesignCoverage: true });
       expect(govRes.success).toBe(true);

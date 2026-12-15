@@ -3,9 +3,9 @@ id: MAN-PROD-SENTINELCORE
 type: production-manual
 title: "Manual de Producción y Operaciones: SentinelCore Telemetry Ingestion Gateway"
 status: active
-version: "1.0.0"
+version: "6.0.0"
 schema-version: "1.0"
-applies-to-version: "v1.0.0"
+applies-to-version: "v6.0.0"
 target-audience:
   - devops-engineer
   - sre-engineer
@@ -23,7 +23,7 @@ superseded-by: null
 
 ## 1. Regeneración Determinista de Releases (Reproducible Builds)
 
-Este manual define el procedimiento estandarizado para reproducir, compilar, auditar y desplegar el release oficial `v1.0.0` de **SentinelCore** de forma determinista y verificable bit a bit.
+Este manual define el procedimiento estandarizado para reproducir, compilar, auditar y desplegar el release oficial `v6.0.0` de **SentinelCore** (alineado con **AI-SDLC 6.0.0** y **PDaC v0.3**) de forma determinista y verificable bit a bit.
 
 ### 1.1 Línea Base de Código Fuente
 
@@ -162,7 +162,7 @@ flowchart TD
 | **Gobernanza de Tareas** | `pnpm verify:governance` | Tareas críticas clasificadas `HIGH_RISK_MANUAL` | **Bloqueo de Release** |
 | **Cobertura de Pruebas** | `pnpm verify:testing` | 100% de requerimientos con tests BDD/Unit | **Bloqueo de Release** |
 | **Licencias OSS** | `pnpm verify:licenses` | 0 dependencias no autorizadas en política | **Bloqueo de Release** |
-| **Deriva Criptográfica** | `tsx packages/cli/src/index.ts verify pdac` | 0 hashes SHA-256 desincronizados | **Bloqueo de Release** |
+| **Deriva Criptográfica y PDaC v0.3** | `aisdlc pdac recite && aisdlc verify all` | 0 errores `PRODUCT*` / `AISDLC*`, `reports/verification-evidence.json` vigente y 100% cobertura de manuales | **Bloqueo de Release** |
 
 ---
 
@@ -298,3 +298,4 @@ Se aplica **Canary Deployment** con control de tráfico por peso:
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **1.0.0** | 2026-09-15 | Carlos Mendoza (Lead Architect) | Creación canónica del Manual de Producción de SentinelCore | CHG-009 |
+| **6.0.0** | 2026-12-11 | `agent-developer` | Alineación con AI-SDLC `6.0.0` y **PDaC v0.3** (`UC -> TERM -> LC -> SB`, `reports/verification-evidence.json`, `aisdlc verify all`) | CHG-091 (TSK-091-01) |

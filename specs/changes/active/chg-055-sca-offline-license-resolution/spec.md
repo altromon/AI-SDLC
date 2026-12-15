@@ -7,6 +7,16 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-055-SCA-OFFLINE-LICENSE-RESOLUTION"
   - "@automated"
+citations:
+  - id: UC-055-SCA-OFFLINE-LICENSE-RESOLUTION
+    digest: sha256:035fb5b59b0b8514fa40f45996ff6e0ffc6028b05c63c2ebe75badaf6ac6c501
+  - id: FR-055-SCA-OFFLINE-LICENSE-RESOLUTION-001
+    digest: sha256:05cb09cc27cc5d6aa5c1fda1bfd852a91e5c4adfbf93fe79a16f96801f58e1cb
+  - id: BR-SCA-LICENSE-ATTRIBUTION-INTEGRITY
+    digest: sha256:7ff37ec33a14acbe9c88e39c3b32c7d6373c48dd80127968ada14791abd75311
+  - id: BR-SCA-EXTERNAL-CLI-SAFE-EXECUTION
+    digest: sha256:bdb2501d6c256f712161be6ca84deda0606eb280db16a9109ac2195b532b38a7
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-055-SCA-OFFLINE-LICENSE-RESOLUTION

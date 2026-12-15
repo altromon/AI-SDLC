@@ -5,6 +5,14 @@
 // --- Quality Gate Types ---
 export type UiModality = 'web' | 'desktop' | 'console' | 'mobile';
 
+export interface MutationTestingPolicy {
+  min_mutation_score?: number;
+  break_on_regression?: boolean;
+  report_path?: string;
+  incremental?: boolean;
+  packages?: string[];
+}
+
 export interface QualityPolicy {
   max_cyclomatic: number;
   max_cognitive: number;
@@ -24,6 +32,7 @@ export interface QualityPolicy {
   verify_ui_driver_signatures?: boolean;
   ui_component_patterns?: string[];
   ui_test_patterns?: string[];
+  mutation_testing?: MutationTestingPolicy;
 }
 
 export interface FunctionMetrics {
@@ -65,11 +74,132 @@ export interface QualityBaselineEntry {
   message: string;
 }
 
+export const MUTATION_ENGINE_IDS = [
+  'stryker-js',
+  'stryker-net',
+  'pitest',
+  'mutmut',
+  'cargo-mutants',
+  'gremlins',
+] as const;
+
+export type MutationEngineId = (typeof MUTATION_ENGINE_IDS)[number];
+
+export interface MutationEngineTarget {
+  engine: MutationEngineId;
+  stackRoot: string;
+}
+
+export interface MutationPackageScore {
+  score: number;
+  totalMutants: number;
+}
+
+export type MutationPackageBaseline = MutationPackageScore;
+
+export interface PerEngineMutationBaseline {
+  score: number;
+  killed: number;
+  survived: number;
+  timeout: number;
+  noCoverage: number;
+  totalMutants: number;
+  packages?: Record<string, MutationPackageScore>;
+  updatedAt: string;
+}
+
+export interface MutationBaseline {
+  score?: number;
+  killed?: number;
+  survived?: number;
+  timeout?: number;
+  noCoverage?: number;
+  totalMutants?: number;
+  packages?: Record<string, MutationPackageScore>;
+  updatedAt?: string;
+  engines?: Partial<Record<MutationEngineId, PerEngineMutationBaseline>>;
+}
+
+export interface MutationReportSummary extends PerEngineMutationBaseline {
+  compileError: number;
+  ignored: number;
+  packages: Record<string, MutationPackageScore>;
+}
+
+export interface MutationDiagnostic {
+  code: 'AISDLC007';
+  severity: 'error' | 'warning';
+  message: string;
+  engine?: MutationEngineId;
+  packageName?: string;
+  currentScore?: number;
+  baselineScore?: number;
+  minScore?: number;
+  delta?: number;
+}
+
+export interface MutationGateOptions {
+  rootDir?: string;
+  policyPath?: string;
+  baselinePath?: string;
+  reportPath?: string;
+  configPath?: string;
+  mutate?: string;
+  engine?: string;
+  incremental?: boolean;
+  updateBaseline?: boolean;
+  ratchet?: boolean;
+  run?: boolean;
+}
+
+export interface MutationEngineResult {
+  engine: MutationEngineId;
+  success: boolean;
+  state: 'GATE-PASSED' | 'GATE-BLOCKED';
+  score: number;
+  killed: number;
+  survived: number;
+  timeout: number;
+  noCoverage: number;
+  compileError: number;
+  ignored: number;
+  totalMutants: number;
+  packages: Record<string, MutationPackageScore>;
+  baselineScore?: number;
+  minMutationScore?: number;
+  reportPath: string;
+  diagnostics: MutationDiagnostic[];
+}
+
+export interface MutationGateResult {
+  success: boolean;
+  gate: 'AISDLC007';
+  state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED';
+  engine?: MutationEngineId;
+  engines?: MutationEngineResult[];
+  score: number;
+  killed: number;
+  survived: number;
+  timeout: number;
+  noCoverage: number;
+  compileError: number;
+  ignored: number;
+  totalMutants: number;
+  packages: Record<string, MutationPackageScore>;
+  baselineScore?: number;
+  minMutationScore?: number;
+  ratchetActive: boolean;
+  baselineUpdated: boolean;
+  reportPath: string;
+  diagnostics: MutationDiagnostic[];
+}
+
 export interface QualityBaseline {
   version: string;
   generatedAt: string;
   totalViolations: number;
   violations: QualityBaselineEntry[];
+  mutation?: MutationBaseline;
 }
 
 export interface QualityThresholds {
@@ -206,6 +336,10 @@ export interface ProductHandoffSubgraph {
   dataAssets?: string[];
   privacyRopa?: string[];
   actors?: string[];
+  domainLifecycles?: string[];
+  structuredBehaviours?: string[];
+  domainTerms?: string[];
+  constraints?: string[];
   [key: string]: unknown;
 }
 
@@ -500,6 +634,8 @@ export interface TestingCoverageOptions {
   cucumberReportPath?: string;
   enforceCucumberExecution?: boolean;
   enforceBddAttestation?: boolean;
+  enforceVerificationEvidence?: boolean;
+  verificationEvidencePath?: string;
 }
 
 export interface TestingCoverageResult {
@@ -522,7 +658,60 @@ export interface TestingCoverageResult {
     attestationValid?: boolean;
     attestationErrors?: string[];
   };
+  verificationEvidenceDiagnostics?: Array<{
+    code: string;
+    severity: string;
+    file: string;
+    message: string;
+    field?: string;
+  }>;
   reportMarkdown: string;
+}
+
+export type VerificationEvidenceLevel =
+  | 'domain'
+  | 'component'
+  | 'integration'
+  | 'end-to-end'
+  | 'manual'
+  | 'exploratory';
+
+export type VerificationEvidenceOutcome = 'passed' | 'failed' | 'inconclusive';
+
+export interface VerificationEvidenceCitation {
+  id: string;
+  digest: string;
+}
+
+export interface VerificationEvidenceResultEntry {
+  'test-id': string;
+  level: VerificationEvidenceLevel;
+  outcome: VerificationEvidenceOutcome;
+  citations: VerificationEvidenceCitation[];
+}
+
+export interface VerificationEvidenceDocument {
+  format: 'pdac-verification-evidence/v1alpha1';
+  provider: string;
+  'run-id': string;
+  revision: string;
+  results: VerificationEvidenceResultEntry[];
+}
+
+export interface BuildVerificationEvidenceOptions {
+  rootDir?: string;
+  provider?: string;
+  runId?: string;
+  revision?: string;
+  results: VerificationEvidenceResultEntry[];
+}
+
+export interface AppendVerificationEvidenceOptions {
+  rootDir?: string;
+  outputPath?: string;
+  provider?: string;
+  runId?: string;
+  results: VerificationEvidenceResultEntry[];
 }
 
 // --- Gherkin Extraction Types ---
@@ -544,6 +733,20 @@ export interface GherkinExtractionResult {
   success: boolean;
   features: ExtractedFeature[];
   totalScenarios: number;
+  compilerErrors?: string[];
+}
+
+export type StepVerifierLanguage = 'typescript' | 'python' | 'go' | 'rust' | 'csharp';
+export type StepBindingDefectKind = 'undefined' | 'ambiguous' | 'pending' | 'unsafe-regex';
+
+export interface StepBindingDiagnostic {
+  code: 'AISDLC005';
+  severity: 'error';
+  file: string;
+  step: string;
+  language: StepVerifierLanguage;
+  classification: StepBindingDefectKind;
+  message: string;
 }
 
 export interface GherkinStepLanguageMismatch {
@@ -560,6 +763,8 @@ export interface GherkinSyncCheckResult {
   orphanFeatureFiles?: string[];
   missingStepFiles?: string[];
   stepLanguageMismatches?: GherkinStepLanguageMismatch[];
+  compilerErrors?: string[];
+  stepBindingIssues?: StepBindingDiagnostic[];
   totalFeatures: number;
 }
 

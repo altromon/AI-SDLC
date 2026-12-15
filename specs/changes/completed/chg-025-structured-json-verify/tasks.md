@@ -12,7 +12,7 @@ governance-summary:
   ambiguous-count: 0
   high-risk-manual-count: 0
 tasks:
-  - id: TSK-001
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Definición de Contratos, Interfaces y Tipos de Datos
     complexity: LOW
     risk-level: LOW
@@ -22,7 +22,7 @@ tasks:
       command-or-criteria: pnpm test
     assigned-to: agent-developer
     status: COMPLETED
-  - id: TSK-002
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     title: Implementación de Lógica y Pruebas Unitarias/BDD
     complexity: MEDIUM
     risk-level: MEDIUM
@@ -34,6 +34,7 @@ tasks:
     status: COMPLETED
 supersedes: null
 superseded-by: null
+pdac-scope: none
 ---
 
 # Desglose de Tareas Verificables: CHG-025-STRUCTURED-JSON-VERIFY

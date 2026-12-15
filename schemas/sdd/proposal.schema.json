@@ -64,6 +64,13 @@
       },
       "description": "Supported SDD framework adapters."
     },
+    "pdac-scope": {
+      "type": "string",
+      "enum": ["cited", "none"]
+    },
+    "pdac-scope-reason": {
+      "type": "string"
+    },
     "citations": {
       "type": "array",
       "items": {

@@ -74,10 +74,11 @@ describe('M4.2 gherkin & gherkin-scaffold unit suite', () => {
 
   describe('gherkin.ts functions', () => {
     it('parseMarkdownFrontmatter handles LF/CRLF, quotes, colons in values, missing and malformed blocks', () => {
-      const md = '---\r\nid: "FR-001"\r\ntitle: \'Auth: Login\'\r\ninvalidline\r\n---\r\nBody text';
+      const md = '---\r\nid: "FR-001"\r\ntitle: \'Auth: Login\'\r\n---\r\nBody text';
       const parsed = parseMarkdownFrontmatter(md);
       expect(parsed.frontmatter).toEqual({ id: 'FR-001', title: 'Auth: Login' });
       expect(parsed.body).toBe('\r\nBody text');
+      expect(parseMarkdownFrontmatter('---\r\nid: "FR-001"\r\ninvalidline\r\n---\r\n').frontmatter).toEqual({});
 
       expect(parseMarkdownFrontmatter('Plain body')).toEqual({ frontmatter: {}, body: 'Plain body' });
       expect(parseMarkdownFrontmatter('---\n\n---\nAfter')).toEqual({ frontmatter: {}, body: '\nAfter' });
