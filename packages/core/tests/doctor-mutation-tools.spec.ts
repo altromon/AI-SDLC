@@ -63,8 +63,19 @@ describe('MutationToolsHealthCheck & DoctorService mutation_tools category (FR-0
   });
 
   it('runs mutation_tools probe asynchronously without starving concurrent toolchain/security probes', async () => {
+    const root = makeTempDir();
+    fs.writeFileSync(path.join(root, 'package.json'), '{"name":"tmp-app"}', 'utf-8');
+    fs.writeFileSync(path.join(root, 'stryker.config.mjs'), 'export default {};\n', 'utf-8');
+    const strykerBinDir = path.join(root, 'node_modules', '@stryker-mutator', 'core', 'bin');
+    fs.mkdirSync(strykerBinDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(strykerBinDir, 'stryker'),
+      'setTimeout(() => { console.log("10.1.1"); }, 50);\n',
+      'utf-8'
+    );
+
     const service = new DoctorService();
-    const report = await service.diagnose({ rootDir: process.cwd() });
+    const report = await service.diagnose({ rootDir: root });
     const toolchain = report.categories.find((c) => c.category === 'toolchain');
     const mutation = report.categories.find((c) => c.category === 'mutation_tools');
     expect(toolchain?.status).toBe('pass');
