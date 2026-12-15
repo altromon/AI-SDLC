@@ -689,6 +689,7 @@ function executeRunnerSubprocess(
     shell: false,
     windowsHide: true,
     encoding: 'utf-8',
+    maxBuffer: 50 * 1024 * 1024,
     env: buildSafeMutationEnvironment(canonicalRoot),
   });
   if (!proc.error && proc.status !== null && cmd.acceptableExitCodes.includes(proc.status)) {
