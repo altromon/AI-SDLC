@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -50,6 +52,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -102,14 +106,13 @@ jobs:
               git fetch --no-tags origin "${{ github.base_ref }}" || true
               DIFF_RANGE="$(git merge-base "origin/${{ github.base_ref }}" HEAD)...HEAD"
             else
-              git fetch --no-tags --depth=2 origin "${{ github.ref_name }}" || true
               DIFF_RANGE="HEAD~1..HEAD"
             fi
             CHANGED_FILES=$(git diff --name-only --diff-filter=ACMR "$DIFF_RANGE" -- 'src' 'packages/*/src' 2>/dev/null | grep -E '\.(ts|tsx|js|jsx)$' | grep -vE '\.(d\.ts|spec\.[tj]sx?|test\.[tj]sx?)$' || true)
             TOTAL=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | wc -l)
             MAX_COLD_FILES=10
             if [ "$TOTAL" -gt 0 ]; then
-              if [ ! -f reports/mutation/stryker-incremental.json ] && [ "$TOTAL" -gt "$MAX_COLD_FILES" ]; then
+              if [ "$TOTAL" -gt "$MAX_COLD_FILES" ]; then
                 MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | head -n "$MAX_COLD_FILES" | paste -sd, -)
               else
                 MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | paste -sd, -)
