@@ -8,7 +8,7 @@ import type { MutationEngineId } from '../types/index.js';
 import {
   MUTATION_ENGINE_REGISTRY,
   detectMutationEngineTargets,
-  probeMutationEngineAvailability,
+  probeMutationEngineAvailabilityAsync,
 } from '../verifiers/mutation-runner.js';
 import { redactSensitiveDiagnostics } from '../verifiers/tool-installer.js';
 
@@ -38,17 +38,12 @@ export function buildMissingMutationToolFinding(
 export class MutationToolsHealthCheck {
   public async inspect(options: DoctorOptions): Promise<CategoryReport> {
     const rootDir = options.rootDir || process.cwd();
-    const timeout = options.timeout ?? 2000;
-    const findings: DiagnosticFinding[] = [];
-    for (const target of detectMutationEngineTargets(rootDir)) {
-      const probe = probeMutationEngineAvailability(target.engine, rootDir, {
-        timeout,
-        stackRoot: target.stackRoot,
-      });
-      if (!probe.available) {
-        findings.push(buildMissingMutationToolFinding(target.engine, rootDir));
-      }
-    }
+    const timeout = options.timeout ?? 10000;
+    const targets = detectMutationEngineTargets(rootDir);
+    const probes = await Promise.all(
+      targets.map((t) => probeMutationEngineAvailabilityAsync(t.engine, rootDir, { timeout, stackRoot: t.stackRoot }))
+    );
+    const findings = probes.filter((p) => !p.available).map((p) => buildMissingMutationToolFinding(p.engine, rootDir));
     return {
       category: 'mutation_tools',
       title: 'Polyglot Mutation Testing Tools',

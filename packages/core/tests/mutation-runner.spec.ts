@@ -12,7 +12,9 @@ import {
   buildSafeMutationEnvironment,
   detectMutationEngineTargets,
   detectMutationEngines,
+  probeExternalBinaryAsync,
   probeMutationEngineAvailability,
+  probeMutationEngineAvailabilityAsync,
   resolveMutationEngineReportPath,
   resolveSafeMutationBinary,
   runMutationEngine,
@@ -154,7 +156,7 @@ describe('SEC-REQ-087-01 trusted PATH, sanitized env, Windows .exe guard, and fr
     }
   });
 
-  it('probeMutationEngineAvailability and runMutationEngine fail closed when tool is missing on trusted PATH', () => {
+  it('probeMutationEngineAvailability and runMutationEngine fail closed when tool is missing on trusted PATH', async () => {
     const root = makeTempDir();
     fs.writeFileSync(path.join(root, 'Cargo.toml'), '[package]\nname="app"\n', 'utf-8');
     const origPath = process.env.PATH;
@@ -164,6 +166,13 @@ describe('SEC-REQ-087-01 trusted PATH, sanitized env, Windows .exe guard, and fr
       const probe = probeMutationEngineAvailability('cargo-mutants', root, { stackRoot: root, timeout: 1000 });
       expect(probe.available).toBe(false);
       expect(probe.remediation).toContain('cargo install cargo-mutants');
+
+      const asyncProbe = await probeMutationEngineAvailabilityAsync('cargo-mutants', root, { stackRoot: root, timeout: 1000 });
+      expect(asyncProbe.available).toBe(false);
+      expect(asyncProbe.remediation).toContain('cargo install cargo-mutants');
+
+      const directAsync = await probeExternalBinaryAsync(process.execPath, ['--version'], root, root, 2000);
+      expect(directAsync.ok).toBe(true);
 
       const runRes = runMutationEngine('cargo-mutants', root, { run: true }, root);
       expect(runRes.success).toBe(false);

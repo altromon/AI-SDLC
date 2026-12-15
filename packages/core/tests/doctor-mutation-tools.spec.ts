@@ -61,4 +61,13 @@ describe('MutationToolsHealthCheck & DoctorService mutation_tools category (FR-0
     const report = await service.diagnose({ rootDir: root, timeout: 1000 });
     expect(report.categories.some((c) => c.category === 'mutation_tools')).toBe(true);
   });
+
+  it('runs mutation_tools probe asynchronously without starving concurrent toolchain/security probes', async () => {
+    const service = new DoctorService();
+    const report = await service.diagnose({ rootDir: process.cwd() });
+    const toolchain = report.categories.find((c) => c.category === 'toolchain');
+    const mutation = report.categories.find((c) => c.category === 'mutation_tools');
+    expect(toolchain?.status).toBe('pass');
+    expect(mutation?.status).toBe('pass');
+  }, 15000);
 });

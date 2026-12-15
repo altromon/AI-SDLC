@@ -217,6 +217,7 @@ function isIgnoredScanPath(relFile: string): boolean {
     relFile.includes('node_modules/') ||
     relFile.includes('dist/') ||
     relFile.includes('.template.') ||
+    relFile.startsWith('.backup/') ||
     relFile.startsWith('templates/') ||
     relFile.startsWith('process/') ||
     relFile.startsWith('reports/') ||
