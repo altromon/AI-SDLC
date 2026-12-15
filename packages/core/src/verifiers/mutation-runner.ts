@@ -4,7 +4,7 @@
  * trusted-PATH shell:false execution, Windows .exe-only guard, and report freshness check (SEC-REQ-087-01).
  */
 
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {
@@ -509,23 +509,24 @@ function probeExternalBinary(
   return { ok: false, error: proc.error?.message || (proc.stderr || `Exited with status ${String(proc.status)}`).trim() };
 }
 
-function probeStrykerJsAvailability(
+export function probeExternalBinaryAsync(
+  binPath: string,
+  probeArgs: readonly string[],
   effectiveCwd: string,
   realRoot: string,
-  timeout: number,
-  remediation: string
-): MutationToolProbeResult {
-  try {
-    const entry = confineWorkspacePath(
-      path.join(effectiveCwd, 'node_modules', '@stryker-mutator', 'core', 'bin', 'stryker'),
-      realRoot,
-      { mustExist: true }
-    );
-    const res = probeExternalBinary(process.execPath, [entry, '--version'], effectiveCwd, realRoot, timeout);
-    return { engine: 'stryker-js', available: res.ok, executablePath: process.execPath, remediation, error: res.error };
-  } catch (err) {
-    return { engine: 'stryker-js', available: false, remediation, error: (err as Error).message };
-  }
+  timeout: number
+): Promise<{ ok: boolean; error?: string }> {
+  return new Promise((resolve) => {
+    const opts = { cwd: effectiveCwd, shell: false as const, windowsHide: true, timeout, maxBuffer: 64 * 1024, encoding: 'utf-8' as const, env: buildSafeMutationEnvironment(realRoot) };
+    const child = execFile(binPath, [...probeArgs], opts, (err, _stdout, stderr) => {
+      if ((err as { killed?: boolean } | null)?.killed && child?.pid && process.platform === 'win32') {
+        spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore', shell: false });
+      }
+      if (!err) return resolve({ ok: true });
+      const code = (err as { code?: unknown }).code;
+      resolve({ ok: false, error: err.message || (stderr ? String(stderr) : `Exited with status ${String(code)}`).trim() });
+    });
+  });
 }
 
 function getProbeArgsForEngine(engine: MutationEngineId): readonly string[] {
@@ -545,6 +546,25 @@ function resolveNonStrykerBinary(
     : { binName: spec.executable, binPath: resolveSafeMutationBinary(spec.executable, realRoot) };
 }
 
+function probeStrykerJsAvailability(
+  effectiveCwd: string,
+  realRoot: string,
+  timeout: number,
+  remediation: string
+): MutationToolProbeResult {
+  try {
+    const entry = confineWorkspacePath(
+      path.join(effectiveCwd, 'node_modules', '@stryker-mutator', 'core', 'bin', 'stryker'),
+      realRoot,
+      { mustExist: true }
+    );
+    const res = probeExternalBinary(process.execPath, [entry, '--version'], effectiveCwd, realRoot, timeout);
+    return { engine: 'stryker-js', available: res.ok, executablePath: process.execPath, remediation, error: res.error };
+  } catch (err) {
+    return { engine: 'stryker-js', available: false, remediation, error: (err as Error).message };
+  }
+}
+
 function probeNonStrykerEngine(
   engine: MutationEngineId,
   spec: MutationEngineSpec,
@@ -554,21 +574,10 @@ function probeNonStrykerEngine(
 ): MutationToolProbeResult {
   const { binName, binPath } = resolveNonStrykerBinary(engine, spec, effectiveCwd, realRoot);
   if (!binPath) {
-    return {
-      engine,
-      available: false,
-      remediation: spec.installRemediation,
-      error: `AISDLC007: ${engine} binary "${binName}" not found on trusted PATH`,
-    };
+    return { engine, available: false, remediation: spec.installRemediation, error: `AISDLC007: ${engine} binary "${binName}" not found on trusted PATH` };
   }
   const res = probeExternalBinary(binPath, getProbeArgsForEngine(engine), effectiveCwd, realRoot, timeout);
-  return {
-    engine,
-    available: res.ok,
-    executablePath: res.ok ? binPath : undefined,
-    remediation: spec.installRemediation,
-    error: res.error,
-  };
+  return { engine, available: res.ok, executablePath: res.ok ? binPath : undefined, remediation: spec.installRemediation, error: res.error };
 }
 
 export function probeMutationEngineAvailability(
@@ -580,11 +589,32 @@ export function probeMutationEngineAvailability(
   const spec = MUTATION_ENGINE_REGISTRY.get(validEngine)!;
   const realRoot = fs.realpathSync(rootDir);
   const effectiveCwd = options.stackRoot ? confineWorkspacePath(options.stackRoot, realRoot, { mustExist: true }) : realRoot;
-  const timeout = options.timeout ?? 2000;
+  const timeout = options.timeout ?? 10000;
   if (validEngine === 'stryker-js') {
     return probeStrykerJsAvailability(effectiveCwd, realRoot, timeout, spec.installRemediation);
   }
   return probeNonStrykerEngine(validEngine, spec, effectiveCwd, realRoot, timeout);
+}
+
+export async function probeMutationEngineAvailabilityAsync(
+  engine: MutationEngineId,
+  rootDir: string,
+  options: { timeout?: number; stackRoot?: string } = {}
+): Promise<MutationToolProbeResult> {
+  const validEngine = assertValidMutationEngineId(engine);
+  const spec = MUTATION_ENGINE_REGISTRY.get(validEngine)!;
+  const realRoot = fs.realpathSync(rootDir);
+  const effectiveCwd = options.stackRoot ? confineWorkspacePath(options.stackRoot, realRoot, { mustExist: true }) : realRoot;
+  const timeout = options.timeout ?? 10000;
+  if (validEngine === 'stryker-js') {
+    const entry = confineWorkspacePath(path.join(effectiveCwd, 'node_modules', '@stryker-mutator', 'core', 'bin', 'stryker'), realRoot, { mustExist: true });
+    const res = await probeExternalBinaryAsync(process.execPath, [entry, '--version'], effectiveCwd, realRoot, timeout);
+    return { engine: 'stryker-js', available: res.ok, executablePath: process.execPath, remediation: spec.installRemediation, error: res.error };
+  }
+  const { binName, binPath } = resolveNonStrykerBinary(validEngine, spec, effectiveCwd, realRoot);
+  if (!binPath) return { engine: validEngine, available: false, remediation: spec.installRemediation, error: `AISDLC007: ${validEngine} binary "${binName}" not found on trusted PATH` };
+  const res = await probeExternalBinaryAsync(binPath, getProbeArgsForEngine(validEngine), effectiveCwd, realRoot, timeout);
+  return { engine: validEngine, available: res.ok, executablePath: res.ok ? binPath : undefined, remediation: spec.installRemediation, error: res.error };
 }
 
 function resolveStrykerSpawnArgs(effectiveCwd: string, realRoot: string, options: MutationGateOptions): { bin: string; args: string[] } {

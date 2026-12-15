@@ -1,8 +1,8 @@
 {
   "format": "pdac-verification-evidence/v1alpha1",
   "provider": "vitest-bdd",
-  "run-id": "chg-086-root-bdd",
-  "revision": "6bad128aed0a0176b2038e02e4d53da17cc5f4c7",
+  "run-id": "chg-091-root-bdd",
+  "revision": "634fdbf38494f6b93b482dc6a43fc8aa90ff3b01",
   "results": [
     {
       "test-id": "BDD-FR-084-01-SB-LC-GHERKIN-COMPILER",
@@ -1563,6 +1563,28 @@
         {
           "id": "SB-086-NOMINAL-MUTATION-GATE-PASS-AND-BASELINE",
           "digest": "sha256:ed1cc903bcf2deadbe909bbbf15b90cf2d89e15956e5a278f18695de02a6637c"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-091-FAIL-1-MANUALS-COVERAGE-GUARD",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-091-FAIL-1-MANUALS-COVERAGE-GUARD",
+          "digest": "sha256:70e3bfed38ad3a4de8e498c8e8271b845c356b4a7c2bb21b3c60ad5d68b7b77d"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-091-NOMINAL-MANUALS-AND-SITE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-091-NOMINAL-MANUALS-AND-SITE",
+          "digest": "sha256:2679f7172086ddf880081cb6cc8e33a962d2ac6f7db59442faf7199ecb57adf0"
         }
       ]
     },

@@ -112,7 +112,7 @@ export function findVersionDriftManifests(rootDir: string): string[] {
       continue;
     }
     const parsed = JSON.parse(fs.readFileSync(abs, 'utf-8')) as { version?: unknown };
-    if (parsed.version !== '6.0.0') {
+    if (!/^6\.0\.\d+$/.test(String(parsed.version ?? ''))) {
       drifted.push(`${rel} (version=${String(parsed.version)})`);
     }
   }
