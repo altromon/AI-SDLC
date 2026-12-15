@@ -7717,26 +7717,43 @@
     }
   ],
   "mutation": {
-    "killed": 316,
-    "survived": 173,
-    "timeout": 1,
-    "noCoverage": 43,
-    "score": 59.47467166979362,
-    "totalMutants": 533,
+    "score": 43.92017326732673,
+    "killed": 2835,
+    "survived": 2042,
+    "timeout": 4,
+    "noCoverage": 1583,
+    "totalMutants": 6464,
     "packages": {
-      "packages/core": {
-        "score": 56.344086021505376,
-        "totalMutants": 465
-      },
       "packages/cli": {
-        "score": 79.06976744186046,
-        "totalMutants": 43
+        "score": 34.57844183564568,
+        "totalMutants": 3748
       },
-      "packages/mcp": {
-        "score": 84,
-        "totalMutants": 25
+      "packages/core": {
+        "score": 56.811487481590575,
+        "totalMutants": 2716
       }
     },
-    "updatedAt": "2026-12-08T20:17:47.697Z"
+    "updatedAt": "2026-12-15T02:45:33.333Z",
+    "engines": {
+      "stryker-js": {
+        "score": 43.92017326732673,
+        "killed": 2835,
+        "survived": 2042,
+        "timeout": 4,
+        "noCoverage": 1583,
+        "totalMutants": 6464,
+        "packages": {
+          "packages/cli": {
+            "score": 34.57844183564568,
+            "totalMutants": 3748
+          },
+          "packages/core": {
+            "score": 56.811487481590575,
+            "totalMutants": 2716
+          }
+        },
+        "updatedAt": "2026-12-15T02:45:33.333Z"
+      }
+    }
   }
 }

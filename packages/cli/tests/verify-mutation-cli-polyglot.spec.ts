@@ -182,7 +182,7 @@ describe('@aisdlc/cli polyglot verify mutation & verify all (FR-087-02)', () => 
     }
   });
 
-  it('generated project CI/CD templates install missing polyglot mutation tools and run verify mutation --run --ratchet', () => {
+  it('generated project CI/CD templates install missing polyglot mutation tools and run verify mutation --incremental --ratchet', () => {
     const repoRoot = path.resolve(process.cwd());
     const templates = [
       'templates/ci/github-workflows/ci.yml',
@@ -192,7 +192,7 @@ describe('@aisdlc/cli polyglot verify mutation & verify all (FR-087-02)', () => 
     ];
     for (const rel of templates) {
       const content = fs.readFileSync(path.join(repoRoot, rel), 'utf-8');
-      expect(content).toContain('verify mutation --run --ratchet');
+      expect(content).toContain('verify mutation --incremental --ratchet');
       expect(content).toContain('dotnet-stryker');
       expect(content).toContain('mutmut');
       expect(content).toContain('cargo-mutants');

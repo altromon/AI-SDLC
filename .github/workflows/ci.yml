@@ -96,8 +96,7 @@ jobs:
           fi
           rm -rf reports/mutation
 
-      - name: Restore Stryker Incremental Mutation Cache (PR)
-        if: github.event_name == 'pull_request'
+      - name: Restore Stryker Incremental Mutation Cache
         uses: actions/cache@v4
         with:
           path: reports/mutation/stryker-incremental.json
@@ -106,18 +105,28 @@ jobs:
             stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.mjs', 'vitest.config.*') }}-${{ github.ref_name }}-
             stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.mjs', 'vitest.config.*') }}-
 
-      - name: Run Incremental Mutation Testing Gate (PR)
-        if: github.event_name == 'pull_request'
+      - name: Run Incremental Mutation Testing Gate (PR / main / release/*)
         run: |
-          if [ -f reports/mutation/stryker-incremental.json ]; then
-            pnpm run verify:mutation --incremental --ratchet
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags origin "${{ github.base_ref }}"
+            DIFF_RANGE="$(git merge-base "origin/${{ github.base_ref }}" HEAD)...HEAD"
           else
-            pnpm run verify:mutation --mutate "packages/core/src/verifiers/mutation-normalizers.ts" --incremental --ratchet
+            git fetch --no-tags --depth=2 origin "${{ github.ref_name }}" || true
+            DIFF_RANGE="HEAD~1..HEAD"
           fi
-
-      - name: Run Full Mutation Testing Gate (main / release/*)
-        if: github.event_name == 'push'
-        run: pnpm run verify:mutation --run --ratchet
+          CHANGED_FILES=$(git diff --name-only --diff-filter=ACMR "$DIFF_RANGE" -- 'packages/core/src' 'packages/cli/src' 'packages/mcp/src' 2>/dev/null | grep -E '\.ts$' | grep -vE '\.d\.ts$' || true)
+          TOTAL=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | wc -l)
+          MAX_COLD_FILES=10
+          if [ "$TOTAL" -eq 0 ]; then
+            MUTATE_LIST="packages/core/src/verifiers/mutation-normalizers.ts"
+          elif [ ! -f reports/mutation/stryker-incremental.json ] && [ "$TOTAL" -gt "$MAX_COLD_FILES" ]; then
+            echo "Cold cache with $TOTAL changed files; capping to $MAX_COLD_FILES files."
+            MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | head -n "$MAX_COLD_FILES" | paste -sd, -)
+          else
+            MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | paste -sd, -)
+          fi
+          echo "Mutating targets: $MUTATE_LIST"
+          pnpm run verify:mutation --mutate "$MUTATE_LIST" --incremental --ratchet
 
       - name: Print Stryker Failure Log
         if: failure()

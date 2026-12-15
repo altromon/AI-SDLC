@@ -63,7 +63,7 @@ test-and-verify:
         command -v gremlins >/dev/null 2>&1 || go install github.com/go-gremlins/gremlins/cmd/gremlins@latest
         export PATH="$(go env GOPATH)/bin:$PATH"
       fi
-    - npx @aisdlc/cli verify mutation --run --ratchet
+    - npx @aisdlc/cli verify mutation --incremental --ratchet
 
 # ------------------------------------------------------------------------------
 # Stage 3: Post-Merge SDD Canonical Integration

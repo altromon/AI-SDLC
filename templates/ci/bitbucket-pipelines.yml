@@ -36,7 +36,7 @@ definitions:
               command -v gremlins >/dev/null 2>&1 || go install github.com/go-gremlins/gremlins/cmd/gremlins@latest
               export PATH="$(go env GOPATH)/bin:$PATH"
             fi
-          - npx @aisdlc/cli verify mutation --run --ratchet
+          - npx @aisdlc/cli verify mutation --incremental --ratchet
 
     - step: &sdd-integrate
         name: SDD Canonical Integration

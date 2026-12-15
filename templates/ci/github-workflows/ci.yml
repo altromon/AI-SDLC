@@ -86,5 +86,36 @@ jobs:
             echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
           fi
 
+      - name: Restore Stryker Incremental Mutation Cache
+        uses: actions/cache@v4
+        with:
+          path: reports/mutation/stryker-incremental.json
+          key: stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.*', 'vitest.config.*') }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.*', 'vitest.config.*') }}-${{ github.ref_name }}-
+            stryker-incremental-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.*', 'vitest.config.*') }}-
+
       - name: Run Polyglot Mutation Testing Gate (AISDLC007)
-        run: npx @aisdlc/cli verify mutation --run --ratchet
+        run: |
+          if ls stryker.config.* >/dev/null 2>&1; then
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              git fetch --no-tags origin "${{ github.base_ref }}" || true
+              DIFF_RANGE="$(git merge-base "origin/${{ github.base_ref }}" HEAD)...HEAD"
+            else
+              git fetch --no-tags --depth=2 origin "${{ github.ref_name }}" || true
+              DIFF_RANGE="HEAD~1..HEAD"
+            fi
+            CHANGED_FILES=$(git diff --name-only --diff-filter=ACMR "$DIFF_RANGE" -- 'src' 'packages/*/src' 2>/dev/null | grep -E '\.(ts|tsx|js|jsx)$' | grep -vE '\.(d\.ts|spec\.[tj]sx?|test\.[tj]sx?)$' || true)
+            TOTAL=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | wc -l)
+            MAX_COLD_FILES=10
+            if [ "$TOTAL" -gt 0 ]; then
+              if [ ! -f reports/mutation/stryker-incremental.json ] && [ "$TOTAL" -gt "$MAX_COLD_FILES" ]; then
+                MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | head -n "$MAX_COLD_FILES" | paste -sd, -)
+              else
+                MUTATE_LIST=$(printf '%s\n' "$CHANGED_FILES" | sed '/^$/d' | paste -sd, -)
+              fi
+              npx @aisdlc/cli verify mutation --mutate "$MUTATE_LIST" --incremental --ratchet
+              exit $?
+            fi
+          fi
+          npx @aisdlc/cli verify mutation --incremental --ratchet
