@@ -160,4 +160,22 @@ describe('Context Budget Rule & Rules/Skills Consistency (CHG-066)', () => {
     expect(extractStepNumbers(codeRules)).toEqual([1, 2, 3, 4, 5]);
     expect(extractStepNumbers(incrementSkill)).toEqual([1, 2, 3, 4, 5]);
   });
+
+  it.each<[string, string]>([
+    ['.agent/rules/ai-sdlc.md', readRepoFile('.agent/rules/ai-sdlc.md')],
+    ['STARTER_ANTIGRAVITY_RULES', STARTER_ANTIGRAVITY_RULES],
+  ])(
+    '%s starts with YAML frontmatter declaring trigger: always_on and a non-empty description (CHG-093)',
+    (label, content) => {
+      const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+      expect(match, `${label} must start with YAML frontmatter`).not.toBeNull();
+      const frontmatter = match?.[1] ?? '';
+      expect(frontmatter, `${label} frontmatter must declare trigger: always_on`).toMatch(
+        /^trigger:\s*always_on\s*$/m
+      );
+      expect(frontmatter, `${label} frontmatter must declare a non-empty description`).toMatch(
+        /^description:\s*\S+/m
+      );
+    }
+  );
 });
