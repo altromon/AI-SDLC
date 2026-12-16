@@ -28,7 +28,7 @@ tasks:
       - CrossIdeAgentTemplates.renderCursorAgentFile
     verification:
       method: automated-unit-test
-      command-or-criteria: pnpm run sync:agents && pnpm test -- tests/unit/agent-templates
+      command-or-criteria: pnpm run sync:agents && pnpm test -- packages/core/tests/agent-native-configs-drift.spec.ts packages/core/tests/chg-095-output-token-optimization.spec.ts
     assigned-to: agent-developer
     status: PENDING
 
@@ -45,12 +45,12 @@ tasks:
       - LeanSddScaffolding.scaffoldSddChange
     verification:
       method: automated-unit-test
-      command-or-criteria: pnpm test -- tests/unit/sdd-scaffold
+      command-or-criteria: pnpm test -- packages/core/tests/sdd-scaffold-citations.spec.ts packages/core/tests/chg-095-output-token-optimization.spec.ts
     assigned-to: agent-developer
     status: PENDING
 
   - id: TSK-095-03
-    title: Implement Targeted aisdlc verify quality --files with Workspace Path Confinement and Fail-Closed Diagnostics
+    title: Implement Targeted aisdlc verify quality --files with Strict Confinement, Baseline Guard, and Fail-Closed Diagnostics
     complexity: MEDIUM
     risk-level: MEDIUM
     autonomy-mode: HUMAN_REVIEW_PLAN
@@ -64,7 +64,7 @@ tasks:
       - TargetedQualityGate.runVerifyQuality
     verification:
       method: automated-unit-test
-      command-or-criteria: pnpm test -- tests/unit/quality-gate
+      command-or-criteria: pnpm test -- packages/core/tests/ast-quality-gate.spec.ts packages/core/tests/chg-095-quality-files.spec.ts packages/cli/tests/chg-095-quality-files-cli.spec.ts
     assigned-to: agent-developer
     status: PENDING
 
@@ -103,5 +103,5 @@ All tasks trace to `FR-095-OUTPUT-TOKEN-OPTIMIZATION-001`, `SB-095-NOMINAL-OUTPU
 | :--- | :--- | :---: | :--- |
 | `TSK-095-01` | Rules + `agent-templates.ts` (QA/Dev boundary, parameterized tests, deduplicated `agent-developer`, surgical `edit_file`, compact tabular audits) + `aisdlc sync` | `AUTONOMOUS` | `pnpm run sync:agents && pnpm test` |
 | `TSK-095-02` | Lean `templates/sdd/` + `scaffoldSddChange` compact pre-fill, contract-only `design.md`, `patch` sizing (`<= 2` files) | `AUTONOMOUS` | `pnpm test` |
-| `TSK-095-03` | `resolveTargetedQualityFiles`, `verifyQualityGate({ files })`, `aisdlc verify quality --files <paths...>` with fail-closed workspace confinement | `HUMAN_REVIEW_PLAN` | `pnpm test` + targeted `verify quality --files` |
+| `TSK-095-03` | `resolveTargetedQualityFiles`, `verifyQualityGate({ files })`, `aisdlc verify quality --files <paths...>` with lexical/realpath confinement (`isWithinRealRoot`), empty/unsupported/parse-error rejection, and `TARGETED_BASELINE_UPDATE_FORBIDDEN` guard | `HUMAN_REVIEW_PLAN` | `pnpm test -- packages/core/tests/ast-quality-gate.spec.ts packages/core/tests/chg-095-quality-files.spec.ts packages/cli/tests/chg-095-quality-files-cli.spec.ts` |
 | `TSK-095-04` | BDD scenarios (`sb-095-*`), cross-IDE drift tests, `check:fix`, `typecheck`, `verify:all` | `AUTONOMOUS` | `pnpm run verify:all` |

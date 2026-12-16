@@ -28,7 +28,7 @@ citations:
     digest: sha256:0d8a51ac746440bd6ac4b29fdea2ad79e18eca0d827fcd00dd58efeefd1aaea3
     comment: Primary use case driving output token optimization.
   - id: FR-095-OUTPUT-TOKEN-OPTIMIZATION-001
-    digest: sha256:13df277f17c45a22935a4d532e98c89ce6bb220ab52db2f29b05e345389ded2e
+    digest: sha256:0d72013d6c8abc2f26c6652341aa8d05e4fa27feba0b2d2fb79a74edc20815b2
     comment: Functional requirements across all four optimization levers.
 ---
 

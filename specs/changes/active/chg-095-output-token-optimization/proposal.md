@@ -10,7 +10,7 @@ citations:
     digest: sha256:0d8a51ac746440bd6ac4b29fdea2ad79e18eca0d827fcd00dd58efeefd1aaea3
     comment: Primary use case driving this increment.
   - id: FR-095-OUTPUT-TOKEN-OPTIMIZATION-001
-    digest: sha256:13df277f17c45a22935a4d532e98c89ce6bb220ab52db2f29b05e345389ded2e
+    digest: sha256:0d72013d6c8abc2f26c6652341aa8d05e4fa27feba0b2d2fb79a74edc20815b2
     comment: Normative requirements for all four optimization levers.
   - id: SB-095-NOMINAL-OUTPUT-TOKEN-OPTIMIZATION
     digest: sha256:7c3027d42e8bc33088566e3fe99ad30e1aed4f94861d6619d5485d6fdc681fda
@@ -19,7 +19,7 @@ citations:
     digest: sha256:def291d27443255886a3a50c7b53c3360b0434cce32c9a7c7c52356658dd37a3
     comment: Fail-closed confinement and violation rejection behaviour.
   - id: CMP-095-OUTPUT-TOKEN-OPTIMIZATION
-    digest: sha256:e27e8c9e916dcc808137a9e2659f86c338e14ecc0067138c569312c17bd59b27
+    digest: sha256:fde37bf41a81f0ba9cb0233061fd442fe13af929e7f1cd251876243cb4076f66
     comment: Target architecture component.
 ---
 

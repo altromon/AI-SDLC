@@ -33,7 +33,7 @@ citations:
     digest: sha256:0d8a51ac746440bd6ac4b29fdea2ad79e18eca0d827fcd00dd58efeefd1aaea3
     comment: Primary use case.
   - id: FR-095-OUTPUT-TOKEN-OPTIMIZATION-001
-    digest: sha256:13df277f17c45a22935a4d532e98c89ce6bb220ab52db2f29b05e345389ded2e
+    digest: sha256:0d72013d6c8abc2f26c6652341aa8d05e4fa27feba0b2d2fb79a74edc20815b2
     comment: Functional requirements (cited by ID).
   - id: SB-095-NOMINAL-OUTPUT-TOKEN-OPTIMIZATION
     digest: sha256:7c3027d42e8bc33088566e3fe99ad30e1aed4f94861d6619d5485d6fdc681fda
@@ -42,7 +42,7 @@ citations:
     digest: sha256:def291d27443255886a3a50c7b53c3360b0434cce32c9a7c7c52356658dd37a3
     comment: Fail-closed confinement and violation contract.
   - id: CMP-095-OUTPUT-TOKEN-OPTIMIZATION
-    digest: sha256:e27e8c9e916dcc808137a9e2659f86c338e14ecc0067138c569312c17bd59b27
+    digest: sha256:fde37bf41a81f0ba9cb0233061fd442fe13af929e7f1cd251876243cb4076f66
     comment: Implementing architecture component.
 ---
 
@@ -82,13 +82,18 @@ sequenceDiagram
   - Add optional `files?: string[]` (relative or absolute paths confined to `rootDir`).
 - `QualityGateResult` (`packages/core/src/types/index.ts`):
   - Add optional `targetErrors?: string[]` for fail-closed confinement/missing-file diagnostics.
-- `resolveTargetedQualityFiles(rootDir: string, files: string[]): { resolvedFiles: string[]; errors: string[] }` (`packages/core/src/verifiers/quality-gate.ts`):
-  - Normalizes each entry (supports comma-separated or repeated args), resolves against `rootDir`, validates confinement via `isSafeWithinRoot(absPath, rootDir)` and `safeRealpath(absPath)` (rejecting traversal and symlink escapes), verifies existence and `stat.isFile()`, and deduplicates resolved paths.
+- `resolveTargetedQualityFiles(rootDir: string, files: string[], supportedExtensions: readonly string[]): { resolvedFiles: string[]; errors: string[] }` (`packages/core/src/verifiers/quality-gate.ts`):
+  - Normalizes each entry (supports comma-separated or repeated args) and strips whitespace. If normalization yields 0 non-empty entries (e.g. `[]` or `["", " , "]`), returns `{ resolvedFiles: [], errors: ['TARGET_FILES_EMPTY: --files requires at least one valid workspace file path'] }`.
+  - Explicitly rejects `\0` null bytes, UNC paths (`\\server\share` / `//server/share`), and cross-drive or drive-relative Windows paths (`D:foo.ts`) with `PATH_OUTSIDE_WORKSPACE`.
+  - Computes `realRoot = fs.realpathSync(rootDir)` and validates lexical confinement (`isWithinRealRoot` with Windows case-insensitive comparison, reusing the pattern in `packages/core/src/verifiers/mutation-runner.ts:156-206`) **before** any `lstatSync`/`realpathSync` call so out-of-workspace probes never leak filesystem existence.
+  - Checks existence (`TARGET_FILE_NOT_FOUND`), resolves `fs.realpathSync` and re-validates `isWithinRealRoot` (rejecting symlink/junction escapes with `PATH_OUTSIDE_WORKSPACE`), verifies `stat.isFile()` (`TARGET_NOT_A_FILE`), verifies extension against `supportedExtensions` (`TARGET_FILE_UNSUPPORTED`), and deduplicates resolved paths.
 - `verifyQualityGate(options: QualityGateOptions): QualityGateResult`:
-  - When `options.files` is provided and non-empty:
-    - Calls `resolveTargetedQualityFiles(rootDir, options.files)`.
+  - When `options.files !== undefined`:
+    - If `options.updateBaseline` is truthy, fails closed immediately with `success: false`, `totalFiles: 0`, `targetErrors: ['TARGETED_BASELINE_UPDATE_FORBIDDEN: --files cannot be combined with --update-baseline']`, performing zero writes to `quality-baseline.json`.
+    - Calls `resolveTargetedQualityFiles(rootDir, options.files, policy.supported_extensions)`. Never falls back to full-repo scan when `options.files !== undefined`.
     - If `errors.length > 0`, returns immediately with `success: false`, `totalFiles: 0`, `targetErrors: errors` without scanning workspace directories.
-    - Otherwise scans ONLY `resolvedFiles` and skips workspace-wide coverage/UI scans unless `options.requireCoverageReport === true`.
+    - Otherwise scans ONLY `resolvedFiles` (surfacing parse errors as `TARGET_FILE_PARSE_ERROR` in `targetErrors` rather than silently returning `totalFunctions: 0, success: true`) and skips workspace-wide coverage/UI scans unless `options.requireCoverageReport === true`.
+  - Full CI `verify:all` / `verify:quality` MUST never pass `--files`.
 - `QualityVerifyOptions` (`packages/cli/src/commands/verify.ts`):
   - Add optional `files?: string[]`; forward to `verifyQualityGate`; print/emit `targetErrors` in console and JSON (`metric: 'target'`).
 - CLI flag (`packages/cli/src/index.ts`):
@@ -104,8 +109,9 @@ sequenceDiagram
   - Synchronized via `aisdlc sync` so `.agent/`, `.claude/`, `.cursor/`, and `.github/` maintain parity with zero duplicate directives.
 
 ## 3. Security & Error-Handling Invariants
-- **Workspace Path Confinement (`SB-095-FAIL-1-UNSCOPED-OR-BLOATED-ARTIFACTS`)**: Every path in `--files` MUST pass `isSafeWithinRoot` before and after `safeRealpath` resolution. Traversal (`..`), absolute paths outside `rootDir`, symlinks resolving outside `rootDir`, directories, and non-existent paths MUST fail closed (`exitCode: 1`) with deterministic diagnostic messages (`PATH_OUTSIDE_WORKSPACE` / `TARGET_FILE_NOT_FOUND` / `TARGET_NOT_A_FILE`) and zero disk mutations.
-- **Zero Governance Regression**: Omitting `--files` preserves full workspace quality gate behaviour identically.
+- **Workspace Path Confinement (`SB-095-FAIL-1-UNSCOPED-OR-BLOATED-ARTIFACTS`)**: Every path in `--files` MUST reject `\0` null bytes, UNC paths, and cross-drive/drive-relative paths, pass lexical `isWithinRealRoot` (Windows case-insensitive, matching `mutation-runner.ts:156-206`) **before** `lstatSync`/`realpathSync`, and pass post-`realpathSync` confinement (blocking symlinks/junctions escaping `realRoot`). Violations MUST fail closed (`exitCode: 1`, zero disk mutations) with deterministic codes: `TARGET_FILES_EMPTY`, `PATH_OUTSIDE_WORKSPACE`, `TARGET_FILE_NOT_FOUND`, `TARGET_NOT_A_FILE`, `TARGET_FILE_UNSUPPORTED`, or `TARGET_FILE_PARSE_ERROR`.
+- **Baseline Integrity Guard**: Combining `--files` (`options.files !== undefined`) with `--update-baseline` (`options.updateBaseline === true`) is strictly forbidden and MUST fail closed (`exitCode: 1`, `TARGETED_BASELINE_UPDATE_FORBIDDEN`) with zero writes to `quality-baseline.json`.
+- **Zero Governance Regression**: Omitting `--files` preserves full workspace quality gate behaviour identically; full CI `verify:all` / `verify:quality` MUST never pass `--files`.
 
 ## 4. License Policy Compliance (`license-policy.yaml`)
 - Zero new third-party dependencies introduced.
