@@ -4,6 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
+import yaml from 'js-yaml';
 import {
   STARTER_ANTIGRAVITY_RULES,
   STARTER_CURSOR_CORE_RULES,
@@ -160,4 +161,28 @@ describe('Context Budget Rule & Rules/Skills Consistency (CHG-066)', () => {
     expect(extractStepNumbers(codeRules)).toEqual([1, 2, 3, 4, 5]);
     expect(extractStepNumbers(incrementSkill)).toEqual([1, 2, 3, 4, 5]);
   });
+
+  it.each<[string, string]>([
+    ['.agent/rules/ai-sdlc.md', readRepoFile('.agent/rules/ai-sdlc.md')],
+    ['STARTER_ANTIGRAVITY_RULES', STARTER_ANTIGRAVITY_RULES],
+  ])(
+    '%s starts with YAML frontmatter declaring trigger: always_on and a non-empty description (CHG-093)',
+    (label, content) => {
+      const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+      expect(match, `${label} must start with YAML frontmatter`).not.toBeNull();
+      const parsed: unknown = yaml.load(match?.[1] ?? '');
+      expect(
+        parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed),
+        `${label} frontmatter must parse as a plain YAML object`
+      ).toBe(true);
+      const record = parsed as Record<string, unknown>;
+      expect(record.trigger, `${label} frontmatter must declare trigger: always_on`).toBe(
+        'always_on'
+      );
+      expect(
+        typeof record.description === 'string' && record.description.trim().length > 0,
+        `${label} frontmatter must declare a non-empty description`
+      ).toBe(true);
+    }
+  );
 });

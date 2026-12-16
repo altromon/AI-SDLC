@@ -488,4 +488,36 @@ describe('Agent Native Configs & Anti-Drift Governance Suite', () => {
     expect(deployedAuditor).toMatch(/Round.?2|2nd round/i);
     expect(deployedAdversary).toMatch(/Round.?2|2nd round/i);
   });
+
+  it('verifies agent-auditor mandates auditing every interactive UI control and blocking smoke-only or incomplete E2E tests (CHG-094)', async () => {
+    const { SPECIALIZED_AGENT_TEMPLATES } = await import('../src/init/index.js');
+    const auditorTemplate = SPECIALIZED_AGENT_TEMPLATES.find((a) => a.id === 'agent-auditor');
+    expect(auditorTemplate).toBeDefined();
+
+    const targets: Array<{ label: string; content: string }> = [
+      { label: 'SPECIALIZED_AGENT_TEMPLATES[agent-auditor]', content: auditorTemplate!.body },
+      { label: 'process/09_agent_protocols.md', content: fs.readFileSync(canonicalProtocolPath, 'utf-8') },
+      { label: '.agent/agents/agent-auditor.md', content: fs.readFileSync(path.join(rootDir, '.agent/agents/agent-auditor.md'), 'utf-8') },
+      { label: '.claude/agents/agent-auditor.md', content: fs.readFileSync(path.join(rootDir, '.claude/agents/agent-auditor.md'), 'utf-8') },
+      { label: '.claude/skills/agent-auditor/SKILL.md', content: fs.readFileSync(path.join(rootDir, '.claude/skills/agent-auditor/SKILL.md'), 'utf-8') },
+      { label: '.cursor/rules/agent-auditor.mdc', content: fs.readFileSync(path.join(rootDir, '.cursor/rules/agent-auditor.mdc'), 'utf-8') },
+      { label: '.github/agents/agent-auditor.agent.md', content: fs.readFileSync(path.join(rootDir, '.github/agents/agent-auditor.agent.md'), 'utf-8') },
+    ];
+
+    for (const { label, content } of targets) {
+      expect(content, `${label} must mandate auditing every interactive UI control`).toMatch(
+        /every interactive.*control|interactive.*control.*UI component/i
+      );
+      expect(content, `${label} must flag shallow smoke-only tests as [BLOCKING_DEFECT]`).toMatch(
+        /smoke[- ]only|GotoAsync/i
+      );
+      expect(content, `${label} must require Happy Path, Sad Path, and Boundary Values E2E coverage`).toMatch(
+        /Happy Path.*Sad Path.*Boundary Values/is
+      );
+      expect(content, `${label} must require all 4 UI states (Loading, Empty, Error, Nominal) in E2E coverage`).toMatch(
+        /Loading.*Empty.*Error.*Nominal/is
+      );
+      expect(content, `${label} must classify violations as [BLOCKING_DEFECT]`).toContain('[BLOCKING_DEFECT]');
+    }
+  });
 });

@@ -30,6 +30,7 @@ export interface QualityPolicy {
   require_function_unit_tests?: boolean;
   require_ui_component_tests?: boolean;
   verify_ui_driver_signatures?: boolean;
+  verify_ui_interactive_elements?: boolean;
   ui_component_patterns?: string[];
   ui_test_patterns?: string[];
   mutation_testing?: MutationTestingPolicy;
@@ -219,6 +220,7 @@ export interface QualityGateOptions {
   requireFunctionUnitTests?: boolean;
   requireUiComponentTests?: boolean;
   verifyUiDriverSignatures?: boolean;
+  verifyUiInteractiveElements?: boolean;
   baseline?: boolean | string;
   baselinePath?: string;
   updateBaseline?: boolean;
@@ -230,9 +232,23 @@ export interface UntestedFunctionItem {
   functionName: string;
 }
 
+export interface InteractiveUiElementGroup {
+  primaryId: string;
+  aliases: string[];
+}
+
+export interface InteractiveUiElementSummary {
+  interactiveCount: number;
+  elementIds: string[];
+  elementGroups: InteractiveUiElementGroup[];
+}
+
 export interface UntestedUiComponentItem {
   file: string;
   componentName: string;
+  interactiveElementCount?: number;
+  missingInteractiveActions?: boolean;
+  untestedElements?: string[];
 }
 
 export interface QualityGateResult {
