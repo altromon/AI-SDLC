@@ -7,7 +7,11 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import * as core from '../src/index.js';
-import { isEvidenceOnlyFollowupCommit } from '../src/pdac/validators-citations-evidence.js';
+import {
+  checkEvidenceResultsAndCompleteness,
+  isEvidenceOnlyFollowupCommit,
+  loadValidatedEvidenceJson,
+} from '../src/pdac/validators-citations-evidence.js';
 import {
   LIFECYCLE_SKILL_TEMPLATES,
   SPECIALIZED_AGENT_TEMPLATES,
@@ -419,5 +423,7 @@ describe('CHG-095 TSK-095-03: Targeted Quality Gate & Workspace Confinement', ()
     const fullGate = evaluateFullQualityGate(tmpDir, policy, { rootDir: tmpDir });
     expect(fullGate.totalFiles).toBeGreaterThanOrEqual(2);
     expect(isEvidenceOnlyFollowupCommit(tmpDir, 'reports/verification-evidence.json', '')).toBe(false);
+    expect(loadValidatedEvidenceJson(tmpDir, 'reports/missing.json', 'reports/missing.json', {} as never).diagnostics.length).toBeGreaterThan(0);
+    expect(checkEvidenceResultsAndCompleteness(tmpDir, 'reports/verification-evidence.json', { results: [] }, new Map())).toEqual([]);
   });
 });

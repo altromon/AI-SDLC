@@ -384,7 +384,7 @@ export function isEvidenceOnlyFollowupCommit(rootDir: string, evidenceRelPath: s
   }
 }
 
-function checkEvidenceResultsAndCompleteness(
+export function checkEvidenceResultsAndCompleteness(
   rootDir: string,
   rel: string,
   data: Record<string, unknown>,
@@ -398,7 +398,7 @@ function checkEvidenceResultsAndCompleteness(
   return diags;
 }
 
-function loadValidatedEvidenceJson(
+export function loadValidatedEvidenceJson(
   rootDir: string,
   evidenceRelPath: string,
   rel: string,
