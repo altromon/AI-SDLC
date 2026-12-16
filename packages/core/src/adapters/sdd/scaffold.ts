@@ -799,7 +799,7 @@ ${name}
   return proposalPath;
 }
 
-function buildSpecHeader(
+export function buildSpecHeader(
   canonicalId: string,
   profile: ChangeProfile,
   citationsYamlBlock: string

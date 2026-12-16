@@ -1331,7 +1331,7 @@ export interface TargetedQualityFilesResolution {
   errors: string[];
 }
 
-function normalizeTargetFileEntries(files: string[]): string[] {
+export function normalizeTargetFileEntries(files: string[]): string[] {
   const normalized: string[] = [];
   for (const entry of files) {
     if (typeof entry !== 'string') continue;
@@ -1343,7 +1343,7 @@ function normalizeTargetFileEntries(files: string[]): string[] {
   return normalized;
 }
 
-function hasUnsafeTargetPathSyntax(rawTarget: string): boolean {
+export function hasUnsafeTargetPathSyntax(rawTarget: string): boolean {
   if (rawTarget.includes('\0')) return true;
   if (rawTarget.startsWith('\\\\') || rawTarget.startsWith('//')) return true;
   if (/^[a-zA-Z]:(?![\\/])/.test(rawTarget)) return true;
@@ -1351,7 +1351,7 @@ function hasUnsafeTargetPathSyntax(rawTarget: string): boolean {
   return false;
 }
 
-function resolveRealTargetFile(
+export function resolveRealTargetFile(
   lexicalCandidate: string,
   rawTarget: string,
   realRoot: string
@@ -1369,7 +1369,7 @@ function resolveRealTargetFile(
   return { filePath: realCandidate };
 }
 
-function checkSupportedTargetFile(
+export function checkSupportedTargetFile(
   realCandidate: string,
   rawTarget: string,
   supportedExtensions: readonly string[]
@@ -1385,7 +1385,7 @@ function checkSupportedTargetFile(
   return { filePath: realCandidate };
 }
 
-function validateSingleTargetedFile(
+export function validateSingleTargetedFile(
   rawTarget: string,
   realRoot: string,
   supportedExtensions: readonly string[]
@@ -1404,7 +1404,7 @@ function validateSingleTargetedFile(
   return checkSupportedTargetFile(realRes.filePath!, rawTarget, supportedExtensions);
 }
 
-function collectValidatedTargetFiles(
+export function collectValidatedTargetFiles(
   entries: string[],
   realRoot: string,
   supportedExtensions: readonly string[]
@@ -1440,11 +1440,19 @@ export function resolveTargetedQualityFiles(
       errors: ['TARGET_FILES_EMPTY: --files requires at least one valid workspace file path'],
     };
   }
-  const realRoot = fs.realpathSync(rootDir);
+  let realRoot: string;
+  try {
+    realRoot = fs.realpathSync(rootDir);
+  } catch {
+    return {
+      resolvedFiles: [],
+      errors: [`WORKSPACE_ROOT_NOT_FOUND: Workspace root '${rootDir}' could not be resolved`],
+    };
+  }
   return collectValidatedTargetFiles(entries, realRoot, supportedExtensions);
 }
 
-function buildTargetedFailureResult(policy: QualityPolicy, targetErrors: string[]): QualityGateResult {
+export function buildTargetedFailureResult(policy: QualityPolicy, targetErrors: string[]): QualityGateResult {
   return {
     success: false,
     totalFiles: 0,
@@ -1462,7 +1470,7 @@ function buildTargetedFailureResult(policy: QualityPolicy, targetErrors: string[
   };
 }
 
-function evaluateResolvedTargetFiles(
+export function evaluateResolvedTargetFiles(
   resolvedFiles: string[],
   rootDir: string,
   policy: QualityPolicy
@@ -1479,7 +1487,7 @@ function evaluateResolvedTargetFiles(
   return { results, parseErrors };
 }
 
-function evaluateTargetedQualityGate(
+export function evaluateTargetedQualityGate(
   rootDir: string,
   policy: QualityPolicy,
   options: QualityGateOptions
@@ -1556,7 +1564,7 @@ export function buildQualityGateResult(
   };
 }
 
-function evaluateFullWorkspaceFiles(rootDir: string, policy: QualityPolicy): { results: AnalysisResult[]; totalFiles: number } {
+export function evaluateFullWorkspaceFiles(rootDir: string, policy: QualityPolicy): { results: AnalysisResult[]; totalFiles: number } {
   const allFiles = collectFilesToScan(rootDir, policy);
   const results: AnalysisResult[] = [];
   for (const file of allFiles) {
@@ -1569,7 +1577,7 @@ function evaluateFullWorkspaceFiles(rootDir: string, policy: QualityPolicy): { r
   return { results, totalFiles: allFiles.length };
 }
 
-function finalizeFullQualityBaseline(
+export function finalizeFullQualityBaseline(
   rootDir: string,
   policy: QualityPolicy,
   options: QualityGateOptions,
@@ -1589,16 +1597,15 @@ function finalizeFullQualityBaseline(
       untestedUiComponents,
     });
   }
-  const ratchetEval = evaluateRatchetIfActive(results, baselineFile, isRatchetModeActive(policy, options, fs.existsSync(baselineFile)));
+  const active = isRatchetModeActive(policy, options, fs.existsSync(baselineFile));
+  const ratchet = evaluateRatchetIfActive(results, baselineFile, active);
   return buildQualityGateResult(results, totalFiles, policy, coverageViolations, untestedFunctions, {
-    baselineViolationsCount: ratchetEval.baselineViolationsCount,
-    toleratedViolationsCount: ratchetEval.toleratedViolationsCount,
-    newViolationsCount: ratchetEval.newViolationsCount,
+    ...ratchet,
     untestedUiComponents,
   });
 }
 
-function evaluateFullQualityGate(
+export function evaluateFullQualityGate(
   rootDir: string,
   policy: QualityPolicy,
   options: QualityGateOptions

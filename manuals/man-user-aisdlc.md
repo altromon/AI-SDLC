@@ -73,6 +73,7 @@ use-cases-covered:
   - UC-087-POLYGLOT-MUTATION-ENGINES
   - UC-089-PR-LIFECYCLE-HANDOFF-TEMPLATE
   - UC-091-OPERATIONAL-MANUALS-AND-SITE
+  - UC-095-OUTPUT-TOKEN-OPTIMIZATION
   - UC-OBS-001
 supersedes: null
 superseded-by: null
@@ -284,6 +285,8 @@ AI-SDLC `v6.0.0` (`CMP-083-PDAC-V03-ENGINE`) implements **58 canonical diagnosti
   AI-SDLC auto-detects TypeScript/JavaScript, Python, Go, Rust, .NET, Java/JVM, and C/C++. Run `aisdlc doctor` to inspect detected toolchains and missing binaries.
 - **Why are edits to `main` or `release/*` blocked?**
   Commandment 1 of `AGENTS.md` and `.git/hooks/pre-commit` forbid direct edits/commits on protected branches. Always create a `feat/<CHG-ID>-*` or `task/*` branch first.
+- **How do I optimize output tokens during incremental development (`UC-095-OUTPUT-TOKEN-OPTIMIZATION`)?**
+  Use `aisdlc verify quality --files <paths...>` to run AST quality checks strictly on modified workspace-confined files (failing closed on traversal, missing targets, or `--update-baseline`), keep `design.md` contract-only with `patch` sizing `<= 2` files, and follow the non-overlapping QA/Dev test boundary (`agent-qa-engineer` owns BDD/E2E, `agent-developer` owns per-function unit tests).
 
 ---
 

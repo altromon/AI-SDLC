@@ -68,47 +68,47 @@ describe('CHG-095 CLI Contract: aisdlc verify quality --files', () => {
       label: '@invalid empty files array',
       files: [] as string[],
       updateBaseline: false,
-      mode: undefined,
+      enforceMode: undefined,
       code: 'TARGET_FILES_EMPTY',
     },
     {
       label: '@security traversal ../outside.ts',
       files: ['../outside.ts'],
       updateBaseline: false,
-      mode: undefined,
+      enforceMode: undefined,
       code: 'PATH_OUTSIDE_WORKSPACE',
     },
     {
       label: '@invalid missing file',
       files: ['src/missing.ts'],
       updateBaseline: false,
-      mode: undefined,
+      enforceMode: undefined,
       code: 'TARGET_FILE_NOT_FOUND',
     },
     {
       label: '@invalid unsupported extension README.md',
       files: ['README.md'],
       updateBaseline: false,
-      mode: undefined,
+      enforceMode: undefined,
       code: 'TARGET_FILE_UNSUPPORTED',
     },
     {
       label: '@security --files + --update-baseline',
       files: ['src/a.ts'],
       updateBaseline: true,
-      mode: undefined,
+      enforceMode: undefined,
       code: 'TARGETED_BASELINE_UPDATE_FORBIDDEN',
     },
     {
       label: '@invalid targetErrors overrides --mode PERMISSIVE',
       files: ['src/missing.ts'],
       updateBaseline: false,
-      mode: 'PERMISSIVE',
+      enforceMode: 'PERMISSIVE',
       code: 'TARGET_FILE_NOT_FOUND',
     },
   ])(
     '$label fails closed (returns false) with diagnostic $code',
-    ({ files, updateBaseline, mode, code }) => {
+    ({ files, updateBaseline, enforceMode, code }) => {
       const tmpDir = createCliTempWorkspace();
       const baselinePath = path.join(tmpDir, 'quality-baseline.json');
       const baselineContent = JSON.stringify({ version: '1.0.0', violations: [] });
@@ -121,9 +121,9 @@ describe('CHG-095 CLI Contract: aisdlc verify quality --files', () => {
         files,
         updateBaseline,
         baseline: baselinePath,
-        mode,
+        enforceMode,
         json: true,
-      } as Parameters<typeof runVerifyQuality>[0]);
+      });
 
       expect(ok).toBe(false);
       expect(fs.readFileSync(baselinePath, 'utf-8')).toBe(baselineContent);

@@ -15,6 +15,7 @@ import {
   STARTER_ANTIGRAVITY_TESTING_RULES,
   STARTER_CURSOR_QUALITY_RULES,
   STARTER_CURSOR_TESTING_RULES,
+  createDefaultQualityPolicy,
   renderAntigravityAgentFile,
   renderClaudeAgentFile,
   renderCopilotAgentFile,
@@ -23,6 +24,22 @@ import {
   verifyQualityGate,
   type QualityGateResult,
 } from '../src/index.js';
+import { buildSpecHeader } from '../src/adapters/sdd/scaffold.js';
+import {
+  buildTargetedFailureResult,
+  checkSupportedTargetFile,
+  collectValidatedTargetFiles,
+  evaluateFullQualityGate,
+  evaluateFullWorkspaceFiles,
+  evaluateResolvedTargetFiles,
+  evaluateTargetedQualityGate,
+  finalizeFullQualityBaseline,
+  hasUnsafeTargetPathSyntax,
+  normalizeTargetFileEntries,
+  resolveRealTargetFile,
+  resolveTargetedQualityFiles,
+  validateSingleTargetedFile,
+} from '../src/verifiers/quality-gate.js';
 
 const ROOT_DIR = path.resolve(__dirname, '../../..');
 
@@ -330,15 +347,75 @@ describe('CHG-095 TSK-095-03: Targeted Quality Gate & Workspace Confinement', ()
     const gateRes = verifyQualityGate({
       rootDir: tmpDir,
       policyPath,
-      enforceMode: 'PERMISSIVE',
+      thresholds: { enforce_mode: 'PERMISSIVE' },
       files: ['src/missing.ts'],
-    } as Parameters<typeof verifyQualityGate>[0]) as QualityGateResult & {
-      targetErrors?: string[];
-    };
+    });
 
     expect(gateRes.success).toBe(false);
     expect((gateRes.targetErrors ?? []).some((e) => e.includes('TARGET_FILE_NOT_FOUND'))).toBe(
       true
     );
+  });
+
+  it('directly covers buildSpecHeader and all targeted/full quality-gate helpers (including WORKSPACE_ROOT_NOT_FOUND)', () => {
+    const header = buildSpecHeader('CHG-095', 'minor', '  - id: FR-095-001');
+    expect(header).toContain('id: SPEC-CHG-095');
+    expect(header).toContain('citations:');
+
+    expect(normalizeTargetFileEntries([' src/a.ts, src/b.ts ', ''])).toEqual(['src/a.ts', 'src/b.ts']);
+    expect(hasUnsafeTargetPathSyntax('\\\\server\\share\\x.ts')).toBe(true);
+    expect(hasUnsafeTargetPathSyntax('src/valid.ts')).toBe(false);
+
+    const missingRootRes = resolveTargetedQualityFiles(
+      path.join(os.tmpdir(), 'chg-095-nonexistent-root-xyz'),
+      ['src/valid.ts'],
+      ['.ts']
+    );
+    expect(missingRootRes.resolvedFiles).toEqual([]);
+    expect(missingRootRes.errors.some((e) => e.includes('WORKSPACE_ROOT_NOT_FOUND'))).toBe(true);
+
+    const tmpDir = createTempWorkspace();
+    const realRoot = fs.realpathSync(tmpDir);
+    const validAbs = path.join(realRoot, 'src', 'valid.ts');
+    const policy = createDefaultQualityPolicy();
+
+    expect(resolveRealTargetFile(validAbs, 'src/valid.ts', realRoot).filePath).toBe(validAbs);
+    expect(checkSupportedTargetFile(validAbs, 'src/valid.ts', ['.ts']).filePath).toBe(validAbs);
+    expect(validateSingleTargetedFile('src/valid.ts', realRoot, ['.ts']).filePath).toBe(validAbs);
+    expect(collectValidatedTargetFiles(['src/valid.ts'], realRoot, ['.ts']).resolvedFiles).toEqual([
+      validAbs,
+    ]);
+
+    const failRes = buildTargetedFailureResult(policy, ['TARGET_FILE_NOT_FOUND: x']);
+    expect(failRes.success).toBe(false);
+    expect(failRes.violations).toEqual([]);
+
+    const evalTargets = evaluateResolvedTargetFiles([validAbs], tmpDir, policy);
+    expect(evalTargets.parseErrors).toEqual([]);
+    expect(evalTargets.results.length).toBeGreaterThan(0);
+
+    const targetedGate = evaluateTargetedQualityGate(tmpDir, policy, {
+      rootDir: tmpDir,
+      files: ['src/valid.ts'],
+    });
+    expect(targetedGate.success).toBe(true);
+
+    const fullFiles = evaluateFullWorkspaceFiles(tmpDir, policy);
+    expect(fullFiles.totalFiles).toBeGreaterThanOrEqual(2);
+
+    const finalized = finalizeFullQualityBaseline(
+      tmpDir,
+      policy,
+      { rootDir: tmpDir },
+      evalTargets.results,
+      1,
+      [],
+      [],
+      []
+    );
+    expect(finalized.totalFiles).toBe(1);
+
+    const fullGate = evaluateFullQualityGate(tmpDir, policy, { rootDir: tmpDir });
+    expect(fullGate.totalFiles).toBeGreaterThanOrEqual(2);
   });
 });
