@@ -1,25 +1,37 @@
 /**
  * RED Phase Unit & Contract Tests — Deterministic Polyglot UI and E2E Modality Test Gate
  * Traceability: FR-063-UI-E2E-MODALITY-GATE-001, UC-063-UI-E2E-MODALITY-GATE, CMP-063-UI-E2E-MODALITY-GATE
- * Task: TSK-063-001
+ * Tasks: TSK-063-001, TSK-094-001
  */
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { describe, expect, it } from 'vitest';
 import {
+  auditUiComponents,
   createDefaultQualityPolicy,
+  evaluateUiComponentCoverage,
   extractUiComponentName,
   isUiComponentTested,
   verifyQualityGate,
 } from '../src/verifiers/quality-gate.js';
 import {
+  INTERACTIVE_DRIVER_ACTIONS,
   detectUiComponentModality,
+  extractInteractiveUiElements,
+  extractOpeningTags,
+  extractTestableElementGroup,
+  hasInteractiveDriverAction,
   hasModalityDriverSignature,
   inferFallbackUiModality,
+  isDynamicAttributeValue,
+  isInteractiveOpeningTag,
   isUiComponentFile,
   isUiTestFile,
+  matchesElementIdentifier,
   stripTestComments,
+  stripTestCommentsAndStrings,
+  stripUiMarkupComments,
 } from '../src/verifiers/test-discovery.js';
 
 function createTempWorkspace(prefix: string): string {
@@ -504,6 +516,590 @@ describe('FR-063-UI-E2E-MODALITY-GATE-001 / CMP-063-UI-E2E-MODALITY-GATE: Determ
       } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
       }
+    });
+  });
+
+  describe('CHG-094: Exhaustive UI Interactive-Element E2E Coverage Gate (TSK-094-001)', () => {
+    it('enables verify_ui_interactive_elements by default in createDefaultQualityPolicy()', () => {
+      const policy = createDefaultQualityPolicy();
+      expect(policy.verify_ui_interactive_elements).toBe(true);
+    });
+
+    describe('1:1 Unit Tests for Exported Interactive UI Helpers', () => {
+      it('stripUiMarkupComments strips Razor, HTML/XML, block/JSX, and line comments while preserving URLs and linear performance', () => {
+        const markup = [
+          '@* <button data-testid="razor-commented">Hidden</button> *@',
+          '<!-- <input id="html-commented" /> -->',
+          '{/* <button data-testid="jsx-commented">Hidden</button> */}',
+          '// <button data-testid="line-commented">Hidden</button>',
+          '<a href="https://example.com/docs" data-testid="docs-link">Docs</a>',
+          '<button data-testid="active-btn">Click</button>',
+        ].join('\n');
+
+        const cleaned = stripUiMarkupComments(markup);
+        expect(cleaned).not.toContain('razor-commented');
+        expect(cleaned).not.toContain('html-commented');
+        expect(cleaned).not.toContain('jsx-commented');
+        expect(cleaned).not.toContain('line-commented');
+        expect(cleaned).toContain('https://example.com/docs');
+        expect(cleaned).toContain('docs-link');
+        expect(cleaned).toContain('active-btn');
+
+        const start = performance.now();
+        const longInput = `${'<!-- comment -->\n'.repeat(5000)}<button data-testid="ok">OK</button>`;
+        const longCleaned = stripUiMarkupComments(longInput);
+        expect(performance.now() - start).toBeLessThan(150);
+        expect(longCleaned).toContain('ok');
+      });
+
+      it('stripTestCommentsAndStrings neutralizes quoted string literals and comments while keeping real calls and unquoted YAML keys', () => {
+        const spoofedTs = [
+          '// await page.click("#fake");',
+          "test('should .click(x) and .ClickAsync(y)', async ({ page }) => {",
+          '  const fake = ".FillAsync(\'email\')";',
+          '  const template = `.selectOption("role")`;',
+          '  const verbatim = @"page.PressAsync(""Enter"")";',
+          "  await page.goto('http://localhost:5000/orders');",
+          '});',
+        ].join('\n');
+
+        const strippedTs = stripTestCommentsAndStrings(spoofedTs);
+        expect(strippedTs).not.toContain('.click(');
+        expect(strippedTs).not.toContain('.ClickAsync(');
+        expect(strippedTs).not.toContain('.FillAsync(');
+        expect(strippedTs).not.toContain('.selectOption(');
+        expect(strippedTs).not.toContain('.PressAsync(');
+        expect(strippedTs).toContain('page.goto(');
+
+        const maestroYaml = [
+          'appId: com.example.app',
+          '---',
+          '- tapOn: "login-submit"',
+          '- inputText: "alice@example.com"',
+        ].join('\n');
+        const strippedYaml = stripTestCommentsAndStrings(maestroYaml);
+        expect(strippedYaml).toContain('tapOn:');
+        expect(strippedYaml).toContain('inputText:');
+      });
+
+      it('extractOpeningTags handles JSX arrow attributes, brace depth, generics exclusion, and malformed tags linearly (ADV-CHG-094-003)', () => {
+        const tsx = [
+          'const items: Array<Button> = [];',
+          'const opts: List<Select> = [];',
+          'const map: Map<string, Modal> = new Map();',
+          'export function OrderForm() {',
+          '  return (',
+          '    <form data-testid="order-form">',
+          '      <button onClick={() => handleSubmit()} disabled={count > 0} data-testid="submit-order">Submit</button>',
+          '      <table className="summary"><tbody><tr><td>Total</td></tr></tbody></table>',
+          '    </form>',
+          '  );',
+          '}',
+        ].join('\n');
+
+        const tags = extractOpeningTags(tsx);
+        expect(tags.some((t) => t.includes('data-testid="submit-order"') && t.includes('onClick={() => handleSubmit()}'))).toBe(true);
+        expect(tags.some((t) => /^<Button\b/.test(t))).toBe(false);
+        expect(tags.some((t) => /^<Select\b/.test(t))).toBe(false);
+        expect(tags.some((t) => /^<Modal\b/.test(t))).toBe(false);
+        expect(tags.some((t) => t.startsWith('</'))).toBe(false);
+
+        const start = performance.now();
+        const malformed = '<button data-testid="unclosed" '.repeat(3000);
+        const malformedTags = extractOpeningTags(malformed);
+        expect(performance.now() - start).toBeLessThan(150);
+        expect(Array.isArray(malformedTags)).toBe(true);
+      });
+
+      it('isInteractiveOpeningTag enforces case-insensitive HTML, case-sensitive PascalCase controls, and interactive event bindings', () => {
+        expect(isInteractiveOpeningTag('<button type="submit">')).toBe(true);
+        expect(isInteractiveOpeningTag('<BUTTON id="save">')).toBe(true);
+        expect(isInteractiveOpeningTag('<input name="email" />')).toBe(true);
+        expect(isInteractiveOpeningTag('<select id="country">')).toBe(true);
+        expect(isInteractiveOpeningTag('<textarea name="notes">')).toBe(true);
+        expect(isInteractiveOpeningTag('<form id="checkout">')).toBe(true);
+        expect(isInteractiveOpeningTag('<a href="/orders">')).toBe(true);
+        expect(isInteractiveOpeningTag('<a name="anchor-only">')).toBe(false);
+
+        // Case-sensitive PascalCase Blazor/BootstrapBlazor & XAML controls vs display-only HTML <table>
+        expect(isInteractiveOpeningTag('<Table TItem="Order" data-testid="orders-table">')).toBe(true);
+        expect(isInteractiveOpeningTag('<table class="table">')).toBe(false);
+        expect(isInteractiveOpeningTag('<EditForm Model="@model" id="edit-order">')).toBe(true);
+        expect(isInteractiveOpeningTag('<InputText id="customer-name" />')).toBe(true);
+        expect(isInteractiveOpeningTag('<BootstrapInput id="sku-input" />')).toBe(true);
+        expect(isInteractiveOpeningTag('<TextBox x:Name="UsernameBox" />')).toBe(true);
+        expect(isInteractiveOpeningTag('<ComboBox AutomationProperties.AutomationId="RoleSelector" />')).toBe(true);
+
+        // Interactive event bindings on non-interactive tags
+        expect(isInteractiveOpeningTag('<div @onclick="OpenDrawer" data-testid="drawer-trigger">')).toBe(true);
+        expect(isInteractiveOpeningTag('<span onClick={() => selectRow()} data-testid="row-action">')).toBe(true);
+        expect(isInteractiveOpeningTag('<div class="card">')).toBe(false);
+      });
+
+      it('isDynamicAttributeValue filters Razor mid-string interpolations and JS/template expressions while keeping static IDs (ADV-CHG-094-004)', () => {
+        expect(isDynamicAttributeValue('data-testid', 'delete-row-@item.Id')).toBe(true);
+        expect(isDynamicAttributeValue('id', 'row-@i')).toBe(true);
+        expect(isDynamicAttributeValue('data-testid', '@modelId')).toBe(true);
+        expect(isDynamicAttributeValue('data-testid', '{dynamicId}')).toBe(true);
+        expect(isDynamicAttributeValue('id', '${itemId}')).toBe(true);
+        expect(isDynamicAttributeValue('name', '{{fieldName}}')).toBe(true);
+        expect(isDynamicAttributeValue('data-testid', 'submit-order')).toBe(false);
+        expect(isDynamicAttributeValue('id', 'email-confirm')).toBe(false);
+        expect(isDynamicAttributeValue('x:Name', 'SaveButton')).toBe(false);
+        expect(isDynamicAttributeValue('aria-label', 'Contact support@example.com')).toBe(false);
+      });
+
+      it('extractTestableElementGroup extracts deduplicated aliases in canonical precedence order (ADV-CHG-094-002)', () => {
+        const multiAttrTag =
+          '<input aria-label="Customer Email" name="email" id="email-input" data-testid="checkout-email" />';
+        expect(extractTestableElementGroup(multiAttrTag)).toEqual({
+          primaryId: 'checkout-email',
+          aliases: ['checkout-email', 'email-input', 'email', 'Customer Email'],
+        });
+
+        const xamlTag =
+          '<Button x:Name="SaveBtn" AutomationProperties.AutomationId="SaveOrderButton" Content="Save" />';
+        expect(extractTestableElementGroup(xamlTag)).toEqual({
+          primaryId: 'SaveOrderButton',
+          aliases: ['SaveOrderButton', 'SaveBtn'],
+        });
+
+        const dynamicOnlyTag = '<button data-testid="delete-row-@item.Id">Delete</button>';
+        expect(extractTestableElementGroup(dynamicOnlyTag)).toBeNull();
+
+        const mixedDynamicAndStaticTag =
+          '<button data-testid="delete-row-@item.Id" aria-label="Delete Order">Delete</button>';
+        expect(extractTestableElementGroup(mixedDynamicAndStaticTag)).toEqual({
+          primaryId: 'Delete Order',
+          aliases: ['Delete Order'],
+        });
+      });
+
+      it('extractInteractiveUiElements summarizes interactive count, primary IDs, and alias groups across Razor, TSX, and XAML', () => {
+        const tsx = [
+          'const refs: Array<Button> = [];',
+          'export function CheckoutView() {',
+          '  return (',
+          '    <div>',
+          '      {/* <button data-testid="commented-out-btn">Nope</button> */}',
+          '      <table className="totals"><tr><td>$10</td></tr></table>',
+          '      <button onClick={() => handleSubmit()} data-testid="submit-order" id="btn-submit">Pay</button>',
+          '    </div>',
+          '  );',
+          '}',
+        ].join('\n');
+
+        const summary = extractInteractiveUiElements(tsx);
+        expect(summary.interactiveCount).toBe(1);
+        expect(summary.elementIds).toEqual(['submit-order']);
+        expect(summary.elementGroups).toEqual([
+          { primaryId: 'submit-order', aliases: ['submit-order', 'btn-submit'] },
+        ]);
+      });
+
+      it('hasInteractiveDriverAction detects real driver actions per modality and rejects smoke-only, comments, and string spoofing (ADV-CHG-094-001)', () => {
+        expect(INTERACTIVE_DRIVER_ACTIONS.web).toBeInstanceOf(RegExp);
+        expect(INTERACTIVE_DRIVER_ACTIONS.desktop).toBeInstanceOf(RegExp);
+        expect(INTERACTIVE_DRIVER_ACTIONS.console).toBeInstanceOf(RegExp);
+        expect(INTERACTIVE_DRIVER_ACTIONS.mobile).toBeInstanceOf(RegExp);
+
+        // Web: real actions vs smoke-only vs string spoof
+        expect(hasInteractiveDriverAction('await Page.GetByTestId("save").ClickAsync();', 'web')).toBe(true);
+        expect(hasInteractiveDriverAction('await page.getByTestId("email").fill("a@b.com");', 'web')).toBe(true);
+        expect(hasInteractiveDriverAction('await Page.GotoAsync("http://localhost:5000/orders");', 'web')).toBe(false);
+        expect(
+          hasInteractiveDriverAction(
+            "test('should .click(x) and .ClickAsync(y)', async ({ page }) => { await page.goto('http://localhost:5000'); });",
+            'web'
+          )
+        ).toBe(false);
+
+        // Desktop: FlaUI interactive actions vs Launch-only
+        expect(hasInteractiveDriverAction('window.FindFirstDescendant(cf => cf.ByAutomationId("SaveBtn")).Click();', 'desktop')).toBe(true);
+        expect(hasInteractiveDriverAction('Application.Launch("app.exe"); var title = window.Title;', 'desktop')).toBe(false);
+
+        // Console: real invocation vs comment
+        expect(hasInteractiveDriverAction("execFileSync('node', ['cli.js', 'verify']);", 'console')).toBe(true);
+        expect(hasInteractiveDriverAction('// execFileSync("node", ["cli.js"])', 'console')).toBe(false);
+
+        // Mobile: Maestro unquoted YAML keys and Flutter WidgetTester
+        expect(hasInteractiveDriverAction('appId: com.example.app\n---\n- tapOn: "login-btn"\n- inputText: "user"', 'mobile')).toBe(true);
+        expect(hasInteractiveDriverAction('appId: com.example.app\n---\n- assertVisible: "HomeScreen"', 'mobile')).toBe(false);
+      });
+
+      it('matchesElementIdentifier enforces token boundaries to block substring collisions (ADV-CHG-094-004)', () => {
+        const testBody = 'await page.getByTestId("email-confirm").fill("a@b.com");';
+        expect(matchesElementIdentifier(testBody, 'email-confirm')).toBe(true);
+        expect(matchesElementIdentifier(testBody, 'email')).toBe(false);
+
+        const saveBody = 'await page.locator("#save-draft").click();';
+        expect(matchesElementIdentifier(saveBody, 'save-draft')).toBe(true);
+        expect(matchesElementIdentifier(saveBody, 'save')).toBe(false);
+      });
+
+      it('evaluateUiComponentCoverage evaluates alias groups, smoke-only failures, display-only pass, and opt-out directly', () => {
+        const multiAttrComponent =
+          '<form data-testid="login-form"><input data-testid="email-input" id="email" name="userEmail" aria-label="Email" /><button data-testid="submit-btn">Go</button></form>';
+
+        // Multi-attribute control covered via getByTestId alias (ADV-CHG-094-002)
+        const fullPass = evaluateUiComponentCoverage(
+          'LoginForm',
+          [
+            {
+              relPath: 'tests/e2e/login-form.e2e.ts',
+              content: [
+                "import { test } from '@playwright/test';",
+                "test('LoginForm interactive', async ({ page }) => {",
+                "  await page.goto('http://localhost:3000/login');",
+                "  await page.getByTestId('login-form').isVisible();",
+                "  await page.getByTestId('email-input').fill('alice@example.com');",
+                "  await page.getByTestId('submit-btn').click();",
+                '});',
+              ].join('\n'),
+            },
+          ],
+          'web',
+          true,
+          { componentContent: multiAttrComponent, verifyInteractiveElements: true }
+        );
+        expect(fullPass.tested).toBe(true);
+
+        // Missing submit-btn reports only primaryId
+        const partialFail = evaluateUiComponentCoverage(
+          'LoginForm',
+          [
+            {
+              relPath: 'tests/e2e/login-form.e2e.ts',
+              content: [
+                "import { test } from '@playwright/test';",
+                "test('LoginForm partial', async ({ page }) => {",
+                "  await page.getByTestId('login-form').isVisible();",
+                "  await page.getByLabel('Email').fill('alice@example.com');",
+                '});',
+              ].join('\n'),
+            },
+          ],
+          'web',
+          true,
+          { componentContent: multiAttrComponent, verifyInteractiveElements: true }
+        );
+        expect(partialFail.tested).toBe(false);
+        expect(partialFail.missingInteractiveActions).toBeFalsy();
+        expect(partialFail.untestedElements).toEqual(['submit-btn']);
+
+        // Opt-out disables interactive checks
+        const optOutPass = evaluateUiComponentCoverage(
+          'LoginForm',
+          [
+            {
+              relPath: 'tests/e2e/login-form.e2e.ts',
+              content: "import { test } from '@playwright/test'; test('LoginForm', async ({ page }) => { await page.goto('http://localhost:3000'); });",
+            },
+          ],
+          'web',
+          true,
+          { componentContent: multiAttrComponent, verifyInteractiveElements: false }
+        );
+        expect(optOutPass.tested).toBe(true);
+      });
+    });
+
+    describe('End-to-End Quality Gate Contracts (auditUiComponents & verifyQualityGate)', () => {
+      it('rejects Blazor .razor component with multiple interactive controls when only a shallow Page.GotoAsync smoke test exists, and passes with full Playwright E2E coverage', () => {
+        const tmpDir = createTempWorkspace('ai-sdlc-chg094-blazor-');
+        try {
+          writeWorkspaceFile(
+            tmpDir,
+            'quality-policy.yaml',
+            [
+              'version: "1.0"',
+              'project: "Blazor Orders App"',
+              'enforcement_mode: "STRICT"',
+              'scope:',
+              '  target_directories: ["src"]',
+            ].join('\n')
+          );
+
+          writeWorkspaceFile(
+            tmpDir,
+            'src/Pages/OrdersPage.razor',
+            [
+              '@page "/orders"',
+              '@* <button data-testid="commented-razor-btn">Ignored</button> *@',
+              '<EditForm Model="@order" data-testid="orders-form">',
+              '  <InputText @bind-Value="order.Customer" data-testid="customer-input" />',
+              '  <BootstrapInput @bind-Value="order.Notes" id="notes-input" />',
+              '  <button type="submit" data-testid="save-order-btn">Save</button>',
+              '</EditForm>',
+              '<Table TItem="OrderItem" data-testid="orders-table" />',
+              '<div @onclick="RefreshOrders" data-testid="refresh-orders-trigger">Refresh</div>',
+              '<button data-testid="delete-row-@item.Id">Delete</button>',
+            ].join('\n')
+          );
+
+          // 1. Shallow smoke-only Page.GotoAsync test -> MUST FAIL
+          writeWorkspaceFile(
+            tmpDir,
+            'tests/e2e/OrdersPageTests.cs',
+            [
+              'using Microsoft.Playwright;',
+              '[Trait("Component", "OrdersPage")]',
+              'public class OrdersPageTests {',
+              '  public async Task OrdersPage_Loads() {',
+              '    await Page.GotoAsync("http://localhost:5000/orders");',
+              '  }',
+              '}',
+            ].join('\n')
+          );
+
+          const smokeBlocked = verifyQualityGate({ rootDir: tmpDir, requireCoverageReport: false });
+          expect(smokeBlocked.success).toBe(false);
+          expect(smokeBlocked.untestedUiComponents).toHaveLength(1);
+          expect(smokeBlocked.untestedUiComponents[0]).toMatchObject({
+            file: 'src/Pages/OrdersPage.razor',
+            componentName: 'OrdersPage',
+            missingInteractiveActions: true,
+          });
+          expect(smokeBlocked.untestedUiComponents[0].interactiveElementCount).toBe(7);
+          expect(smokeBlocked.untestedUiComponents[0].untestedElements).toEqual([
+            'orders-form',
+            'customer-input',
+            'notes-input',
+            'save-order-btn',
+            'orders-table',
+            'refresh-orders-trigger',
+          ]);
+
+          // 2. Full Playwright E2E test exercising interactive actions & all static identifiers -> MUST PASS
+          writeWorkspaceFile(
+            tmpDir,
+            'tests/e2e/OrdersPageTests.cs',
+            [
+              'using Microsoft.Playwright;',
+              '[Trait("Component", "OrdersPage")]',
+              'public class OrdersPageTests {',
+              '  public async Task OrdersPage_InteractiveWorkflow() {',
+              '    await Page.GotoAsync("http://localhost:5000/orders");',
+              '    await Page.GetByTestId("orders-form").IsVisibleAsync();',
+              '    await Page.GetByTestId("customer-input").FillAsync("Acme Corp");',
+              '    await Page.Locator("#notes-input").FillAsync("Urgent delivery");',
+              '    await Page.GetByTestId("save-order-btn").ClickAsync();',
+              '    await Page.GetByTestId("orders-table").IsVisibleAsync();',
+              '    await Page.GetByTestId("refresh-orders-trigger").ClickAsync();',
+              '  }',
+              '}',
+            ].join('\n')
+          );
+
+          const fullPassed = verifyQualityGate({ rootDir: tmpDir, requireCoverageReport: false });
+          expect(fullPassed.untestedUiComponents).toEqual([]);
+          expect(fullPassed.success).toBe(true);
+        } finally {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+      });
+
+      it('blocks ADV-CHG-094-001 string-literal spoofing and ADV-CHG-094-004 substring collision in verifyQualityGate', () => {
+        const tmpDir = createTempWorkspace('ai-sdlc-chg094-adv-');
+        try {
+          writeWorkspaceFile(
+            tmpDir,
+            'quality-policy.yaml',
+            [
+              'version: "1.0"',
+              'project: "Adversarial UI Gate App"',
+              'enforcement_mode: "STRICT"',
+              'scope:',
+              '  target_directories: ["src"]',
+            ].join('\n')
+          );
+
+          writeWorkspaceFile(
+            tmpDir,
+            'src/components/SignupForm.tsx',
+            [
+              'export function SignupForm() {',
+              '  return (',
+              '    <form data-testid="signup-form">',
+              '      <input data-testid="email" />',
+              '      <input data-testid="email-confirm" />',
+              '    </form>',
+              '  );',
+              '}',
+            ].join('\n')
+          );
+
+          // ADV-CHG-094-001: string-literal spoofing with Page.GotoAsync
+          writeWorkspaceFile(
+            tmpDir,
+            'tests/e2e/signup-form.e2e.ts',
+            [
+              "import { test } from '@playwright/test';",
+              "test('SignupForm should .click(x) on signup-form email email-confirm', async ({ page }) => {",
+              "  await page.goto('http://localhost:3000/signup');",
+              '});',
+            ].join('\n')
+          );
+
+          const spoofBlocked = verifyQualityGate({ rootDir: tmpDir, requireCoverageReport: false });
+          expect(spoofBlocked.success).toBe(false);
+          expect(spoofBlocked.untestedUiComponents[0].missingInteractiveActions).toBe(true);
+
+          // ADV-CHG-094-004: real click/fill on email-confirm only must NOT cover "email"
+          writeWorkspaceFile(
+            tmpDir,
+            'tests/e2e/signup-form.e2e.ts',
+            [
+              "import { test } from '@playwright/test';",
+              "test('SignupForm partial', async ({ page }) => {",
+              "  await page.goto('http://localhost:3000/signup');",
+              "  await page.getByTestId('signup-form').isVisible();",
+              "  await page.getByTestId('email-confirm').fill('user@example.com');",
+              '});',
+            ].join('\n')
+          );
+
+          const collisionBlocked = verifyQualityGate({ rootDir: tmpDir, requireCoverageReport: false });
+          expect(collisionBlocked.success).toBe(false);
+          expect(collisionBlocked.untestedUiComponents[0].untestedElements).toEqual(['email']);
+        } finally {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+      });
+
+      it('enforces XAML x:Name / AutomationProperties.AutomationId and Maestro YAML unquoted tapOn:/inputText:', () => {
+        const tmpDir = createTempWorkspace('ai-sdlc-chg094-xaml-maestro-');
+        try {
+          writeWorkspaceFile(
+            tmpDir,
+            'quality-policy.yaml',
+            [
+              'version: "1.0"',
+              'project: "Desktop & Mobile App"',
+              'enforcement_mode: "STRICT"',
+              'scope:',
+              '  target_directories: ["src"]',
+            ].join('\n')
+          );
+
+          writeWorkspaceFile(
+            tmpDir,
+            'src/windows/OrderDialog.xaml',
+            [
+              '<Window x:Class="OrderDialog">',
+              '  <TextBox x:Name="CustomerBox" />',
+              '  <Button AutomationProperties.AutomationId="ConfirmOrderBtn" Content="Confirm" />',
+              '</Window>',
+            ].join('\n')
+          );
+
+          writeWorkspaceFile(
+            tmpDir,
+            'tests/desktop/OrderDialogFlaUITests.cs',
+            [
+              'using FlaUI.UIA3;',
+              '[Trait("Component", "OrderDialog")]',
+              'public class OrderDialogFlaUITests {',
+              '  public void OrderDialog_Confirm() {',
+              '    var app = Application.Launch("app.exe");',
+              '    window.FindFirstDescendant(cf => cf.ByName("CustomerBox")).AsTextBox().Enter("Alice");',
+              '    window.FindFirstDescendant(cf => cf.ByAutomationId("ConfirmOrderBtn")).AsButton().Click();',
+              '  }',
+              '}',
+            ].join('\n')
+          );
+
+          const policy = createDefaultQualityPolicy();
+          const desktopResults = auditUiComponents(tmpDir, { ...policy, target_directories: ['src'] });
+          expect(desktopResults).toEqual([]);
+
+          // Maestro mobile flow with unquoted tapOn: / inputText:
+          expect(
+            isUiComponentTested(
+              'LoginScreen',
+              [
+                {
+                  relPath: 'tests/mobile/login.yaml',
+                  content: [
+                    'appId: com.example.mobile',
+                    '---',
+                    '- assertVisible: "LoginScreen"',
+                    '- tapOn: "email-field"',
+                    '- inputText: "alice@example.com"',
+                    '- tapOn: "login-submit"',
+                  ].join('\n'),
+                },
+              ],
+              'mobile',
+              true,
+              {
+                componentContent: '<input data-testid="email-field" /><button data-testid="login-submit">Login</button>',
+                verifyInteractiveElements: true,
+              }
+            )
+          ).toBe(true);
+        } finally {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+      });
+
+      it('preserves backward compatibility for display-only components (0 interactive elements) and supports verifyUiInteractiveElements: false opt-out', () => {
+        const tmpDir = createTempWorkspace('ai-sdlc-chg094-compat-');
+        try {
+          writeWorkspaceFile(
+            tmpDir,
+            'quality-policy.yaml',
+            [
+              'version: "1.0"',
+              'project: "Compat App"',
+              'enforcement_mode: "STRICT"',
+              'scope:',
+              '  target_directories: ["src"]',
+            ].join('\n')
+          );
+
+          writeWorkspaceFile(
+            tmpDir,
+            'src/components/StaticBanner.tsx',
+            'export function StaticBanner() { return <section><h1>Welcome</h1><table><tr><td>Info</td></tr></table></section>; }\n'
+          );
+          writeWorkspaceFile(
+            tmpDir,
+            'tests/e2e/static-banner.e2e.ts',
+            "import { test } from '@playwright/test'; test('StaticBanner', async ({ page }) => { await page.goto('http://localhost:3000'); });\n"
+          );
+
+          const displayOnlyPass = verifyQualityGate({ rootDir: tmpDir, requireCoverageReport: false });
+          expect(displayOnlyPass.untestedUiComponents).toEqual([]);
+          expect(displayOnlyPass.success).toBe(true);
+
+          // Add an interactive component with smoke-only test and disable via option
+          writeWorkspaceFile(
+            tmpDir,
+            'src/components/ActionBar.tsx',
+            'export function ActionBar() { return <button data-testid="run-action">Run</button>; }\n'
+          );
+          writeWorkspaceFile(
+            tmpDir,
+            'tests/e2e/action-bar.e2e.ts',
+            "import { test } from '@playwright/test'; test('ActionBar', async ({ page }) => { await page.goto('http://localhost:3000'); });\n"
+          );
+
+          const blockedByDefault = verifyQualityGate({ rootDir: tmpDir, requireCoverageReport: false });
+          expect(blockedByDefault.success).toBe(false);
+          expect(blockedByDefault.untestedUiComponents).toHaveLength(1);
+
+          const disabledViaOption = verifyQualityGate({
+            rootDir: tmpDir,
+            requireCoverageReport: false,
+            verifyUiInteractiveElements: false,
+          });
+          expect(disabledViaOption.untestedUiComponents).toEqual([]);
+          expect(disabledViaOption.success).toBe(true);
+        } finally {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+      });
     });
   });
 });
