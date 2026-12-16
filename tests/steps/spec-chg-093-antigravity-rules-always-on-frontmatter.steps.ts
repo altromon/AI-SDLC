@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { BddStepRegistry } from '../../packages/core/src/index.js';
+import { BddStepRegistry, parseSafeYamlObject } from '../../packages/core/src/index.js';
 import { STARTER_ANTIGRAVITY_RULES } from '../../packages/core/src/init/agent-templates.js';
 
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
@@ -13,15 +13,22 @@ const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 function assertAlwaysOnFrontmatterAndContextBudget(content: string, label: string): void {
   const match = content.match(FRONTMATTER_RE);
   assert.ok(match, `${label} must start with valid YAML frontmatter delimited by ---`);
-  const frontmatter = match[1];
-  assert.match(
-    frontmatter,
-    /^trigger:\s*always_on\s*$/m,
+  const parseResult = parseSafeYamlObject(match[1], label);
+  assert.ok(
+    parseResult.ok &&
+      parseResult.data !== null &&
+      typeof parseResult.data === 'object' &&
+      !Array.isArray(parseResult.data),
+    `${label} frontmatter must parse as a plain YAML object: ${parseResult.diagnostics.map((d) => d.message).join('; ')}`
+  );
+  const record = parseResult.data as Record<string, unknown>;
+  assert.strictEqual(
+    record.trigger,
+    'always_on',
     `${label} frontmatter must declare trigger: always_on`
   );
-  assert.match(
-    frontmatter,
-    /^description:\s*\S+/m,
+  assert.ok(
+    typeof record.description === 'string' && record.description.trim().length > 0,
     `${label} frontmatter must declare a non-empty description`
   );
   assert.ok(
