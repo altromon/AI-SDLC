@@ -493,7 +493,12 @@ export function renderCopilotSkillFile(skill: LifecycleSkillTemplate): string {
   return `---\nname: ${skill.id}\ndescription: ${skill.description}\n---\n\n# ${skill.id} (${skill.title})\n\nCanonical Reference: ${skill.references}\n\n${skill.body}${formatInlineSkillReferences(skill.id)}\n`;
 }
 
-export const STARTER_ANTIGRAVITY_RULES = `# Google Antigravity & Gemini CLI Rules - AI-SDLC Framework
+export const STARTER_ANTIGRAVITY_RULES = `---
+description: Core operational rules, 6 Unbreakable Commandments, specialized role mappings, Git workflow, and Context Budget (MCP-First) directives for Google Antigravity and Gemini CLI
+trigger: always_on
+---
+
+# Google Antigravity & Gemini CLI Rules - AI-SDLC Framework
 
 Canonical Reference: [\`process/09_agent_protocols.md\`](../../process/09_agent_protocols.md) and [\`process/01_governance_and_roles.md\`](../../process/01_governance_and_roles.md).
 
