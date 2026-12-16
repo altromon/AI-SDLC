@@ -58,6 +58,7 @@ ENV/
 reports/*.jsonl
 reports/QUALITY_REPORT.md
 reports/dashboard.html
+reports/verification-evidence.json
 .aisdlc/
 logs/
 *.log
