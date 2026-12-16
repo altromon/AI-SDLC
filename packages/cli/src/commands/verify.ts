@@ -129,6 +129,7 @@ export interface QualityVerifyOptions extends VerifyBaseOptions {
   noInstallPrompt?: boolean;
   forceExternalLinters?: boolean;
   withMutation?: boolean;
+  files?: string[];
 }
 
 export interface MutationVerifyOptions extends VerifyBaseOptions {
@@ -173,7 +174,8 @@ export function buildQualityViolations(result: ReturnType<typeof verifyQualityGa
     message: `UI component [${c.componentName}] lacks UI/E2E test`,
   }));
   const cov = (result.coverageViolations || []).map((message) => ({ metric: 'coverage', message }));
-  return [...fnViolations, ...untested, ...untestedUi, ...cov];
+  const target = (result.targetErrors || []).map((message) => ({ metric: 'target', message }));
+  return [...fnViolations, ...untested, ...untestedUi, ...cov, ...target];
 }
 
 export function emitQualityJson(result: ReturnType<typeof verifyQualityGate>): void {
@@ -236,6 +238,9 @@ export function printQualityTestAndCoverageGaps(result: ReturnType<typeof verify
   for (const cv of result.coverageViolations || []) {
     console.log(`    ${pc.red('✖')} ${cv}`);
   }
+  for (const err of result.targetErrors || []) {
+    console.log(`    ${pc.red('✖')} ${err}`);
+  }
 }
 
 export function printQualitySummary(result: ReturnType<typeof verifyQualityGate>, isPermissive: boolean): void {
@@ -288,6 +293,7 @@ export function runVerifyQuality(options: QualityVerifyOptions = {}): boolean {
     baseline: options.baseline,
     ratchet: options.ratchet,
     requireCoverageReport: options.requireCoverageReport,
+    files: options.files,
   });
 
   if (useJson) {

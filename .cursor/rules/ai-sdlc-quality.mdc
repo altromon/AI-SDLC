@@ -14,6 +14,7 @@ Canonical Reference: [`process/09_agent_protocols.md`](process/09_agent_protocol
 - **Maintainability Index (MI)**: $\ge 50$ (target minimum $\ge 65$).
 - **Function Length**: $\le 40$ lines (warning if $> 30$).
 - If a function exceeds these limits, decompose logic into cohesive helper functions before completing the task.
+- Use `aisdlc verify quality --files <paths...>` for fast targeted AST checks on modified files, and prefer surgical `edit_file` diffs over full-file rewrites.
 
 ## 2. TDD Methodology, Modular & Hexagonal Architecture (Ports & Adapters) & Unit Testing
 - **Mandatory 5-Step Implementation Order**: (1) Define/refine Modular & Hexagonal Architecture (Ports & Adapters) module boundaries, (2) Define interfaces/ports for all inter-module interactions to avoid direct module coupling, (3) Implement components consuming/fulfilling those interfaces, (4) Write unit tests for every function covering Happy Path, Sad Path, Boundary Values, and Unexpected/Null/Empty values, (5) Write per-component UI/E2E tests.

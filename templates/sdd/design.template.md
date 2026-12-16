@@ -30,7 +30,7 @@ citations:
 Defines the associated architectural component and corresponding security enclave.
 
 ## 2. Data Contracts and Interfaces
-Details interfaces, DTOs, TypeScript types, or data schemas.
+Contract-only: forbid full implementation code blocks; document interfaces, DTOs, TypeScript types, and signatures only.
 
 ## 3. Error Handling and Mitigation Protocols
 Specifies exception handling, error codes, and failure responses.

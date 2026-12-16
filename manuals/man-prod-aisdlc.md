@@ -38,6 +38,7 @@ components-covered:
   - CMP-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
   - CMP-081-UNIFY-YAML-FRONTMATTER-CITATIONS
   - CMP-083-PDAC-V03-ENGINE
+  - CMP-095-OUTPUT-TOKEN-OPTIMIZATION
   - CMP-CLI
   - CMP-CORE
   - CMP-MCP-SERVER
@@ -246,6 +247,9 @@ GitHub Pages deploys `site/index.html` and `site/dashboard.html` automatically f
 #### Incident 4: Polyglot Mutation Tool Missing (`AISDLC007`)
 - **Symptom**: `aisdlc verify mutation --run` reports missing `stryker`, `mutmut`, `cargo-mutants`, `gremlins`, or `pitest`.
 - **Mitigation**: Run `aisdlc doctor` to see exact installation remediation commands for the detected language ecosystem.
+
+#### Component Note: `CMP-095-OUTPUT-TOKEN-OPTIMIZATION`
+- **Targeted Quality Verification**: `aisdlc verify quality --files <paths...>` runs workspace-confined AST analysis (`resolveTargetedQualityFiles`) on modified files only, while full CI `verify:all` continues to run unscoped workspace verification.
 
 ### 5.2 Escalation Protocol
 

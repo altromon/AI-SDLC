@@ -26,6 +26,7 @@ import {
 } from '../types/index.js';
 import { orchestrateNativeAstAnalysis } from './ast/native-ast-orchestrator.js';
 import { extractFunctionsPolyglot } from './ast/polyglot-scanner.js';
+import { isWithinRealRoot } from './mutation-runner.js';
 import { readNormalizedCoverage, SUPPORTED_COVERAGE_FORMATS_HINT } from './coverage-normalizer.js';
 import {
   detectUiComponentModality,
@@ -1322,6 +1323,195 @@ export interface BaselineAuditMeta {
   toleratedViolationsCount?: number;
   newViolationsCount?: number;
   untestedUiComponents?: UntestedUiComponentItem[];
+  targetErrors?: string[];
+}
+
+export interface TargetedQualityFilesResolution {
+  resolvedFiles: string[];
+  errors: string[];
+}
+
+export function normalizeTargetFileEntries(files: string[]): string[] {
+  const normalized: string[] = [];
+  for (const entry of files) {
+    if (typeof entry !== 'string') continue;
+    for (const part of entry.split(',')) {
+      const trimmed = part.trim();
+      if (trimmed.length > 0) normalized.push(trimmed);
+    }
+  }
+  return normalized;
+}
+
+export function hasUnsafeTargetPathSyntax(rawTarget: string): boolean {
+  if (rawTarget.includes('\0')) return true;
+  if (rawTarget.startsWith('\\\\') || rawTarget.startsWith('//')) return true;
+  if (/^[a-zA-Z]:(?![\\/])/.test(rawTarget)) return true;
+  if (process.platform !== 'win32' && /^[a-zA-Z]:/.test(rawTarget)) return true;
+  return false;
+}
+
+export function resolveRealTargetFile(
+  lexicalCandidate: string,
+  rawTarget: string,
+  realRoot: string
+): { filePath?: string; error?: string } {
+  let realCandidate: string;
+  try {
+    fs.lstatSync(lexicalCandidate);
+    realCandidate = fs.realpathSync(lexicalCandidate);
+  } catch {
+    return { error: `TARGET_FILE_NOT_FOUND: Target file not found '${rawTarget}'` };
+  }
+  if (!isWithinRealRoot(realCandidate, realRoot)) {
+    return { error: `PATH_OUTSIDE_WORKSPACE: Symlink or junction '${rawTarget}' escapes workspace root` };
+  }
+  return { filePath: realCandidate };
+}
+
+export function checkSupportedTargetFile(
+  realCandidate: string,
+  rawTarget: string,
+  supportedExtensions: readonly string[]
+): { filePath?: string; error?: string } {
+  if (!fs.statSync(realCandidate).isFile()) {
+    return { error: `TARGET_NOT_A_FILE: Target '${rawTarget}' is not a regular file` };
+  }
+  const ext = path.extname(realCandidate).toLowerCase();
+  const isSupported = supportedExtensions.some((item) => item.toLowerCase() === ext);
+  if (!isSupported) {
+    return { error: `TARGET_FILE_UNSUPPORTED: Unsupported file extension '${ext || '(none)'}' for '${rawTarget}'` };
+  }
+  return { filePath: realCandidate };
+}
+
+export function validateSingleTargetedFile(
+  rawTarget: string,
+  realRoot: string,
+  supportedExtensions: readonly string[]
+): { filePath?: string; error?: string } {
+  if (hasUnsafeTargetPathSyntax(rawTarget)) {
+    return { error: `PATH_OUTSIDE_WORKSPACE: Unsafe path '${rawTarget}' rejected` };
+  }
+  const lexicalCandidate = path.isAbsolute(rawTarget)
+    ? path.resolve(rawTarget)
+    : path.resolve(realRoot, rawTarget);
+  if (!isWithinRealRoot(lexicalCandidate, realRoot)) {
+    return { error: `PATH_OUTSIDE_WORKSPACE: Path '${rawTarget}' escapes workspace root` };
+  }
+  const realRes = resolveRealTargetFile(lexicalCandidate, rawTarget, realRoot);
+  if (realRes.error) return realRes;
+  return checkSupportedTargetFile(realRes.filePath!, rawTarget, supportedExtensions);
+}
+
+export function collectValidatedTargetFiles(
+  entries: string[],
+  realRoot: string,
+  supportedExtensions: readonly string[]
+): TargetedQualityFilesResolution {
+  const resolvedFiles: string[] = [];
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  for (const entry of entries) {
+    const validated = validateSingleTargetedFile(entry, realRoot, supportedExtensions);
+    if (validated.error) {
+      errors.push(validated.error);
+      continue;
+    }
+    const resolved = validated.filePath!;
+    const dedupeKey = process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+    if (!seen.has(dedupeKey)) {
+      seen.add(dedupeKey);
+      resolvedFiles.push(resolved);
+    }
+  }
+  return errors.length > 0 ? { resolvedFiles: [], errors } : { resolvedFiles, errors: [] };
+}
+
+export function resolveTargetedQualityFiles(
+  rootDir: string,
+  files: string[],
+  supportedExtensions: readonly string[]
+): TargetedQualityFilesResolution {
+  const entries = normalizeTargetFileEntries(files);
+  if (entries.length === 0) {
+    return {
+      resolvedFiles: [],
+      errors: ['TARGET_FILES_EMPTY: --files requires at least one valid workspace file path'],
+    };
+  }
+  let realRoot: string;
+  try {
+    realRoot = fs.realpathSync(rootDir);
+  } catch {
+    return {
+      resolvedFiles: [],
+      errors: [`WORKSPACE_ROOT_NOT_FOUND: Workspace root '${rootDir}' could not be resolved`],
+    };
+  }
+  return collectValidatedTargetFiles(entries, realRoot, supportedExtensions);
+}
+
+export function buildTargetedFailureResult(policy: QualityPolicy, targetErrors: string[]): QualityGateResult {
+  return {
+    success: false,
+    totalFiles: 0,
+    totalFunctions: 0,
+    passCount: 0,
+    failCount: 0,
+    violationsCount: targetErrors.length,
+    results: [],
+    policy,
+    coverageViolations: [],
+    untestedFunctions: [],
+    untestedUiComponents: [],
+    violations: [],
+    targetErrors,
+  };
+}
+
+export function evaluateResolvedTargetFiles(
+  resolvedFiles: string[],
+  rootDir: string,
+  policy: QualityPolicy
+): { results: AnalysisResult[]; parseErrors: string[] } {
+  const results: AnalysisResult[] = [];
+  const parseErrors: string[] = [];
+  for (const file of resolvedFiles) {
+    try {
+      results.push(...evaluateFileQuality(file, rootDir, policy));
+    } catch {
+      parseErrors.push(`TARGET_FILE_PARSE_ERROR: Failed to parse '${path.relative(rootDir, file)}'`);
+    }
+  }
+  return { results, parseErrors };
+}
+
+export function evaluateTargetedQualityGate(
+  rootDir: string,
+  policy: QualityPolicy,
+  options: QualityGateOptions
+): QualityGateResult {
+  if (options.updateBaseline) {
+    return buildTargetedFailureResult(policy, [
+      'TARGETED_BASELINE_UPDATE_FORBIDDEN: --files cannot be combined with --update-baseline',
+    ]);
+  }
+  const { resolvedFiles, errors } = resolveTargetedQualityFiles(
+    rootDir,
+    options.files ?? [],
+    policy.supported_extensions
+  );
+  if (errors.length > 0) return buildTargetedFailureResult(policy, errors);
+  const { results, parseErrors } = evaluateResolvedTargetFiles(resolvedFiles, rootDir, policy);
+  if (parseErrors.length > 0) return buildTargetedFailureResult(policy, parseErrors);
+  const coverageViolations = options.requireCoverageReport === true
+    ? evaluateCoverageThresholds(rootDir, policy, true)
+    : [];
+  return buildQualityGateResult(results, resolvedFiles.length, policy, coverageViolations, [], {
+    untestedUiComponents: [],
+    targetErrors: [],
+  });
 }
 
 export function computeGateSummaryCounts(
@@ -1329,16 +1519,19 @@ export function computeGateSummaryCounts(
   coverageViolations: string[],
   untestedUi: UntestedUiComponentItem[],
   policy: QualityPolicy,
-  baselineUpdated?: boolean
+  baselineUpdated?: boolean,
+  targetErrorsCount = 0
 ) {
   const failCount = results.filter((r) => r.status === "FAIL").length;
   const passCount = results.length - failCount;
   const violationsCount =
     results.reduce((acc, r) => acc + r.violations.length, 0) +
     coverageViolations.length +
-    untestedUi.length;
+    untestedUi.length +
+    targetErrorsCount;
   const hasFailures = failCount > 0 || coverageViolations.length > 0 || untestedUi.length > 0;
-  const success = baselineUpdated ? true : policy.enforce_mode === "STRICT" ? !hasFailures : true;
+  const baseSuccess = baselineUpdated ? true : policy.enforce_mode === "STRICT" ? !hasFailures : true;
+  const success = targetErrorsCount > 0 ? false : baseSuccess;
   return { failCount, passCount, violationsCount, success };
 }
 
@@ -1351,8 +1544,9 @@ export function buildQualityGateResult(
   baselineMeta?: BaselineAuditMeta
 ): QualityGateResult {
   const untestedUi = baselineMeta?.untestedUiComponents ?? [];
+  const targetErrorsCount = baselineMeta?.targetErrors?.length ?? 0;
   const counts = computeGateSummaryCounts(
-    results, coverageViolations, untestedUi, policy, baselineMeta?.baselineUpdated
+    results, coverageViolations, untestedUi, policy, baselineMeta?.baselineUpdated, targetErrorsCount
   );
   void scanAllTestArtifacts;
 
@@ -1365,16 +1559,14 @@ export function buildQualityGateResult(
     coverageViolations,
     untestedFunctions,
     untestedUiComponents: untestedUi,
+    violations: results.flatMap((r) => r.violations),
     ...baselineMeta,
   };
 }
 
-export function verifyQualityGate(options: QualityGateOptions = {}): QualityGateResult {
-  const rootDir = options.rootDir || process.cwd();
-  const policy = resolvePolicy(rootDir, options);
+export function evaluateFullWorkspaceFiles(rootDir: string, policy: QualityPolicy): { results: AnalysisResult[]; totalFiles: number } {
   const allFiles = collectFilesToScan(rootDir, policy);
   const results: AnalysisResult[] = [];
-
   for (const file of allFiles) {
     try {
       results.push(...evaluateFileQuality(file, rootDir, policy));
@@ -1382,35 +1574,60 @@ export function verifyQualityGate(options: QualityGateOptions = {}): QualityGate
       // Gracefully ignore unparseable files
     }
   }
+  return { results, totalFiles: allFiles.length };
+}
 
-  const requireUnitTests = Boolean(options.requireFunctionUnitTests ?? policy.require_function_unit_tests);
-  const requireUiTests = Boolean(options.requireUiComponentTests ?? policy.require_ui_component_tests);
-  const untestedFunctions = requireUnitTests
-    ? auditUnitTestsPerFunction(results, rootDir, policy.test_patterns)
-    : [];
-  const untestedUiComponents = requireUiTests ? auditUiComponents(rootDir, policy, options.verifyUiDriverSignatures, options.verifyUiInteractiveElements) : [];
-  const requireCoverageReport = options.requireCoverageReport ?? policy.enforce_mode === 'STRICT';
-  const coverageViolations = evaluateCoverageThresholds(rootDir, policy, requireCoverageReport);
-
+export function finalizeFullQualityBaseline(
+  rootDir: string,
+  policy: QualityPolicy,
+  options: QualityGateOptions,
+  results: AnalysisResult[],
+  totalFiles: number,
+  coverageViolations: string[],
+  untestedFunctions: UntestedFunctionItem[],
+  untestedUiComponents: UntestedUiComponentItem[]
+): QualityGateResult {
   const baselineFile = resolveBaselineFilePath(rootDir, options);
   if (options.updateBaseline) {
     const entries = extractBaselineEntriesFromResults(results);
     writeQualityBaseline(baselineFile, entries);
-    return buildQualityGateResult(results, allFiles.length, policy, coverageViolations, untestedFunctions, {
+    return buildQualityGateResult(results, totalFiles, policy, coverageViolations, untestedFunctions, {
       baselineUpdated: true,
       baselineViolationsCount: entries.length,
       untestedUiComponents,
     });
   }
-
-  const baselineExists = fs.existsSync(baselineFile);
-  const isRatchet = isRatchetModeActive(policy, options, baselineExists);
-  const ratchetEval = evaluateRatchetIfActive(results, baselineFile, isRatchet);
-
-  return buildQualityGateResult(results, allFiles.length, policy, coverageViolations, untestedFunctions, {
-    baselineViolationsCount: ratchetEval.baselineViolationsCount,
-    toleratedViolationsCount: ratchetEval.toleratedViolationsCount,
-    newViolationsCount: ratchetEval.newViolationsCount,
+  const active = isRatchetModeActive(policy, options, fs.existsSync(baselineFile));
+  const ratchet = evaluateRatchetIfActive(results, baselineFile, active);
+  return buildQualityGateResult(results, totalFiles, policy, coverageViolations, untestedFunctions, {
+    ...ratchet,
     untestedUiComponents,
   });
+}
+
+export function evaluateFullQualityGate(
+  rootDir: string,
+  policy: QualityPolicy,
+  options: QualityGateOptions
+): QualityGateResult {
+  const { results, totalFiles } = evaluateFullWorkspaceFiles(rootDir, policy);
+  const untestedFunctions = (options.requireFunctionUnitTests ?? policy.require_function_unit_tests)
+    ? auditUnitTestsPerFunction(results, rootDir, policy.test_patterns)
+    : [];
+  const untestedUiComponents = (options.requireUiComponentTests ?? policy.require_ui_component_tests)
+    ? auditUiComponents(rootDir, policy, options.verifyUiDriverSignatures, options.verifyUiInteractiveElements)
+    : [];
+  const coverageViolations = evaluateCoverageThresholds(rootDir, policy, options.requireCoverageReport ?? policy.enforce_mode === 'STRICT');
+  return finalizeFullQualityBaseline(
+    rootDir, policy, options, results, totalFiles, coverageViolations, untestedFunctions, untestedUiComponents
+  );
+}
+
+export function verifyQualityGate(options: QualityGateOptions = {}): QualityGateResult {
+  const rootDir = options.rootDir || process.cwd();
+  const policy = resolvePolicy(rootDir, options);
+  if (options.files !== undefined) {
+    return evaluateTargetedQualityGate(rootDir, policy, options);
+  }
+  return evaluateFullQualityGate(rootDir, policy, options);
 }
