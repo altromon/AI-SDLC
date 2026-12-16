@@ -4,6 +4,7 @@
  * Cites: FR-083-03-DIAGNOSTIC-VALIDATORS-AND-BILINGUAL-SECTIONS, TSK-083-04
  */
 
+import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type { PdacDiagnostic } from './diagnostics.js';
@@ -368,40 +369,75 @@ export function checkActiveSbCompleteness(
  * Verifies `reports/verification-evidence.json` for confinement, schema (PRODUCT080),
  * target/test-id integrity (PRODUCT081), Git HEAD revision, digest freshness, and SB-* completeness (AISDLC006).
  */
+export function isEvidenceOnlyFollowupCommit(rootDir: string, evidenceRelPath: string, revision: string): boolean {
+  if (!revision) return false;
+  const headSha = resolveCurrentGitCommit(rootDir);
+  if (!headSha || revision === headSha) return true;
+  try {
+    const parentSha = execFileSync('git', ['rev-parse', 'HEAD^'], { cwd: rootDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (parentSha !== revision) return false;
+    const diffOut = execFileSync('git', ['diff', '--name-only', 'HEAD^', 'HEAD'], { cwd: rootDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const changed = diffOut.split(/\r?\n/).map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
+    return changed.length === 1 && changed[0] === evidenceRelPath.replace(/\\/g, '/');
+  } catch {
+    return false;
+  }
+}
+
+function checkEvidenceResultsAndCompleteness(
+  rootDir: string,
+  rel: string,
+  data: Record<string, unknown>,
+  byId: Map<string, ParsedProductArtifact>
+): PdacDiagnostic[] {
+  const diags: PdacDiagnostic[] = [];
+  const passedSbIds = new Set<string>();
+  const results = Array.isArray(data.results) ? (data.results as Array<Record<string, unknown>>) : [];
+  results.forEach((entry, idx) => diags.push(...checkEvidenceEntryFreshness(rootDir, rel, entry, idx, byId, passedSbIds)));
+  diags.push(...checkActiveSbCompleteness(rootDir, byId, passedSbIds));
+  return diags;
+}
+
+function loadValidatedEvidenceJson(
+  rootDir: string,
+  evidenceRelPath: string,
+  rel: string,
+  registry: PdacSchemaRegistry
+): { data?: Record<string, unknown>; diagnostics: PdacDiagnostic[] } {
+  let confinedPath: string;
+  try {
+    confinedPath = assertConfinedOutputPath(rootDir, evidenceRelPath);
+  } catch (err: unknown) {
+    return { diagnostics: [diag('AISDLC006', rel, err instanceof Error ? err.message : String(err))] };
+  }
+  if (!fs.existsSync(confinedPath)) {
+    return { diagnostics: [diag('AISDLC006', rel, 'Missing verification-evidence.json')] };
+  }
+  const parsed = parseBoundedEvidenceJson(confinedPath, rel);
+  if (!parsed.data) return { diagnostics: parsed.diagnostics };
+  const schemaRes = registry.validate('verification-evidence', parsed.data);
+  if (!schemaRes.valid) {
+    return { diagnostics: schemaRes.errors.map((e) => diag('PRODUCT080', rel, e.message, e.path)) };
+  }
+  return { data: parsed.data, diagnostics: [] };
+}
+
 export function verifyVerificationEvidenceFile(
   rootDir: string,
   evidenceRelPath = 'reports/verification-evidence.json'
 ): PdacDiagnostic[] {
   const rel = (path.isAbsolute(evidenceRelPath) ? path.relative(rootDir, evidenceRelPath) : evidenceRelPath).replace(/\\/g, '/');
-  let confinedPath: string;
-  try {
-    confinedPath = assertConfinedOutputPath(rootDir, evidenceRelPath);
-  } catch (err: unknown) {
-    return [diag('AISDLC006', rel, err instanceof Error ? err.message : String(err))];
-  }
-  if (!fs.existsSync(confinedPath)) {
-    return [diag('AISDLC006', rel, 'Missing verification-evidence.json')];
-  }
-  const parsed = parseBoundedEvidenceJson(confinedPath, rel);
-  if (!parsed.data) return parsed.diagnostics;
-
   const registry = createPdacSchemaRegistry(rootDir);
-  const schemaRes = registry.validate('verification-evidence', parsed.data);
-  if (!schemaRes.valid) {
-    return schemaRes.errors.map((e) => diag('PRODUCT080', rel, e.message, e.path));
-  }
+  const loaded = loadValidatedEvidenceJson(rootDir, evidenceRelPath, rel, registry);
+  if (!loaded.data) return loaded.diagnostics;
 
   const byId = new Map(validateBaselineArtifacts(rootDir, registry).artifacts.map((a) => [a.id, a]));
   indexCrossLayerTargets(rootDir, byId);
-  const diags = checkEvidenceTargetAndTestId(rel, parsed.data, byId, new Set<string>());
-  const headSha = resolveCurrentGitCommit(rootDir);
-  if (headSha && parsed.data.revision !== headSha) {
+  const diags = checkEvidenceTargetAndTestId(rel, loaded.data, byId, new Set<string>());
+  if (!isEvidenceOnlyFollowupCommit(rootDir, rel, String(loaded.data.revision || ''))) {
     diags.push(diag('AISDLC006', rel, 'Verification evidence revision does not match current Git HEAD', '/revision'));
   }
 
-  const passedSbIds = new Set<string>();
-  const results = Array.isArray(parsed.data.results) ? (parsed.data.results as Array<Record<string, unknown>>) : [];
-  results.forEach((entry, idx) => diags.push(...checkEvidenceEntryFreshness(rootDir, rel, entry, idx, byId, passedSbIds)));
-  diags.push(...checkActiveSbCompleteness(rootDir, byId, passedSbIds));
+  diags.push(...checkEvidenceResultsAndCompleteness(rootDir, rel, loaded.data, byId));
   return diags;
 }
