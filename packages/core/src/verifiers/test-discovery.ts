@@ -4,9 +4,13 @@
  * plus custom glob/suffix patterns from quality-policy.yaml.
  */
 
-import type { UiModality } from '../types/index.js';
+import type {
+  InteractiveUiElementGroup,
+  InteractiveUiElementSummary,
+  UiModality,
+} from '../types/index.js';
 import { POLYGLOT_EXCLUDED_DIRS, POLYGLOT_LANGUAGE_REGISTRY } from './polyglot-registry.js';
-export type { UiModality } from '../types/index.js';
+export type { InteractiveUiElementGroup, InteractiveUiElementSummary, UiModality } from '../types/index.js';
 export { POLYGLOT_EXCLUDED_DIRS };
 
 export const DEFAULT_UNIT_TEST_PATTERNS: readonly string[] = Object.values(
@@ -410,4 +414,204 @@ export function isUiTestFile(
     ? compilePatternList([...DEFAULT_UI_TEST_PATTERNS, ...customPatterns])
     : DEFAULT_UI_TEST_MATCHER;
   return matcher.matches(filePath);
+}
+
+const INTERACTIVE_HTML_TAGS = new Set(['button', 'input', 'select', 'textarea', 'form']);
+const INTERACTIVE_PASCAL_TAGS = new Set([
+  'EditForm',
+  'InputText',
+  'InputNumber',
+  'InputSelect',
+  'InputCheckbox',
+  'InputDate',
+  'Button',
+  'BootstrapInput',
+  'Select',
+  'Checkbox',
+  'Switch',
+  'Modal',
+  'Table',
+  'Tab',
+  'Dropdown',
+  'Pagination',
+  'DateTimePicker',
+  'AutoComplete',
+  'Search',
+  'TextBox',
+  'ComboBox',
+  'CheckBox',
+  'ToggleButton',
+  'RadioButton',
+  'Slider',
+  'MenuItem',
+  'DataGrid',
+]);
+const INTERACTIVE_EVENT_BINDING_RE =
+  /(?:^|\s)(?:@on(?:click|change|input|submit)|on(?:Click|Change|Input|Submit)|@click|v-on:click|on:click)\s*=/;
+const TECHNICAL_ID_ATTRS = new Set([
+  'data-testid',
+  'id',
+  'name',
+  'x:Name',
+  'AutomationProperties.AutomationId',
+]);
+const ELEMENT_ID_PRECEDENCE = [
+  'data-testid',
+  'id',
+  'AutomationProperties.AutomationId',
+  'x:Name',
+  'name',
+  'aria-label',
+] as const;
+
+export const INTERACTIVE_DRIVER_ACTIONS: Readonly<Record<UiModality, RegExp>> = {
+  web: /(?:\.(?:click|ClickAsync|fill|FillAsync|type|TypeAsync|press|PressAsync|selectOption|SelectOptionAsync|select_option|check|CheckAsync|uncheck|UncheckAsync|clear|ClearAsync|tap|TapAsync|dblclick|DblClickAsync|hover|HoverAsync|trigger|Click|Change|Input|Submit)\s*\(|(?:fireEvent|userEvent)\.)/,
+  desktop: /\.(?:Invoke|Click|DoubleClick|Enter|SetText|SendKeys|Select|Toggle|Check|Uncheck|RaiseEvent)\s*\(/,
+  console: /(?:\b(?:spawn|spawnSync|execFile|execFileSync|execSync|CommandAppTester)\b|\.(?:Run|Invoke|invoke|write)\s*\(|\bsendKeys\s*\()/,
+  mobile: /(?:\.(?:tap|enterText|drag|longPress|performClick|performTextInput|typeText|multiTap)\s*\(|\.perform\s*\(\s*(?:click|typeText)\s*\(|\b(?:tapOn|inputText)\s*:)/,
+};
+
+export function stripUiMarkupComments(content: string): string {
+  const out: string[] = [];
+  let i = 0;
+  while (i < content.length) {
+    if (content.startsWith('@*', i)) {
+      out.push(' ');
+      i = nextAfter(content, i + 2, '*@', true);
+      continue;
+    }
+    const seg = QUOTE_CHARS.has(content[i])
+      ? readQuotedLiteral(content, i)
+      : (readCommentToken(content, i) ?? { text: content[i], next: i + 1 });
+    out.push(seg.text);
+    i = seg.next;
+  }
+  return out.join('');
+}
+
+export function stripTestCommentsAndStrings(content: string): string {
+  const out: string[] = [];
+  let i = 0;
+  while (i < content.length) {
+    if (content[i] === '@' && content[i + 1] === '"') {
+      out.push('""');
+      i = readVerbatimString(content, i + 1).next;
+      continue;
+    }
+    if (QUOTE_CHARS.has(content[i])) {
+      const lit = readQuotedLiteral(content, i);
+      out.push(lit.text.length > 1 ? '""' : lit.text);
+      i = lit.next;
+      continue;
+    }
+    const cmt = readCommentToken(content, i);
+    out.push(cmt ? cmt.text : content[i]);
+    i = cmt ? cmt.next : i + 1;
+  }
+  return out.join('');
+}
+
+export function isInvalidTagToken(content: string, i: number, braceDepth: number): boolean {
+  if (braceDepth !== 0) return false;
+  return content[i] === ';' || /^<[A-Za-z]/.test(content.slice(i, i + 2));
+}
+
+export function readOpeningTagEnd(content: string, start: number): number {
+  let i = start + 1;
+  let braceDepth = 0;
+  while (i < content.length) {
+    const ch = content[i];
+    if (QUOTE_CHARS.has(ch)) {
+      i = readQuotedLiteral(content, i).next;
+      continue;
+    }
+    if (ch === '{') braceDepth++;
+    if (ch === '}') braceDepth = Math.max(0, braceDepth - 1);
+    if (braceDepth === 0 && ch === '>') return i + 1;
+    if (isInvalidTagToken(content, i, braceDepth)) return -1;
+    i++;
+  }
+  return -1;
+}
+
+export function extractOpeningTags(content: string): string[] {
+  const tags: string[] = [];
+  let i = 0;
+  while ((i = content.indexOf('<', i)) !== -1) {
+    if (!/(?<![A-Za-z0-9_$])<[A-Za-z]/.test(content.slice(Math.max(0, i - 1), i + 2))) {
+      i++;
+      continue;
+    }
+    const end = readOpeningTagEnd(content, i);
+    if (end === -1) {
+      i++;
+      continue;
+    }
+    tags.push(content.slice(i, end));
+    i = end;
+  }
+  return tags;
+}
+
+export function isInteractiveOpeningTag(tag: string): boolean {
+  const nameMatch = /^<\s*([A-Za-z][A-Za-z0-9:._-]*)/.exec(tag);
+  if (!nameMatch) return false;
+  const rawName = nameMatch[1];
+  const lower = rawName.toLowerCase();
+  if (INTERACTIVE_HTML_TAGS.has(lower) || INTERACTIVE_PASCAL_TAGS.has(rawName)) return true;
+  if (lower === 'a' && /\bhref\s*=/i.test(tag)) return true;
+  return INTERACTIVE_EVENT_BINDING_RE.test(tag);
+}
+
+export function isDynamicAttributeValue(attrName: string, value: string): boolean {
+  if (/[{}$]/.test(value)) return true;
+  if (TECHNICAL_ID_ATTRS.has(attrName) && value.includes('@')) return true;
+  return /(?:^|[^A-Za-z0-9._%+-])@(?:[A-Za-z_(])/.test(value);
+}
+
+export function extractTestableElementGroup(tag: string): InteractiveUiElementGroup | null {
+  const aliases: string[] = [];
+  for (const attr of ELEMENT_ID_PRECEDENCE) {
+    const re = new RegExp(`(?<![A-Za-z0-9_.:-])${escapeRegexChars(attr)}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'g');
+    for (const match of tag.matchAll(re)) {
+      const val = (match[1] ?? match[2] ?? '').trim();
+      if (val && !isDynamicAttributeValue(attr, val) && !aliases.includes(val)) {
+        aliases.push(val);
+      }
+    }
+  }
+  return aliases.length > 0 ? { primaryId: aliases[0], aliases } : null;
+}
+
+export function extractInteractiveUiElements(content: string): InteractiveUiElementSummary {
+  const cleaned = stripUiMarkupComments(content);
+  const interactiveTags = extractOpeningTags(cleaned).filter(isInteractiveOpeningTag);
+  const groupMap = new Map<string, InteractiveUiElementGroup>();
+  for (const tag of interactiveTags) {
+    const group = extractTestableElementGroup(tag);
+    if (!group) continue;
+    const existing = groupMap.get(group.primaryId);
+    if (!existing) {
+      groupMap.set(group.primaryId, group);
+    } else {
+      for (const alias of group.aliases) {
+        if (!existing.aliases.includes(alias)) existing.aliases.push(alias);
+      }
+    }
+  }
+  const elementGroups = Array.from(groupMap.values());
+  return {
+    interactiveCount: interactiveTags.length,
+    elementIds: elementGroups.map((g) => g.primaryId),
+    elementGroups,
+  };
+}
+
+export function hasInteractiveDriverAction(content: string, modality: UiModality): boolean {
+  return INTERACTIVE_DRIVER_ACTIONS[modality].test(stripTestCommentsAndStrings(content));
+}
+
+export function matchesElementIdentifier(cleanedTestContent: string, alias: string): boolean {
+  if (!alias) return false;
+  return new RegExp(`(?<![A-Za-z0-9_-])${escapeRegexChars(alias)}(?![A-Za-z0-9_-])`).test(cleanedTestContent);
 }

@@ -42,7 +42,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm vitest run packages/core/tests/ui-e2e-modality-gate.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     blocked-by:
       - TSK-094-001
     implements-components:
@@ -62,7 +62,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm vitest run packages/core/tests/ui-e2e-modality-gate.spec.ts packages/core/tests/ui-component-enforcement.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     blocked-by:
       - TSK-094-002
     implements-components:
@@ -82,7 +82,7 @@ tasks:
       method: quality-gate
       command-or-criteria: pnpm vitest run packages/core/tests/agent-native-configs-drift.spec.ts && pnpm test && pnpm run typecheck && pnpm run verify:all
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
     blocked-by:
       - TSK-094-003
     implements-components:

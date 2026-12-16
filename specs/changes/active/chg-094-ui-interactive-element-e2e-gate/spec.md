@@ -7,6 +7,17 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@CHG-094-UI-INTERACTIVE-ELEMENT-E2E-GATE"
   - "@automated"
+citations:
+  - id: UC-063-UI-E2E-MODALITY-GATE
+    digest: sha256:9883aba86e0c62a14bac56b2b15050b7aada3268dfee3b3d8a52dad3e802ce4e
+    comment: Citación de use-case (Verificación determinista de pruebas UI y E2E por modalidad (Web Playwright, Desktop FlaUI, Consola CLI/TUI y Mobile) en el Quality Gate)
+  - id: FR-063-UI-E2E-MODALITY-GATE-001
+    digest: sha256:0eef226d8136855f101908d6ecc4302d14ee0dee711b250b205ae60274835e62
+    comment: Artefacto derivado de UC-063-UI-E2E-MODALITY-GATE
+  - id: CMP-063-UI-E2E-MODALITY-GATE
+    digest: sha256:3a636075ec06a93c90ad5e59dcbfa92c424449193e5b64d498536f2fac3ff56d
+    comment: Componente arquitectónico del gate determinista políglota de pruebas UI y E2E por modalidad
+pdac-scope: cited
 ---
 
 # Delivery Specification: CHG-094-UI-INTERACTIVE-ELEMENT-E2E-GATE

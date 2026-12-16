@@ -8,11 +8,15 @@ import * as os from 'os';
 import * as path from 'path';
 import { describe, expect, it } from 'vitest';
 import {
+  auditSingleUiComponent,
   auditUiComponents,
+  buildCoverageEvaluationResult,
   createDefaultQualityPolicy,
   evaluateUiComponentCoverage,
   extractUiComponentName,
+  findMatchingUiTests,
   isUiComponentTested,
+  toUntestedUiComponentItem,
   verifyQualityGate,
 } from '../src/verifiers/quality-gate.js';
 import {
@@ -26,9 +30,11 @@ import {
   inferFallbackUiModality,
   isDynamicAttributeValue,
   isInteractiveOpeningTag,
+  isInvalidTagToken,
   isUiComponentFile,
   isUiTestFile,
   matchesElementIdentifier,
+  readOpeningTagEnd,
   stripTestComments,
   stripTestCommentsAndStrings,
   stripUiMarkupComments,
@@ -1099,6 +1105,53 @@ describe('FR-063-UI-E2E-MODALITY-GATE-001 / CMP-063-UI-E2E-MODALITY-GATE: Determ
         } finally {
           fs.rmSync(tmpDir, { recursive: true, force: true });
         }
+      });
+
+      it('covers decomposition helpers readOpeningTagEnd, findMatchingUiTests, buildCoverageEvaluationResult, and toUntestedUiComponentItem directly', () => {
+        expect(readOpeningTagEnd('<button onClick={() => 1}>', 0)).toBe(26);
+        expect(readOpeningTagEnd('<button unclosed', 0)).toBe(-1);
+
+        const tests = [
+          { relPath: 'tests/e2e/login.e2e.ts', content: "import { test } from '@playwright/test'; test('LoginView', async ({ page }) => { await page.goto('/'); });" },
+        ];
+        expect(findMatchingUiTests('LoginView', tests, 'web', true)).toHaveLength(1);
+        expect(findMatchingUiTests('OtherView', tests, 'web', true)).toHaveLength(0);
+
+        const evalRes = buildCoverageEvaluationResult(2, true, ['btn-a']);
+        expect(evalRes).toEqual({
+          tested: false,
+          interactiveElementCount: 2,
+          missingInteractiveActions: true,
+          untestedElements: ['btn-a'],
+        });
+        expect(toUntestedUiComponentItem('src/LoginView.tsx', 'LoginView', evalRes)).toEqual({
+          file: 'src/LoginView.tsx',
+          componentName: 'LoginView',
+          interactiveElementCount: 2,
+          missingInteractiveActions: true,
+          untestedElements: ['btn-a'],
+        });
+        expect(
+          auditSingleUiComponent(process.cwd(), 'src/domain/calc.ts', [], createDefaultQualityPolicy(), true, true)
+        ).toBeNull();
+      });
+
+      it('does not let unspaced < comparisons (0 <items.length or @if (i <count) { ... }) swallow or abort subsequent UI tags (BLK-ADV-094-001)', () => {
+        const tsxUnspaced = [
+          'if (0 <items.length) { return null; }',
+          "return <button data-testid='submit-btn'>Submit</button>;",
+        ].join('\n');
+        const tsxSummary = extractInteractiveUiElements(tsxUnspaced);
+        expect(tsxSummary.interactiveCount).toBe(1);
+        expect(tsxSummary.elementIds).toEqual(['submit-btn']);
+
+        const razorIfUnspaced = "@if (i <count) { <button data-testid='add-btn'>Add</button> }";
+        const razorSummary = extractInteractiveUiElements(razorIfUnspaced);
+        expect(razorSummary.interactiveCount).toBe(1);
+        expect(razorSummary.elementIds).toEqual(['add-btn']);
+        expect(isInvalidTagToken('a;b', 1, 0)).toBe(true);
+        expect(isInvalidTagToken('a;b', 1, 1)).toBe(false);
+        expect(isInvalidTagToken('a<b', 1, 0)).toBe(true);
       });
     });
   });

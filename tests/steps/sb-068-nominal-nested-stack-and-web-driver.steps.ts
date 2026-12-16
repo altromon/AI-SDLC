@@ -42,6 +42,7 @@ export function registerSteps(registry: BddStepRegistry): void {
 def test_login_view(page):
     # LoginView
     page.goto("http://localhost:8000")
+    page.locator("form").click()
     assert page.locator("form").is_visible()
     LoginView = True
 `,

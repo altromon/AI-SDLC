@@ -29,11 +29,14 @@ import { extractFunctionsPolyglot } from './ast/polyglot-scanner.js';
 import { readNormalizedCoverage, SUPPORTED_COVERAGE_FORMATS_HINT } from './coverage-normalizer.js';
 import {
   detectUiComponentModality,
+  extractInteractiveUiElements,
+  hasInteractiveDriverAction,
   hasModalityDriverSignature,
   inferFallbackUiModality,
   isPolyglotUnitTestFile,
   isUiComponentFile,
   isUiTestFile,
+  matchesElementIdentifier,
   stripTestComments,
 } from './test-discovery.js';
 import { scanAllTestArtifacts } from './testing-coverage.js';
@@ -91,6 +94,7 @@ export function createDefaultQualityPolicy(): QualityPolicy {
     exclude_patterns: [...DEFAULT_EXCLUDES],
     require_ui_component_tests: true,
     verify_ui_driver_signatures: true,
+    verify_ui_interactive_elements: true,
   };
 }
 
@@ -147,6 +151,9 @@ export function applyTestEnforcement(policy: QualityPolicy, raw: unknown): void 
   }
   if (typeof enf.verify_ui_driver_signatures === 'boolean') {
     policy.verify_ui_driver_signatures = enf.verify_ui_driver_signatures;
+  }
+  if (typeof enf.verify_ui_interactive_elements === 'boolean') {
+    policy.verify_ui_interactive_elements = enf.verify_ui_interactive_elements;
   }
   if (Array.isArray(enf.ui_component_patterns)) {
     policy.ui_component_patterns = enf.ui_component_patterns.map(String);
@@ -981,15 +988,23 @@ export function buildComponentNameVariants(componentName: string): string[] {
   return Array.from(new Set([componentName, kebab, snake]));
 }
 
-export function isUiComponentTested(
+export interface UiComponentCoverageEvaluation {
+  tested: boolean;
+  interactiveElementCount?: number;
+  missingInteractiveActions?: boolean;
+  untestedElements?: string[];
+}
+
+export function findMatchingUiTests(
   componentName: string,
   uiTests: Array<{ relPath: string; content: string }>,
   modality?: UiModality | null,
   verifyDriverSignatures = true
-): boolean {
-  const variants = buildComponentNameVariants(componentName);
-  const patterns = variants.map((v) => new RegExp(`\\b${v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'));
-  return uiTests.some((t) => {
+): Array<{ relPath: string; content: string }> {
+  const patterns = buildComponentNameVariants(componentName).map(
+    (v) => new RegExp(`\\b${v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i')
+  );
+  return uiTests.filter((t) => {
     const cleaned = stripTestComments(t.content);
     if (!patterns.some((re) => re.test(cleaned))) return false;
     if (verifyDriverSignatures && modality) {
@@ -999,27 +1014,98 @@ export function isUiComponentTested(
   });
 }
 
+export function buildCoverageEvaluationResult(
+  interactiveCount: number,
+  missingActions: boolean,
+  untestedElements: string[]
+): UiComponentCoverageEvaluation {
+  const result: UiComponentCoverageEvaluation = {
+    tested: !missingActions && untestedElements.length === 0,
+    interactiveElementCount: interactiveCount,
+  };
+  if (missingActions) result.missingInteractiveActions = true;
+  if (untestedElements.length > 0) result.untestedElements = untestedElements;
+  return result;
+}
+
+export function evaluateUiComponentCoverage(
+  componentName: string,
+  uiTests: Array<{ relPath: string; content: string }>,
+  modality?: UiModality | null,
+  verifyDriverSignatures = true,
+  options?: { componentContent?: string; verifyInteractiveElements?: boolean }
+): UiComponentCoverageEvaluation {
+  const matching = findMatchingUiTests(componentName, uiTests, modality, verifyDriverSignatures);
+  if (matching.length === 0) return { tested: false };
+  if (!options || options.verifyInteractiveElements === false || options.componentContent === undefined) {
+    return { tested: true };
+  }
+  const summary = extractInteractiveUiElements(options.componentContent);
+  if (summary.interactiveCount === 0) return { tested: true };
+  const targetModality = modality || 'web';
+  const missingActions = !matching.some((t) => hasInteractiveDriverAction(t.content, targetModality));
+  const cleanedBodies = matching.map((t) => stripTestComments(t.content));
+  const untested = summary.elementGroups
+    .filter((g) => !g.aliases.some((alias) => cleanedBodies.some((body) => matchesElementIdentifier(body, alias))))
+    .map((g) => g.primaryId);
+  return buildCoverageEvaluationResult(summary.interactiveCount, missingActions, untested);
+}
+
+export function isUiComponentTested(
+  componentName: string,
+  uiTests: Array<{ relPath: string; content: string }>,
+  modality?: UiModality | null,
+  verifyDriverSignatures = true,
+  options?: { componentContent?: string; verifyInteractiveElements?: boolean }
+): boolean {
+  return evaluateUiComponentCoverage(componentName, uiTests, modality, verifyDriverSignatures, options).tested;
+}
+
+export function toUntestedUiComponentItem(
+  relPath: string,
+  componentName: string,
+  evalResult: UiComponentCoverageEvaluation
+): UntestedUiComponentItem {
+  const item: UntestedUiComponentItem = { file: relPath, componentName };
+  if (evalResult.interactiveElementCount !== undefined) item.interactiveElementCount = evalResult.interactiveElementCount;
+  if (evalResult.missingInteractiveActions) item.missingInteractiveActions = true;
+  if (evalResult.untestedElements && evalResult.untestedElements.length > 0) item.untestedElements = evalResult.untestedElements;
+  return item;
+}
+
+export function auditSingleUiComponent(
+  rootDir: string,
+  file: string,
+  uiTests: Array<{ relPath: string; content: string }>,
+  policy: QualityPolicy,
+  verifyDriver: boolean,
+  verifyInteractive: boolean
+): UntestedUiComponentItem | null {
+  const relPath = path.relative(rootDir, file).replace(/\\/g, '/');
+  if (!isUiComponentFile(relPath, policy.ui_component_patterns)) return null;
+  const componentName = extractUiComponentName(relPath);
+  const modality = detectUiComponentModality(relPath) || inferFallbackUiModality(relPath);
+  const componentContent = fs.existsSync(file) ? fs.readFileSync(file, 'utf-8') : '';
+  const evalResult = evaluateUiComponentCoverage(componentName, uiTests, modality, verifyDriver, {
+    componentContent,
+    verifyInteractiveElements: verifyInteractive,
+  });
+  return evalResult.tested ? null : toUntestedUiComponentItem(relPath, componentName, evalResult);
+}
+
 export function auditUiComponents(
   rootDir: string,
   policy: QualityPolicy,
-  verifyDriverOverride?: boolean
+  verifyDriverOverride?: boolean,
+  verifyInteractiveOverride?: boolean
 ): UntestedUiComponentItem[] {
-  const uiPolicy = { ...policy, supported_extensions: [...UI_COMPONENT_EXTENSIONS] };
-  const candidateFiles = collectFilesToScan(rootDir, uiPolicy);
+  const files = collectFilesToScan(rootDir, { ...policy, supported_extensions: [...UI_COMPONENT_EXTENSIONS] });
   const uiTests = collectUiTestFiles(rootDir, policy.ui_test_patterns);
   const verifyDriver = verifyDriverOverride ?? policy.verify_ui_driver_signatures ?? true;
-  const untested: UntestedUiComponentItem[] = [];
-
-  for (const file of candidateFiles) {
-    const relPath = path.relative(rootDir, file).replace(/\\/g, '/');
-    if (!isUiComponentFile(relPath, policy.ui_component_patterns)) continue;
-    const componentName = extractUiComponentName(relPath);
-    const modality = detectUiComponentModality(relPath) ?? inferFallbackUiModality(relPath);
-    if (!isUiComponentTested(componentName, uiTests, modality, verifyDriver)) {
-      untested.push({ file: relPath, componentName });
-    }
-  }
-  return untested;
+  const verifyInteractive = verifyInteractiveOverride ?? policy.verify_ui_interactive_elements ?? true;
+  return files
+    .map((file) => auditSingleUiComponent(rootDir, file, uiTests, policy, verifyDriver, verifyInteractive))
+    .filter((item): item is UntestedUiComponentItem => item !== null);
 }
 
 export function checkCoverageThreshold(label: string, actual: number, min: number, out: string[]): void {
@@ -1302,7 +1388,7 @@ export function verifyQualityGate(options: QualityGateOptions = {}): QualityGate
   const untestedFunctions = requireUnitTests
     ? auditUnitTestsPerFunction(results, rootDir, policy.test_patterns)
     : [];
-  const untestedUiComponents = requireUiTests ? auditUiComponents(rootDir, policy, options.verifyUiDriverSignatures) : [];
+  const untestedUiComponents = requireUiTests ? auditUiComponents(rootDir, policy, options.verifyUiDriverSignatures, options.verifyUiInteractiveElements) : [];
   const requireCoverageReport = options.requireCoverageReport ?? policy.enforce_mode === 'STRICT';
   const coverageViolations = evaluateCoverageThresholds(rootDir, policy, requireCoverageReport);
 

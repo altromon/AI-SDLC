@@ -39,6 +39,7 @@ export function registerSteps(registry: BddStepRegistry): void {
         `import { test, expect } from '@playwright/test';
 test('LoginForm renders', async ({ page }) => {
   await page.goto('http://localhost:3000/login');
+  await page.getByRole('button').click();
   await expect(page.getByRole('button')).toBeVisible();
 });
 `,
