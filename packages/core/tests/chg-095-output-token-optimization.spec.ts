@@ -178,8 +178,8 @@ describe('CHG-095 TSK-095-02: Lean SDD Templates & Deterministic scaffoldSddChan
     const res = scaffoldSddChange({
       rootDir: tmpDir,
       name: 'Lean Skeleton Test',
-      fromIds: ['FR-001-LEAN-001'],
-      profile: 'patch',
+      from: ['FR-001-LEAN-001'],
+      profile: 'minor',
     });
 
     const designContent = fs.readFileSync(path.join(res.changeDir, 'design.md'), 'utf-8');

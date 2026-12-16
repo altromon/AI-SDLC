@@ -192,6 +192,7 @@ verifyCommand
   .option('--update-baseline', 'Update quality baseline snapshot with current violations')
   .option('--baseline <path>', 'Path to quality baseline JSON file')
   .option('--ratchet', 'Enforce ratchet mode against baseline')
+  .option('--files <paths...>', 'Analyze only the specified workspace-confined source files')
   .action((opts) => {
     const passed = runVerifyQuality({
       root: opts.root,
@@ -206,6 +207,7 @@ verifyCommand
       updateBaseline: opts.updateBaseline,
       baseline: opts.baseline,
       ratchet: opts.ratchet,
+      files: opts.files,
     });
     process.exit(passed ? 0 : 1);
   });

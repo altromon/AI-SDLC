@@ -63,7 +63,7 @@ Use this skill for **every evolutionary increment (new feature, enhancement, ref
    - (1) Modular & Hexagonal Architecture (Ports & Adapters) boundaries, (2) Inter-module interfaces/ports first, (3) Concrete component implementation (zero fake-wiring; all 4 UI states `Loading`, `Empty`, `Error`, `Nominal`), (4) Exhaustive per-function unit tests in `tests/unit/` (Happy Path, Sad Path, Boundary Values, and Unexpected/Null/Empty values), (5) Per-component UI/E2E tests.
 3. Commit implementations with trailer `Task-ID: TSK-YYY` and push (`git push`) incrementally to the Draft PR.
 4. Verify any new dependency against `license-policy.yaml` via `verify_licenses` and PII handling against `privacy-policy.yaml` via `verify_privacy`.
-5. Run `sdd_check_fix` (`npx aisdlc check --fix`) and `verify_quality` (`npx aisdlc verify quality`) until Cyclomatic Complexity $\le 10$, Cognitive $\le 15$, Maintainability $\ge 50$, and Function Length $\le 40$ lines pass with zero violations.
+5. Run `sdd_check_fix` (`npx aisdlc check --fix`) and targeted `aisdlc verify quality --files <paths...>` (then `npx aisdlc verify quality` for full check) until Cyclomatic Complexity $\le 10$, Cognitive $\le 15$, Maintainability $\ge 50$, and Function Length $\le 40$ lines pass with zero violations.
 6. Run `verify` (`npx aisdlc verify all`) confirming all **12 Quality Gates** pass green.
 
 ### Checkpoint 2: Implementation & Pre-PR Checkpoint (`agent-auditor` $\parallel$ `agent-adversary`)

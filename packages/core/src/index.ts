@@ -280,12 +280,16 @@ export {
   isUiComponentTested,
   loadQualityBaseline,
   parseQualityPolicy,
+  resolveTargetedQualityFiles,
   sanitizeTestCorpus,
   verifyQualityGate,
   walkDir,
   writeQualityBaseline,
 } from './verifiers/quality-gate.js';
-export type { UiComponentCoverageEvaluation } from './verifiers/quality-gate.js';
+export type {
+  TargetedQualityFilesResolution,
+  UiComponentCoverageEvaluation,
+} from './verifiers/quality-gate.js';
 export {
   confineWorkspacePath,
   parseStrykerMutationReport,

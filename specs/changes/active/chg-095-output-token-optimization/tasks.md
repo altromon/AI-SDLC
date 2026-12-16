@@ -30,7 +30,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm run sync:agents && pnpm test -- packages/core/tests/agent-native-configs-drift.spec.ts packages/core/tests/chg-095-output-token-optimization.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-095-02
     title: Refine Lean SDD Templates and Deterministic sdd_change_new Pre-Fill
@@ -47,7 +47,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/sdd-scaffold-citations.spec.ts packages/core/tests/chg-095-output-token-optimization.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-095-03
     title: Implement Targeted aisdlc verify quality --files with Strict Confinement, Baseline Guard, and Fail-Closed Diagnostics
@@ -66,7 +66,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/ast-quality-gate.spec.ts packages/core/tests/chg-095-quality-files.spec.ts packages/cli/tests/chg-095-quality-files-cli.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-095-04
     title: Verify BDD Scenarios, Cross-IDE Sync Parity, Typecheck, and Full 12 Quality Gates
@@ -90,7 +90,7 @@ tasks:
       method: quality-gate
       command-or-criteria: pnpm run check:fix && pnpm run typecheck && pnpm test && pnpm run verify:all
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 supersedes: null
 superseded-by: null
 ---

@@ -225,6 +225,7 @@ export interface QualityGateOptions {
   baselinePath?: string;
   updateBaseline?: boolean;
   ratchet?: boolean;
+  files?: string[];
 }
 
 export interface UntestedFunctionItem {
@@ -268,6 +269,8 @@ export interface QualityGateResult {
   toleratedViolationsCount?: number;
   newViolationsCount?: number;
   baselineUpdated?: boolean;
+  violations?: string[];
+  targetErrors?: string[];
 }
 
 // --- Traceability Types ---

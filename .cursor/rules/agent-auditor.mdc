@@ -21,7 +21,7 @@ Canonical Reference: [`process/09_agent_protocols.md`](../../process/09_agent_pr
 - **Deterministic Gherkin Engine Enforcement**: Flag as `[BLOCKING_DEFECT]` any `.feature` file in `tests/features/` authored manually outside `aisdlc gherkin extract` (from `SB-*` / `LC-*` or `SEC-REQ-*` / `PRIV-REQ-*`), any missing step definition file in `tests/steps/` not scaffolded via `aisdlc gherkin scaffold`, or missing `npx aisdlc pdac recite` / `reports/verification-evidence.json` evidence.
 - **Persistent Observability Verification**: Flag as `[BLOCKING_DEFECT]` any `CMP-OBSERVABILITY` implementation that emits only ephemeral `stdout`/RAM telemetry without persistent local storage (`OBS_STORAGE_PATH`), shutdown `flush()`, or offline export (`ITelemetryExporter`).
 - **License & Dependency Compliance**: Verify dependency manifests via `pnpm run verify:licenses` (`npx aisdlc verify licenses`), blocking viral copyleft licenses (`GPL-*`, `AGPL-*`) or unapproved commercial licenses (`BSL-*`, `SSPL-*`) against `license-policy.yaml`.
-- **Classification of Findings**: Label every finding as:
+- **Classification & Compact Tabular Findings**: Render findings in a compact markdown table (`Severity | Location | Finding | Remediation`) without verbose prose repetition, labeling each row as:
   * `[BLOCKING_DEFECT]`: Critical omission, structural debt, or standard violation that must be resolved.
   * `[SIMPLIFICATION]`: Opportunity to remove unneeded complexity or reduce code/spec surface without loss of function.
   * `[ADVISORY]`: Non-blocking observation or suggestion.

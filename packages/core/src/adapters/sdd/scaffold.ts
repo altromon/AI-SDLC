@@ -284,8 +284,8 @@ const DESIGN_BODY = `# Diseño Técnico: {{CANONICAL_ID}}
 ## 1. Mapeo Arquitectónico y Enclave Zero Trust
 El componente se despliega en el enclave perimetral y materializa el servicio correspondiente.
 
-## 2. Contratos de Datos e Interfaces
-Detalle de DTOs, interfaces de servicio y esquemas de datos asociados a {{NAME}}.
+## 2. Contratos de Datos e Interfaces (Contract-Only)
+Contract-only: forbid full implementation code blocks; document interfaces, DTOs, and signatures for {{NAME}} only.
 
 ## 3. Protocolos de Manejo de Errores y Mitigación
 Gestión de excepciones, reintentos y respuestas ante anomalías.
@@ -799,17 +799,13 @@ ${name}
   return proposalPath;
 }
 
-function renderSpecFile(changeDir: string, canonicalId: string, name: string, profile: ChangeProfile): { specPath: string; specFmObj: Record<string, unknown> } {
-  const specPath = path.join(changeDir, 'spec.md');
-  const specFmObj = {
-    id: `SPEC-${canonicalId}`,
-    type: 'delivery-spec',
-    'change-id': canonicalId,
-    profile,
-    'acceptance-format': 'gherkin',
-    'cucumber-tags': [`@${canonicalId}`, '@automated'],
-  };
-  const header = `---
+function buildSpecHeader(
+  canonicalId: string,
+  profile: ChangeProfile,
+  citationsYamlBlock: string
+): string {
+  const citationsSection = citationsYamlBlock ? `citations:\n${citationsYamlBlock}\n` : '';
+  return `---
 id: SPEC-${canonicalId}
 type: delivery-spec
 change-id: ${canonicalId}
@@ -818,8 +814,27 @@ acceptance-format: gherkin
 cucumber-tags:
   - "@${canonicalId}"
   - "@automated"
----
+${citationsSection}---
 `;
+}
+
+function renderSpecFile(
+  changeDir: string,
+  canonicalId: string,
+  name: string,
+  profile: ChangeProfile,
+  citationsYamlBlock: string
+): { specPath: string; specFmObj: Record<string, unknown> } {
+  const specPath = path.join(changeDir, 'spec.md');
+  const specFmObj: Record<string, unknown> = {
+    id: `SPEC-${canonicalId}`,
+    type: 'delivery-spec',
+    'change-id': canonicalId,
+    profile,
+    'acceptance-format': 'gherkin',
+    'cucumber-tags': [`@${canonicalId}`, '@automated'],
+  };
+  const header = buildSpecHeader(canonicalId, profile, citationsYamlBlock);
   const body = SPEC_BODY.replaceAll('{{CANONICAL_ID}}', canonicalId).replaceAll('{{NAME}}', name);
   fs.writeFileSync(specPath, `${header}\n${body}`, 'utf-8');
   return { specPath, specFmObj };
@@ -981,7 +996,7 @@ function renderAndCollectArtifactFiles(
   const citationsBlock = renderCitationsYamlBlock(citations.citedArtifacts);
   const reqIds = [...citations.subRequirements, ...citations.subSecReqs, ...citations.subPrivReqs];
   createdFiles.push(renderProposalFile(changeDir, canonicalId, name, author, citationsBlock));
-  const { specPath, specFmObj } = renderSpecFile(changeDir, canonicalId, name, profile);
+  const { specPath, specFmObj } = renderSpecFile(changeDir, canonicalId, name, profile, citationsBlock);
   createdFiles.push(specPath);
   createdFiles.push(renderDesignFile(changeDir, canonicalId, name, author, dateStr, citationsBlock));
   const { tasksPath, tasksFm } = renderTasksFile(changeDir, canonicalId, name, author, dateStr, reqIds);
