@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/privacy/requirements/PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001.md
+# Origen: specs/privacy/requirements/priv-req-065-code-graph-data-minimization-001.md
 # ID Requerimiento: PRIV-REQ-065-CODE-GRAPH-DATA-MINIMIZATION-001
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

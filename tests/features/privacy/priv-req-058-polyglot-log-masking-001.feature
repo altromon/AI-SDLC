@@ -1,6 +1,6 @@
 # ==============================================================================
 # AUTO-GENERADO POR AI-SDLC (Cucumber Integration)
-# Origen: specs/privacy/requirements/PRIV-REQ-058-POLYGLOT-LOG-MASKING-001.md
+# Origen: specs/privacy/requirements/priv-req-058-polyglot-log-masking-001.md
 # ID Requerimiento: PRIV-REQ-058-POLYGLOT-LOG-MASKING-001
 # Versión: 1.0.0
 # NO EDITAR MANUALMENTE: Cualquier cambio debe realizarse en el Markdown origen.

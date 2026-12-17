@@ -14,7 +14,9 @@ import {
   buildRewrittenSpecContent,
   buildSpecMigrationPlanItem,
   checkCaseFoldingCollisions,
+  execGitMvWithRetry,
   executePdacV5SpecPlan,
+  formatExecError,
   isBlockingSchemaError,
   makeUniqueTmpRel,
   migrateArtifactFrontmatterWithMeta,
@@ -125,6 +127,10 @@ describe('CHG-085 Extracted Quality Helpers (migrate & dashboard-graph)', () => 
     expect(qr.frontmatter.type).toBe('constraint');
     const res = executePdacV5SpecPlan(tmpDir, plan, false);
     expect(res.migratedCount).toBeGreaterThanOrEqual(1);
+
+    expect(formatExecError(new Error('base'))).toBe('base');
+    expect(formatExecError(Object.assign(new Error('cmd failed'), { stderr: Buffer.from('fatal: lock') }))).toBe('cmd failed (fatal: lock)');
+    expect(() => execGitMvWithRetry(tmpDir, 'nonexistent-a.md', 'nonexistent-b.md', 1)).toThrow();
   });
 
   it('MigrationService public helper methods execute safely', async () => {
