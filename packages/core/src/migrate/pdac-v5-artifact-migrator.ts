@@ -110,7 +110,7 @@ export function isGitTracked(rootDir: string, relPath: string): boolean {
   }
 }
 
-function formatExecError(err: unknown): string {
+export function formatExecError(err: unknown): string {
   const base = err instanceof Error ? err.message : String(err);
   const stderr = (err as { stderr?: Buffer | string })?.stderr;
   const stderrStr = stderr ? stderr.toString().trim() : '';
@@ -120,7 +120,7 @@ function formatExecError(err: unknown): string {
 const TRANSIENT_GIT_LOCK_RE = /index\.lock|Permission denied|EBUSY|EACCES/i;
 const SLEEP_BUF = new Int32Array(new SharedArrayBuffer(4));
 
-function execGitMvWithRetry(rootDir: string, fromRel: string, toRel: string, maxAttempts = 5): void {
+export function execGitMvWithRetry(rootDir: string, fromRel: string, toRel: string, maxAttempts = 5): void {
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       execFileSync('git', ['mv', '--', fromRel, toRel], { cwd: rootDir, stdio: ['ignore', 'ignore', 'pipe'] });
