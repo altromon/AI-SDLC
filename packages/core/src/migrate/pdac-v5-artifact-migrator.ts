@@ -110,16 +110,42 @@ export function isGitTracked(rootDir: string, relPath: string): boolean {
   }
 }
 
+function formatExecError(err: unknown): string {
+  const base = err instanceof Error ? err.message : String(err);
+  const stderr = (err as { stderr?: Buffer | string })?.stderr;
+  const stderrStr = stderr ? stderr.toString().trim() : '';
+  return stderrStr && !base.includes(stderrStr) ? `${base} (${stderrStr})` : base;
+}
+
+const TRANSIENT_GIT_LOCK_RE = /index\.lock|Permission denied|EBUSY|EACCES/i;
+const SLEEP_BUF = new Int32Array(new SharedArrayBuffer(4));
+
+function execGitMvWithRetry(rootDir: string, fromRel: string, toRel: string, maxAttempts = 5): void {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      execFileSync('git', ['mv', '--', fromRel, toRel], { cwd: rootDir, stdio: ['ignore', 'ignore', 'pipe'] });
+      return;
+    } catch (err) {
+      const msg = formatExecError(err);
+      if (attempt < maxAttempts - 1 && TRANSIENT_GIT_LOCK_RE.test(msg)) {
+        Atomics.wait(SLEEP_BUF, 0, 0, 50 * Math.pow(2, attempt));
+        continue;
+      }
+      throw new Error(msg);
+    }
+  }
+}
+
 export function twoStepGitMv(rootDir: string, fromRel: string, toRel: string): void {
   const tmpRel = makeUniqueTmpRel(rootDir, fromRel);
-  execFileSync('git', ['mv', '--', fromRel, tmpRel], { cwd: rootDir, stdio: 'ignore' });
+  execGitMvWithRetry(rootDir, fromRel, tmpRel);
   try {
-    execFileSync('git', ['mv', '--', tmpRel, toRel], { cwd: rootDir, stdio: 'ignore' });
+    execGitMvWithRetry(rootDir, tmpRel, toRel);
   } catch (err) {
     try {
-      execFileSync('git', ['mv', '--', tmpRel, fromRel], { cwd: rootDir, stdio: 'ignore' });
-    } catch {
-      // Best-effort rollback
+      execGitMvWithRetry(rootDir, tmpRel, fromRel);
+    } catch (rollbackErr) {
+      process.stderr.write(`[aisdlc migrate] Failed to revert temporary git mv (${tmpRel} -> ${fromRel}): ${formatExecError(rollbackErr)}\n`);
     }
     throw err;
   }
@@ -134,8 +160,9 @@ export function twoStepFsRename(fromAbs: string, toAbs: string): void {
   } catch (err) {
     try {
       fs.renameSync(tmpAbs, fromAbs);
-    } catch {
-      // Best-effort rollback
+    } catch (rollbackErr) {
+      const msg = rollbackErr instanceof Error ? rollbackErr.message : String(rollbackErr);
+      process.stderr.write(`[aisdlc migrate] Failed to revert temporary rename (${tmpAbs} -> ${fromAbs}): ${msg}\n`);
     }
     throw err;
   }
@@ -398,13 +425,18 @@ export function applySpecPlanItem(
 }
 
 export function rollbackCompletedRenames(resolvedRoot: string, completedRenames: Array<{ fromRel: string; toRel: string }>): void {
+  const rollbackErrors: string[] = [];
   for (let i = completedRenames.length - 1; i >= 0; i--) {
     const r = completedRenames[i];
     try {
       renameSpecCaseSafe({ rootDir: resolvedRoot, fromRel: r.toRel, toRel: r.fromRel });
-    } catch {
-      // Best-effort revert of completed renames
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      rollbackErrors.push(`${r.toRel} -> ${r.fromRel}: ${msg}`);
     }
+  }
+  if (rollbackErrors.length > 0) {
+    process.stderr.write(`[aisdlc migrate] Rollback rename warnings:\n  ${rollbackErrors.join('\n  ')}\n`);
   }
 }
 
