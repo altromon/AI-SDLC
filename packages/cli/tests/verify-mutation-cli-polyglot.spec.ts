@@ -157,6 +157,38 @@ describe('@aisdlc/cli polyglot verify mutation & verify all (FR-087-02)', () => 
     expect(combinedFail.state).toBe('GATE-BLOCKED');
   });
 
+  it('evaluateConditionalMutationGate prints AISDLC007 diagnostics unless silent or json', () => {
+    const dir = makeCliPolyglotWorkspace();
+    fs.writeFileSync(path.join(dir, 'Cargo.toml'), '[package]\nname="app"\n', 'utf-8');
+    fs.mkdirSync(path.join(dir, 'mutants.out'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'mutants.out/outcomes.json'),
+      JSON.stringify({
+        outcomes: [
+          { scenario: { Mutant: {} }, summary: 'CaughtMutant' },
+          { scenario: { Mutant: {} }, summary: 'MissedMutant' },
+          { scenario: { Mutant: {} }, summary: 'MissedMutant' },
+          { scenario: { Mutant: {} }, summary: 'MissedMutant' },
+        ],
+      }),
+      'utf-8'
+    );
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const res = evaluateConditionalMutationGate({}, dir, false);
+    expect(res.success).toBe(false);
+    expect(logSpy.mock.calls.map((c) => String(c[0])).join('\n')).toContain('Mutation Testing Gate (AISDLC007) BLOCKED');
+
+    logSpy.mockClear();
+    evaluateConditionalMutationGate({}, dir, true);
+    expect(logSpy).not.toHaveBeenCalled();
+
+    logSpy.mockClear();
+    evaluateConditionalMutationGate({ json: true }, dir, false);
+    expect(logSpy).not.toHaveBeenCalled();
+    logSpy.mockRestore();
+  });
+
   it('runDoctor --json includes mutation_tools category for detected stacks', async () => {
     const dir = makeCliPolyglotWorkspace();
     fs.writeFileSync(path.join(dir, 'Cargo.toml'), '[package]\nname="app"\n', 'utf-8');
