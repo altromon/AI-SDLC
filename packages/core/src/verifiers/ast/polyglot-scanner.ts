@@ -158,20 +158,76 @@ export function processBraceLine(
   }
 }
 
+const SKIP_HEADER_PREFIX = /^(?:\/\/|\/\*|\*|#|\[|new\b|return\b|throw\b|yield\b|await\b|var\b|let\b|const\b)/;
+
+function isAllmanHeaderStart(line: string, ext: string): boolean {
+  if (ext === '.go' || ext === '.rs') return false;
+  const trimmed = line.trim();
+  if (!trimmed || SKIP_HEADER_PREFIX.test(trimmed)) return false;
+  return trimmed.includes('(') && !/[{};]|=>/.test(trimmed);
+}
+
+function collectAllmanHeader(lines: string[], startIndex: number): { name: string; endIndex: number } | null {
+  const parts: string[] = [];
+  const limit = Math.min(lines.length, startIndex + 12);
+  for (let j = startIndex; j < limit; j++) {
+    const trimmed = lines[j].trim();
+    if (!trimmed || trimmed.startsWith('//')) continue;
+    if (/[;}]|=>/.test(trimmed)) return null;
+    parts.push(trimmed);
+    if (trimmed.includes('{')) {
+      const name = matchCStyleHeader(parts.join(' ').replace(/\s+/g, ' '));
+      return name ? { name, endIndex: j } : null;
+    }
+  }
+  return null;
+}
+
+function resetBraceState(state: BraceScanState): void {
+  state.currentFn = null;
+  state.fnLines = [];
+  state.sawBrace = false;
+  state.startLine = undefined;
+}
+
+function tryConsumeAllmanHeader(
+  lines: string[],
+  i: number,
+  state: BraceScanState,
+  blocks: RawFunctionBlock[],
+  ext: string
+): number {
+  if (state.currentFn || state.inBlockComment || state.rawTerm || !isAllmanHeaderStart(lines[i], ext)) return -1;
+  const allman = collectAllmanHeader(lines, i);
+  if (!allman) return -1;
+  Object.assign(state, {
+    currentFn: allman.name,
+    braceCount: 0,
+    sawBrace: false,
+    startLine: i,
+    fnLines: lines.slice(i, allman.endIndex + 1),
+  });
+  updateBraceScanState(lines[allman.endIndex], state, ext);
+  if (state.braceCount === 0 && state.sawBrace) {
+    blocks.push({ name: allman.name, body: state.fnLines.join('\n'), startLine: i });
+    resetBraceState(state);
+  }
+  return allman.endIndex;
+}
+
 export function extractBraceFunctions(content: string, filePath: string): FunctionMetrics[] {
   const ext = path.extname(filePath).toLowerCase();
   const lines = content.split('\n');
   const blocks: RawFunctionBlock[] = [];
-  const state: BraceScanState = {
-    currentFn: null,
-    braceCount: 0,
-    fnLines: [],
-    inBlockComment: false,
-    rawTerm: null,
-  };
+  const state: BraceScanState = { currentFn: null, braceCount: 0, fnLines: [], inBlockComment: false, rawTerm: null };
 
   for (let i = 0; i < lines.length; i++) {
-    processBraceLine(lines[i], state, blocks, i, ext);
+    const consumedEnd = tryConsumeAllmanHeader(lines, i, state, blocks, ext);
+    if (consumedEnd >= 0) {
+      i = consumedEnd;
+    } else {
+      processBraceLine(lines[i], state, blocks, i, ext);
+    }
   }
 
   return buildMetricsFromBlocks(blocks, content, filePath);

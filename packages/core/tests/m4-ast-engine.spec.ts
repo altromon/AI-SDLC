@@ -245,6 +245,66 @@ describe('Polyglot Scanner — Brace Header & Lexer Helpers', () => {
     expect(matchCStyleHeader('int x = 1;')).toBeNull();
   });
 
+  it('extractBraceFunctions detects C#, Java, and C++ Allman-style and multi-line methods', () => {
+    const cs = [
+      'public class OrderService',
+      '{',
+      '    public OrderService(IRepo repo) : base(repo)',
+      '    {',
+      '        if (repo == null)',
+      '        {',
+      '            throw new ArgumentNullException(nameof(repo));',
+      '        }',
+      '    }',
+      '',
+      '    public async Task<int> ComputeAsync(',
+      '        int a,',
+      '        int b)',
+      '    {',
+      '        if (a > 0 && b > 0)',
+      '        {',
+      '            return a + b;',
+      '        }',
+      '        return 0;',
+      '    }',
+      '',
+      '    public T Parse<T>(string raw)',
+      '        where T : class',
+      '    {',
+      '        return default;',
+      '    }',
+      '',
+      '    public int Quick(int x) => x * 2;',
+      '    public abstract void AbstractMethod();',
+      '    public void EmptyStub() { var x = new Foo() { A = 1 }; }',
+      '}',
+    ].join('\n');
+
+    const fns = extractBraceFunctions(cs, 'src/OrderService.cs');
+    const names = fns.map((f) => f.functionName);
+    expect(names).toContain('OrderService');
+    expect(names).toContain('ComputeAsync');
+    expect(names).toContain('Parse');
+    expect(names).toContain('EmptyStub');
+    expect(names).not.toContain('AbstractMethod');
+    expect(names).not.toContain('if');
+    expect(names).not.toContain('Foo');
+
+    const compute = fns.find((f) => f.functionName === 'ComputeAsync');
+    expect(compute?.line).toBe(11);
+    expect(compute?.cyclomatic).toBe(3); // base 1 + if + &&
+
+    const javaAllman = [
+      'public class Calc {',
+      '  public int add(int a, int b)',
+      '  {',
+      '    return a + b;',
+      '  }',
+      '}',
+    ].join('\n');
+    expect(extractBraceFunctions(javaAllman, 'Calc.java').map((f) => f.functionName)).toEqual(['add']);
+  });
+
   it('matchFunctionHeader handles Go, Rust, C-style, and comment exclusions', () => {
     expect(matchFunctionHeader('func (s *Srv) Handle[T any](x T) {', '.go')).toBe('Handle');
     expect(matchFunctionHeader('pub(crate) async unsafe fn parse<T>(v: T) -> i32 {', '.rs')).toBe('parse');
