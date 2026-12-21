@@ -8,6 +8,7 @@ import * as path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   evaluateConditionalMutationGate,
+  resolveMutationReportOrLog,
   runVerifyMutation,
 } from '../src/commands/verify.js';
 import { runDoctor } from '../src/commands/doctor.js';
@@ -186,6 +187,10 @@ describe('@aisdlc/cli polyglot verify mutation & verify all (FR-087-02)', () => 
     logSpy.mockClear();
     evaluateConditionalMutationGate({ json: true }, dir, false);
     expect(logSpy).not.toHaveBeenCalled();
+
+    expect(resolveMutationReportOrLog(dir, undefined, true)).toContain('mutation.json');
+    expect(resolveMutationReportOrLog(dir, '../escape.yaml', false)).toBeNull();
+    expect(logSpy.mock.calls.map((c) => String(c[0])).join('\n')).toContain('[AISDLC007]');
     logSpy.mockRestore();
   });
 

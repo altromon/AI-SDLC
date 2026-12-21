@@ -1878,7 +1878,7 @@ export function evaluateWithMutationForced(
   return { success: res.success, state: res.state };
 }
 
-function resolveMutationReportOrLog(root: string, policy: string | undefined, silent: boolean): string | null {
+export function resolveMutationReportOrLog(root: string, policy: string | undefined, silent: boolean): string | null {
   try {
     return resolveMutationReportCandidate(root, policy);
   } catch (err) {

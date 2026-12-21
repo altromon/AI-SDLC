@@ -160,37 +160,38 @@ export function processBraceLine(
 
 const SKIP_HEADER_PREFIX = /^(?:\/\/|\/\*|\*|#|\[|new\b|return\b|throw\b|yield\b|await\b|var\b|let\b|const\b)/;
 
-function isAllmanHeaderStart(line: string, ext: string): boolean {
+export function isAllmanHeaderStart(line: string, ext: string): boolean {
   if (ext === '.go' || ext === '.rs') return false;
   const trimmed = line.trim();
   if (!trimmed || SKIP_HEADER_PREFIX.test(trimmed)) return false;
   return trimmed.includes('(') && !/[{};]|=>/.test(trimmed);
 }
 
-function collectAllmanHeader(lines: string[], startIndex: number): { name: string; endIndex: number } | null {
+export function collectAllmanHeader(lines: string[], startIndex: number): { name: string; endIndex: number } | null {
   const parts: string[] = [];
   const limit = Math.min(lines.length, startIndex + 12);
   for (let j = startIndex; j < limit; j++) {
     const trimmed = lines[j].trim();
     if (!trimmed || trimmed.startsWith('//')) continue;
-    if (/[;}]|=>/.test(trimmed)) return null;
-    parts.push(trimmed);
     if (trimmed.includes('{')) {
+      parts.push(trimmed);
       const name = matchCStyleHeader(parts.join(' ').replace(/\s+/g, ' '));
       return name ? { name, endIndex: j } : null;
     }
+    if (/[;}]|=>/.test(trimmed)) return null;
+    parts.push(trimmed);
   }
   return null;
 }
 
-function resetBraceState(state: BraceScanState): void {
+export function resetBraceState(state: BraceScanState): void {
   state.currentFn = null;
   state.fnLines = [];
   state.sawBrace = false;
   state.startLine = undefined;
 }
 
-function tryConsumeAllmanHeader(
+export function tryConsumeAllmanHeader(
   lines: string[],
   i: number,
   state: BraceScanState,

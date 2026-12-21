@@ -46,6 +46,10 @@ import {
   stripStringsAndComments,
   tryStartBraceFunction,
   updateBraceScanState,
+  collectAllmanHeader,
+  isAllmanHeaderStart,
+  resetBraceState,
+  tryConsumeAllmanHeader,
   type BraceScanState,
   type RawFunctionBlock,
 } from '../src/verifiers/ast/polyglot-scanner.js';
@@ -303,6 +307,29 @@ describe('Polyglot Scanner — Brace Header & Lexer Helpers', () => {
       '}',
     ].join('\n');
     expect(extractBraceFunctions(javaAllman, 'Calc.java').map((f) => f.functionName)).toEqual(['add']);
+  });
+
+  it('isAllmanHeaderStart, collectAllmanHeader, resetBraceState, and tryConsumeAllmanHeader work directly', () => {
+    expect(isAllmanHeaderStart('public void Run()', '.cs')).toBe(true);
+    expect(isAllmanHeaderStart('func Run()', '.go')).toBe(false);
+    expect(isAllmanHeaderStart('var x = Foo()', '.cs')).toBe(false);
+
+    expect(collectAllmanHeader(['public void Run()', '{', '}'], 0)).toEqual({ name: 'Run', endIndex: 1 });
+    expect(collectAllmanHeader(['public void Run();'], 0)).toBeNull();
+
+    const blocks: RawFunctionBlock[] = [];
+    const st: BraceScanState = { currentFn: null, braceCount: 0, fnLines: [], inBlockComment: false, rawTerm: null };
+    expect(tryConsumeAllmanHeader(['public void One() { }'], 0, st, blocks, '.cs')).toBe(-1);
+    expect(tryConsumeAllmanHeader(['public void Inline()', '{}'], 0, st, blocks, '.cs')).toBe(1);
+    expect(blocks.map((b) => b.name)).toEqual(['Inline']);
+    expect(st.currentFn).toBeNull();
+
+    st.currentFn = 'Dirty';
+    st.fnLines = ['line'];
+    st.sawBrace = true;
+    st.startLine = 3;
+    resetBraceState(st);
+    expect(st).toEqual({ currentFn: null, braceCount: 0, fnLines: [], inBlockComment: false, rawTerm: null, sawBrace: false, startLine: undefined });
   });
 
   it('matchFunctionHeader handles Go, Rust, C-style, and comment exclusions', () => {
