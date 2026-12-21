@@ -3,14 +3,20 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
+  normalizeCovPath,
+  parseCoberturaCoveredLines,
   parseCoberturaXmlCoverage,
   parseGoCoverProfile,
   parseIstanbulCoverageSummary,
   parseJacocoXmlCoverage,
+  parseLcovCoveredLines,
   parseLcovCoverage,
   parseLlvmCovJson,
+  readCoveredLinesByFile,
   readNormalizedCoverage,
 } from '../src/verifiers/coverage-normalizer.js';
+import { isFunctionCoveredByLines } from '../src/verifiers/quality-gate.js';
+import type { AnalysisResult } from '../src/types/index.js';
 
 describe('Coverage Normalizer Parsers & Discovery', () => {
   let tempDir: string;
@@ -232,5 +238,36 @@ describe('Coverage Normalizer Parsers & Discovery', () => {
     writeFile('.vitest-temp.txt', 'marker');
     const excluded = readNormalizedCoverage(tempDir, { excludeVitestMidFlight: true });
     expect(excluded?.format).toBe('istanbul');
+  });
+
+  it('normalizes paths and extracts per-file covered lines from Cobertura and LCOV', () => {
+    expect(normalizeCovPath('.\\src\\Service.cs')).toBe('src/service.cs');
+
+    const cob = parseCoberturaCoveredLines(
+      '<coverage><packages><package><classes>' +
+      '<class name="Calc" filename="Escandallo.Shared\\CostingCalculator.cs">' +
+      '<lines><line number="10" hits="3"/><line number="11" hits="0"/><line number="12" hits="1"/></lines>' +
+      '</class></classes></package></packages></coverage>'
+    );
+    expect(Array.from(cob.get('escandallo.shared/costingcalculator.cs') ?? [])).toEqual([10, 12]);
+
+    const lcov = parseLcovCoveredLines('SF:src/app.ts\nDA:4,2\nDA:5,0\nDA:7,1\nend_of_record\n');
+    expect(Array.from(lcov.get('src/app.ts') ?? [])).toEqual([4, 7]);
+
+    expect(readCoveredLinesByFile(tempDir)).toBeNull();
+    writeFile('coverage.cobertura.xml', '<coverage><packages><package><classes><class name="A" filename="src/A.cs"><lines><line number="20" hits="5"/></lines></class></classes></package></packages></coverage>');
+    const fromCob = readCoveredLinesByFile(tempDir);
+    expect(fromCob?.get('src/a.cs')?.has(20)).toBe(true);
+
+    const mockResult = (relPath: string, line: number, loc: number): AnalysisResult => ({
+      functionName: 'Helper', filePath: relPath, relPath, line, loc,
+      cyclomatic: 1, cognitive: 0, maintainability: 90, status: 'PASS', violations: [],
+    });
+    expect(isFunctionCoveredByLines(mockResult('src/A.cs', 18, 5), fromCob)).toBe(true);
+    expect(isFunctionCoveredByLines(mockResult('src/A.cs', 50, 5), fromCob)).toBe(false);
+    expect(isFunctionCoveredByLines(mockResult('src/A.cs', 18, 5), null)).toBe(false);
+
+    writeFile('coverage/lcov.info', 'SF:src/b.ts\nDA:2,1\nend_of_record\n');
+    expect(readCoveredLinesByFile(tempDir)?.get('src/b.ts')?.has(2)).toBe(true);
   });
 });
