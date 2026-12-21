@@ -325,7 +325,7 @@ export function normalizeCovPath(filePath: string): string {
   return filePath.replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase();
 }
 
-function addCoveredLine(map: Map<string, Set<number>>, file: string, lineNo: number): void {
+export function addCoveredLine(map: Map<string, Set<number>>, file: string, lineNo: number): void {
   let set = map.get(file);
   if (!set) {
     set = new Set<number>();

@@ -3,6 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
+  addCoveredLine,
   normalizeCovPath,
   parseCoberturaCoveredLines,
   parseCoberturaXmlCoverage,
@@ -242,6 +243,9 @@ describe('Coverage Normalizer Parsers & Discovery', () => {
 
   it('normalizes paths and extracts per-file covered lines from Cobertura and LCOV', () => {
     expect(normalizeCovPath('.\\src\\Service.cs')).toBe('src/service.cs');
+    const directMap = new Map<string, Set<number>>();
+    addCoveredLine(directMap, 'src/a.cs', 10);
+    expect(directMap.get('src/a.cs')?.has(10)).toBe(true);
 
     const cob = parseCoberturaCoveredLines(
       '<coverage><packages><package><classes>' +
