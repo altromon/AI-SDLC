@@ -98,9 +98,9 @@ describe('CHG-091 Operational Manuals, Documentation Alignment & Site Dashboard'
 
   it('updates site/index.html and site/dashboard.html with PDaC v0.3 nodes and 100% Operational Manuals coverage', () => {
     const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'site', 'index.html'), 'utf-8');
-    expect(indexHtml).toMatch(/6\.0\.0/);
     expect(indexHtml).toMatch(/PDaC\s*v0\.3/i);
     expect(indexHtml).not.toMatch(/<title>AI-SDLC v5\.0/i);
+    expect(indexHtml).not.toMatch(/What's New in v6\.0\.0/i);
 
     const dashHtml = fs.readFileSync(path.join(ROOT_DIR, 'site', 'dashboard.html'), 'utf-8');
     expect(dashHtml).toContain('domain-term');

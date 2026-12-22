@@ -134,9 +134,9 @@ export function registerSteps(registry: BddStepRegistry): void {
     'site/index.html is updated and site/dashboard.html renders PDaC v0.3 nodes (TERM, LC, SB, CON) and the Operational Manuals tab at 100% coverage',
     () => {
       const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'site', 'index.html'), 'utf-8');
-      assert.match(indexHtml, /6\.0\.0/);
       assert.match(indexHtml, /PDaC\s*v0\.3/i);
       assert.ok(!/<title>AI-SDLC v5\.0/i.test(indexHtml));
+      assert.ok(!/What's New in v6\.0\.0/i.test(indexHtml));
       const dashHtml = fs.readFileSync(path.join(ROOT_DIR, 'site', 'dashboard.html'), 'utf-8');
       for (const nodeType of ['domain-term', 'domain-lifecycle', 'structured-behaviour', 'constraint']) {
         assert.ok(dashHtml.includes(nodeType));
