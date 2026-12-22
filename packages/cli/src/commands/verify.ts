@@ -1862,7 +1862,8 @@ export function collectExistingNativeReportTargets(
 
 export function evaluateWithMutationForced(
   options: QualityVerifyOptions,
-  root: string
+  root: string,
+  isSilent = false
 ): { success: boolean; state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED' } {
   const res = verifyMutationGate({
     rootDir: root,
@@ -1871,26 +1872,37 @@ export function evaluateWithMutationForced(
     ratchet: options.ratchet,
     run: true,
   });
+  if (!isSilent && !options.silent && !isJsonOutput(options)) {
+    printMutationGateText(res);
+  }
   return { success: res.success, state: res.state };
+}
+
+export function resolveMutationReportOrLog(root: string, policy: string | undefined, silent: boolean): string | null {
+  try {
+    return resolveMutationReportCandidate(root, policy);
+  } catch (err) {
+    if (!silent) console.log(pc.red(`  ✖ [AISDLC007] ${err instanceof Error ? err.message : String(err)}`));
+    return null;
+  }
 }
 
 export function evaluateConditionalMutationGate(
   options: QualityVerifyOptions,
-  root: string
+  root: string,
+  isSilent = false
 ): { success: boolean; state: 'GATE-PASSED' | 'GATE-BLOCKED' | 'SKIPPED' } {
-  let reportCandidate: string;
-  try {
-    reportCandidate = resolveMutationReportCandidate(root, options.policy);
-  } catch {
-    return { success: false, state: 'GATE-BLOCKED' };
-  }
-  if (options.withMutation) return evaluateWithMutationForced(options, root);
+  const silent = isSilent || Boolean(options.silent) || isJsonOutput(options);
+  const reportCandidate = resolveMutationReportOrLog(root, options.policy, silent);
+  if (!reportCandidate) return { success: false, state: 'GATE-BLOCKED' };
+  if (options.withMutation) return evaluateWithMutationForced(options, root, silent);
   const existing = collectExistingNativeReportTargets(fs.realpathSync(root), reportCandidate, options.policy);
   if (existing.length === 0) return { success: true, state: 'SKIPPED' };
   const baselinePath = typeof options.baseline === 'string' ? options.baseline : undefined;
   const results = existing.map((item) =>
     verifyMutationGate({ rootDir: root, policyPath: options.policy, baselinePath, engine: item.engine, reportPath: item.reportPath, ratchet: options.ratchet, run: false })
   );
+  if (!silent) results.forEach(printMutationGateText);
   const success = results.every((r) => r.success);
   return { success, state: success ? 'GATE-PASSED' : 'GATE-BLOCKED' };
 }
@@ -1900,7 +1912,7 @@ export function collectAllGates(options: QualityVerifyOptions, root: string, isS
     ...collectSyncNonAsyncGates(options, root, isSilent),
     licenses: { success: runVerifyLicenses({ root, silent: isSilent, json: false }) },
     security: { success: runVerifySecurity({ root, silent: isSilent, json: false }) },
-    mutation: evaluateConditionalMutationGate(options, root),
+    mutation: evaluateConditionalMutationGate(options, root, isSilent),
   };
 }
 
@@ -1984,7 +1996,7 @@ export async function collectAllGatesAsync(options: QualityVerifyOptions, root: 
     polyglotLinters: {
       success: await runVerifyPolyglotLintersAsync({ ...options, root, silent: isSilent, json: false }),
     },
-    mutation: evaluateConditionalMutationGate(options, root),
+    mutation: evaluateConditionalMutationGate(options, root, isSilent),
   };
 }
 

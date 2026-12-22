@@ -27,7 +27,12 @@ import {
 import { orchestrateNativeAstAnalysis } from './ast/native-ast-orchestrator.js';
 import { extractFunctionsPolyglot } from './ast/polyglot-scanner.js';
 import { isWithinRealRoot } from './mutation-runner.js';
-import { readNormalizedCoverage, SUPPORTED_COVERAGE_FORMATS_HINT } from './coverage-normalizer.js';
+import {
+  normalizeCovPath,
+  readCoveredLinesByFile,
+  readNormalizedCoverage,
+  SUPPORTED_COVERAGE_FORMATS_HINT,
+} from './coverage-normalizer.js';
 import {
   detectUiComponentModality,
   extractInteractiveUiElements,
@@ -925,16 +930,35 @@ export function loadPreSanitizedTestFiles(
   });
 }
 
+export function isFunctionCoveredByLines(
+  r: AnalysisResult,
+  coveredLines: Map<string, Set<number>> | null
+): boolean {
+  if (!coveredLines || !r.line) return false;
+  const relNorm = normalizeCovPath(r.relPath);
+  const lines = coveredLines.get(relNorm) ?? Array.from(coveredLines.entries()).find(
+    ([k]) => k.endsWith(`/${relNorm}`) || relNorm.endsWith(`/${k}`)
+  )?.[1];
+  if (!lines) return false;
+  const endLine = r.line + Math.max(1, r.loc) + 4;
+  for (let ln = r.line; ln <= endLine; ln++) {
+    if (lines.has(ln)) return true;
+  }
+  return false;
+}
+
 export function auditUnitTestsPerFunction(
   results: AnalysisResult[],
   rootDir: string,
   testPatterns?: readonly string[]
 ): UntestedFunctionItem[] {
   const preSanitized = loadPreSanitizedTestFiles(rootDir, testPatterns);
+  const coveredLines = readCoveredLinesByFile(rootDir);
   const untested: UntestedFunctionItem[] = [];
   for (const r of results) {
     const fnName = r.functionName.includes('.') ? r.functionName.split('.').pop()! : r.functionName;
     if (!fnName || fnName === 'anonymous' || fnName === 'constructor') continue;
+    if (isFunctionCoveredByLines(r, coveredLines)) continue;
     if (!isFunctionReferencedInPreSanitizedFiles(fnName, preSanitized)) {
       untested.push({ file: r.relPath, functionName: r.functionName });
       r.violations.push(`Missing unit test for function '${r.functionName}'`);

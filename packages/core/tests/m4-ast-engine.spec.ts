@@ -46,6 +46,10 @@ import {
   stripStringsAndComments,
   tryStartBraceFunction,
   updateBraceScanState,
+  collectAllmanHeader,
+  isAllmanHeaderStart,
+  resetBraceState,
+  tryConsumeAllmanHeader,
   type BraceScanState,
   type RawFunctionBlock,
 } from '../src/verifiers/ast/polyglot-scanner.js';
@@ -243,6 +247,89 @@ describe('Polyglot Scanner — Brace Header & Lexer Helpers', () => {
     expect(matchCStyleHeader('if (ready) {')).toBeNull();
     expect(matchCStyleHeader('class Service {')).toBeNull();
     expect(matchCStyleHeader('int x = 1;')).toBeNull();
+  });
+
+  it('extractBraceFunctions detects C#, Java, and C++ Allman-style and multi-line methods', () => {
+    const cs = [
+      'public class OrderService',
+      '{',
+      '    public OrderService(IRepo repo) : base(repo)',
+      '    {',
+      '        if (repo == null)',
+      '        {',
+      '            throw new ArgumentNullException(nameof(repo));',
+      '        }',
+      '    }',
+      '',
+      '    public async Task<int> ComputeAsync(',
+      '        int a,',
+      '        int b)',
+      '    {',
+      '        if (a > 0 && b > 0)',
+      '        {',
+      '            return a + b;',
+      '        }',
+      '        return 0;',
+      '    }',
+      '',
+      '    public T Parse<T>(string raw)',
+      '        where T : class',
+      '    {',
+      '        return default;',
+      '    }',
+      '',
+      '    public int Quick(int x) => x * 2;',
+      '    public abstract void AbstractMethod();',
+      '    public void EmptyStub() { var x = new Foo() { A = 1 }; }',
+      '}',
+    ].join('\n');
+
+    const fns = extractBraceFunctions(cs, 'src/OrderService.cs');
+    const names = fns.map((f) => f.functionName);
+    expect(names).toContain('OrderService');
+    expect(names).toContain('ComputeAsync');
+    expect(names).toContain('Parse');
+    expect(names).toContain('EmptyStub');
+    expect(names).not.toContain('AbstractMethod');
+    expect(names).not.toContain('if');
+    expect(names).not.toContain('Foo');
+
+    const compute = fns.find((f) => f.functionName === 'ComputeAsync');
+    expect(compute?.line).toBe(11);
+    expect(compute?.cyclomatic).toBe(3); // base 1 + if + &&
+
+    const javaAllman = [
+      'public class Calc {',
+      '  public int add(int a, int b)',
+      '  {',
+      '    return a + b;',
+      '  }',
+      '}',
+    ].join('\n');
+    expect(extractBraceFunctions(javaAllman, 'Calc.java').map((f) => f.functionName)).toEqual(['add']);
+  });
+
+  it('isAllmanHeaderStart, collectAllmanHeader, resetBraceState, and tryConsumeAllmanHeader work directly', () => {
+    expect(isAllmanHeaderStart('public void Run()', '.cs')).toBe(true);
+    expect(isAllmanHeaderStart('func Run()', '.go')).toBe(false);
+    expect(isAllmanHeaderStart('var x = Foo()', '.cs')).toBe(false);
+
+    expect(collectAllmanHeader(['public void Run()', '{', '}'], 0)).toEqual({ name: 'Run', endIndex: 1 });
+    expect(collectAllmanHeader(['public void Run();'], 0)).toBeNull();
+
+    const blocks: RawFunctionBlock[] = [];
+    const st: BraceScanState = { currentFn: null, braceCount: 0, fnLines: [], inBlockComment: false, rawTerm: null };
+    expect(tryConsumeAllmanHeader(['public void One() { }'], 0, st, blocks, '.cs')).toBe(-1);
+    expect(tryConsumeAllmanHeader(['public void Inline()', '{}'], 0, st, blocks, '.cs')).toBe(1);
+    expect(blocks.map((b) => b.name)).toEqual(['Inline']);
+    expect(st.currentFn).toBeNull();
+
+    st.currentFn = 'Dirty';
+    st.fnLines = ['line'];
+    st.sawBrace = true;
+    st.startLine = 3;
+    resetBraceState(st);
+    expect(st).toEqual({ currentFn: null, braceCount: 0, fnLines: [], inBlockComment: false, rawTerm: null, sawBrace: false, startLine: undefined });
   });
 
   it('matchFunctionHeader handles Go, Rust, C-style, and comment exclusions', () => {

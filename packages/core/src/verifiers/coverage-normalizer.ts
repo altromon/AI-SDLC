@@ -320,3 +320,62 @@ export function readNormalizedCoverage(
   }
   return null;
 }
+
+export function normalizeCovPath(filePath: string): string {
+  return filePath.replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase();
+}
+
+export function addCoveredLine(map: Map<string, Set<number>>, file: string, lineNo: number): void {
+  let set = map.get(file);
+  if (!set) {
+    set = new Set<number>();
+    map.set(file, set);
+  }
+  set.add(lineNo);
+}
+
+export function parseCoberturaCoveredLines(xml: string): Map<string, Set<number>> {
+  const map = new Map<string, Set<number>>();
+  const classRe = /<class\b[^>]*\bfilename="([^"]+)"[^>]*>([\s\S]*?)<\/class>/g;
+  const lineRe = /<line\b[^>]*\bnumber="(\d+)"[^>]*\bhits="(\d+)"[^>]*\/?>/g;
+  let clsMatch: RegExpExecArray | null;
+  while ((clsMatch = classRe.exec(xml)) !== null) {
+    const file = normalizeCovPath(clsMatch[1]);
+    lineRe.lastIndex = 0;
+    let lineMatch: RegExpExecArray | null;
+    while ((lineMatch = lineRe.exec(clsMatch[2])) !== null) {
+      if (Number(lineMatch[2]) > 0) addCoveredLine(map, file, Number(lineMatch[1]));
+    }
+  }
+  return map;
+}
+
+export function parseLcovCoveredLines(raw: string): Map<string, Set<number>> {
+  const map = new Map<string, Set<number>>();
+  let currentFile = '';
+  for (const line of raw.split(/\r?\n/)) {
+    if (line.startsWith('SF:')) {
+      currentFile = normalizeCovPath(line.slice(3).trim());
+    } else if (currentFile && line.startsWith('DA:')) {
+      const [ln, hits] = line.slice(3).split(',');
+      if (Number(hits) > 0) addCoveredLine(map, currentFile, Number(ln));
+    }
+  }
+  return map;
+}
+
+export function readCoveredLinesByFile(rootDir: string): Map<string, Set<number>> | null {
+  for (const rel of LCOV_CANDIDATES) {
+    const full = path.join(rootDir, rel);
+    if (!fs.existsSync(full)) continue;
+    const parsed = parseLcovCoveredLines(fs.readFileSync(full, 'utf-8'));
+    if (parsed.size > 0) return parsed;
+  }
+  for (const rel of [...COBERTURA_CANDIDATES, ...findDotNetTestResultsCobertura(rootDir)]) {
+    const full = path.join(rootDir, rel);
+    if (!fs.existsSync(full)) continue;
+    const parsed = parseCoberturaCoveredLines(fs.readFileSync(full, 'utf-8'));
+    if (parsed.size > 0) return parsed;
+  }
+  return null;
+}
