@@ -256,7 +256,7 @@ function resolveExpressionVisibility(node: Node, exportedNodes: ReadonlySet<Node
   return 'non-public';
 }
 
-function resolveMethodOrAccessorVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
+export function resolveMethodOrAccessorVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
   const parent = node.getParent();
   if (parent && Node.isObjectLiteralExpression(parent)) {
     return isInExportedObjectLiteral(node, exportedNodes) ? 'public' : 'non-public';

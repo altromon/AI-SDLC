@@ -491,7 +491,7 @@ export function findTagCloseIndex(xml: string, start: number): number {
   return -1;
 }
 
-function readNextXmlBlock(
+export function readNextXmlBlock(
   xml: string,
   openPrefix: string,
   closeToken: string,

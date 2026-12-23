@@ -19,13 +19,16 @@ import {
   parseGoCoverLineRange,
   parseGoCoverProfileLines,
   parseJacocoCoveredLines,
+  readNextXmlBlock,
   readXmlStringAttr,
   scanXmlBlocks,
   stripXmlComments,
   tryCandidates,
+  walkTestResultsCobertura,
 } from '../src/verifiers/coverage-normalizer.js';
 import {
   analyzePolyglotBody,
+  classifyJvmOrDotNetVisibility,
   classifyPolyglotVisibility,
   computePolyglotLines,
   extractFunctionsPolyglot,
@@ -35,7 +38,10 @@ import {
   createTempSourceFile,
   extractFunctionsTypeScriptAst,
   getSharedProject,
+  isExportedTsVariable,
+  resolveMethodOrAccessorVisibility,
   resolveTsFunctionVisibility,
+  resolveTsMemberVisibility,
 } from '../src/verifiers/ast/typescript-ast.js';
 import {
   applyIndirectCoverageScope,
@@ -45,7 +51,7 @@ import {
   preSanitizeTestFile,
 } from '../src/verifiers/quality-gate.js';
 import type { AnalysisResult } from '../src/types/index.js';
-import { Node } from 'ts-morph';
+import { Node, SyntaxKind } from 'ts-morph';
 
 describe('CHG-096 helper unit tests', () => {
   let tempDir: string;
@@ -283,5 +289,55 @@ describe('CHG-096 helper unit tests', () => {
     const map = parseJacocoCoveredLines(xml);
     expect(map.has('ghost/g.java')).toBe(false);
     expect(Array.from(map.get('real>pkg/real.java') ?? [])).toEqual([7]);
+  });
+
+  it('directly covers classifyJvmOrDotNetVisibility, readNextXmlBlock, and walkTestResultsCobertura', () => {
+    expect(classifyJvmOrDotNetVisibility('public void Run', '.cs')).toBe('public');
+    expect(classifyJvmOrDotNetVisibility('internal void Run', '.cs')).toBe('non-public');
+    expect(classifyJvmOrDotNetVisibility('fun run', '.kt')).toBe('public');
+    expect(classifyJvmOrDotNetVisibility('void run', '.java')).toBe('non-public');
+
+    const next = readNextXmlBlock('<package name="a">body</package>', '<package', '</package>', 0);
+    expect(next.done).toBe(false);
+    expect(next.block?.body).toBe('body');
+    expect(readNextXmlBlock('<other/>', '<package', '</package>', 0).done).toBe(true);
+
+    const covPath = path.join(tempDir, 'svc', 'TestResults', 'g1', 'coverage.cobertura.xml');
+    fs.mkdirSync(path.dirname(covPath), { recursive: true });
+    fs.writeFileSync(covPath, '<coverage/>', 'utf-8');
+    const found: string[] = [];
+    walkTestResultsCobertura(tempDir, tempDir, fs.realpathSync(tempDir), [], found);
+    expect(found).toEqual(['svc/TestResults/g1/coverage.cobertura.xml']);
+  });
+
+  it('directly covers resolveTsMemberVisibility, isExportedTsVariable, and resolveMethodOrAccessorVisibility', () => {
+    const project = getSharedProject();
+    const sf = createTempSourceFile(
+      project,
+      [
+        'export const pubFn = () => 1;',
+        'const privFn = () => 2;',
+        'export class Svc { public ok() {} private secret() {} }',
+        'export const obj = { act() { return 1; } };',
+      ].join('\n'),
+      'direct.ts'
+    );
+    try {
+      const exportedNodes = new Set<Node>(Array.from(sf.getExportedDeclarations().values()).flat());
+      const varDecls = sf.getVariableDeclarations();
+      expect(isExportedTsVariable(varDecls[0].getInitializer()!, exportedNodes)).toBe(true);
+      expect(isExportedTsVariable(varDecls[1].getInitializer()!, exportedNodes)).toBe(false);
+
+      const methods = sf.getClasses()[0].getMethods();
+      expect(resolveTsMemberVisibility(methods[0])).toBe('public');
+      expect(resolveTsMemberVisibility(methods[1])).toBe('non-public');
+      expect(resolveMethodOrAccessorVisibility(methods[0], exportedNodes)).toBe('public');
+      expect(resolveMethodOrAccessorVisibility(methods[1], exportedNodes)).toBe('non-public');
+
+      const objMethod = varDecls[2].getInitializerIfKindOrThrow(SyntaxKind.ObjectLiteralExpression).getPropertyOrThrow('act');
+      expect(resolveMethodOrAccessorVisibility(objMethod, exportedNodes)).toBe('public');
+    } finally {
+      sf.forget();
+    }
   });
 });
