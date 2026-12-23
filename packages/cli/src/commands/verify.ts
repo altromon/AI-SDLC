@@ -2045,13 +2045,20 @@ const VERIFY_ALL_GATES_LIST: Array<{ key: string; title: string }> = [
   { key: 'mutation', title: '  14. Mutation Testing Gate (AISDLC007):         ' },
 ];
 
-export function printVerifyAllSummaryTable(gatesSummary: Record<string, { success: boolean }>, allPassed: boolean): void {
+function formatGateStatusLabel(entry?: { success: boolean; state?: string }): string {
+  if (entry?.state === 'SKIPPED') return pc.yellow('SKIPPED');
+  return entry?.success ? pc.green('PASSED') : pc.red('FAILED');
+}
+
+export function printVerifyAllSummaryTable(
+  gatesSummary: Record<string, { success: boolean; state?: string }>,
+  allPassed: boolean
+): void {
   console.log(pc.bold(pc.magenta('================================================================')));
   console.log(pc.bold('CI/CD EVALUATION SUMMARY:'));
   for (const item of VERIFY_ALL_GATES_LIST) {
     if (!Object.prototype.hasOwnProperty.call(gatesSummary, item.key)) continue;
-    const passed = Boolean(gatesSummary[item.key]?.success);
-    console.log(`${item.title}${passed ? pc.green('PASSED') : pc.red('FAILED')}`);
+    console.log(`${item.title}${formatGateStatusLabel(gatesSummary[item.key])}`);
   }
   console.log(pc.bold(pc.magenta('================================================================')));
 

@@ -11,6 +11,7 @@ import {
   emitMutationGateJson,
   evaluateConditionalMutationGate,
   printMutationGateText,
+  printVerifyAllSummaryTable,
   resolveMutationReportCandidate,
   runVerifyAll,
   runVerifyMutation,
@@ -257,6 +258,24 @@ describe('@aisdlc/cli runVerifyMutation & runVerifyAll AISDLC007 Integration (FR
     expect(JSON.parse(jsonOut).score).toBe(85);
     const textOut = captureConsoleLog(() => printMutationGateText(sampleResult));
     expect(textOut).toContain('AISDLC007');
+  });
+
+  it('prints SKIPPED instead of PASSED for skipped gates in verify all summary table', () => {
+    const out = captureConsoleLog(() =>
+      printVerifyAllSummaryTable(
+        {
+          quality: { success: true },
+          testing: { success: false },
+          mutation: { success: true, state: 'SKIPPED' },
+        },
+        false
+      )
+    );
+    const plain = out.replace(new RegExp(ANSI_REGEX.source, 'g'), '');
+    expect(plain).toContain('Quality Gate (Complexity/Maintainability): PASSED');
+    expect(plain).toContain('Test Coverage (Reqs & Tasks):              FAILED');
+    expect(plain).toContain('Mutation Testing Gate (AISDLC007):         SKIPPED');
+    expect(plain).not.toContain('Mutation Testing Gate (AISDLC007):         PASSED');
   });
 
   it('@security runVerifyAll fails closed (GATE-BLOCKED) on unconfined policy or report_path traversal', () => {
