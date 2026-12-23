@@ -12,6 +12,7 @@ import { resolveDeterministicDate } from '../utils/time.js';
 import {
   AnalysisResult,
   FunctionMetrics,
+  IndirectCoverageScope,
   MutationBaseline,
   MutationTestingPolicy,
   QualityBaseline,
@@ -85,6 +86,8 @@ export const DEFAULT_EXCLUDES: readonly string[] = [
 ];
 
 
+const VALID_INDIRECT_COVERAGE_SCOPES: readonly IndirectCoverageScope[] = ['non-public', 'all', 'none'];
+
 export function createDefaultQualityPolicy(): QualityPolicy {
   return {
     max_cyclomatic: 10,
@@ -98,6 +101,7 @@ export function createDefaultQualityPolicy(): QualityPolicy {
     target_directories: ['src', 'lib'],
     supported_extensions: [...DEFAULT_EXTENSIONS],
     exclude_patterns: [...DEFAULT_EXCLUDES],
+    indirect_coverage_scope: 'non-public',
     require_ui_component_tests: true,
     verify_ui_driver_signatures: true,
     verify_ui_interactive_elements: true,
@@ -146,12 +150,26 @@ export function applyCoverageThresholds(policy: QualityPolicy, covRaw: unknown):
   }
 }
 
+export function applyIndirectCoverageScope(policy: QualityPolicy, rawScope: unknown): void {
+  if (rawScope === undefined) return;
+  if (
+    typeof rawScope !== 'string' ||
+    !VALID_INDIRECT_COVERAGE_SCOPES.includes(rawScope as IndirectCoverageScope)
+  ) {
+    throw new Error(
+      `[AI-SDLC Fail-Closed] Invalid thresholds.test_enforcement.indirect_coverage_scope: expected 'non-public' | 'all' | 'none'`
+    );
+  }
+  policy.indirect_coverage_scope = rawScope as IndirectCoverageScope;
+}
+
 export function applyTestEnforcement(policy: QualityPolicy, raw: unknown): void {
   if (!raw || typeof raw !== 'object') return;
   const enf = raw as Record<string, unknown>;
   if (typeof enf.require_function_unit_tests === 'boolean') {
     policy.require_function_unit_tests = enf.require_function_unit_tests;
   }
+  applyIndirectCoverageScope(policy, enf.indirect_coverage_scope);
   if (typeof enf.require_ui_component_tests === 'boolean') {
     policy.require_ui_component_tests = enf.require_ui_component_tests;
   }
@@ -930,6 +948,15 @@ export function loadPreSanitizedTestFiles(
   });
 }
 
+export function isIndirectCoverageAllowed(
+  r: AnalysisResult,
+  scope: IndirectCoverageScope
+): boolean {
+  if (scope === 'none') return false;
+  if (scope === 'all') return true;
+  return r.visibility === 'non-public';
+}
+
 export function isFunctionCoveredByLines(
   r: AnalysisResult,
   coveredLines: Map<string, Set<number>> | null
@@ -940,30 +967,44 @@ export function isFunctionCoveredByLines(
     ([k]) => k.endsWith(`/${relNorm}`) || relNorm.endsWith(`/${k}`)
   )?.[1];
   if (!lines) return false;
-  const endLine = r.line + Math.max(1, r.loc) + 4;
+  const endLine = r.endLine ?? (r.line + Math.max(1, r.loc) - 1);
   for (let ln = r.line; ln <= endLine; ln++) {
     if (lines.has(ln)) return true;
   }
   return false;
 }
 
+export function isFunctionSatisfiedByTests(
+  r: AnalysisResult,
+  fnName: string,
+  scope: IndirectCoverageScope,
+  coveredLines: Map<string, Set<number>> | null,
+  preSanitized: PreSanitizedTestFile[]
+): boolean {
+  if (isIndirectCoverageAllowed(r, scope) && isFunctionCoveredByLines(r, coveredLines)) {
+    return true;
+  }
+  return isFunctionReferencedInPreSanitizedFiles(fnName, preSanitized);
+}
+
 export function auditUnitTestsPerFunction(
   results: AnalysisResult[],
   rootDir: string,
-  testPatterns?: readonly string[]
+  testPatterns?: readonly string[],
+  indirectCoverageScope: IndirectCoverageScope = 'non-public',
+  excludePatterns?: readonly string[]
 ): UntestedFunctionItem[] {
   const preSanitized = loadPreSanitizedTestFiles(rootDir, testPatterns);
-  const coveredLines = readCoveredLinesByFile(rootDir);
+  const coveredLines =
+    indirectCoverageScope === 'none' ? null : readCoveredLinesByFile(rootDir, excludePatterns);
   const untested: UntestedFunctionItem[] = [];
   for (const r of results) {
     const fnName = r.functionName.includes('.') ? r.functionName.split('.').pop()! : r.functionName;
     if (!fnName || fnName === 'anonymous' || fnName === 'constructor') continue;
-    if (isFunctionCoveredByLines(r, coveredLines)) continue;
-    if (!isFunctionReferencedInPreSanitizedFiles(fnName, preSanitized)) {
-      untested.push({ file: r.relPath, functionName: r.functionName });
-      r.violations.push(`Missing unit test for function '${r.functionName}'`);
-      r.status = 'FAIL';
-    }
+    if (isFunctionSatisfiedByTests(r, fnName, indirectCoverageScope, coveredLines, preSanitized)) continue;
+    untested.push({ file: r.relPath, functionName: r.functionName });
+    r.violations.push(`Missing unit test for function '${r.functionName}'`);
+    r.status = 'FAIL';
   }
   return untested;
 }
@@ -1636,7 +1677,13 @@ export function evaluateFullQualityGate(
 ): QualityGateResult {
   const { results, totalFiles } = evaluateFullWorkspaceFiles(rootDir, policy);
   const untestedFunctions = (options.requireFunctionUnitTests ?? policy.require_function_unit_tests)
-    ? auditUnitTestsPerFunction(results, rootDir, policy.test_patterns)
+    ? auditUnitTestsPerFunction(
+        results,
+        rootDir,
+        policy.test_patterns,
+        policy.indirect_coverage_scope ?? 'non-public',
+        policy.exclude_patterns
+      )
     : [];
   const untestedUiComponents = (options.requireUiComponentTests ?? policy.require_ui_component_tests)
     ? auditUiComponents(rootDir, policy, options.verifyUiDriverSignatures, options.verifyUiInteractiveElements)

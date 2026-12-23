@@ -28,7 +28,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm run typecheck && pnpm test -- packages/core/tests/ast-quality-gate.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-096-02
     title: Implement JaCoCo XML, Go Coverprofile, Recursive .NET TestResults Cobertura Discovery, and Multi-Report Merging in coverage-normalizer.ts
@@ -53,7 +53,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/coverage-normalizer.spec.ts packages/core/tests/chg-096-polyglot-indirect-coverage.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-096-03
     title: Extract Exact endLine and Normalized public/non-public Visibility Across TypeScript AST, Python AST, and Polyglot Scanners
@@ -77,7 +77,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/ast-quality-gate.spec.ts packages/core/tests/chg-096-polyglot-indirect-coverage.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-096-04
     title: Enforce Exact [startLine, endLine] Coverage Boundaries and Visibility-Aware indirect_coverage_scope in quality-gate.ts
@@ -100,7 +100,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/ast-quality-gate.spec.ts packages/core/tests/chg-096-polyglot-indirect-coverage.spec.ts && pnpm run verify:quality
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-096-05
     title: Implement Executable BDD Steps (sb-096-*), Verify Typecheck, Unit Suite, and Full 12 Quality Gates

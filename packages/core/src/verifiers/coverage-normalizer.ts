@@ -7,7 +7,20 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { CodeCoverageSummary } from '../types/index.js';
-import { canonicalSort } from '../utils/fs.js';
+import { canonicalSort, isSafeWithinRoot, safeRealpath } from '../utils/fs.js';
+
+export const MAX_GO_COVER_SPAN = 50_000;
+export const MAX_WALK_DEPTH = 20;
+const DEFAULT_COVERAGE_EXCLUDES: readonly string[] = [
+  'node_modules',
+  '.git',
+  'bin',
+  'obj',
+  'dist',
+  'target',
+  '.pytest_cache',
+  '__pycache__',
+];
 
 export const SUPPORTED_COVERAGE_FORMATS_HINT =
   'coverage-summary.json, lcov.info, coverage.cobertura.xml / coverage.xml, jacoco.xml, coverage.out, or llvm-cov.json';
@@ -244,21 +257,67 @@ export function parseLlvmCovJson(filePath: string, relSource: string): CodeCover
   }
 }
 
-export function findDotNetTestResultsCobertura(rootDir: string): string[] {
-  const testResultsDir = path.join(rootDir, 'TestResults');
-  if (!fs.existsSync(testResultsDir)) return [];
-  const found: string[] = [];
+function collectTestResultsEntry(
+  fullPath: string,
+  rootDir: string,
+  name: string,
+  inTestResults: boolean,
+  out: string[]
+): void {
+  if (inTestResults && name.toLowerCase() === 'coverage.cobertura.xml') {
+    out.push(path.relative(rootDir, fullPath).replace(/\\/g, '/'));
+  }
+}
+
+function readSortedEntries(dir: string): fs.Dirent[] {
   try {
-    const entries = fs.readdirSync(testResultsDir, { withFileTypes: true }).sort((a, b) => canonicalSort(a.name, b.name));
-    for (const entry of entries) {
-      if (!entry.isDirectory()) continue;
-      const candidate = path.join('TestResults', entry.name, 'coverage.cobertura.xml').replace(/\\/g, '/');
-      if (fs.existsSync(path.join(rootDir, candidate))) found.push(candidate);
-    }
+    return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => canonicalSort(a.name, b.name));
   } catch {
     return [];
   }
-  return found;
+}
+
+function safeStat(fullPath: string): fs.Stats | null {
+  try {
+    return fs.statSync(fullPath);
+  } catch {
+    return null;
+  }
+}
+
+export function walkTestResultsCobertura(
+  dir: string,
+  rootDir: string,
+  realRoot: string,
+  excludes: readonly string[],
+  out: string[],
+  inTestResults = false,
+  depth = 0
+): void {
+  if (depth > MAX_WALK_DEPTH) return;
+  for (const entry of readSortedEntries(dir)) {
+    const fullPath = path.join(dir, entry.name);
+    if (!isSafeWithinRoot(fullPath, realRoot)) continue;
+    const stat = safeStat(fullPath);
+    if (!stat) continue;
+    if (stat.isDirectory() && !excludes.includes(entry.name)) {
+      walkTestResultsCobertura(fullPath, rootDir, realRoot, excludes, out, inTestResults || entry.name === 'TestResults', depth + 1);
+    } else if (stat.isFile()) {
+      collectTestResultsEntry(fullPath, rootDir, entry.name, inTestResults, out);
+    }
+  }
+}
+
+export function findDotNetTestResultsCobertura(
+  rootDir: string,
+  excludePatterns: readonly string[] = DEFAULT_COVERAGE_EXCLUDES
+): string[] {
+  if (!fs.existsSync(rootDir)) return [];
+  const realRoot = safeRealpath(rootDir);
+  if (!realRoot) return [];
+  const found: string[] = [];
+  walkTestResultsCobertura(rootDir, rootDir, realRoot, excludePatterns, found);
+  return found.sort(canonicalSort);
 }
 
 export type CoverageParserFn = (filePath: string, relSource: string) => CodeCoverageSummary | null;
@@ -364,18 +423,170 @@ export function parseLcovCoveredLines(raw: string): Map<string, Set<number>> {
   return map;
 }
 
-export function readCoveredLinesByFile(rootDir: string): Map<string, Set<number>> | null {
-  for (const rel of LCOV_CANDIDATES) {
-    const full = path.join(rootDir, rel);
-    if (!fs.existsSync(full)) continue;
-    const parsed = parseLcovCoveredLines(fs.readFileSync(full, 'utf-8'));
-    if (parsed.size > 0) return parsed;
+export function mergeCoveredLines(
+  target: Map<string, Set<number>>,
+  source: Map<string, Set<number>>
+): void {
+  for (const [file, lines] of source.entries()) {
+    for (const lineNo of lines) {
+      addCoveredLine(target, file, lineNo);
+    }
   }
-  for (const rel of [...COBERTURA_CANDIDATES, ...findDotNetTestResultsCobertura(rootDir)]) {
-    const full = path.join(rootDir, rel);
-    if (!fs.existsSync(full)) continue;
-    const parsed = parseCoberturaCoveredLines(fs.readFileSync(full, 'utf-8'));
-    if (parsed.size > 0) return parsed;
+}
+
+export function readXmlStringAttr(tag: string, attrName: string): string | undefined {
+  const escaped = attrName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = tag.match(new RegExp(`(?:^|\\s)${escaped}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`));
+  if (!match) return undefined;
+  return match[1] !== undefined ? match[1] : match[2];
+}
+
+export function isTagNameBoundary(ch: string | undefined): boolean {
+  return ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n' || ch === '/' || ch === '>';
+}
+
+export function findNextTagStart(xml: string, openPrefix: string, start: number): number {
+  let pos = start;
+  while (pos < xml.length) {
+    const idx = xml.indexOf(openPrefix, pos);
+    if (idx === -1) return -1;
+    if (isTagNameBoundary(xml[idx + openPrefix.length])) return idx;
+    pos = idx + openPrefix.length;
   }
-  return null;
+  return -1;
+}
+
+export function scanXmlBlocks(
+  xml: string,
+  tagName: string
+): Array<{ openTag: string; body: string }> {
+  const blocks: Array<{ openTag: string; body: string }> = [];
+  const openPrefix = `<${tagName}`;
+  const closeToken = `</${tagName}>`;
+  let pos = 0;
+  while (pos < xml.length) {
+    const openIdx = findNextTagStart(xml, openPrefix, pos);
+    if (openIdx === -1) break;
+    const gtIdx = xml.indexOf('>', openIdx);
+    if (gtIdx === -1) break;
+    const openTag = xml.slice(openIdx, gtIdx + 1);
+    pos = gtIdx + 1;
+    if (openTag.endsWith('/>')) continue;
+    const closeIdx = xml.indexOf(closeToken, pos);
+    if (closeIdx === -1) break;
+    blocks.push({ openTag, body: xml.slice(pos, closeIdx) });
+    pos = closeIdx + closeToken.length;
+  }
+  return blocks;
+}
+
+export function collectJacocoLineTags(body: string, file: string, map: Map<string, Set<number>>): void {
+  let pos = 0;
+  while (pos < body.length) {
+    const lineIdx = findNextTagStart(body, '<line', pos);
+    if (lineIdx === -1) break;
+    const gtIdx = body.indexOf('>', lineIdx);
+    if (gtIdx === -1) break;
+    const lineTag = body.slice(lineIdx, gtIdx + 1);
+    const nr = readXmlAttr(lineTag, 'nr');
+    const ci = readXmlAttr(lineTag, 'ci');
+    if (nr !== undefined && ci !== undefined && ci > 0) addCoveredLine(map, file, nr);
+    pos = gtIdx + 1;
+  }
+}
+
+export function collectJacocoSourcefileLines(
+  pkgName: string,
+  pkgBody: string,
+  map: Map<string, Set<number>>
+): void {
+  for (const sfBlock of scanXmlBlocks(pkgBody, 'sourcefile')) {
+    const sourcefile = readXmlStringAttr(sfBlock.openTag, 'name');
+    if (!sourcefile) continue;
+    const file = normalizeCovPath(pkgName ? `${pkgName}/${sourcefile}` : sourcefile);
+    collectJacocoLineTags(sfBlock.body, file, map);
+  }
+}
+
+export function parseJacocoCoveredLines(xml: string): Map<string, Set<number>> {
+  const map = new Map<string, Set<number>>();
+  for (const pkgBlock of scanXmlBlocks(xml, 'package')) {
+    const pkgName = readXmlStringAttr(pkgBlock.openTag, 'name') ?? '';
+    collectJacocoSourcefileLines(pkgName, pkgBlock.body, map);
+  }
+  return map;
+}
+
+export function isValidGoRange(startLine: number, endLine: number, count: number): boolean {
+  const intsValid = Number.isSafeInteger(startLine) && Number.isSafeInteger(endLine) && Number.isSafeInteger(count);
+  return intsValid && startLine >= 1 && startLine <= endLine && endLine - startLine <= MAX_GO_COVER_SPAN;
+}
+
+export function parseGoCoverLineRange(
+  raw: string
+): { file: string; startLine: number; endLine: number; count: number } | null {
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.startsWith('mode:')) return null;
+  const parts = trimmed.split(/\s+/);
+  const colonIdx = parts.length >= 3 ? parts[0].lastIndexOf(':') : -1;
+  if (colonIdx <= 0) return null;
+  const rangeParts = parts[0].slice(colonIdx + 1).split(',');
+  if (rangeParts.length !== 2) return null;
+  const startLine = Number(rangeParts[0].split('.')[0]);
+  const endLine = Number(rangeParts[1].split('.')[0]);
+  const count = Number(parts[2]);
+  if (!isValidGoRange(startLine, endLine, count)) return null;
+  return { file: parts[0].slice(0, colonIdx), startLine, endLine, count };
+}
+
+export function parseGoCoverProfileLines(raw: string): Map<string, Set<number>> {
+  const map = new Map<string, Set<number>>();
+  const lines = raw.split(/\r?\n/);
+  if (!lines.some((l) => l.trim().startsWith('mode:'))) return map;
+  for (const line of lines) {
+    const parsed = parseGoCoverLineRange(line);
+    if (!parsed || parsed.count <= 0) continue;
+    const file = normalizeCovPath(parsed.file);
+    for (let ln = parsed.startLine; ln <= parsed.endLine; ln++) {
+      addCoveredLine(map, file, ln);
+    }
+  }
+  return map;
+}
+
+export function mergeCandidateCoveredLines(
+  rootDir: string,
+  realRoot: string,
+  candidates: readonly string[],
+  parser: (raw: string) => Map<string, Set<number>>,
+  target: Map<string, Set<number>>
+): void {
+  for (const rel of candidates) {
+    const full = path.join(rootDir, rel);
+    if (!isSafeWithinRoot(full, realRoot)) continue;
+    try {
+      const parsed = parser(fs.readFileSync(full, 'utf-8'));
+      if (parsed.size > 0) mergeCoveredLines(target, parsed);
+    } catch {
+      // ignore missing or unreadable coverage candidate
+    }
+  }
+}
+
+export function readCoveredLinesByFile(
+  rootDir: string,
+  excludePatterns?: readonly string[]
+): Map<string, Set<number>> | null {
+  const realRoot = safeRealpath(rootDir);
+  if (!realRoot) return null;
+  const merged = new Map<string, Set<number>>();
+  const coberturaCandidates = [
+    ...COBERTURA_CANDIDATES,
+    ...findDotNetTestResultsCobertura(rootDir, excludePatterns),
+  ];
+  mergeCandidateCoveredLines(rootDir, realRoot, LCOV_CANDIDATES, parseLcovCoveredLines, merged);
+  mergeCandidateCoveredLines(rootDir, realRoot, coberturaCandidates, parseCoberturaCoveredLines, merged);
+  mergeCandidateCoveredLines(rootDir, realRoot, JACOCO_CANDIDATES, parseJacocoCoveredLines, merged);
+  mergeCandidateCoveredLines(rootDir, realRoot, GO_CANDIDATES, parseGoCoverProfileLines, merged);
+  return merged.size > 0 ? merged : null;
 }

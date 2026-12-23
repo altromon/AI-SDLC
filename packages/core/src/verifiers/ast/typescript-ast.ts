@@ -5,7 +5,7 @@
 
 import * as path from 'path';
 import { Node, Project, SourceFile, SyntaxKind } from 'ts-morph';
-import { FunctionMetrics } from '../../types/index.js';
+import { FunctionMetrics, FunctionVisibility } from '../../types/index.js';
 
 const CYCLOMATIC_KINDS = new Set<SyntaxKind>([
   SyntaxKind.IfStatement,
@@ -52,7 +52,7 @@ export function resolveDeclarationName(node: Node): string | null {
 }
 
 export function resolveExpressionParentName(parent: Node): string {
-  if (Node.isVariableDeclaration(parent) || Node.isPropertyAssignment(parent)) {
+  if (Node.isVariableDeclaration(parent) || Node.isPropertyAssignment(parent) || Node.isPropertyDeclaration(parent)) {
     return parent.getName();
   }
   if (Node.isCallExpression(parent)) {
@@ -184,7 +184,9 @@ export function isAnalyzableArrowOrExpr(node: Node): boolean {
   if (!Node.isArrowFunction(node) && !Node.isFunctionExpression(node)) return false;
   const parent = node.getParent();
   if (!parent) return false;
-  if (Node.isVariableDeclaration(parent) || Node.isPropertyAssignment(parent)) return true;
+  if (Node.isVariableDeclaration(parent) || Node.isPropertyAssignment(parent) || Node.isPropertyDeclaration(parent)) {
+    return true;
+  }
   if (Node.isCallExpression(parent)) {
     return ['it', 'test'].includes(parent.getExpression().getText());
   }
@@ -195,7 +197,69 @@ export function isAnalyzableFunction(node: Node): boolean {
   return isDeclarationFunction(node) || isAnalyzableArrowOrExpr(node);
 }
 
-export function buildNodeMetrics(node: Node, filePath: string): FunctionMetrics {
+function getMemberNameText(node: Node): string {
+  if (
+    Node.isMethodDeclaration(node) ||
+    Node.isGetAccessorDeclaration(node) ||
+    Node.isSetAccessorDeclaration(node) ||
+    Node.isPropertyDeclaration(node)
+  ) {
+    return node.getName() || '';
+  }
+  return '';
+}
+
+export function resolveTsMemberVisibility(node: Node): FunctionVisibility {
+  if (Node.isModifierable(node)) {
+    if (node.hasModifier(SyntaxKind.PrivateKeyword) || node.hasModifier(SyntaxKind.ProtectedKeyword)) {
+      return 'non-public';
+    }
+  }
+  return getMemberNameText(node).startsWith('#') ? 'non-public' : 'public';
+}
+
+export function isExportedTsVariable(node: Node, exportedNodes: ReadonlySet<Node>): boolean {
+  const parent = node.getParent();
+  if (!parent || !Node.isVariableDeclaration(parent)) return false;
+  if (exportedNodes.has(parent)) return true;
+  const varStmt = parent.getFirstAncestorByKind(SyntaxKind.VariableStatement);
+  return Boolean(varStmt?.isExported());
+}
+
+function isTsMemberAccessorOrMethod(node: Node): boolean {
+  return (
+    Node.isMethodDeclaration(node) ||
+    Node.isGetAccessorDeclaration(node) ||
+    Node.isSetAccessorDeclaration(node)
+  );
+}
+
+function resolveExpressionVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
+  const parent = node.getParent();
+  if (parent && Node.isPropertyDeclaration(parent)) return resolveTsMemberVisibility(parent);
+  if (parent && Node.isVariableDeclaration(parent)) {
+    return isExportedTsVariable(node, exportedNodes) ? 'public' : 'non-public';
+  }
+  return 'non-public';
+}
+
+export function resolveTsFunctionVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
+  if (isTsMemberAccessorOrMethod(node)) return resolveTsMemberVisibility(node);
+  if (Node.isFunctionDeclaration(node)) {
+    const isPub = node.isExported() || node.isDefaultExport() || exportedNodes.has(node);
+    return isPub ? 'public' : 'non-public';
+  }
+  if (Node.isArrowFunction(node) || Node.isFunctionExpression(node)) {
+    return resolveExpressionVisibility(node, exportedNodes);
+  }
+  return Node.isConstructorDeclaration(node) ? 'public' : 'non-public';
+}
+
+export function buildNodeMetrics(
+  node: Node,
+  filePath: string,
+  exportedNodes: ReadonlySet<Node> = new Set()
+): FunctionMetrics {
   const functionName = resolveFunctionName(node);
   const cyclomatic = computeCyclomaticFromAst(node);
   const cognitive = computeCognitiveFromAst(node);
@@ -204,7 +268,9 @@ export function buildNodeMetrics(node: Node, filePath: string): FunctionMetrics 
   const codeSmells = detectAstCodeSmells(node, fullText, filePath);
 
   const line = typeof node.getStartLineNumber === 'function' ? node.getStartLineNumber() : 1;
-  return { functionName, filePath, loc, cyclomatic, cognitive, maintainability: mi, codeSmells, line };
+  const endLine = typeof node.getEndLineNumber === 'function' ? node.getEndLineNumber() : line + Math.max(1, loc) - 1;
+  const visibility = resolveTsFunctionVisibility(node, exportedNodes);
+  return { functionName, filePath, loc, cyclomatic, cognitive, maintainability: mi, codeSmells, line, endLine, visibility };
 }
 
 
@@ -234,9 +300,10 @@ export function extractFunctionsTypeScriptAst(content: string, filePath: string)
   const metricsList: FunctionMetrics[] = [];
 
   try {
+    const exportedNodes = new Set<Node>(Array.from(sourceFile.getExportedDeclarations().values()).flat());
     sourceFile.forEachDescendant((node) => {
       if (isAnalyzableFunction(node)) {
-        metricsList.push(buildNodeMetrics(node, filePath));
+        metricsList.push(buildNodeMetrics(node, filePath, exportedNodes));
       }
     });
     if (metricsList.length > 0) {

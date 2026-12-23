@@ -4,6 +4,8 @@
 
 // --- Quality Gate Types ---
 export type UiModality = 'web' | 'desktop' | 'console' | 'mobile';
+export type FunctionVisibility = 'public' | 'non-public';
+export type IndirectCoverageScope = 'non-public' | 'all' | 'none';
 
 export interface MutationTestingPolicy {
   min_mutation_score?: number;
@@ -28,6 +30,7 @@ export interface QualityPolicy {
   exclude_patterns: string[];
   test_patterns?: string[];
   require_function_unit_tests?: boolean;
+  indirect_coverage_scope?: IndirectCoverageScope;
   require_ui_component_tests?: boolean;
   verify_ui_driver_signatures?: boolean;
   verify_ui_interactive_elements?: boolean;
@@ -45,6 +48,8 @@ export interface FunctionMetrics {
   maintainability: number;
   codeSmells: string[];
   line?: number;
+  endLine?: number;
+  visibility?: FunctionVisibility;
 }
 
 export interface LanguageAstReport {
