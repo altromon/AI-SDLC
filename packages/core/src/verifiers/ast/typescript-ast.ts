@@ -209,6 +209,16 @@ function getMemberNameText(node: Node): string {
   return '';
 }
 
+function isInExportedObjectLiteral(node: Node, exportedNodes: ReadonlySet<Node>): boolean {
+  const obj = node.getFirstAncestorByKind(SyntaxKind.ObjectLiteralExpression);
+  if (!obj) return false;
+  const varDecl = obj.getFirstAncestorByKind(SyntaxKind.VariableDeclaration);
+  if (!varDecl) return false;
+  if (exportedNodes.has(varDecl)) return true;
+  const varStmt = varDecl.getFirstAncestorByKind(SyntaxKind.VariableStatement);
+  return Boolean(varStmt?.isExported());
+}
+
 export function resolveTsMemberVisibility(node: Node): FunctionVisibility {
   if (Node.isModifierable(node)) {
     if (node.hasModifier(SyntaxKind.PrivateKeyword) || node.hasModifier(SyntaxKind.ProtectedKeyword)) {
@@ -237,14 +247,25 @@ function isTsMemberAccessorOrMethod(node: Node): boolean {
 function resolveExpressionVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
   const parent = node.getParent();
   if (parent && Node.isPropertyDeclaration(parent)) return resolveTsMemberVisibility(parent);
+  if (parent && Node.isPropertyAssignment(parent)) {
+    return isInExportedObjectLiteral(parent, exportedNodes) ? 'public' : 'non-public';
+  }
   if (parent && Node.isVariableDeclaration(parent)) {
     return isExportedTsVariable(node, exportedNodes) ? 'public' : 'non-public';
   }
   return 'non-public';
 }
 
+function resolveMethodOrAccessorVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
+  const parent = node.getParent();
+  if (parent && Node.isObjectLiteralExpression(parent)) {
+    return isInExportedObjectLiteral(node, exportedNodes) ? 'public' : 'non-public';
+  }
+  return resolveTsMemberVisibility(node);
+}
+
 export function resolveTsFunctionVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
-  if (isTsMemberAccessorOrMethod(node)) return resolveTsMemberVisibility(node);
+  if (isTsMemberAccessorOrMethod(node)) return resolveMethodOrAccessorVisibility(node, exportedNodes);
   if (Node.isFunctionDeclaration(node)) {
     const isPub = node.isExported() || node.isDefaultExport() || exportedNodes.has(node);
     return isPub ? 'public' : 'non-public';

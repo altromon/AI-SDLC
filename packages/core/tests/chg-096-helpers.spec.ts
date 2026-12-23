@@ -10,20 +10,30 @@ import {
   collectJacocoLineTags,
   collectJacocoSourcefileLines,
   findNextTagStart,
+  findTagCloseIndex,
   isTagNameBoundary,
   isValidGoRange,
+  MAX_TOTAL_GO_COVER_LINES,
   mergeCandidateCoveredLines,
   mergeCoveredLines,
+  parseGoCoverLineRange,
+  parseGoCoverProfileLines,
+  parseJacocoCoveredLines,
   readXmlStringAttr,
   scanXmlBlocks,
+  stripXmlComments,
+  tryCandidates,
 } from '../src/verifiers/coverage-normalizer.js';
 import {
   analyzePolyglotBody,
+  classifyPolyglotVisibility,
   computePolyglotLines,
+  extractFunctionsPolyglot,
   extractModifierPrefix,
 } from '../src/verifiers/ast/polyglot-scanner.js';
 import {
   createTempSourceFile,
+  extractFunctionsTypeScriptAst,
   getSharedProject,
   resolveTsFunctionVisibility,
 } from '../src/verifiers/ast/typescript-ast.js';
@@ -190,5 +200,88 @@ describe('CHG-096 helper unit tests', () => {
     expect(isFunctionSatisfiedByTests(base, 'helper', 'non-public', cov, noTests)).toBe(true);
     expect(isFunctionSatisfiedByTests(pub, 'helper', 'non-public', cov, noTests)).toBe(false);
     expect(isFunctionSatisfiedByTests(pub, 'helper', 'non-public', cov, directRef)).toBe(true);
+  });
+
+  it('remediates HIGH #1: caps cumulative Go coverprofile expansion and rejects non-digit tokens', () => {
+    expect(parseGoCoverLineRange('pkg/a.go:1e1.1,20.1 1 1')).toBeNull();
+    expect(parseGoCoverLineRange('pkg/a.go:0x1.1,2.1 1 1')).toBeNull();
+    expect(parseGoCoverLineRange('pkg/a.go:1.1,2.1 1 +1')).toBeNull();
+
+    const lines = ['mode: set'];
+    for (let i = 0; i < 12; i++) {
+      lines.push(`pkg/f${i}.go:1.1,50000.1 1 1`);
+    }
+    const map = parseGoCoverProfileLines(lines.join('\n'));
+    let total = 0;
+    for (const s of map.values()) total += s.size;
+    expect(total).toBe(MAX_TOTAL_GO_COVER_LINES);
+  });
+
+  it('remediates HIGH #2 & LOW: balanced annotation/attribute stripping and Rust extern "C"fn', () => {
+    expect(extractModifierPrefix('@Custom(a = helper("private")) public void pay() {')).toBe('public void pay');
+    expect(classifyPolyglotVisibility('@Custom(a = helper("private")) public void pay() {', 'pay', '.java')).toBe('public');
+    expect(classifyPolyglotVisibility('[Attr(a = new[] { "private" })] public void Pay()', 'Pay', '.cs')).toBe('public');
+    expect(classifyPolyglotVisibility('pub extern "C"fn ffi()', 'ffi', '.rs')).toBe('public');
+  });
+
+  it('remediates MEDIUM #3: classifies exported TS object-literal properties and methods as public', () => {
+    const code = [
+      'export const svc = { pay: () => 1, charge() { return 2; } };',
+      'const priv = { helper: () => 3 };',
+    ].join('\n');
+    const fns = extractFunctionsTypeScriptAst(code, 'obj.ts');
+    const byName = new Map(fns.map((f) => [f.functionName, f.visibility]));
+    expect(byName.get('pay')).toBe('public');
+    expect(byName.get('charge')).toBe('public');
+    expect(byName.get('helper')).toBe('non-public');
+  });
+
+  it('remediates MEDIUM #4: prepends standalone preceding modifier line in polyglot scanner', () => {
+    const csCode = 'public\nvoid Pay()\n{\n  return;\n}\n';
+    const csFns = extractFunctionsPolyglot(csCode, 'src/Pay.cs');
+    expect(csFns.find((f) => f.functionName === 'Pay')?.visibility).toBe('public');
+
+    const rsCode = 'pub\nfn run() { 1 }\n';
+    const rsFns = extractFunctionsPolyglot(rsCode, 'src/lib.rs');
+    expect(rsFns.find((f) => f.functionName === 'run')?.visibility).toBe('public');
+  });
+
+  it('remediates MEDIUM #5: tryCandidates confines candidates to realRoot', () => {
+    const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aisdlc-chg096-tc-'));
+    try {
+      const extFile = path.join(outsideDir, 'lcov.info');
+      fs.writeFileSync(extFile, 'SF:a.ts\nDA:1,1\nend_of_record\n', 'utf-8');
+      fs.mkdirSync(path.join(tempDir, 'coverage'), { recursive: true });
+      const linkPath = path.join(tempDir, 'coverage', 'lcov.info');
+      let linked = false;
+      try {
+        fs.symlinkSync(extFile, linkPath, 'file');
+        linked = true;
+      } catch {
+        linked = false;
+      }
+      if (!linked) return;
+      const res = tryCandidates(tempDir, ['coverage/lcov.info'], () => ({
+        linesPct: 100,
+        branchesPct: 100,
+        functionsPct: 100,
+        source: 'coverage/lcov.info',
+        format: 'lcov',
+      }), false);
+      expect(res).toBeNull();
+    } finally {
+      fs.rmSync(outsideDir, { recursive: true, force: true });
+    }
+  });
+
+  it('remediates MEDIUM #6: strips XML comments and handles quoted > inside attributes', () => {
+    expect(stripXmlComments('<a/><!-- <package name="fake"> --><b></b>')).toBe('<a/><b></b>');
+    expect(findTagCloseIndex('<package name="a>b">', 0)).toBe(19);
+    const xml =
+      '<report><!-- <package name="ghost"><sourcefile name="G.java"><line nr="1" ci="9"/></sourcefile></package> -->' +
+      '<package name="real>pkg"><sourcefile name="Real.java"><line nr="7" ci="1"/></sourcefile></package></report>';
+    const map = parseJacocoCoveredLines(xml);
+    expect(map.has('ghost/g.java')).toBe(false);
+    expect(Array.from(map.get('real>pkg/real.java') ?? [])).toEqual([7]);
   });
 });

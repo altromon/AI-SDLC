@@ -14,14 +14,57 @@ export interface RawFunctionBlock {
   visibility: FunctionVisibility;
 }
 
+function skipQuoted(str: string, start: number): number {
+  const quote = str[start];
+  for (let i = start + 1; i < str.length; i++) {
+    if (str[i] === '\\') {
+      i++;
+      continue;
+    }
+    if (str[i] === quote) return i;
+  }
+  return str.length - 1;
+}
+
+function skipBalanced(str: string, start: number, openCh: string, closeCh: string): number {
+  let depth = 0;
+  for (let i = start; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '"' || ch === "'") {
+      i = skipQuoted(str, i);
+      continue;
+    }
+    if (ch === openCh) depth++;
+    else if (ch === closeCh && --depth === 0) return i;
+  }
+  return str.length - 1;
+}
+
+function skipAnnotation(str: string, start: number): number {
+  let i = start + 1;
+  while (i < str.length && /[\w.]/.test(str[i])) i++;
+  if (str[i] === '(') return skipBalanced(str, i, '(', ')');
+  return i - 1;
+}
+
 export function extractModifierPrefix(header: string): string {
-  const cleaned = header
-    .replace(/\/\*[\s\S]*?\*\//g, ' ')
-    .replace(/\/\/.*/g, ' ')
-    .replace(/\[[^\]]*\]/g, ' ')
-    .replace(/@[a-zA-Z_][\w.]*(?:\([^)]*\))?/g, ' ');
-  const parenIdx = cleaned.indexOf('(');
-  return (parenIdx === -1 ? cleaned : cleaned.slice(0, parenIdx)).trim();
+  const noComments = header.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/.*/g, ' ');
+  const out: string[] = [];
+  for (let i = 0; i < noComments.length; i++) {
+    const ch = noComments[i];
+    if (ch === '[') {
+      i = skipBalanced(noComments, i, '[', ']');
+      out.push(' ');
+    } else if (ch === '@') {
+      i = skipAnnotation(noComments, i);
+      out.push(' ');
+    } else if (ch === '(') {
+      break;
+    } else {
+      out.push(ch);
+    }
+  }
+  return out.join('').trim();
 }
 
 export function classifyJvmOrDotNetVisibility(prefix: string, ext: string): FunctionVisibility {
@@ -31,7 +74,7 @@ export function classifyJvmOrDotNetVisibility(prefix: string, ext: string): Func
 }
 
 function classifyRustVisibility(prefix: string): FunctionVisibility {
-  return /\bpub\s+(?:(?:async|unsafe|const|extern\s+(?:"[^"]*"\s+)?)\s*)*fn\b/.test(prefix)
+  return /\bpub\s+(?:(?:async|unsafe|const|extern\s*(?:"[^"]*"\s*)?)\s*)*fn\b/.test(prefix)
     ? 'public'
     : 'non-public';
 }
@@ -187,7 +230,7 @@ export interface BraceScanState {
   header?: string;
 }
 
-export function tryStartBraceFunction(line: string, state: BraceScanState, ext: string): void {
+export function tryStartBraceFunction(line: string, state: BraceScanState, ext: string, prevModifier = ''): void {
   if (state.currentFn || state.inBlockComment || state.rawTerm) return;
   const candidate = matchFunctionHeader(line, ext);
   if (candidate) {
@@ -195,7 +238,7 @@ export function tryStartBraceFunction(line: string, state: BraceScanState, ext: 
     state.braceCount = 0;
     state.fnLines = [];
     state.sawBrace = false;
-    state.header = line;
+    state.header = prevModifier + line;
   }
 }
 
@@ -212,24 +255,18 @@ export function processBraceLine(
   state: BraceScanState,
   blocks: RawFunctionBlock[],
   lineIndex: number,
-  ext: string
+  ext: string,
+  prevModifier = ''
 ): void {
   const wasIdle = !state.currentFn;
-  tryStartBraceFunction(line, state, ext);
+  tryStartBraceFunction(line, state, ext, prevModifier);
   if (state.currentFn) {
     if (wasIdle) state.startLine = lineIndex;
     state.fnLines.push(line);
   }
   updateBraceScanState(line, state, ext);
   if (state.currentFn && state.braceCount === 0 && state.sawBrace) {
-    blocks.push({
-      name: state.currentFn,
-      body: state.fnLines.join('\n'),
-      startLine: state.startLine ?? lineIndex,
-      endLine: lineIndex,
-      visibility: classifyPolyglotVisibility(state.header ?? '', state.currentFn, ext),
-    });
-    resetBraceState(state);
+    finishBlock(state, blocks, lineIndex, ext);
   }
 }
 
@@ -240,6 +277,18 @@ export function isAllmanHeaderStart(line: string, ext: string): boolean {
   const trimmed = line.trim();
   if (!trimmed || SKIP_HEADER_PREFIX.test(trimmed)) return false;
   return trimmed.includes('(') && !/[{};]|=>/.test(trimmed);
+}
+
+const STANDALONE_MODIFIER_RE =
+  /^(?:(?:public|private|protected|internal|pub(?:\([^)]*\))?|static|async|unsafe|const|virtual|override|sealed|abstract|final|synchronized|default)\s*)+$/;
+
+function findPrecedingModifierLine(lines: string[], startIndex: number): string {
+  for (let k = startIndex - 1; k >= 0; k--) {
+    const t = lines[k].trim();
+    if (!t || t.startsWith('//')) continue;
+    return STANDALONE_MODIFIER_RE.test(t) ? `${t} ` : '';
+  }
+  return '';
 }
 
 export function collectAllmanHeader(
@@ -253,7 +302,7 @@ export function collectAllmanHeader(
     if (!trimmed || trimmed.startsWith('//')) continue;
     if (trimmed.includes('{')) {
       parts.push(trimmed);
-      const header = parts.join(' ').replace(/\s+/g, ' ');
+      const header = findPrecedingModifierLine(lines, startIndex) + parts.join(' ').replace(/\s+/g, ' ');
       const name = matchCStyleHeader(header);
       return name ? { name, endIndex: j, header } : null;
     }
@@ -310,7 +359,8 @@ export function extractBraceFunctions(content: string, filePath: string): Functi
     if (consumedEnd >= 0) {
       i = consumedEnd;
     } else {
-      processBraceLine(lines[i], state, blocks, i, ext);
+      const prevModifier = state.currentFn ? '' : findPrecedingModifierLine(lines, i);
+      processBraceLine(lines[i], state, blocks, i, ext, prevModifier);
     }
   }
 
@@ -345,7 +395,7 @@ export function matchFunctionHeader(line: string, ext: string): string | null {
   }
   if (ext === '.rs') {
     const match = line.match(
-      /(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?(?:const\s+)?(?:extern\s+(?:"[^"]*"\s+)?)?fn\s+([a-zA-Z0-9_$]+)\s*(?:<[^>]*>)?\s*\(/
+      /(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?(?:const\s+)?(?:extern\s*(?:"[^"]*"\s*)?)?fn\s+([a-zA-Z0-9_$]+)\s*(?:<[^>]*>)?\s*\(/
     );
     return match ? match[1] : null;
   }

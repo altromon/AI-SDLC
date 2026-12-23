@@ -10,6 +10,7 @@ import { CodeCoverageSummary } from '../types/index.js';
 import { canonicalSort, isSafeWithinRoot, safeRealpath } from '../utils/fs.js';
 
 export const MAX_GO_COVER_SPAN = 50_000;
+export const MAX_TOTAL_GO_COVER_LINES = 500_000;
 export const MAX_WALK_DEPTH = 20;
 const DEFAULT_COVERAGE_EXCLUDES: readonly string[] = [
   'node_modules',
@@ -328,8 +329,11 @@ export function tryCandidates(
   parser: CoverageParserFn,
   excludeVitestMidFlight: boolean
 ): CodeCoverageSummary | null {
+  const realRoot = safeRealpath(rootDir);
+  if (!realRoot) return null;
   for (const rel of candidates) {
     const full = path.join(rootDir, rel);
+    if (!isSafeWithinRoot(full, realRoot)) continue;
     if (!fs.existsSync(full) || isVitestMidFlight(rel, full, excludeVitestMidFlight)) continue;
     const parsed = parser(full, rel);
     if (parsed) return parsed;
@@ -456,38 +460,85 @@ export function findNextTagStart(xml: string, openPrefix: string, start: number)
   return -1;
 }
 
+export function stripXmlComments(xml: string): string {
+  const parts: string[] = [];
+  let pos = 0;
+  while (pos < xml.length) {
+    const start = xml.indexOf('<!--', pos);
+    if (start === -1) {
+      parts.push(xml.slice(pos));
+      break;
+    }
+    parts.push(xml.slice(pos, start));
+    const end = xml.indexOf('-->', start + 4);
+    if (end === -1) break;
+    pos = end + 3;
+  }
+  return parts.join('');
+}
+
+export function findTagCloseIndex(xml: string, start: number): number {
+  let quote: string | null = null;
+  for (let i = start; i < xml.length; i++) {
+    const ch = xml[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") quote = ch;
+    else if (ch === '>') return i;
+  }
+  return -1;
+}
+
+function readNextXmlBlock(
+  xml: string,
+  openPrefix: string,
+  closeToken: string,
+  pos: number
+): { block?: { openTag: string; body: string }; nextPos: number; done: boolean } {
+  const openIdx = findNextTagStart(xml, openPrefix, pos);
+  if (openIdx === -1) return { nextPos: pos, done: true };
+  const gtIdx = findTagCloseIndex(xml, openIdx);
+  if (gtIdx === -1) return { nextPos: pos, done: true };
+  const openTag = xml.slice(openIdx, gtIdx + 1);
+  if (openTag.endsWith('/>')) return { nextPos: gtIdx + 1, done: false };
+  const closeIdx = xml.indexOf(closeToken, gtIdx + 1);
+  if (closeIdx === -1) return { nextPos: pos, done: true };
+  return {
+    block: { openTag, body: xml.slice(gtIdx + 1, closeIdx) },
+    nextPos: closeIdx + closeToken.length,
+    done: false,
+  };
+}
+
 export function scanXmlBlocks(
   xml: string,
   tagName: string
 ): Array<{ openTag: string; body: string }> {
+  const cleaned = xml.includes('<!--') ? stripXmlComments(xml) : xml;
   const blocks: Array<{ openTag: string; body: string }> = [];
   const openPrefix = `<${tagName}`;
   const closeToken = `</${tagName}>`;
   let pos = 0;
-  while (pos < xml.length) {
-    const openIdx = findNextTagStart(xml, openPrefix, pos);
-    if (openIdx === -1) break;
-    const gtIdx = xml.indexOf('>', openIdx);
-    if (gtIdx === -1) break;
-    const openTag = xml.slice(openIdx, gtIdx + 1);
-    pos = gtIdx + 1;
-    if (openTag.endsWith('/>')) continue;
-    const closeIdx = xml.indexOf(closeToken, pos);
-    if (closeIdx === -1) break;
-    blocks.push({ openTag, body: xml.slice(pos, closeIdx) });
-    pos = closeIdx + closeToken.length;
+  while (pos < cleaned.length) {
+    const res = readNextXmlBlock(cleaned, openPrefix, closeToken, pos);
+    if (res.done) break;
+    if (res.block) blocks.push(res.block);
+    pos = res.nextPos;
   }
   return blocks;
 }
 
 export function collectJacocoLineTags(body: string, file: string, map: Map<string, Set<number>>): void {
+  const cleaned = body.includes('<!--') ? stripXmlComments(body) : body;
   let pos = 0;
-  while (pos < body.length) {
-    const lineIdx = findNextTagStart(body, '<line', pos);
+  while (pos < cleaned.length) {
+    const lineIdx = findNextTagStart(cleaned, '<line', pos);
     if (lineIdx === -1) break;
-    const gtIdx = body.indexOf('>', lineIdx);
+    const gtIdx = findTagCloseIndex(cleaned, lineIdx);
     if (gtIdx === -1) break;
-    const lineTag = body.slice(lineIdx, gtIdx + 1);
+    const lineTag = cleaned.slice(lineIdx, gtIdx + 1);
     const nr = readXmlAttr(lineTag, 'nr');
     const ci = readXmlAttr(lineTag, 'ci');
     if (nr !== undefined && ci !== undefined && ci > 0) addCoveredLine(map, file, nr);
@@ -532,9 +583,13 @@ export function parseGoCoverLineRange(
   if (colonIdx <= 0) return null;
   const rangeParts = parts[0].slice(colonIdx + 1).split(',');
   if (rangeParts.length !== 2) return null;
-  const startLine = Number(rangeParts[0].split('.')[0]);
-  const endLine = Number(rangeParts[1].split('.')[0]);
-  const count = Number(parts[2]);
+  const startTok = rangeParts[0].split('.')[0];
+  const endTok = rangeParts[1].split('.')[0];
+  const countTok = parts[2];
+  if (!/^\d+$/.test(startTok) || !/^\d+$/.test(endTok) || !/^\d+$/.test(countTok)) return null;
+  const startLine = Number(startTok);
+  const endLine = Number(endTok);
+  const count = Number(countTok);
   if (!isValidGoRange(startLine, endLine, count)) return null;
   return { file: parts[0].slice(0, colonIdx), startLine, endLine, count };
 }
@@ -543,12 +598,15 @@ export function parseGoCoverProfileLines(raw: string): Map<string, Set<number>> 
   const map = new Map<string, Set<number>>();
   const lines = raw.split(/\r?\n/);
   if (!lines.some((l) => l.trim().startsWith('mode:'))) return map;
+  let expandedCount = 0;
   for (const line of lines) {
+    if (expandedCount >= MAX_TOTAL_GO_COVER_LINES) break;
     const parsed = parseGoCoverLineRange(line);
     if (!parsed || parsed.count <= 0) continue;
     const file = normalizeCovPath(parsed.file);
-    for (let ln = parsed.startLine; ln <= parsed.endLine; ln++) {
+    for (let ln = parsed.startLine; ln <= parsed.endLine && expandedCount < MAX_TOTAL_GO_COVER_LINES; ln++) {
       addCoveredLine(map, file, ln);
+      expandedCount++;
     }
   }
   return map;
