@@ -15,7 +15,9 @@ contracts:
     interface: "PolyglotCoveredLinesNormalizer"
     methods:
       - "mergeCoveredLines"
+      - "scanXmlBlocks"
       - "parseJacocoCoveredLines"
+      - "parseGoCoverLineRange"
       - "parseGoCoverProfileLines"
       - "findDotNetTestResultsCobertura"
       - "readCoveredLinesByFile"
@@ -23,6 +25,7 @@ contracts:
     interface: "PolyglotFunctionVisibilityExtractor"
     methods:
       - "resolveTsFunctionVisibility"
+      - "extractModifierPrefix"
       - "classifyPolyglotVisibility"
       - "extractFunctionsTypeScriptAst"
       - "extractFunctionsPythonAst"
@@ -30,9 +33,11 @@ contracts:
   - component: "CMP-096-POLYGLOT-INDIRECT-COVERAGE"
     interface: "VisibilityAwareQualityGate"
     methods:
+      - "applyIndirectCoverageScope"
       - "applyTestEnforcement"
       - "isIndirectCoverageAllowed"
       - "isFunctionCoveredByLines"
+      - "isFunctionSatisfiedByTests"
       - "auditUnitTestsPerFunction"
 citations:
   - id: UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE
@@ -100,69 +105,83 @@ Every new or modified function MUST adhere strictly to `CC <= 10`, `Cog <= 15`, 
 - `QualityPolicy`: add optional `indirect_coverage_scope?: IndirectCoverageScope;` (default `'non-public'`).
 
 ### 2.2 Polyglot Covered-Lines Normalizer (`packages/core/src/verifiers/coverage-normalizer.ts`)
+- Constants: `MAX_GO_COVER_SPAN = 50_000` (hard span cap preventing memory/CPU DoS on crafted coverprofiles) and `MAX_WALK_DEPTH = 20` (recursive traversal depth cap).
 - `mergeCoveredLines(target: Map<string, Set<number>>, source: Map<string, Set<number>>): void`:
   - Unions every `(file, lineNo)` from `source` into `target` via `addCoveredLine`.
+- `readXmlStringAttr(tag: string, attrName: string): string | undefined`:
+  - Reads string XML attributes supporting both double (`"..."`) and single (`'...'`) quotes without backtracking quantifiers.
+- `scanXmlBlocks(xml: string, tagName: string): Array<{ openTag: string; body: string }>`:
+  - Linear `indexOf`-based tag scanner (zero `[\s\S]*?` backtracking regexes) that locates `<tagName ...>`, immediately skips self-closing tags (`openTag.endsWith('/>')`) so empty `<package .../>` or `<sourcefile .../>` elements never swallow subsequent blocks, and slices up to the matching `</tagName>`.
 - `collectJacocoSourcefileLines(pkgName: string, pkgBody: string, map: Map<string, Set<number>>): void`:
-  - Iterates `<sourcefile\b[^>]*\bname="([^"]+)"[^>]*>([\s\S]*?)<\/sourcefile>`, extracts `<line\b[^>]*\/?>`, reads numeric `nr` and `ci` via `readXmlAttr`, and records `nr` when `ci > 0` under `normalizeCovPath(pkgName ? `${pkgName}/${sourcefile}` : sourcefile)`.
+  - Uses `scanXmlBlocks(pkgBody, 'sourcefile')`, reads `name` via `readXmlStringAttr`, scans `<line ...>` tags linearly, reads numeric `nr` and `ci` via `readXmlAttr`, and records `nr` when `ci > 0` under `normalizeCovPath(pkgName ? `${pkgName}/${sourcefile}` : sourcefile)`.
 - `parseJacocoCoveredLines(xml: string): Map<string, Set<number>>`:
-  - Iterates `<package\b[^>]*\bname="([^"]*)"[^>]*>([\s\S]*?)<\/package>` and delegates each package body to `collectJacocoSourcefileLines`.
+  - Uses `scanXmlBlocks(xml, 'package')`, reads `name` via `readXmlStringAttr`, and delegates each non-self-closing package body to `collectJacocoSourcefileLines`.
 - `parseGoCoverLineRange(raw: string): { file: string; startLine: number; endLine: number; count: number } | null`:
-  - Matches `^(.+):(\d+)\.\d+,(\d+)\.\d+\s+\d+\s+(\d+)$` on trimmed non-header lines and returns parsed integers (`null` if malformed or `startLine > endLine`).
+  - Uses linear whitespace splitting (`trimmed.split(/\s+/)`) instead of backtracking regexes: requires `parts.length >= 3`, splits `parts[0]` on the last `:` into `file` and `rangeSpec`, splits `rangeSpec` on `,` into `startSpec`/`endSpec`, parses `startLine`, `endLine`, and `count`, and rejects any entry where `!Number.isSafeInteger(startLine) || !Number.isSafeInteger(endLine) || startLine < 1 || startLine > endLine || (endLine - startLine) > MAX_GO_COVER_SPAN`.
 - `parseGoCoverProfileLines(raw: string): Map<string, Set<number>>`:
   - Verifies a `mode:` header exists; for each line parsed by `parseGoCoverLineRange` with `count > 0`, adds all integer lines `ln` in `[startLine..endLine]` inclusive under `normalizeCovPath(file)`.
-- `walkTestResultsCobertura(dir: string, rootDir: string, realRoot: string, excludes: readonly string[], out: string[]): void`:
-  - Recursively traverses `dir` in `canonicalSort` order, skipping symlinks escaping `realRoot` (`isSafeWithinRoot`) and any directory matching `excludes` (default: `node_modules`, `.git`, `bin`, `obj`, `dist`, `target`, `.pytest_cache`, `__pycache__`). When inside a `TestResults` ancestor directory, collects any `coverage.cobertura.xml` file as a normalized POSIX relative path.
+- `walkTestResultsCobertura(dir: string, rootDir: string, realRoot: string, excludes: readonly string[], out: string[], depth = 0): void`:
+  - Enforces `depth <= MAX_WALK_DEPTH`, traverses `dir` in `canonicalSort` order, validates `isSafeWithinRoot(fullPath, realRoot)` on every entry, skips excluded directories (default: `node_modules`, `.git`, `bin`, `obj`, `dist`, `target`, `.pytest_cache`, `__pycache__`), and safely ignores non-directory `TestResults` regular files. When inside a `TestResults` ancestor directory, collects any regular `coverage.cobertura.xml` file as a normalized POSIX relative path.
 - `findDotNetTestResultsCobertura(rootDir: string, excludePatterns?: readonly string[]): string[]`:
-  - Resolves `realRoot = safeRealpath(rootDir)` and delegates to `walkTestResultsCobertura`, returning canonically sorted relative paths for all `**/TestResults/**/coverage.cobertura.xml` files.
-- `mergeCandidateCoveredLines(rootDir: string, candidates: readonly string[], parser: (raw: string) => Map<string, Set<number>>, target: Map<string, Set<number>>): void`:
-  - Reads each existing candidate under `rootDir` (swallowing unreadable-file errors) and merges non-empty parsed results into `target` via `mergeCoveredLines`.
+  - Returns `[]` safely when `!fs.existsSync(rootDir)` or `safeRealpath(rootDir)` is `null`; otherwise delegates to `walkTestResultsCobertura`, returning canonically sorted relative paths for all `**/TestResults/**/coverage.cobertura.xml` files.
+- `mergeCandidateCoveredLines(rootDir: string, realRoot: string, candidates: readonly string[], parser: (raw: string) => Map<string, Set<number>>, target: Map<string, Set<number>>): void`:
+  - For each candidate under `rootDir`, enforces `isSafeWithinRoot(full, realRoot)` before reading (blocking symlink escapes on static candidates as well as recursive results), swallows unreadable-file errors, and merges non-empty parsed results into `target` via `mergeCoveredLines`.
 - `readCoveredLinesByFile(rootDir: string, excludePatterns?: readonly string[]): Map<string, Set<number>> | null`:
-  - Creates a single `merged = new Map<string, Set<number>>()`, calls `mergeCandidateCoveredLines` for all LCOV, Cobertura (including `findDotNetTestResultsCobertura(rootDir, excludePatterns)`), JaCoCo (`JACOCO_CANDIDATES`), and Go (`GO_CANDIDATES`) candidates, and returns `merged.size > 0 ? merged : null`.
+  - Resolves `realRoot = safeRealpath(rootDir)`; returns `null` if unavailable. Creates a single `merged = new Map<string, Set<number>>()`, calls `mergeCandidateCoveredLines` for all LCOV, Cobertura (including `findDotNetTestResultsCobertura(rootDir, excludePatterns)`), JaCoCo (`JACOCO_CANDIDATES`), and Go (`GO_CANDIDATES`) candidates, and returns `merged.size > 0 ? merged : null`.
 
 ### 2.3 Exact `[startLine, endLine]` & Visibility Extractors
 - **TypeScript / JavaScript (`packages/core/src/verifiers/ast/typescript-ast.ts`)**:
-  - `resolveTsMemberVisibility(node: Node): FunctionVisibility`: returns `'non-public'` for `MethodDeclaration` / `GetAccessorDeclaration` / `SetAccessorDeclaration` having `PrivateKeyword`, `ProtectedKeyword`, or `#`-prefixed private identifier name; otherwise `'public'`.
-  - `isExportedTsVariable(node: Node): boolean`: walks `node.getParent()` (`VariableDeclaration` -> `VariableDeclarationList` -> `VariableStatement`) and checks `isExported()`.
-  - `resolveTsFunctionVisibility(node: Node): FunctionVisibility`:
+  - Precompute `exportedNames = new Set(sourceFile.getExportedDeclarations().keys())` once per `SourceFile` in `extractFunctionsTypeScriptAst` so re-exports (`export { fn }`) and default exports (`export default fn`) resolve accurately to `'public'`.
+  - `resolveTsMemberVisibility(node: Node): FunctionVisibility`: returns `'non-public'` for `MethodDeclaration` / `GetAccessorDeclaration` / `SetAccessorDeclaration` / `PropertyDeclaration` having `PrivateKeyword`, `ProtectedKeyword`, or `#`-prefixed private identifier name; otherwise `'public'`.
+  - `isExportedTsVariable(node: Node, exportedNames: ReadonlySet<string>): boolean`: checks `VariableDeclaration` -> `VariableStatement.isExported()` OR `exportedNames.has(varName)`.
+  - `resolveTsFunctionVisibility(node: Node, exportedNames: ReadonlySet<string>): FunctionVisibility`:
     - `MethodDeclaration` / `GetAccessorDeclaration` / `SetAccessorDeclaration` -> `resolveTsMemberVisibility(node)`.
-    - `FunctionDeclaration` -> `node.isExported() || node.isDefaultExport() ? 'public' : 'non-public'`.
-    - `ArrowFunction` / `FunctionExpression` -> `isExportedTsVariable(node) ? 'public' : 'non-public'`.
+    - `FunctionDeclaration` -> `node.isExported() || node.isDefaultExport() || (Boolean(node.getName()) && exportedNames.has(node.getName()!)) ? 'public' : 'non-public'`.
+    - `ArrowFunction` / `FunctionExpression`: if parent is `PropertyDeclaration` -> `resolveTsMemberVisibility(parent)`; if parent is `VariableDeclaration` -> `isExportedTsVariable(node, exportedNames) ? 'public' : 'non-public'`; otherwise `'non-public'`.
     - `ConstructorDeclaration` -> `'public'`.
     - All other / nested helpers -> `'non-public'`.
-  - `buildNodeMetrics(node: Node, filePath: string)`: sets `line = node.getStartLineNumber()`, `endLine = node.getEndLineNumber()`, and `visibility = resolveTsFunctionVisibility(node)`.
+  - `buildNodeMetrics(node: Node, filePath: string, exportedNames: ReadonlySet<string>)`: sets `line = node.getStartLineNumber()`, `endLine = node.getEndLineNumber()`, and `visibility = resolveTsFunctionVisibility(node, exportedNames)`.
 - **Python Native AST (`packages/core/src/verifiers/ast/python-ast.ts`)**:
-  - Emits `"endLine": end` (`getattr(node, 'end_lineno', start + len(node.body))`) and `"visibility": "non-public" if node.name.startswith("_") else "public"`.
+  - Uses `end = node.end_lineno or (start + len(node.body))` (handling `end_lineno is None` safely) and emits `"endLine": end` and `"visibility": "non-public" if node.name.startswith("_") else "public"`.
 - **Polyglot Scanner (`packages/core/src/verifiers/ast/polyglot-scanner.ts`)**:
   - `RawFunctionBlock`: add `endLine: number;` (0-based) and `visibility: FunctionVisibility;`.
-  - `classifyJvmOrDotNetVisibility(header: string, ext: string): FunctionVisibility`:
-    - If `/\b(private|protected|internal)\b/.test(header)` -> `'non-public'`.
-    - If `/\bpublic\b/.test(header)` -> `'public'`.
-    - Kotlin (`.kt`) defaults to `'public'` when no visibility modifier is present; C# (`.cs`) and Java (`.java`) default to `'non-public'` (private / package-private).
+  - `extractModifierPrefix(header: string): string`: strips inline `//` and `/* ... */` comments and leading `[...]` (C#) / `@...` (Java/Kotlin) attributes/annotations, returning ONLY the modifier prefix before the first `(` so parameter names, types, or parameter attributes never contaminate visibility classification.
+  - `classifyJvmOrDotNetVisibility(prefix: string, ext: string): FunctionVisibility`:
+    - If `/\b(private|protected|internal)\b/.test(prefix)` -> `'non-public'`.
+    - If `/\bpublic\b/.test(prefix)` -> `'public'`.
+    - Kotlin (`.kt`) defaults to `'public'` when no visibility modifier is present; C# (`.cs`) and Java (`.java`) default to `'non-public'` (private / package-private). Note: C# interface default methods omitting an explicit `public` modifier are conservatively classified `'non-public'` because brace-level scanning does not maintain enclosing interface AST context.
   - `classifyPolyglotVisibility(header: string, name: string, ext: string): FunctionVisibility`:
+    - Computes `prefix = extractModifierPrefix(header)`.
     - `.py`: `name.startsWith('_') ? 'non-public' : 'public'`.
     - `.go`: `/^[A-Z]/.test(name) ? 'public' : 'non-public'`.
-    - `.rs`: `/\bpub\s+(?:(?:async|unsafe|const)\s+)*fn\b/.test(header) ? 'public' : 'non-public'` (`pub(crate)` / `pub(super)` / bare `fn` -> `'non-public'`).
-    - `.cs` / `.java` / `.kt`: delegates to `classifyJvmOrDotNetVisibility(header, ext)`.
-    - `.c` / `.cpp` / `.cc` / `.cxx` / `.hpp`: `/\bstatic\b/.test(header) ? 'non-public' : 'public'`.
-  - Track exact `header` and `endLine` in `BraceScanState` (`lineIndex` on closing brace) and Python block flusher (last non-empty line index of `fnLines`), propagating `endLine: b.endLine + 1` and `visibility: b.visibility` into `calculatePolyglotMetrics`.
+    - `.rs`: `/\bpub\s+(?:(?:async|unsafe|const|extern\s+(?:"[^"]*"\s+)?)\s*)*fn\b/.test(prefix) ? 'public' : 'non-public'` (`pub extern "C" fn` -> `'public'`; `pub(crate)` / `pub(super)` / bare `fn` -> `'non-public'`).
+    - `.cs` / `.java` / `.kt`: delegates to `classifyJvmOrDotNetVisibility(prefix, ext)`.
+    - `.c` / `.cpp` / `.cc` / `.cxx` / `.hpp`: `/\bstatic\b/.test(prefix) ? 'non-public' : 'public'`.
+  - **Multiline Headers & Exact `endLine`**:
+    - Python (`extractPythonFunctionsPolyglot`): track open parenthesis depth (`headerParenDepth`) while scanning a `def` signature so multiline headers `def foo(\n a: int,\n) -> int:` do not flush prematurely; `endLine` is the 0-based index of the last non-empty line in `fnLines`.
+    - Brace & Allman headers: `collectAllmanHeader` returns the joined `header: parts.join(' ')` alongside `{ name, endIndex }` and passes `header` into `classifyPolyglotVisibility`; `BraceScanState` records `header` and exact closing-brace `endLine` (`lineIndex`), propagating `endLine: b.endLine + 1` and `visibility: b.visibility` into `calculatePolyglotMetrics`.
 
 ### 2.4 Visibility-Aware Gate 1 Engine (`packages/core/src/verifiers/quality-gate.ts`)
 - `VALID_INDIRECT_COVERAGE_SCOPES: readonly IndirectCoverageScope[] = ['non-public', 'all', 'none']`.
 - `createDefaultQualityPolicy()`: sets `indirect_coverage_scope: 'non-public'`.
-- `applyTestEnforcement(policy: QualityPolicy, raw: unknown)`:
-  - When `enf.indirect_coverage_scope !== undefined`, validates membership in `VALID_INDIRECT_COVERAGE_SCOPES`; on invalid value throws `[AI-SDLC Fail-Closed] Invalid thresholds.test_enforcement.indirect_coverage_scope: expected 'non-public' | 'all' | 'none'`.
+- `applyIndirectCoverageScope(policy: QualityPolicy, rawScope: unknown): void`:
+  - Extracted helper keeping `applyTestEnforcement` at `CC = 9 <= 10`. When `rawScope !== undefined`, validates `typeof rawScope === 'string'` and membership in `VALID_INDIRECT_COVERAGE_SCOPES`; on invalid value throws `[AI-SDLC Fail-Closed] Invalid thresholds.test_enforcement.indirect_coverage_scope: expected 'non-public' | 'all' | 'none'`.
+- `applyTestEnforcement(policy: QualityPolicy, raw: unknown)`: delegates `enf.indirect_coverage_scope` to `applyIndirectCoverageScope`.
 - `isIndirectCoverageAllowed(r: AnalysisResult, scope: IndirectCoverageScope): boolean`:
   - `'none'` -> `false`; `'all'` -> `true`; `'non-public'` -> `r.visibility === 'non-public'`.
 - `isFunctionCoveredByLines(r: AnalysisResult, coveredLines: Map<string, Set<number>> | null): boolean`:
   - Resolves exact inclusive end line: `const endLine = r.endLine ?? (r.line + Math.max(1, r.loc) - 1);` (removes `+ 4` overflow).
   - Returns `true` iff any integer `ln` in `[r.line, endLine]` is present in `lines`.
+- `isFunctionSatisfiedByTests(r: AnalysisResult, fnName: string, scope: IndirectCoverageScope, coveredLines: Map<string, Set<number>> | null, preSanitized: PreSanitizedTestFile[]): boolean`:
+  - Extracted helper keeping `auditUnitTestsPerFunction` strictly within `CC <= 10`. Returns `true` if `(isIndirectCoverageAllowed(r, scope) && isFunctionCoveredByLines(r, coveredLines))` OR `isFunctionReferencedInPreSanitizedFiles(fnName, preSanitized)`.
 - `auditUnitTestsPerFunction(results: AnalysisResult[], rootDir: string, testPatterns?: readonly string[], indirectCoverageScope: IndirectCoverageScope = 'non-public', excludePatterns?: readonly string[]): UntestedFunctionItem[]`:
   - Loads `coveredLines = indirectCoverageScope === 'none' ? null : readCoveredLinesByFile(rootDir, excludePatterns)`.
-  - For each function `r`, skips direct unit-test reference check only if `isIndirectCoverageAllowed(r, indirectCoverageScope) && isFunctionCoveredByLines(r, coveredLines)`.
+  - Delegates per-function evaluation to `isFunctionSatisfiedByTests`.
 - `evaluateFullQualityGate`: forwards `policy.indirect_coverage_scope ?? 'non-public'` and `policy.exclude_patterns` to `auditUnitTestsPerFunction`.
 
 ## 3. Security & Error-Handling Invariants
-- **Workspace Confinement**: Recursive `.NET` `TestResults` discovery MUST enforce `isSafeWithinRoot(fullPath, realRoot)` and skip excluded directories (`node_modules`, `.git`, `bin`, `obj`, etc.) before reading any file.
+- **Workspace Confinement & Symlink Protection**: Both recursive `.NET` `TestResults` discovery (`walkTestResultsCobertura`, capped at `MAX_WALK_DEPTH = 20`) and static coverage candidate loading (`mergeCandidateCoveredLines`) MUST enforce `isSafeWithinRoot(fullPath, realRoot)` before reading any file, skip excluded directories (`node_modules`, `.git`, `bin`, `obj`, etc.), and handle missing `rootDir` or regular-file `TestResults` without throwing.
+- **Anti-DoS & Linear Parsing**: `parseGoCoverLineRange` uses whitespace splitting (zero backtracking regexes) and caps expanded spans at `MAX_GO_COVER_SPAN = 50_000`; `parseJacocoCoveredLines` / `collectJacocoSourcefileLines` use linear `indexOf` tag scanning (`scanXmlBlocks`) rejecting self-closing tags and supporting `"` and `'` quotes.
 - **Fail-Closed Policy Parsing**: Invalid `indirect_coverage_scope` values throw a deterministic `[AI-SDLC Fail-Closed]` error instead of silently permitting `'all'`.
 - **Fail-Closed Visibility Default**: Under `indirect_coverage_scope: 'non-public'`, if `r.visibility` is `undefined`, `isIndirectCoverageAllowed` returns `false` (requires direct unit-test reference).
 - **Deterministic Ordering**: All directory traversals use `canonicalSort`, and multi-report union into `Set<number>` is commutative and idempotent.
@@ -175,3 +194,4 @@ Every new or modified function MUST adhere strictly to `CC <= 10`, `Cog <= 15`, 
 | Version | Date | Author | Description | Reference |
 | :--- | :--- | :--- | :--- | :--- |
 | **1.0.0** | 2026-12-23 | agent-system-architect | Contract-first technical design and helper decomposition | CHG-096-POLYGLOT-INDIRECT-COVERAGE |
+| **1.0.1** | 2026-12-23 | agent-system-architect | Remediate Checkpoint 1 adversary & auditor findings (anti-DoS linear parsing, symlink guards, visibility edge cases, CC helpers) | CHG-096-POLYGLOT-INDIRECT-COVERAGE |
