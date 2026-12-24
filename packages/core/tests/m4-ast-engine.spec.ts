@@ -190,8 +190,8 @@ describe('Polyglot Scanner — Python Helpers', () => {
     const blocks: RawFunctionBlock[] = [];
     const state = { currentFn: 'fn_a' as string | null, fnLines: ['def fn_a():', '  pass'], startLine: 2 };
     flushPythonBlock(state, blocks, 5);
-    expect(blocks).toEqual([{ name: 'fn_a', body: 'def fn_a():\n  pass', startLine: 2 }]);
-    expect(state).toEqual({ currentFn: null, fnLines: [], startLine: undefined });
+    expect(blocks).toEqual([{ name: 'fn_a', body: 'def fn_a():\n  pass', startLine: 2, endLine: 3, visibility: 'public' }]);
+    expect(state).toEqual({ currentFn: null, fnLines: [], startLine: undefined, headerParenDepth: 0 });
 
     flushPythonBlock({ currentFn: null, fnLines: [] }, blocks, 6);
     expect(blocks).toHaveLength(1);
@@ -314,7 +314,7 @@ describe('Polyglot Scanner — Brace Header & Lexer Helpers', () => {
     expect(isAllmanHeaderStart('func Run()', '.go')).toBe(false);
     expect(isAllmanHeaderStart('var x = Foo()', '.cs')).toBe(false);
 
-    expect(collectAllmanHeader(['public void Run()', '{', '}'], 0)).toEqual({ name: 'Run', endIndex: 1 });
+    expect(collectAllmanHeader(['public void Run()', '{', '}'], 0)).toEqual({ name: 'Run', endIndex: 1, header: 'public void Run() {' });
     expect(collectAllmanHeader(['public void Run();'], 0)).toBeNull();
 
     const blocks: RawFunctionBlock[] = [];

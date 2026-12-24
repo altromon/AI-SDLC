@@ -2045,7 +2045,7 @@ const VERIFY_ALL_GATES_LIST: Array<{ key: string; title: string }> = [
   { key: 'mutation', title: '  14. Mutation Testing Gate (AISDLC007):         ' },
 ];
 
-function formatGateStatusLabel(entry?: { success: boolean; state?: string }): string {
+export function formatGateStatusLabel(entry?: { success: boolean; state?: string }): string {
   if (entry?.state === 'SKIPPED') return pc.yellow('SKIPPED');
   return entry?.success ? pc.green('PASSED') : pc.red('FAILED');
 }
