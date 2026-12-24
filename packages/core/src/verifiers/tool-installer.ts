@@ -292,15 +292,23 @@ export function resolveTrustedBinaryPath(binaryName: string, rootDir?: string): 
 
 export const WIN_CMD_META_RE = /[&|;<>^%\r\n]/;
 
+function quoteWinCmdToken(value: string): string {
+  return value.length === 0 || /\s/.test(value) ? `"${value}"` : value;
+}
+
 export function resolveWinCmdSpawn(
   binPath: string,
   args: readonly string[]
-): { command: string; args: string[]; rejectedMetachar?: boolean } {
+): { command: string; args: string[]; windowsVerbatimArguments?: boolean; rejectedMetachar?: boolean } {
   const isWinBatch = process.platform === 'win32' && /\.(cmd|bat)$/i.test(binPath);
   if (!isWinBatch) {
     return { command: binPath, args: [...args] };
   }
-  if (args.some((arg) => WIN_CMD_META_RE.test(arg))) {
+  if (
+    binPath.includes('"') ||
+    WIN_CMD_META_RE.test(binPath) ||
+    args.some((arg) => arg.includes('"') || WIN_CMD_META_RE.test(arg))
+  ) {
     return { command: binPath, args: [...args], rejectedMetachar: true };
   }
   const rawComSpec = process.env.ComSpec?.trim();
@@ -308,7 +316,12 @@ export function resolveWinCmdSpawn(
     rawComSpec && path.win32.isAbsolute(rawComSpec) && !WIN_CMD_META_RE.test(rawComSpec)
       ? rawComSpec
       : path.win32.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
-  return { command: comSpec, args: ['/d', '/s', '/c', binPath, ...args] };
+  const commandLine = [binPath, ...args].map(quoteWinCmdToken).join(' ');
+  return {
+    command: comSpec,
+    args: ['/d', '/s', '/c', `"${commandLine}"`],
+    windowsVerbatimArguments: true,
+  };
 }
 
 function buildSpawnErrorResult(message: string): child_process.SpawnSyncReturns<string> {
@@ -335,6 +348,7 @@ export function spawnTrustedBinary(
   return child_process.spawnSync(resolved.command, resolved.args, {
     ...options,
     shell: false,
+    ...(resolved.windowsVerbatimArguments ? { windowsVerbatimArguments: true } : {}),
   });
 }
 

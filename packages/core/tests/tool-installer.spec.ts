@@ -158,8 +158,19 @@ describe('CHG-059 TSK-001: tool-installer allowlist, CWE-426 PATH resolution, an
       expect(okRes.status).toBe(0);
       expect(spawnSpy).toHaveBeenCalledWith(
         'C:\\Windows\\System32\\cmd.exe',
-        ['/d', '/s', '/c', 'C:\\tools\\eslint.cmd', '--format', 'sarif'],
-        expect.objectContaining({ shell: false })
+        ['/d', '/s', '/c', '"C:\\tools\\eslint.cmd --format sarif"'],
+        expect.objectContaining({ shell: false, windowsVerbatimArguments: true })
+      );
+
+      spawnSpy.mockClear();
+      const spacedRes = spawnTrustedBinary('C:\\Program Files\\nodejs\\npm.cmd', ['install', '-g', 'eslint'], {
+        encoding: 'utf-8',
+      });
+      expect(spacedRes.status).toBe(0);
+      expect(spawnSpy).toHaveBeenCalledWith(
+        'C:\\Windows\\System32\\cmd.exe',
+        ['/d', '/s', '/c', '"\"C:\\Program Files\\nodejs\\npm.cmd\" install -g eslint"'],
+        expect.objectContaining({ shell: false, windowsVerbatimArguments: true })
       );
 
       spawnSpy.mockClear();
@@ -168,6 +179,14 @@ describe('CHG-059 TSK-001: tool-installer allowlist, CWE-426 PATH resolution, an
       });
       expect(badRes.error).toBeInstanceOf(Error);
       expect(badRes.status).toBeNull();
+      expect(spawnSpy).not.toHaveBeenCalled();
+
+      spawnSpy.mockClear();
+      const quoteRes = spawnTrustedBinary('C:\\tools\\eslint.cmd', ['foo"bar'], {
+        encoding: 'utf-8',
+      });
+      expect(quoteRes.error).toBeInstanceOf(Error);
+      expect(quoteRes.status).toBeNull();
       expect(spawnSpy).not.toHaveBeenCalled();
     });
   });
