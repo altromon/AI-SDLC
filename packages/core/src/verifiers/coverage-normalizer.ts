@@ -258,7 +258,7 @@ export function parseLlvmCovJson(filePath: string, relSource: string): CodeCover
   }
 }
 
-function collectTestResultsEntry(
+export function collectTestResultsEntry(
   fullPath: string,
   rootDir: string,
   name: string,
@@ -270,7 +270,7 @@ function collectTestResultsEntry(
   }
 }
 
-function readSortedEntries(dir: string): fs.Dirent[] {
+export function readSortedEntries(dir: string): fs.Dirent[] {
   try {
     return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => canonicalSort(a.name, b.name));
   } catch {
@@ -278,7 +278,7 @@ function readSortedEntries(dir: string): fs.Dirent[] {
   }
 }
 
-function safeStat(fullPath: string): fs.Stats | null {
+export function safeStat(fullPath: string): fs.Stats | null {
   try {
     return fs.statSync(fullPath);
   } catch {

@@ -14,7 +14,7 @@ export interface RawFunctionBlock {
   visibility: FunctionVisibility;
 }
 
-function skipQuoted(str: string, start: number): number {
+export function skipQuoted(str: string, start: number): number {
   const quote = str[start];
   for (let i = start + 1; i < str.length; i++) {
     if (str[i] === '\\') {
@@ -26,7 +26,7 @@ function skipQuoted(str: string, start: number): number {
   return str.length - 1;
 }
 
-function skipBalanced(str: string, start: number, openCh: string, closeCh: string): number {
+export function skipBalanced(str: string, start: number, openCh: string, closeCh: string): number {
   let depth = 0;
   for (let i = start; i < str.length; i++) {
     const ch = str[i];
@@ -40,7 +40,7 @@ function skipBalanced(str: string, start: number, openCh: string, closeCh: strin
   return str.length - 1;
 }
 
-function skipAnnotation(str: string, start: number): number {
+export function skipAnnotation(str: string, start: number): number {
   let i = start + 1;
   while (i < str.length && /[\w.]/.test(str[i])) i++;
   if (str[i] === '(') return skipBalanced(str, i, '(', ')');
@@ -73,7 +73,7 @@ export function classifyJvmOrDotNetVisibility(prefix: string, ext: string): Func
   return ext === '.kt' ? 'public' : 'non-public';
 }
 
-function classifyRustVisibility(prefix: string): FunctionVisibility {
+export function classifyRustVisibility(prefix: string): FunctionVisibility {
   return /\bpub\s+(?:(?:async|unsafe|const|extern\s*(?:"[^"]*"\s*)?)\s*)*fn\b/.test(prefix)
     ? 'public'
     : 'non-public';
@@ -111,14 +111,14 @@ export function parsePythonDefLine(line: string, inDoc: boolean): { name: string
   return match ? { name: match[2], indent: match[1].length } : null;
 }
 
-function computePythonEndLine(startLine: number, fnLines: string[]): number {
+export function computePythonEndLine(startLine: number, fnLines: string[]): number {
   for (let i = fnLines.length - 1; i >= 0; i--) {
     if (fnLines[i].trim().length > 0) return startLine + i;
   }
   return startLine;
 }
 
-function updateParenDepth(line: string, currentDepth: number): number {
+export function updateParenDepth(line: string, currentDepth: number): number {
   let depth = currentDepth;
   for (let i = 0; i < line.length; i++) {
     if (line[i] === '(') depth++;
@@ -282,7 +282,7 @@ export function isAllmanHeaderStart(line: string, ext: string): boolean {
 const STANDALONE_MODIFIER_RE =
   /^(?:(?:public|private|protected|internal|pub(?:\([^)]*\))?|static|async|unsafe|const|virtual|override|sealed|abstract|final|synchronized|default)\s*)+$/;
 
-function findPrecedingModifierLine(lines: string[], startIndex: number): string {
+export function findPrecedingModifierLine(lines: string[], startIndex: number): string {
   for (let k = startIndex - 1; k >= 0; k--) {
     const t = lines[k].trim();
     if (!t || t.startsWith('//')) continue;
@@ -320,7 +320,7 @@ export function resetBraceState(state: BraceScanState): void {
   state.header = undefined;
 }
 
-function finishBlock(state: BraceScanState, blocks: RawFunctionBlock[], endLine: number, ext: string): void {
+export function finishBlock(state: BraceScanState, blocks: RawFunctionBlock[], endLine: number, ext: string): void {
   blocks.push({
     name: state.currentFn!,
     body: state.fnLines.join('\n'),

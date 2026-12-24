@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   collectJacocoLineTags,
   collectJacocoSourcefileLines,
+  collectTestResultsEntry,
   findNextTagStart,
   findTagCloseIndex,
   isTagNameBoundary,
@@ -20,7 +21,9 @@ import {
   parseGoCoverProfileLines,
   parseJacocoCoveredLines,
   readNextXmlBlock,
+  readSortedEntries,
   readXmlStringAttr,
+  safeStat,
   scanXmlBlocks,
   stripXmlComments,
   tryCandidates,
@@ -30,14 +33,26 @@ import {
   analyzePolyglotBody,
   classifyJvmOrDotNetVisibility,
   classifyPolyglotVisibility,
+  classifyRustVisibility,
   computePolyglotLines,
+  computePythonEndLine,
   extractFunctionsPolyglot,
   extractModifierPrefix,
+  findPrecedingModifierLine,
+  finishBlock,
+  skipAnnotation,
+  skipBalanced,
+  skipQuoted,
+  updateParenDepth,
 } from '../src/verifiers/ast/polyglot-scanner.js';
 import {
   createTempSourceFile,
   extractFunctionsTypeScriptAst,
+  getMemberNameText,
   getSharedProject,
+  isInExportedObjectLiteral,
+  isTsMemberAccessorOrMethod,
+  resolveExpressionVisibility,
   isExportedTsVariable,
   resolveMethodOrAccessorVisibility,
   resolveTsFunctionVisibility,
@@ -336,8 +351,40 @@ describe('CHG-096 helper unit tests', () => {
 
       const objMethod = varDecls[2].getInitializerIfKindOrThrow(SyntaxKind.ObjectLiteralExpression).getPropertyOrThrow('act');
       expect(resolveMethodOrAccessorVisibility(objMethod, exportedNodes)).toBe('public');
+      expect(getMemberNameText(methods[0])).toBe('ok');
+      expect(isTsMemberAccessorOrMethod(methods[0])).toBe(true);
+      expect(isInExportedObjectLiteral(objMethod, exportedNodes)).toBe(true);
+      expect(resolveExpressionVisibility(varDecls[0].getInitializer()!, exportedNodes)).toBe('public');
+      expect(resolveExpressionVisibility(varDecls[1].getInitializer()!, exportedNodes)).toBe('non-public');
     } finally {
       sf.forget();
     }
+  });
+
+  it('directly exercises low-level scanner and coverage-normalizer helpers', () => {
+    expect(skipQuoted('"a\\"b"x', 0)).toBe(5);
+    expect(skipBalanced('(a(")"))x', 0, '(', ')')).toBe(7);
+    expect(skipAnnotation('@Ann(a = 1) pub', 0)).toBe(10);
+    expect(classifyRustVisibility('pub fn run')).toBe('public');
+    expect(classifyRustVisibility('fn helper')).toBe('non-public');
+    expect(computePythonEndLine(10, ['def f():', '  return 1', ''])).toBe(11);
+    expect(updateParenDepth('def f(a,', 0)).toBe(1);
+    expect(updateParenDepth('  b):', 1)).toBe(0);
+    expect(findPrecedingModifierLine(['public', '// comment', 'void Pay()'], 2)).toBe('public ');
+
+    const blocks: Array<{ name: string; body: string; startLine: number; endLine?: number; visibility?: 'public' | 'non-public' }> = [];
+    finishBlock(
+      { currentFn: 'Run', braceCount: 0, fnLines: ['public void Run() {}'], inBlockComment: false, rawTerm: null, startLine: 1, header: 'public void Run()' },
+      blocks,
+      1,
+      '.cs'
+    );
+    expect(blocks[0].visibility).toBe('public');
+
+    expect(safeStat(path.join(tempDir, 'missing.xml'))).toBeNull();
+    expect(readSortedEntries(path.join(tempDir, 'missing-dir'))).toEqual([]);
+    const found: string[] = [];
+    collectTestResultsEntry(path.join(tempDir, 'TestResults', 'coverage.cobertura.xml'), tempDir, 'coverage.cobertura.xml', true, found);
+    expect(found).toEqual(['TestResults/coverage.cobertura.xml']);
   });
 });

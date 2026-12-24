@@ -197,7 +197,7 @@ export function isAnalyzableFunction(node: Node): boolean {
   return isDeclarationFunction(node) || isAnalyzableArrowOrExpr(node);
 }
 
-function getMemberNameText(node: Node): string {
+export function getMemberNameText(node: Node): string {
   if (
     Node.isMethodDeclaration(node) ||
     Node.isGetAccessorDeclaration(node) ||
@@ -209,7 +209,7 @@ function getMemberNameText(node: Node): string {
   return '';
 }
 
-function isInExportedObjectLiteral(node: Node, exportedNodes: ReadonlySet<Node>): boolean {
+export function isInExportedObjectLiteral(node: Node, exportedNodes: ReadonlySet<Node>): boolean {
   const obj = node.getFirstAncestorByKind(SyntaxKind.ObjectLiteralExpression);
   if (!obj) return false;
   const varDecl = obj.getFirstAncestorByKind(SyntaxKind.VariableDeclaration);
@@ -236,7 +236,7 @@ export function isExportedTsVariable(node: Node, exportedNodes: ReadonlySet<Node
   return Boolean(varStmt?.isExported());
 }
 
-function isTsMemberAccessorOrMethod(node: Node): boolean {
+export function isTsMemberAccessorOrMethod(node: Node): boolean {
   return (
     Node.isMethodDeclaration(node) ||
     Node.isGetAccessorDeclaration(node) ||
@@ -244,7 +244,7 @@ function isTsMemberAccessorOrMethod(node: Node): boolean {
   );
 }
 
-function resolveExpressionVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
+export function resolveExpressionVisibility(node: Node, exportedNodes: ReadonlySet<Node>): FunctionVisibility {
   const parent = node.getParent();
   if (parent && Node.isPropertyDeclaration(parent)) return resolveTsMemberVisibility(parent);
   if (parent && Node.isPropertyAssignment(parent)) {
