@@ -292,15 +292,15 @@ export function resolveTrustedBinaryPath(binaryName: string, rootDir?: string): 
 
 export const WIN_CMD_META_RE = /[&|;<>^%\r\n]/;
 
-function isUnsafeWinCmdToken(value: string): boolean {
+export function isUnsafeWinCmdToken(value: string): boolean {
   return value.includes('"') || WIN_CMD_META_RE.test(value);
 }
 
-function quoteWinCmdToken(value: string): string {
+export function quoteWinCmdToken(value: string): string {
   return value.length === 0 || /\s/.test(value) ? `"${value}"` : value;
 }
 
-function resolveComSpec(): string {
+export function resolveComSpec(): string {
   const raw = process.env.ComSpec?.trim();
   return raw && path.win32.isAbsolute(raw) && !WIN_CMD_META_RE.test(raw)
     ? raw
