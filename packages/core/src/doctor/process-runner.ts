@@ -85,15 +85,7 @@ export function runSpawn(
 ): Promise<ProcessExecResult> {
   return new Promise<ProcessExecResult>((resolve) => {
     const execMaxBuffer = Math.max(maxBytes * 16, 64 * 1024);
-    const opts = {
-      shell: false,
-      timeout,
-      maxBuffer: execMaxBuffer,
-      cwd,
-      env: buildSafeEnvironment(cwd),
-      windowsHide: true,
-      ...(windowsVerbatimArguments ? { windowsVerbatimArguments: true } : {}),
-    };
+    const opts = { shell: false, timeout, maxBuffer: execMaxBuffer, cwd, env: buildSafeEnvironment(cwd), windowsHide: true, windowsVerbatimArguments };
     const child = execFile(file, args, opts, (err, stdout, stderr) => {
       if ((err as { killed?: boolean } | null)?.killed && child?.pid && process.platform === 'win32') {
         spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
