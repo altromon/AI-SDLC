@@ -80,11 +80,12 @@ export function runSpawn(
   args: string[],
   cwd: string,
   timeout: number,
-  maxBytes: number
+  maxBytes: number,
+  windowsVerbatimArguments?: boolean
 ): Promise<ProcessExecResult> {
   return new Promise<ProcessExecResult>((resolve) => {
     const execMaxBuffer = Math.max(maxBytes * 16, 64 * 1024);
-    const opts = { shell: false, timeout, maxBuffer: execMaxBuffer, cwd, env: buildSafeEnvironment(cwd), windowsHide: true };
+    const opts = { shell: false, timeout, maxBuffer: execMaxBuffer, cwd, env: buildSafeEnvironment(cwd), windowsHide: true, windowsVerbatimArguments };
     const child = execFile(file, args, opts, (err, stdout, stderr) => {
       if ((err as { killed?: boolean } | null)?.killed && child?.pid && process.platform === 'win32') {
         spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
@@ -117,6 +118,6 @@ export class SafeProcessRunnerAdapter implements IProcessRunner {
       throw new Error('ERR_UNSAFE_WIN_BATCH_ARGS: Rejected unsafe shell metacharacter in Windows batch arguments.');
     }
 
-    return runSpawn(resolved.command, resolved.args, cwd, timeout, maxBuffer);
+    return runSpawn(resolved.command, resolved.args, cwd, timeout, maxBuffer, resolved.windowsVerbatimArguments);
   }
 }

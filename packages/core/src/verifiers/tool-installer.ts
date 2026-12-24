@@ -292,23 +292,32 @@ export function resolveTrustedBinaryPath(binaryName: string, rootDir?: string): 
 
 export const WIN_CMD_META_RE = /[&|;<>^%\r\n]/;
 
+export function isUnsafeWinCmdToken(value: string): boolean {
+  return value.includes('"') || WIN_CMD_META_RE.test(value);
+}
+
+export function quoteWinCmdToken(value: string): string {
+  return value.length === 0 || /\s/.test(value) ? `"${value}"` : value;
+}
+
+export function resolveComSpec(): string {
+  const raw = process.env.ComSpec?.trim();
+  return raw && path.win32.isAbsolute(raw) && !WIN_CMD_META_RE.test(raw)
+    ? raw
+    : path.win32.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
+}
+
 export function resolveWinCmdSpawn(
   binPath: string,
   args: readonly string[]
-): { command: string; args: string[]; rejectedMetachar?: boolean } {
+): { command: string; args: string[]; windowsVerbatimArguments?: boolean; rejectedMetachar?: boolean } {
   const isWinBatch = process.platform === 'win32' && /\.(cmd|bat)$/i.test(binPath);
-  if (!isWinBatch) {
-    return { command: binPath, args: [...args] };
-  }
-  if (args.some((arg) => WIN_CMD_META_RE.test(arg))) {
+  if (!isWinBatch) return { command: binPath, args: [...args] };
+  if (isUnsafeWinCmdToken(binPath) || args.some(isUnsafeWinCmdToken)) {
     return { command: binPath, args: [...args], rejectedMetachar: true };
   }
-  const rawComSpec = process.env.ComSpec?.trim();
-  const comSpec =
-    rawComSpec && path.win32.isAbsolute(rawComSpec) && !WIN_CMD_META_RE.test(rawComSpec)
-      ? rawComSpec
-      : path.win32.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
-  return { command: comSpec, args: ['/d', '/s', '/c', binPath, ...args] };
+  const commandLine = [binPath, ...args].map(quoteWinCmdToken).join(' ');
+  return { command: resolveComSpec(), args: ['/d', '/s', '/c', `"${commandLine}"`], windowsVerbatimArguments: true };
 }
 
 function buildSpawnErrorResult(message: string): child_process.SpawnSyncReturns<string> {
@@ -335,6 +344,7 @@ export function spawnTrustedBinary(
   return child_process.spawnSync(resolved.command, resolved.args, {
     ...options,
     shell: false,
+    ...(resolved.windowsVerbatimArguments ? { windowsVerbatimArguments: true } : {}),
   });
 }
 

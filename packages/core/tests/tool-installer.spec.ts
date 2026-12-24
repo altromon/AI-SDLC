@@ -8,7 +8,10 @@ import {
   ensureToolAvailable,
   getToolInstallSpec,
   isToolInstalled,
+  isUnsafeWinCmdToken,
+  quoteWinCmdToken,
   redactSensitiveDiagnostics,
+  resolveComSpec,
   resolveTrustedBinaryPath,
   spawnTrustedBinary,
   type EnsureToolOptions,
@@ -158,8 +161,19 @@ describe('CHG-059 TSK-001: tool-installer allowlist, CWE-426 PATH resolution, an
       expect(okRes.status).toBe(0);
       expect(spawnSpy).toHaveBeenCalledWith(
         'C:\\Windows\\System32\\cmd.exe',
-        ['/d', '/s', '/c', 'C:\\tools\\eslint.cmd', '--format', 'sarif'],
-        expect.objectContaining({ shell: false })
+        ['/d', '/s', '/c', '"C:\\tools\\eslint.cmd --format sarif"'],
+        expect.objectContaining({ shell: false, windowsVerbatimArguments: true })
+      );
+
+      spawnSpy.mockClear();
+      const spacedRes = spawnTrustedBinary('C:\\Program Files\\nodejs\\npm.cmd', ['install', '-g', 'eslint'], {
+        encoding: 'utf-8',
+      });
+      expect(spacedRes.status).toBe(0);
+      expect(spawnSpy).toHaveBeenCalledWith(
+        'C:\\Windows\\System32\\cmd.exe',
+        ['/d', '/s', '/c', '"\"C:\\Program Files\\nodejs\\npm.cmd\" install -g eslint"'],
+        expect.objectContaining({ shell: false, windowsVerbatimArguments: true })
       );
 
       spawnSpy.mockClear();
@@ -169,6 +183,27 @@ describe('CHG-059 TSK-001: tool-installer allowlist, CWE-426 PATH resolution, an
       expect(badRes.error).toBeInstanceOf(Error);
       expect(badRes.status).toBeNull();
       expect(spawnSpy).not.toHaveBeenCalled();
+
+      spawnSpy.mockClear();
+      const quoteRes = spawnTrustedBinary('C:\\tools\\eslint.cmd', ['foo"bar'], {
+        encoding: 'utf-8',
+      });
+      expect(quoteRes.error).toBeInstanceOf(Error);
+      expect(quoteRes.status).toBeNull();
+      expect(spawnSpy).not.toHaveBeenCalled();
+    });
+
+    it('directly validates isUnsafeWinCmdToken, quoteWinCmdToken, and resolveComSpec', () => {
+      expect(isUnsafeWinCmdToken('safe-arg')).toBe(false);
+      expect(isUnsafeWinCmdToken('a"b')).toBe(true);
+      expect(isUnsafeWinCmdToken('a&b')).toBe(true);
+      expect(quoteWinCmdToken('plain')).toBe('plain');
+      expect(quoteWinCmdToken('')).toBe('""');
+      expect(quoteWinCmdToken('C:\\Program Files\\npm.cmd')).toBe('"C:\\Program Files\\npm.cmd"');
+      vi.stubEnv('ComSpec', 'cmd.exe');
+      expect(resolveComSpec().toLowerCase()).toMatch(/system32[\\/]cmd\.exe$/);
+      vi.stubEnv('ComSpec', 'C:\\Windows\\System32\\cmd.exe');
+      expect(resolveComSpec()).toBe('C:\\Windows\\System32\\cmd.exe');
     });
   });
 
