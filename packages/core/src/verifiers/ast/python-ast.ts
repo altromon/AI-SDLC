@@ -24,8 +24,11 @@ def analyze(code, filepath):
             unsafe_types += 1
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             start = node.lineno
-            end = getattr(node, 'end_lineno', start + len(node.body))
+            end = getattr(node, 'end_lineno', None)
+            if end is None:
+                end = start + len(node.body)
             loc = end - start + 1
+            visibility = "non-public" if node.name.startswith("_") else "public"
             cc = 1
             for child in ast.walk(node):
                 if isinstance(child, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler, ast.With, ast.AsyncWith)):
@@ -44,6 +47,8 @@ def analyze(code, filepath):
                 "functionName": node.name,
                 "filePath": filepath,
                 "line": start,
+                "endLine": end,
+                "visibility": visibility,
                 "loc": loc,
                 "cyclomatic": cc,
                 "cognitive": cc,

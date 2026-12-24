@@ -1,0 +1,34 @@
+id: HOF-CHG-096-POLYGLOT-INDIRECT-COVERAGE
+type: handoff
+title: Canonical Product Handoff for Polyglot Indirect Line Coverage and Visibility-Aware Gate 1
+changeId: CHG-096-POLYGLOT-INDIRECT-COVERAGE
+version: 1.0.0
+createdAt: '2026-12-23T17:13:08.662Z'
+subgraph:
+  requirements:
+    - FR-096-POLYGLOT-INDIRECT-COVERAGE-AND-VISIBILITY-001
+  useCases:
+    - UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE
+  domainTerms:
+    - TERM-096-POLYGLOT-INDIRECT-COVERAGE
+  domainLifecycles:
+    - LC-096-INDIRECT-COVERAGE-EVALUATION-LIFECYCLE
+  structuredBehaviours:
+    - SB-096-NOMINAL-POLYGLOT-INDIRECT-COVERAGE
+    - SB-096-FAIL-1-PUBLIC-METHOD-OR-MISSING-COVERAGE
+citations:
+  - id: UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE
+    digest: sha256:458317eb16840d3ab5efe39bce7e6af15800988068a4b1033a75eeced13c1a7d
+    comment: Primary use case (1 UC-* = 1 CHG-*).
+  - id: FR-096-POLYGLOT-INDIRECT-COVERAGE-AND-VISIBILITY-001
+    digest: sha256:d3df8346a2e4cb1d440b52e73c1cf858b074c97c71d8766bbf0c02c02530beb1
+    comment: Functional requirements derived from UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE.
+  - id: SB-096-NOMINAL-POLYGLOT-INDIRECT-COVERAGE
+    digest: sha256:b15d4a39fab93f4178437f6fb61ea6285cc7b6f1ece6ccc180e608a6e3aab893
+    comment: Nominal structured behaviour scenario.
+  - id: SB-096-FAIL-1-PUBLIC-METHOD-OR-MISSING-COVERAGE
+    digest: sha256:292bfc270f623ce4be4f9a04b330d47a1d926c8308d8b343d5ccf8e2bda95045
+    comment: Fail-closed public-method, none-scope, and adjacent-line overflow rejection scenario.
+  - id: CMP-096-POLYGLOT-INDIRECT-COVERAGE
+    digest: sha256:1ff32fde687fb6556eb54a581a62249c54f980337b139cf0e5e0e7aed3524e6f
+    comment: Architecture component implementing UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE.

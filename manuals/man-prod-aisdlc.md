@@ -39,6 +39,7 @@ components-covered:
   - CMP-081-UNIFY-YAML-FRONTMATTER-CITATIONS
   - CMP-083-PDAC-V03-ENGINE
   - CMP-095-OUTPUT-TOKEN-OPTIMIZATION
+  - CMP-096-POLYGLOT-INDIRECT-COVERAGE
   - CMP-CLI
   - CMP-CORE
   - CMP-MCP-SERVER
@@ -250,6 +251,9 @@ GitHub Pages deploys `site/index.html` and `site/dashboard.html` automatically f
 
 #### Component Note: `CMP-095-OUTPUT-TOKEN-OPTIMIZATION`
 - **Targeted Quality Verification**: `aisdlc verify quality --files <paths...>` runs workspace-confined AST analysis (`resolveTargetedQualityFiles`) on modified files only, while full CI `verify:all` continues to run unscoped workspace verification.
+
+#### Component Note: `CMP-096-POLYGLOT-INDIRECT-COVERAGE`
+- **Polyglot Line Merging & Visibility Gate**: Merges LCOV, Cobertura XML (recursive `.NET` `TestResults`), JaCoCo XML (linear comment-safe scanner), and Go coverprofile (bounded DoS caps) with `isSafeWithinRoot` confinement, exact `[line, endLine]` function bounds, and fail-closed `thresholds.test_enforcement.indirect_coverage_scope` (`'non-public'` default, `'all'`, `'none'`).
 
 ### 5.2 Escalation Protocol
 

@@ -4,12 +4,88 @@
  */
 
 import * as path from 'path';
-import { FunctionMetrics } from '../../types/index.js';
+import { FunctionMetrics, FunctionVisibility } from '../../types/index.js';
 
 export interface RawFunctionBlock {
   name: string;
   body: string;
   startLine: number;
+  endLine: number;
+  visibility: FunctionVisibility;
+}
+
+export function skipQuoted(str: string, start: number): number {
+  const quote = str[start];
+  for (let i = start + 1; i < str.length; i++) {
+    if (str[i] === '\\') {
+      i++;
+      continue;
+    }
+    if (str[i] === quote) return i;
+  }
+  return str.length - 1;
+}
+
+export function skipBalanced(str: string, start: number, openCh: string, closeCh: string): number {
+  let depth = 0;
+  for (let i = start; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '"' || ch === "'") {
+      i = skipQuoted(str, i);
+      continue;
+    }
+    if (ch === openCh) depth++;
+    else if (ch === closeCh && --depth === 0) return i;
+  }
+  return str.length - 1;
+}
+
+export function skipAnnotation(str: string, start: number): number {
+  let i = start + 1;
+  while (i < str.length && /[\w.]/.test(str[i])) i++;
+  if (str[i] === '(') return skipBalanced(str, i, '(', ')');
+  return i - 1;
+}
+
+export function extractModifierPrefix(header: string): string {
+  const noComments = header.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/.*/g, ' ');
+  const out: string[] = [];
+  for (let i = 0; i < noComments.length; i++) {
+    const ch = noComments[i];
+    if (ch === '[') {
+      i = skipBalanced(noComments, i, '[', ']');
+      out.push(' ');
+    } else if (ch === '@') {
+      i = skipAnnotation(noComments, i);
+      out.push(' ');
+    } else if (ch === '(') {
+      break;
+    } else {
+      out.push(ch);
+    }
+  }
+  return out.join('').trim();
+}
+
+export function classifyJvmOrDotNetVisibility(prefix: string, ext: string): FunctionVisibility {
+  if (/\b(?:private|protected|internal)\b/.test(prefix)) return 'non-public';
+  if (/\bpublic\b/.test(prefix)) return 'public';
+  return ext === '.kt' ? 'public' : 'non-public';
+}
+
+export function classifyRustVisibility(prefix: string): FunctionVisibility {
+  return /\bpub\s+(?:(?:async|unsafe|const|extern\s*(?:"[^"]*"\s*)?)\s*)*fn\b/.test(prefix)
+    ? 'public'
+    : 'non-public';
+}
+
+export function classifyPolyglotVisibility(header: string, name: string, ext: string): FunctionVisibility {
+  if (ext === '.py') return name.startsWith('_') ? 'non-public' : 'public';
+  if (ext === '.go') return /^[A-Z]/.test(name) ? 'public' : 'non-public';
+  const prefix = extractModifierPrefix(header);
+  if (ext === '.rs') return classifyRustVisibility(prefix);
+  if (ext === '.cs' || ext === '.java' || ext === '.kt') return classifyJvmOrDotNetVisibility(prefix, ext);
+  return /\bstatic\b/.test(prefix) ? 'non-public' : 'public';
 }
 
 export function extractFunctionsPolyglot(content: string, filePath: string): FunctionMetrics[] {
@@ -35,27 +111,64 @@ export function parsePythonDefLine(line: string, inDoc: boolean): { name: string
   return match ? { name: match[2], indent: match[1].length } : null;
 }
 
+export function computePythonEndLine(startLine: number, fnLines: string[]): number {
+  for (let i = fnLines.length - 1; i >= 0; i--) {
+    if (fnLines[i].trim().length > 0) return startLine + i;
+  }
+  return startLine;
+}
+
+export function updateParenDepth(line: string, currentDepth: number): number {
+  let depth = currentDepth;
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] === '(') depth++;
+    else if (line[i] === ')') depth = Math.max(0, depth - 1);
+  }
+  return depth;
+}
+
+interface PythonScanState {
+  currentFn: string | null;
+  fnLines: string[];
+  baseIndent: number;
+  inDocstring: boolean;
+  startLine?: number;
+  headerParenDepth: number;
+}
+
 export function flushPythonBlock(
-  state: { currentFn: string | null; fnLines: string[]; startLine?: number },
+  state: { currentFn: string | null; fnLines: string[]; startLine?: number; headerParenDepth?: number },
   blocks: RawFunctionBlock[],
   lineIndex: number
 ): void {
   if (state.currentFn && state.fnLines.length > 0) {
-    blocks.push({ name: state.currentFn, body: state.fnLines.join('\n'), startLine: state.startLine ?? lineIndex });
+    const startLine = state.startLine ?? lineIndex;
+    const endLine = computePythonEndLine(startLine, state.fnLines);
+    blocks.push({
+      name: state.currentFn,
+      body: state.fnLines.join('\n'),
+      startLine,
+      endLine,
+      visibility: classifyPolyglotVisibility('', state.currentFn, '.py'),
+    });
   }
   state.currentFn = null;
   state.fnLines = [];
   state.startLine = undefined;
+  state.headerParenDepth = 0;
 }
 
 export function handlePythonBodyLine(
   raw: string,
-  state: { currentFn: string | null; fnLines: string[]; baseIndent: number; inDocstring: boolean; startLine?: number },
+  state: PythonScanState,
   blocks: RawFunctionBlock[],
   lineIndex: number
 ): void {
-  if (shouldAppendPythonBody(raw, state.baseIndent, state.inDocstring)) {
+  if (state.headerParenDepth > 0 || shouldAppendPythonBody(raw, state.baseIndent, state.inDocstring)) {
     state.fnLines.push(raw);
+    if (state.headerParenDepth > 0) {
+      state.headerParenDepth = updateParenDepth(raw, state.headerParenDepth);
+    }
   } else {
     flushPythonBlock(state, blocks, lineIndex);
   }
@@ -63,7 +176,7 @@ export function handlePythonBodyLine(
 
 export function processPythonLine(
   raw: string,
-  state: { currentFn: string | null; fnLines: string[]; baseIndent: number; inDocstring: boolean; startLine?: number },
+  state: PythonScanState,
   blocks: RawFunctionBlock[],
   lineIndex: number
 ): void {
@@ -76,6 +189,7 @@ export function processPythonLine(
     state.baseIndent = defMatch.indent;
     state.fnLines = [raw];
     state.startLine = lineIndex;
+    state.headerParenDepth = updateParenDepth(raw, 0);
     return;
   }
 
@@ -87,21 +201,20 @@ export function processPythonLine(
 export function extractPythonFunctionsPolyglot(content: string, filePath: string): FunctionMetrics[] {
   const lines = content.split('\n');
   const blocks: RawFunctionBlock[] = [];
-  const state = {
-    currentFn: null as string | null,
-    fnLines: [] as string[],
+  const state: PythonScanState = {
+    currentFn: null,
+    fnLines: [],
     baseIndent: 0,
     inDocstring: false,
-    startLine: undefined as number | undefined,
+    startLine: undefined,
+    headerParenDepth: 0,
   };
 
   for (let i = 0; i < lines.length; i++) {
     processPythonLine(lines[i], state, blocks, i);
   }
 
-  if (state.currentFn && state.fnLines.length > 0) {
-    blocks.push({ name: state.currentFn, body: state.fnLines.join('\n'), startLine: state.startLine ?? lines.length });
-  }
+  flushPythonBlock(state, blocks, lines.length);
 
   return buildMetricsFromBlocks(blocks, content, filePath);
 }
@@ -114,9 +227,10 @@ export interface BraceScanState {
   rawTerm: string | null;
   sawBrace?: boolean;
   startLine?: number;
+  header?: string;
 }
 
-export function tryStartBraceFunction(line: string, state: BraceScanState, ext: string): void {
+export function tryStartBraceFunction(line: string, state: BraceScanState, ext: string, prevModifier = ''): void {
   if (state.currentFn || state.inBlockComment || state.rawTerm) return;
   const candidate = matchFunctionHeader(line, ext);
   if (candidate) {
@@ -124,6 +238,7 @@ export function tryStartBraceFunction(line: string, state: BraceScanState, ext: 
     state.braceCount = 0;
     state.fnLines = [];
     state.sawBrace = false;
+    state.header = prevModifier + line;
   }
 }
 
@@ -140,21 +255,18 @@ export function processBraceLine(
   state: BraceScanState,
   blocks: RawFunctionBlock[],
   lineIndex: number,
-  ext: string
+  ext: string,
+  prevModifier = ''
 ): void {
   const wasIdle = !state.currentFn;
-  tryStartBraceFunction(line, state, ext);
+  tryStartBraceFunction(line, state, ext, prevModifier);
   if (state.currentFn) {
     if (wasIdle) state.startLine = lineIndex;
     state.fnLines.push(line);
   }
   updateBraceScanState(line, state, ext);
   if (state.currentFn && state.braceCount === 0 && state.sawBrace) {
-    blocks.push({ name: state.currentFn, body: state.fnLines.join('\n'), startLine: state.startLine ?? lineIndex });
-    state.currentFn = null;
-    state.fnLines = [];
-    state.sawBrace = false;
-    state.startLine = undefined;
+    finishBlock(state, blocks, lineIndex, ext);
   }
 }
 
@@ -167,7 +279,22 @@ export function isAllmanHeaderStart(line: string, ext: string): boolean {
   return trimmed.includes('(') && !/[{};]|=>/.test(trimmed);
 }
 
-export function collectAllmanHeader(lines: string[], startIndex: number): { name: string; endIndex: number } | null {
+const STANDALONE_MODIFIER_RE =
+  /^(?:(?:public|private|protected|internal|pub(?:\([^)]*\))?|static|async|unsafe|const|virtual|override|sealed|abstract|final|synchronized|default)\s*)+$/;
+
+export function findPrecedingModifierLine(lines: string[], startIndex: number): string {
+  for (let k = startIndex - 1; k >= 0; k--) {
+    const t = lines[k].trim();
+    if (!t || t.startsWith('//')) continue;
+    return STANDALONE_MODIFIER_RE.test(t) ? `${t} ` : '';
+  }
+  return '';
+}
+
+export function collectAllmanHeader(
+  lines: string[],
+  startIndex: number
+): { name: string; endIndex: number; header: string } | null {
   const parts: string[] = [];
   const limit = Math.min(lines.length, startIndex + 12);
   for (let j = startIndex; j < limit; j++) {
@@ -175,8 +302,9 @@ export function collectAllmanHeader(lines: string[], startIndex: number): { name
     if (!trimmed || trimmed.startsWith('//')) continue;
     if (trimmed.includes('{')) {
       parts.push(trimmed);
-      const name = matchCStyleHeader(parts.join(' ').replace(/\s+/g, ' '));
-      return name ? { name, endIndex: j } : null;
+      const header = findPrecedingModifierLine(lines, startIndex) + parts.join(' ').replace(/\s+/g, ' ');
+      const name = matchCStyleHeader(header);
+      return name ? { name, endIndex: j, header } : null;
     }
     if (/[;}]|=>/.test(trimmed)) return null;
     parts.push(trimmed);
@@ -189,6 +317,18 @@ export function resetBraceState(state: BraceScanState): void {
   state.fnLines = [];
   state.sawBrace = false;
   state.startLine = undefined;
+  state.header = undefined;
+}
+
+export function finishBlock(state: BraceScanState, blocks: RawFunctionBlock[], endLine: number, ext: string): void {
+  blocks.push({
+    name: state.currentFn!,
+    body: state.fnLines.join('\n'),
+    startLine: state.startLine ?? endLine,
+    endLine,
+    visibility: classifyPolyglotVisibility(state.header ?? '', state.currentFn!, ext),
+  });
+  resetBraceState(state);
 }
 
 export function tryConsumeAllmanHeader(
@@ -201,18 +341,10 @@ export function tryConsumeAllmanHeader(
   if (state.currentFn || state.inBlockComment || state.rawTerm || !isAllmanHeaderStart(lines[i], ext)) return -1;
   const allman = collectAllmanHeader(lines, i);
   if (!allman) return -1;
-  Object.assign(state, {
-    currentFn: allman.name,
-    braceCount: 0,
-    sawBrace: false,
-    startLine: i,
-    fnLines: lines.slice(i, allman.endIndex + 1),
-  });
+  const fnLines = lines.slice(i, allman.endIndex + 1);
+  Object.assign(state, { currentFn: allman.name, braceCount: 0, sawBrace: false, startLine: i, header: allman.header, fnLines });
   updateBraceScanState(lines[allman.endIndex], state, ext);
-  if (state.braceCount === 0 && state.sawBrace) {
-    blocks.push({ name: allman.name, body: state.fnLines.join('\n'), startLine: i });
-    resetBraceState(state);
-  }
+  if (state.braceCount === 0 && state.sawBrace) finishBlock(state, blocks, allman.endIndex, ext);
   return allman.endIndex;
 }
 
@@ -227,7 +359,8 @@ export function extractBraceFunctions(content: string, filePath: string): Functi
     if (consumedEnd >= 0) {
       i = consumedEnd;
     } else {
-      processBraceLine(lines[i], state, blocks, i, ext);
+      const prevModifier = state.currentFn ? '' : findPrecedingModifierLine(lines, i);
+      processBraceLine(lines[i], state, blocks, i, ext, prevModifier);
     }
   }
 
@@ -261,7 +394,9 @@ export function matchFunctionHeader(line: string, ext: string): string | null {
     return match ? match[1] : null;
   }
   if (ext === '.rs') {
-    const match = line.match(/(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?(?:const\s+)?fn\s+([a-zA-Z0-9_$]+)\s*(?:<[^>]*>)?\s*\(/);
+    const match = line.match(
+      /(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?(?:const\s+)?(?:extern\s*(?:"[^"]*"\s*)?)?fn\s+([a-zA-Z0-9_$]+)\s*(?:<[^>]*>)?\s*\(/
+    );
     return match ? match[1] : null;
   }
   return matchCStyleHeader(line);
@@ -417,7 +552,7 @@ export function buildMetricsFromBlocks(blocks: RawFunctionBlock[], content: stri
     }
     return [];
   }
-  return blocks.map((b) => calculatePolyglotMetrics(b.body, b.name, filePath, b.startLine));
+  return blocks.map((b) => calculatePolyglotMetrics(b.body, b.name, filePath, b.startLine, b.endLine, b.visibility));
 }
 
 export function detectPolyglotSmells(body: string): string[] {
@@ -472,26 +607,37 @@ export function countCommentsAndLoc(rawLines: string[], isPy: boolean): { loc: n
   return { loc, commentCount, cleanLines };
 }
 
-export function calculatePolyglotMetrics(body: string, name: string, filePath: string, startLine?: number): FunctionMetrics {
-  const ext = path.extname(filePath).toLowerCase();
+export function computePolyglotLines(startLine: number | undefined, endLine: number | undefined, loc: number) {
+  const line = startLine !== undefined ? startLine + 1 : 1;
+  return { line, endLine: endLine !== undefined ? endLine + 1 : line + Math.max(1, loc) - 1 };
+}
+
+export function analyzePolyglotBody(body: string, ext: string) {
+  const isPy = ext === '.py';
   const rawLines = body.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
-  const { loc, commentCount } = countCommentsAndLoc(rawLines, ext === '.py');
-  const strippedBody = stripStringsAndComments(body, ext);
-  const strippedLines = strippedBody.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  const { loc, commentCount } = countCommentsAndLoc(rawLines, isPy);
+  const stripped = stripStringsAndComments(body, ext);
+  const cyclomatic = computePolyglotCyclomatic(stripped, ext);
+  const cognitive = computePolyglotCognitive(stripped.split(/\r?\n/).filter((l) => l.trim().length > 0), isPy);
+  return { loc, cyclomatic, cognitive, maintainability: computeHalsteadMI(body, cyclomatic, loc, commentCount) };
+}
 
-  const cyclomatic = computePolyglotCyclomatic(strippedBody, ext);
-  const cognitive = computePolyglotCognitive(strippedLines, ext === '.py');
-  const maintainability = computeHalsteadMI(body, cyclomatic, loc, commentCount);
-
+export function calculatePolyglotMetrics(
+  body: string,
+  name: string,
+  filePath: string,
+  startLine?: number,
+  endLine?: number,
+  visibility?: FunctionVisibility
+): FunctionMetrics {
+  const metrics = analyzePolyglotBody(body, path.extname(filePath).toLowerCase());
   return {
     functionName: name,
     filePath,
-    loc,
-    cyclomatic,
-    cognitive,
-    maintainability,
+    ...metrics,
     codeSmells: detectPolyglotSmells(body),
-    line: startLine !== undefined ? startLine + 1 : 1,
+    ...computePolyglotLines(startLine, endLine, metrics.loc),
+    visibility,
   };
 }
 
