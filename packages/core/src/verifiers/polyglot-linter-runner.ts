@@ -158,10 +158,22 @@ export function buildClangTidyInvocation(stack: 'c' | 'cpp', rootDir: string): L
   return { stack, tool: 'clang-tidy', binaryName: 'clang-tidy', args: ['-p', '.', ...files] };
 }
 
+export function resolveStaticToolArgs(tool: InstallableTool, baseArgs: readonly string[], rootDir: string): string[] {
+  if (tool === 'eslint' && fs.existsSync(path.join(rootDir, 'eslint.config.mjs'))) {
+    return ['--config', 'eslint.config.mjs', ...baseArgs];
+  }
+  return [...baseArgs];
+}
+
 export function buildStackInvocations(stack: PolyglotLinterStack, rootDir: string): LinterInvocation[] {
   const staticSpecs = STATIC_STACK_TOOLS[stack];
   if (staticSpecs) {
-    return staticSpecs.map((s) => ({ stack, tool: s.tool, binaryName: s.binaryName, args: [...s.args] }));
+    return staticSpecs.map((s) => ({
+      stack,
+      tool: s.tool,
+      binaryName: s.binaryName,
+      args: resolveStaticToolArgs(s.tool, s.args, rootDir),
+    }));
   }
   if (stack === 'java' || stack === 'kotlin') {
     return buildJvmInvocations(stack, rootDir);

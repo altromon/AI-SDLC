@@ -1,7 +1,7 @@
 // AI-SDLC: Immutable Strict Coding & Test Rules for JavaScript (ESLint 9 Native Flat Config)
 export default [
   {
-    ignores: ["**/dist/**", "**/build/**", "**/coverage/**", "**/node_modules/**", "**/.git/**"]
+    ignores: ["**/dist/**", "**/build/**", "**/coverage/**", "**/node_modules/**", "**/.git/**", "**/templates/**", "**/bin/**", "**/obj/**"]
   },
   {
     files: ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
