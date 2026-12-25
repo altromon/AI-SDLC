@@ -20,6 +20,7 @@ import {
   collectUniqueInvocations,
   executeInvocation,
   resolveBinaryForInvocation,
+  resolveStaticToolArgs,
   resolveTargetStacks,
   runPolyglotLinters,
   scanFilesByExt,
@@ -241,6 +242,16 @@ describe('CHG-074: Polyglot Linters & Compilers in Verify All', () => {
       expect(result.diagnostics).toHaveLength(2);
       expect(spawnSpy).toHaveBeenCalledTimes(2);
       expect(collectUniqueInvocations(['typescript', 'javascript', 'angular'], rootDir)).toHaveLength(2);
+    });
+
+    it('passes --config eslint.config.mjs when root eslint.config.mjs exists', () => {
+      const rootDir = makeTmpDir('aisdlc-eslint-cfg-');
+      expect(resolveStaticToolArgs('eslint', ['.'], rootDir)).toEqual(['.']);
+      expect(resolveStaticToolArgs('tsc', ['--noEmit'], rootDir)).toEqual(['--noEmit']);
+
+      fs.writeFileSync(path.join(rootDir, 'eslint.config.mjs'), 'export default [];\n', 'utf-8');
+      expect(resolveStaticToolArgs('eslint', ['.'], rootDir)).toEqual(['--config', 'eslint.config.mjs', '.']);
+      expect(resolveStaticToolArgs('tsc', ['--noEmit'], rootDir)).toEqual(['--noEmit']);
     });
 
     it('passes exact clang-tidy args without -- and validates toSafeRelativeSource negative cases', () => {

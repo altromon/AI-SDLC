@@ -3,6 +3,9 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
+    ignores: ["**/dist/**", "**/build/**", "**/coverage/**", "**/node_modules/**", "**/.git/**", "**/templates/**", "**/bin/**", "**/obj/**"],
+  },
+  {
     files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
     extends: [...tseslint.configs.strictTypeChecked],
     languageOptions: {

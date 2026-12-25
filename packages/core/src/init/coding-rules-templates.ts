@@ -117,7 +117,7 @@ export const ANGULAR_STRICT_TSCONFIG = `{
 export const JS_ESLINT_CONFIG_MJS = `// AI-SDLC: Immutable Strict Coding & Test Rules for JavaScript (ESLint 9 Native Flat Config)
 export default [
   {
-    ignores: ["**/dist/**", "**/build/**", "**/coverage/**", "**/node_modules/**", "**/.git/**"]
+    ignores: ["**/dist/**", "**/build/**", "**/coverage/**", "**/node_modules/**", "**/.git/**", "**/templates/**", "**/bin/**", "**/obj/**"]
   },
   {
     files: ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
@@ -209,7 +209,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["**/dist/**", "**/build/**", "**/coverage/**", "**/node_modules/**", "**/.git/**"],
+    ignores: ["**/dist/**", "**/build/**", "**/coverage/**", "**/node_modules/**", "**/.git/**", "**/templates/**", "**/bin/**", "**/obj/**"],
   },
   {
     files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
