@@ -59,6 +59,8 @@ reports/*.jsonl
 reports/QUALITY_REPORT.md
 reports/dashboard.html
 .aisdlc/
+.docs-stage/
+.site-docs/
 logs/
 *.log
 npm-debug.log*
