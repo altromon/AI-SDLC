@@ -1,0 +1,119 @@
+[project]
+site_name = "AI-SDLC Framework"
+site_description = "Deterministic, spec-driven polyglot development and governance framework for humans and AI agents"
+site_url = "https://altromon.github.io/AI-SDLC/docs/"
+repo_url = "https://github.com/altromon/AI-SDLC"
+repo_name = "altromon/AI-SDLC"
+docs_dir = ".docs-stage"
+site_dir = ".site-docs"
+
+extra_css = [
+  "https://unpkg.com/katex@0.16.11/dist/katex.min.css",
+]
+
+extra_javascript = [
+  "assets/katex.js",
+  "https://unpkg.com/katex@0.16.11/dist/katex.min.js",
+  "https://unpkg.com/katex@0.16.11/dist/contrib/auto-render.min.js",
+]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Manuals" = [
+    { "User Manual" = "manuals/man-user-aisdlc.md" },
+    { "Production & Operations Manual" = "manuals/man-prod-aisdlc.md" },
+  ] },
+  { "Process & Governance" = [
+    { "Overview" = "process/README.md" },
+    { "Foundations & Governance" = [
+      "process/00_principles_and_manifesto.md",
+      "process/01_governance_and_roles.md",
+      "process/09_agent_protocols.md",
+    ] },
+    { "Product, Security & Privacy" = [
+      "process/02_product_definition.md",
+      "process/03_security_by_design.md",
+      "process/04_open_source_license_compliance.md",
+      "process/04b_data_protection_and_privacy.md",
+    ] },
+    { "Architecture & Delivery (SDD)" = [
+      "process/05_architecture_arc42_nafv4.md",
+      "process/06_spec_driven_development.md",
+      "process/08_citation_contract_and_drift.md",
+    ] },
+    { "Quality Gates & Git Lifecycle" = [
+      "process/07_security_and_license_validation.md",
+      "process/10_quality_management_and_release_gates.md",
+      "process/11_git_branching_and_lifecycle.md",
+    ] },
+  ] },
+  { "Agents Reference" = [
+    { "Overview" = "agents/index.md" },
+    { "Product Analyst" = "agents/agent-product-analyst.md" },
+    { "Threat Modeler" = "agents/agent-threat-modeler.md" },
+    { "Privacy Officer" = "agents/agent-privacy-officer.md" },
+    { "System Architect" = "agents/agent-system-architect.md" },
+    { "QA Engineer" = "agents/agent-qa-engineer.md" },
+    { "Developer" = "agents/agent-developer.md" },
+    { "Expert User" = "agents/agent-expert-user.md" },
+    { "DevOps Engineer" = "agents/agent-devops.md" },
+    { "Auditor" = "agents/agent-auditor.md" },
+    { "Adversary (Red Team)" = "agents/agent-adversary.md" },
+  ] },
+  { "Architecture" = [
+    { "Introduction & Goals" = "architecture/ARCH-INTRO-001.md" },
+    { "Cross-Cutting Concepts" = "architecture/ARCH-CROSS-001.md" },
+    { "ADR-002 Runtime Observability" = "architecture/ADR-002-RUNTIME-OBSERVABILITY.md" },
+    { "Components" = "architecture/components/index.md" },
+  ] },
+  { "Roadmap" = "roadmap.md" },
+]
+
+[project.theme]
+name = "material"
+features = [
+  "navigation.tabs",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.indexes",
+  "search.suggest",
+  "search.highlight",
+  "content.code.copy",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "cyan"
+[project.theme.palette.toggle]
+icon = "material/brightness-7"
+name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "indigo"
+accent = "cyan"
+[project.theme.palette.toggle]
+icon = "material/brightness-4"
+name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+md_in_html = {}
+tables = {}
+
+[project.markdown_extensions.toc]
+permalink = true
+
+[project.markdown_extensions."pymdownx.details"]
+
+[project.markdown_extensions."pymdownx.arithmatex"]
+generic = true
+
+[project.markdown_extensions."pymdownx.tabbed"]
+alternate_style = true
+
+[project.markdown_extensions."pymdownx.superfences"]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

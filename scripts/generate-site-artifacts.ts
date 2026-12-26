@@ -32,6 +32,7 @@ function buildLlmsTxt(rootPkg: PackageMeta, packages: PackageMeta[], today: stri
 - **Version:** ${rootPkg.version}
 - **Updated:** ${today}
 - **Canonical Portal:** ${PORTAL_URL}/
+- **Documentation Site (Zensical):** ${PORTAL_URL}/docs/
 - **Full Documentation (Markdown):** ${PORTAL_URL}/llms-full.txt
 - **Interactive Dashboard:** ${PORTAL_URL}/dashboard.html
 - **Source Repository:** ${REPO_URL}
@@ -66,6 +67,7 @@ function buildLlmsFullTxt(rootPkg: PackageMeta, today: string): string {
     `# AI-SDLC v${rootPkg.version} — Consolidated Documentation`,
     '',
     `Canonical Portal: ${PORTAL_URL}/`,
+    `Documentation Site: ${PORTAL_URL}/docs/`,
     `Repository: ${REPO_URL}`,
     `Generated: ${today}`,
     '',
@@ -89,6 +91,7 @@ function buildLlmsFullTxt(rootPkg: PackageMeta, today: string): string {
 function buildSitemapXml(today: string): string {
   const urls = [
     { loc: `${PORTAL_URL}/`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${PORTAL_URL}/docs/`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${PORTAL_URL}/dashboard.html`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${PORTAL_URL}/llms.txt`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${PORTAL_URL}/llms-full.txt`, priority: '0.8', changefreq: 'weekly' },

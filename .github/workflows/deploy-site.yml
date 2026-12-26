@@ -1,4 +1,4 @@
-name: Deploy AI-SDLC Website to GitHub Pages
+name: Deploy AI-SDLC Website & Docs to GitHub Pages
 
 on:
   push:
@@ -6,11 +6,35 @@ on:
       - main
     paths:
       - 'site/**'
+      - 'docs/**'
+      - 'process/**'
+      - 'manuals/**'
+      - '.agent/agents/**'
+      - 'architecture/**'
       - 'README.md'
       - 'package.json'
       - 'packages/*/README.md'
       - 'packages/*/package.json'
-      - 'process/README.md'
+      - 'zensical.toml'
+      - 'scripts/stage-docs.ts'
+      - 'scripts/generate-site-artifacts.ts'
+      - '.github/workflows/deploy-site.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - 'docs/**'
+      - 'process/**'
+      - 'manuals/**'
+      - '.agent/agents/**'
+      - 'architecture/**'
+      - 'README.md'
+      - 'package.json'
+      - 'packages/*/README.md'
+      - 'packages/*/package.json'
+      - 'zensical.toml'
+      - 'scripts/stage-docs.ts'
       - 'scripts/generate-site-artifacts.ts'
       - '.github/workflows/deploy-site.yml'
   release:
@@ -19,51 +43,70 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  deploy-site:
-    name: Publish Project Website
+  build:
+    name: Build Landing & Zensical Docs
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '22'
 
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Generate llms.txt, llms-full.txt & sitemap.xml
-        run: |
-          touch site/.nojekyll
-          pnpm run site:generate
+        run: npx --yes tsx scripts/generate-site-artifacts.ts
 
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Stage Canonical Documentation
+        run: npx --yes tsx scripts/stage-docs.ts
+
+      - name: Build Zensical Documentation (--strict)
+        run: uvx zensical==0.1.8 build --strict
+
+      - name: Assemble Unified Pages Artifact
+        run: |
+          rm -rf site/docs
+          cp -r .site-docs site/docs
+          touch site/.nojekyll
 
       - name: Upload Pages Artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
@@ -71,7 +114,9 @@ jobs:
       - name: Emit Summary to GitHub Actions
         if: always() && steps.deployment.outcome == 'success'
         run: |
-          echo "### 🌐 AI-SDLC Website Published" >> $GITHUB_STEP_SUMMARY
+          echo "### 🌐 AI-SDLC Website & Documentation Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "👉 **[Open Website](${{ steps.deployment.outputs.page_url }})**" >> $GITHUB_STEP_SUMMARY
-          echo "🤖 **[llms.txt](${{ steps.deployment.outputs.page_url }}llms.txt)** · **[sitemap.xml](${{ steps.deployment.outputs.page_url }}sitemap.xml)**" >> $GITHUB_STEP_SUMMARY
+          echo "- 👉 **[Landing Page](${{ steps.deployment.outputs.page_url }})**" >> $GITHUB_STEP_SUMMARY
+          echo "- 📚 **[Framework Documentation (Zensical)](${{ steps.deployment.outputs.page_url }}docs/)**" >> $GITHUB_STEP_SUMMARY
+          echo "- 📊 **[Live Graph Dashboard](${{ steps.deployment.outputs.page_url }}dashboard.html)**" >> $GITHUB_STEP_SUMMARY
+          echo "- 🤖 **[llms.txt](${{ steps.deployment.outputs.page_url }}llms.txt)** · **[sitemap.xml](${{ steps.deployment.outputs.page_url }}sitemap.xml)**" >> $GITHUB_STEP_SUMMARY

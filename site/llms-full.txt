@@ -1,6 +1,7 @@
 # AI-SDLC v6.3.2 — Consolidated Documentation
 
 Canonical Portal: https://altromon.github.io/AI-SDLC/
+Documentation Site: https://altromon.github.io/AI-SDLC/docs/
 Repository: https://github.com/altromon/AI-SDLC
 Generated: 2026-12-26
 
@@ -1005,9 +1006,9 @@ This directory hosts the deterministic governance, verification gates (14 Qualit
 
 # @aisdlc/core
 
-Core library for **AI-SDLC**, an AI-native Software Development Lifecycle framework focused on **PDaC v0.3 (`v1alpha2`)**, engineering governance, traceability, quality gates, operational manuals, and controlled AI-assisted software delivery.
+Core library for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework focused on **PDaC v0.3 (`v1alpha2`)**, engineering governance, traceability, quality gates, operational manuals, and controlled AI-assisted software delivery.
 
-📚 **Docs:** [altromon.github.io/AI-SDLC](https://altromon.github.io/AI-SDLC/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC)
+📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC)
 
 [![npm](https://img.shields.io/npm/v/@aisdlc/core)](https://www.npmjs.com/package/@aisdlc/core)
 [![npm downloads](https://img.shields.io/npm/dm/@aisdlc/core)](https://www.npmjs.com/package/@aisdlc/core)
@@ -1227,9 +1228,9 @@ See the repository license for the current licensing terms.
 
 # @aisdlc/cli
 
-Command-line interface for **AI-SDLC**, an AI-native Software Development Lifecycle framework for **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, governed, traceable, and quality-driven AI-assisted software engineering.
+Command-line interface for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework for **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, governed, traceable, and quality-driven AI-assisted software engineering.
 
-📚 **Docs:** [altromon.github.io/AI-SDLC](https://altromon.github.io/AI-SDLC/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/cli)](https://www.npmjs.com/package/@aisdlc/cli)
+📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/cli)](https://www.npmjs.com/package/@aisdlc/cli)
 
 ## What is AI-SDLC?
 
@@ -1514,9 +1515,9 @@ See the repository license for the current licensing terms.
 
 # @aisdlc/mcp
 
-MCP integration for **AI-SDLC**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 14 deterministic Quality Gates to be exposed through the Model Context Protocol.
+MCP integration for **AI-SDLC v6.0.0**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 14 deterministic Quality Gates to be exposed through the Model Context Protocol.
 
-📚 **Docs:** [altromon.github.io/AI-SDLC](https://altromon.github.io/AI-SDLC/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/mcp)](https://www.npmjs.com/package/@aisdlc/mcp)
+📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/mcp)](https://www.npmjs.com/package/@aisdlc/mcp)
 
 ## What is AI-SDLC?
 
