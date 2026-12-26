@@ -1,6 +1,8 @@
-# @aisdlc/mcp (v6.0.0)
+# @aisdlc/mcp
 
-MCP integration for **AI-SDLC v6.0.0**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 14 deterministic Quality Gates to be exposed through the Model Context Protocol.
+MCP integration for **AI-SDLC**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 14 deterministic Quality Gates to be exposed through the Model Context Protocol.
+
+📚 **Docs:** [altromon.github.io/AI-SDLC](https://altromon.github.io/AI-SDLC/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/mcp)](https://www.npmjs.com/package/@aisdlc/mcp)
 
 ## What is AI-SDLC?
 

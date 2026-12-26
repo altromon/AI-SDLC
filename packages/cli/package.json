@@ -4,6 +4,7 @@
   "description": "Command line interface for AI-SDLC quality gates, governance, and scaffolding",
   "license": "Apache-2.0",
   "author": "Alfonso Troyano Montes",
+  "homepage": "https://altromon.github.io/AI-SDLC/",
   "type": "module",
   "bin": {
     "aisdlc": "./bin/aisdlc.js"

@@ -6,7 +6,15 @@ on:
       - main
     paths:
       - 'site/**'
+      - 'README.md'
+      - 'package.json'
+      - 'packages/*/README.md'
+      - 'packages/*/package.json'
+      - 'process/README.md'
+      - 'scripts/generate-site-artifacts.ts'
       - '.github/workflows/deploy-site.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -30,8 +38,23 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Prepare Static Site
-        run: touch site/.nojekyll
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Generate llms.txt, llms-full.txt & sitemap.xml
+        run: |
+          touch site/.nojekyll
+          pnpm run site:generate
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -51,3 +74,4 @@ jobs:
           echo "### 🌐 AI-SDLC Website Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "👉 **[Open Website](${{ steps.deployment.outputs.page_url }})**" >> $GITHUB_STEP_SUMMARY
+          echo "🤖 **[llms.txt](${{ steps.deployment.outputs.page_url }}llms.txt)** · **[sitemap.xml](${{ steps.deployment.outputs.page_url }}sitemap.xml)**" >> $GITHUB_STEP_SUMMARY

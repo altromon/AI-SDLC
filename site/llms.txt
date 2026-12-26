@@ -1,0 +1,27 @@
+# AI-SDLC (v6.3.2)
+
+> Deterministic, spec-driven development and governance framework for AI-assisted engineering
+
+- **Version:** 6.3.2
+- **Updated:** 2026-12-26
+- **Canonical Portal:** https://altromon.github.io/AI-SDLC/
+- **Full Documentation (Markdown):** https://altromon.github.io/AI-SDLC/llms-full.txt
+- **Interactive Dashboard:** https://altromon.github.io/AI-SDLC/dashboard.html
+- **Source Repository:** https://github.com/altromon/AI-SDLC
+- **Releases:** https://github.com/altromon/AI-SDLC/releases
+
+## Active Packages
+
+- [@aisdlc/core](https://www.npmjs.com/package/@aisdlc/core) (v6.3.2): Deterministic domain verification, compliance, and reporting engine for AI-SDLC
+- [@aisdlc/cli](https://www.npmjs.com/package/@aisdlc/cli) (v6.3.2): Command line interface for AI-SDLC quality gates, governance, and scaffolding
+- [@aisdlc/mcp](https://www.npmjs.com/package/@aisdlc/mcp) (v6.3.2): Model Context Protocol (MCP) native server for AI-SDLC tools, resources, and governance
+
+## Core Documentation
+
+- [Main Overview (README)](https://github.com/altromon/AI-SDLC/blob/main/README.md): Vision, 7 Pillars, PDaC v0.3 (UC -> TERM -> LC -> SB), CLI, MCP, and Quality Gates.
+- [Process Index](https://github.com/altromon/AI-SDLC/blob/main/process/README.md): Normative specifications (00 Principles through 11 Git Branching & Lifecycle).
+- [Agent Protocols](https://github.com/altromon/AI-SDLC/blob/main/process/09_agent_protocols.md): Specialist agent roles, clean context isolation, and handoff rules.
+- [Quality Management & Release Gates](https://github.com/altromon/AI-SDLC/blob/main/process/10_quality_management_and_release_gates.md): Deterministic verification gates.
+- [@aisdlc/core README](https://github.com/altromon/AI-SDLC/blob/main/packages/core/README.md): Core domain verification and compliance engine.
+- [@aisdlc/cli README](https://github.com/altromon/AI-SDLC/blob/main/packages/cli/README.md): CLI commands (`aisdlc check`, `aisdlc verify all`, `aisdlc context pack`).
+- [@aisdlc/mcp README](https://github.com/altromon/AI-SDLC/blob/main/packages/mcp/README.md): Native MCP server tools and resources.
