@@ -1,6 +1,8 @@
-# @aisdlc/cli (v6.0.0)
+# @aisdlc/cli
 
 Command-line interface for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework for **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, governed, traceable, and quality-driven AI-assisted software engineering.
+
+📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/cli)](https://www.npmjs.com/package/@aisdlc/cli)
 
 ## What is AI-SDLC?
 

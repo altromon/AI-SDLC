@@ -1,6 +1,11 @@
-# AI-SDLC v6.0.0: Hybrid Software Development Lifecycle for Humans and AI Agents
+# AI-SDLC: Hybrid Software Development Lifecycle for Humans and AI Agents
 
 > **Next-Generation Software Lifecycle based on Git, "As-Code", PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`), ProductShape, NAF v4, arc42, End-to-End Cybersecurity, Data Protection & Privacy-by-Design, Operational Manuals (`MAN-USER-*` / `MAN-PROD-*`), and Open Source License Governance.**
+
+- **Documentation Portal:** [altromon.github.io/AI-SDLC](https://altromon.github.io/AI-SDLC/)
+- **AI & LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · [`llms-full.txt`](https://altromon.github.io/AI-SDLC/llms-full.txt)
+- **Active Packages:** [`@aisdlc/core`](https://www.npmjs.com/package/@aisdlc/core) [![npm](https://img.shields.io/npm/v/@aisdlc/core)](https://www.npmjs.com/package/@aisdlc/core) · [`@aisdlc/cli`](https://www.npmjs.com/package/@aisdlc/cli) · [`@aisdlc/mcp`](https://www.npmjs.com/package/@aisdlc/mcp)
+- **Releases & Changelogs:** [GitHub Releases](https://github.com/altromon/AI-SDLC/releases)
 
 ---
 

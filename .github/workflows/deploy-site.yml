@@ -11,8 +11,13 @@ on:
       - 'manuals/**'
       - '.agent/agents/**'
       - 'architecture/**'
+      - 'README.md'
+      - 'package.json'
+      - 'packages/*/README.md'
+      - 'packages/*/package.json'
       - 'zensical.toml'
       - 'scripts/stage-docs.ts'
+      - 'scripts/generate-site-artifacts.ts'
       - '.github/workflows/deploy-site.yml'
   pull_request:
     branches:
@@ -24,9 +29,16 @@ on:
       - 'manuals/**'
       - '.agent/agents/**'
       - 'architecture/**'
+      - 'README.md'
+      - 'package.json'
+      - 'packages/*/README.md'
+      - 'packages/*/package.json'
       - 'zensical.toml'
       - 'scripts/stage-docs.ts'
+      - 'scripts/generate-site-artifacts.ts'
       - '.github/workflows/deploy-site.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -58,6 +70,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Generate llms.txt, llms-full.txt & sitemap.xml
+        run: npx --yes tsx scripts/generate-site-artifacts.ts
 
       - name: Stage Canonical Documentation
         run: npx --yes tsx scripts/stage-docs.ts
@@ -104,3 +119,4 @@ jobs:
           echo "- 👉 **[Landing Page](${{ steps.deployment.outputs.page_url }})**" >> $GITHUB_STEP_SUMMARY
           echo "- 📚 **[Framework Documentation (Zensical)](${{ steps.deployment.outputs.page_url }}docs/)**" >> $GITHUB_STEP_SUMMARY
           echo "- 📊 **[Live Graph Dashboard](${{ steps.deployment.outputs.page_url }}dashboard.html)**" >> $GITHUB_STEP_SUMMARY
+          echo "- 🤖 **[llms.txt](${{ steps.deployment.outputs.page_url }}llms.txt)** · **[sitemap.xml](${{ steps.deployment.outputs.page_url }}sitemap.xml)**" >> $GITHUB_STEP_SUMMARY

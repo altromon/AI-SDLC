@@ -1,6 +1,8 @@
-# @aisdlc/core (v6.0.0)
+# @aisdlc/core
 
 Core library for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework focused on **PDaC v0.3 (`v1alpha2`)**, engineering governance, traceability, quality gates, operational manuals, and controlled AI-assisted software delivery.
+
+📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC)
 
 [![npm](https://img.shields.io/npm/v/@aisdlc/core)](https://www.npmjs.com/package/@aisdlc/core)
 [![npm downloads](https://img.shields.io/npm/dm/@aisdlc/core)](https://www.npmjs.com/package/@aisdlc/core)
