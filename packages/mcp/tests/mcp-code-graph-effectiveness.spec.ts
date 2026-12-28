@@ -12,8 +12,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { ListRootsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
-import { createMcpServer } from '../src/server.js';
-import { assertWithinRoot, resolveRoot } from '../src/tools/security.js';
+import { createMcpServer, queryMcpClientRoot } from '../src/server.js';
+import { isDirectCliExecution, parseMcpCliArgs } from '../src/cli.js';
+import {
+  assertWithinRoot,
+  resolveEffectiveTargetRoot,
+  resolveRoot,
+} from '../src/tools/security.js';
 
 function toolText(result: unknown): string {
   return (result as { content: Array<{ text: string }> }).content[0].text;
@@ -288,6 +293,24 @@ describe('CHG-097: MCP Code Graph Effectiveness & Root Confinement (@aisdlc/mcp)
       expect(() => assertWithinRoot('escape-link/secret.txt', workspace, 'path')).toThrow(
         /Security violation/i
       );
+    });
+
+    it('directly exercises parseMcpCliArgs, isDirectCliExecution, queryMcpClientRoot, and resolveEffectiveTargetRoot', async () => {
+      expect(parseMcpCliArgs(['node', 'cli.js'])).toEqual({ rootDir: undefined, role: undefined });
+      expect(parseMcpCliArgs(['node', 'cli.js', '--root', '/tmp/ws', '--role', 'auditor'])).toEqual({
+        rootDir: '/tmp/ws',
+        role: 'auditor',
+      });
+      expect(typeof isDirectCliExecution()).toBe('boolean');
+
+      const server = createMcpServer({ enableAuditLog: false });
+      expect(await queryMcpClientRoot(server)).toBeUndefined();
+
+      const fallbackDir = makeTmpDir('aisdlc-mcp-097-eff-');
+      const resolved = await resolveEffectiveTargetRoot(undefined, {
+        resolveMcpClientRoot: async () => fallbackDir,
+      });
+      expect(path.resolve(resolved)).toBe(path.resolve(fallbackDir));
     });
   });
 });

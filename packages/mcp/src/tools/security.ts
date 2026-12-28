@@ -42,6 +42,7 @@ export interface RegisterToolsOptions {
   onAuditLog?: (entry: McpAuditLogEntry) => void;
   allowExternalRoots?: boolean;
   allowedRoots?: string[];
+  resolveMcpClientRoot?: () => Promise<string | undefined>;
 }
 
 export interface McpToolResponse {
@@ -109,13 +110,40 @@ export function hashParams(params: unknown): string {
   }
 }
 
+function canonicalizeViaNearestAncestor(targetPath: string): string {
+  let cursor = path.resolve(targetPath);
+  const tail: string[] = [];
+  while (!fs.existsSync(cursor)) {
+    const parent = path.dirname(cursor);
+    if (parent === cursor) break;
+    tail.unshift(path.basename(cursor));
+    cursor = parent;
+  }
+  const realBase = fs.existsSync(cursor) ? fs.realpathSync(cursor) : cursor;
+  return tail.length > 0 ? path.join(realBase, ...tail) : realBase;
+}
+
+function isPathEscaping(basePath: string, candidatePath: string): boolean {
+  const relative = path.relative(basePath, candidatePath);
+  return /^\.\.(?:[\\/]|$)/.test(relative) || path.isAbsolute(relative);
+}
+
 export function assertWithinRoot(targetPath: string, rootDir: string, paramName = 'path'): string {
+  if (targetPath.includes('\0')) {
+    throw new Error(`Security violation: ${paramName} contains null byte (Path Traversal blocked).`);
+  }
   const normalizedRoot = path.resolve(rootDir);
   const resolvedTarget = path.resolve(normalizedRoot, targetPath);
-  const relative = path.relative(normalizedRoot, resolvedTarget);
-  if (/^\.\.(?:[\\/]|$)/.test(relative) || path.isAbsolute(relative)) {
+  if (isPathEscaping(normalizedRoot, resolvedTarget)) {
     throw new Error(
       `Security violation: ${paramName} '${targetPath}' escapes workspace root '${normalizedRoot}' (Path Traversal blocked).`
+    );
+  }
+  const realRoot = canonicalizeViaNearestAncestor(normalizedRoot);
+  const realTarget = canonicalizeViaNearestAncestor(resolvedTarget);
+  if (isPathEscaping(realRoot, realTarget)) {
+    throw new Error(
+      `Security violation: ${paramName} '${targetPath}' escapes workspace root '${normalizedRoot}' via symlink (Path Traversal blocked).`
     );
   }
   return resolvedTarget;
@@ -142,9 +170,10 @@ export function assertSafeChangeId(change: string, rootDir: string, paramName = 
 
 export function checkAllowedRoots(resolved: string, base: string, allowedRoots?: string[]): boolean {
   if (allowedRoots === undefined) return true;
+  const realResolved = canonicalizeViaNearestAncestor(resolved);
   return [base, ...allowedRoots].some((allowed) => {
-    const rel = path.relative(path.resolve(allowed), resolved);
-    return !/^\.\.(?:[\\/]|$)/.test(rel) && !path.isAbsolute(rel);
+    const realAllowed = canonicalizeViaNearestAncestor(allowed);
+    return !isPathEscaping(realAllowed, realResolved);
   });
 }
 
@@ -171,6 +200,9 @@ export function resolveRoot(
 ): string {
   const base = defaultRoot || process.cwd();
   if (!customRoot) return path.resolve(base);
+  if (customRoot.includes('\0')) {
+    throw new Error(`Security violation: ${paramName} contains null byte (Path Traversal blocked).`);
+  }
 
   const allowExternal =
     options?.allowExternalRoots !== false &&
@@ -181,6 +213,20 @@ export function resolveRoot(
   }
 
   return assertWithinRoot(customRoot, base, paramName);
+}
+
+export async function resolveEffectiveTargetRoot(
+  customRoot: string | undefined,
+  options: RegisterToolsOptions
+): Promise<string> {
+  const confinementBase = options.rootDir ? path.resolve(options.rootDir) : process.cwd();
+  if (customRoot) return resolveRoot(customRoot, confinementBase, options);
+  if (options.rootDir) return path.resolve(options.rootDir);
+  const envRoot = process.env.AISDLC_WORKSPACE_ROOT?.trim();
+  if (envRoot) return resolveRoot(envRoot, confinementBase, options);
+  const clientRoot = await options.resolveMcpClientRoot?.();
+  if (clientRoot) return resolveRoot(clientRoot, confinementBase, options);
+  return process.cwd();
 }
 
 export function recordAuditLog(options: RegisterToolsOptions, entry: McpAuditLogEntry): void {
@@ -376,12 +422,14 @@ export async function executeSecuredTool<T extends Record<string, unknown>>(
     return handleUnauthRole(options, toolName, role, hash, start, baseRoot);
   }
 
+  let activeRoot = baseRoot;
   try {
-    const targetRoot = resolveRoot(params.root as string | undefined, baseRoot, options);
+    const targetRoot = await resolveEffectiveTargetRoot(params.root as string | undefined, options);
+    activeRoot = targetRoot;
     const res = await runToolExecutor(executor, targetRoot);
     recordToolAudit(options, toolName, role, hash, start, !res.isError);
     return formatResponse(res.data, res.isError, res.root);
   } catch (err: unknown) {
-    return handleToolError(options, toolName, role, hash, start, baseRoot, err);
+    return handleToolError(options, toolName, role, hash, start, activeRoot, err);
   }
 }

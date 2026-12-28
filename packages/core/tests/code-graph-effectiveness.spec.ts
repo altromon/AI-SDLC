@@ -14,10 +14,61 @@ import {
   type CodeGraphQueryResult,
 } from '../src/code-graph/types.js';
 import {
+  buildQueryContext,
+  buildReverseEdgeIndex,
+  collectOutgoingTargets,
   DefaultCodeGraphService,
+  enqueueIncomingNeighbors,
+  expandHopNeighbors,
+  formatTargetNotFoundError,
+  projectCompactNode,
   resolveStartNodes,
+  traverseKHop,
+  visitBfsEntry,
+  type BfsState,
 } from '../src/code-graph/code-graph-service.js';
-import { PolyglotFallbackAdapter } from '../src/code-graph/adapters/polyglot-fallback-adapter.js';
+import {
+  extractDeclarationSignature,
+  mapFnMetricToSymbol,
+  PolyglotFallbackAdapter,
+} from '../src/code-graph/adapters/polyglot-fallback-adapter.js';
+import {
+  advanceCommentOrVerbatim,
+  advanceQuotedLiteral,
+  advanceRazorToken,
+  buildComponentSymbol,
+  collectSingleCodeBlock,
+  createInitialBraceState,
+  enterLiteralOrComment,
+  extractRazorCodeBlocks,
+  extractRazorComponentRefs,
+  extractRazorDirectives,
+  extractRazorFile,
+  extractSymbolsFromCodeBlock,
+  isInsideLiteralOrComment,
+  isLineInRanges,
+  mapBlockFnMetric,
+  parsePageOrInheritsDirective,
+  parseUsingOrInjectDirective,
+  sanitizeRazorToken,
+  scanCodeBlockLine,
+  updateBraceDepth,
+} from '../src/code-graph/adapters/razor-extractor.js';
+import { sanitizeControlAndFences } from '../src/code-graph/cache/fs-code-graph-cache.js';
+import {
+  addNonSelfTargets,
+  buildGraphLookupIndex,
+  collectCsFilesMatchingSuffix,
+  collectCsharpNamespaceCandidates,
+  extractIdentifierTokens,
+  filterCandidatesByExportedSymbols,
+  indexSingleNode,
+  pushMapEntry,
+  resolveCsharpUsingTargets,
+  resolveImportTargets,
+  resolveRazorReferenceTargets,
+  resolveSameNamespaceCsharpTargets,
+} from '../src/code-graph/import-resolver.js';
 
 interface ExtendedQueryOptions {
   depth?: number;
@@ -439,6 +490,152 @@ describe('CHG-097: Code Graph Search Effectiveness (@aisdlc/core)', () => {
       expect(errMessage).not.toMatch(/[\x00-\x08\x0b\x0c\x0e-\x1f]/);
       expect(errMessage).not.toContain('Z'.repeat(150));
       expect(errMessage).toMatch(/\.aisdlc|0 indexed|AISDLC_WORKSPACE_ROOT|--root/i);
+    });
+
+    it('directly exercises exported CHG-097 core helpers (cache, resolver, razor extractor, compact projection, reverse index, error formatter)', () => {
+      // Cache sanitization
+      expect(sanitizeControlAndFences('ok\x07```<|im_start|>hi', 64)).toBe('ok hi');
+
+      // Declaration signature extraction
+      expect(extractDeclarationSignature(['public async Task<bool> Run(', '  string id) {'], 1)).toContain('string id)');
+
+      // Razor extractor direct helpers
+      expect(sanitizeRazorToken('bad```<|endoftext|>tok')).toBe('badtok');
+      const razorLines = [
+        '@page "/orders"',
+        '@inherits BasePage',
+        '@using App.Services',
+        '@inject OrderService Orders',
+        '<OrderCard />',
+        '@code {',
+        '  public void Load() {}',
+        '}',
+      ];
+      const directives = extractRazorDirectives(razorLines);
+      expect(directives.imports).toEqual(expect.arrayContaining(['BasePage', 'App.Services', 'OrderService']));
+      const blocks = extractRazorCodeBlocks(razorLines);
+      expect(blocks.length).toBe(1);
+      expect(extractRazorComponentRefs(razorLines, [{ start: blocks[0].startLine, end: blocks[0].endLine }])).toEqual([
+        'OrderCard',
+      ]);
+      const extracted = extractRazorFile('Pages/Orders.razor', razorLines);
+      expect(extracted.symbols.some((s) => s.name === 'Orders')).toBe(true);
+
+      // Import resolver lookup index & multi-target resolvers
+      const nodes: CodeGraphDocument['nodes'] = {
+        'Services/BillingService.cs': {
+          path: 'Services/BillingService.cs',
+          language: 'csharp',
+          extractor: 'polyglot-scanner',
+          mtimeMs: 1,
+          sha256: 'a',
+          symbols: [{ name: 'BillingService', kind: 'class', signature: '[UNTRUSTED_SRC] public class BillingService', exported: true, line: 1 }],
+          imports: [],
+        },
+        'Services/HelperService.cs': {
+          path: 'Services/HelperService.cs',
+          language: 'csharp',
+          extractor: 'polyglot-scanner',
+          mtimeMs: 1,
+          sha256: 'b',
+          symbols: [{ name: 'HelperService', kind: 'class', signature: '[UNTRUSTED_SRC] public class HelperService', exported: true, line: 1 }],
+          imports: [],
+        },
+        'Pages/BillingModal.razor': {
+          path: 'Pages/BillingModal.razor',
+          language: 'razor',
+          extractor: 'polyglot-scanner',
+          mtimeMs: 1,
+          sha256: 'c',
+          symbols: [{ name: 'BillingModal', kind: 'class', signature: '[UNTRUSTED_SRC] component BillingModal', exported: true, line: 1 }],
+          imports: ['BillingService', 'App.Services'],
+        },
+      };
+      const lookupIndex = buildGraphLookupIndex(nodes);
+      const ids = extractIdentifierTokens('BillingService svc = new HelperService();');
+      expect(ids.has('BillingService')).toBe(true);
+      const ctx = {
+        lookupIndex,
+        sourceIdentifiers: new Map<string, ReadonlySet<string>>([
+          ['Services/BillingService.cs', extractIdentifierTokens('HelperService h;')],
+          ['Pages/BillingModal.razor', ids],
+        ]),
+      };
+      expect(resolveCsharpUsingTargets('Endpoints/Api.cs', 'App.Services', nodes, ctx)).toEqual(
+        expect.arrayContaining(['Services/BillingService.cs', 'Services/HelperService.cs'])
+      );
+      expect(resolveSameNamespaceCsharpTargets('Services/BillingService.cs', nodes, ctx)).toEqual([
+        'Services/HelperService.cs',
+      ]);
+      expect(resolveRazorReferenceTargets('Pages/BillingModal.razor', 'BillingService', nodes, ctx)).toEqual([
+        'Services/BillingService.cs',
+      ]);
+      expect(resolveImportTargets('Pages/BillingModal.razor', 'BillingService', nodes, ctx)).toEqual([
+        'Services/BillingService.cs',
+      ]);
+
+      // Reverse index, compact projection, traverseKHop & error formatter
+      const doc: CodeGraphDocument = { version: '1.1', generatedAt: '2026-01-01T00:00:00Z', nodes };
+      const rev = buildReverseEdgeIndex(doc, ctx);
+      expect(rev.get('Services/BillingService.cs')?.some((e) => e.from === 'Pages/BillingModal.razor')).toBe(true);
+      const compactNode = projectCompactNode(nodes['Services/BillingService.cs']);
+      expect(compactNode.sha256).toBeUndefined();
+      const traversed = traverseKHop(doc, ['Services/BillingService.cs'], 1, ctx, { direction: 'both', compact: true });
+      expect(traversed.nodes.length).toBeGreaterThanOrEqual(2);
+      const formatted = formatTargetNotFoundError('Missing\x07Target', os.tmpdir(), 0);
+      expect(formatted).toContain('ERR_TARGET_NOT_FOUND');
+
+      // Direct coverage of internal modular helpers
+      expect(mapFnMetricToSymbol({ functionName: 'Run', line: 1, visibility: 'public' }, '.cs', ['public void Run() {}']).exported).toBe(true);
+      const dirSyms: SymbolWithLine[] = [];
+      const dirImps = new Set<string>();
+      expect(parsePageOrInheritsDirective('@page "/x"', 1, dirSyms as never, dirImps)).toBe(true);
+      parseUsingOrInjectDirective('@using App.Core', 2, dirSyms as never, dirImps);
+      expect(dirImps.has('App.Core')).toBe(true);
+
+      const st = createInitialBraceState();
+      expect(isInsideLiteralOrComment(st)).toBe(false);
+      expect(enterLiteralOrComment('"', '', 0, st)).toBe(0);
+      expect(advanceQuotedLiteral('"', 1, st)).toBe(1);
+      expect(advanceCommentOrVerbatim('/', '*', 0, st)).toBe(-1);
+      expect(advanceRazorToken('/', '*', 0, st)).toBe(1);
+      expect(advanceCommentOrVerbatim('*', '/', 2, st)).toBe(3);
+      expect(updateBraceDepth('{', st)).toBe(false);
+      expect(updateBraceDepth('}', st)).toBe(true);
+      expect(scanCodeBlockLine('{ }', createInitialBraceState())).toBe(true);
+      expect(collectSingleCodeBlock(['@code { }'], 0)?.block.startLine).toBe(1);
+      expect(isLineInRanges(2, [{ start: 1, end: 3 }])).toBe(true);
+      expect(buildComponentSymbol('Pages/Orders.razor')[0]?.name).toBe('Orders');
+      expect(
+        mapBlockFnMetric(
+          { functionName: 'Load', filePath: 'a.cs', loc: 1, cyclomatic: 1, cognitive: 0, maintainability: 90, codeSmells: [], line: 1, visibility: 'public' },
+          6,
+          razorLines
+        ).line
+      ).toBe(6);
+      expect(extractSymbolsFromCodeBlock('Pages/Orders.razor', blocks[0], razorLines).length).toBeGreaterThan(0);
+
+      const m = new Map<string, string[]>();
+      pushMapEntry(m, 'k', 'v');
+      expect(m.get('k')).toEqual(['v']);
+      const csDirMap = new Map<string, string[]>();
+      const symMap = new Map<string, string[]>();
+      const rzMap = new Map<string, string[]>();
+      indexSingleNode('Services/BillingService.cs', nodes['Services/BillingService.cs'], csDirMap, symMap, rzMap);
+      expect(collectCsFilesMatchingSuffix('Other.cs', 'Services', lookupIndex)).toContain('Services/BillingService.cs');
+      expect(collectCsharpNamespaceCandidates('Other.cs', 'App.Services', nodes, lookupIndex)).toContain('Services/BillingService.cs');
+      expect(filterCandidatesByExportedSymbols(['Services/BillingService.cs'], nodes, ids)).toEqual(['Services/BillingService.cs']);
+      const targetSet = new Set<string>();
+      addNonSelfTargets(targetSet, ['a.cs', 'b.cs'], 'a.cs');
+      expect([...targetSet]).toEqual(['b.cs']);
+
+      expect(collectOutgoingTargets(doc, nodes['Pages/BillingModal.razor'], ctx).length).toBeGreaterThan(0);
+      const bfsState: BfsState = { nodes: [], edges: [], visited: new Set(['Services/BillingService.cs']), edgeKeys: new Set(), truncated: false, approxBytes: 128 };
+      const bfsQueue: Array<{ path: string; hop: number }> = [];
+      enqueueIncomingNeighbors('Services/BillingService.cs', 0, bfsQueue, bfsState, rev);
+      expandHopNeighbors(doc, nodes['Services/BillingService.cs'], 0, 'both', bfsQueue, bfsState, ctx, rev);
+      expect(visitBfsEntry(doc, { path: 'Services/BillingService.cs', hop: 0 }, 1, 'both', true, bfsQueue, bfsState, ctx, rev)).toBe(true);
+      expect(buildQueryContext(os.tmpdir(), doc, ['Services/BillingService.cs'], 0, 'both').lookupIndex).toBeDefined();
     });
   });
 });

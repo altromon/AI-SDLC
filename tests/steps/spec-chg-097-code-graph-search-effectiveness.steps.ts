@@ -8,10 +8,10 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { pathToFileURL } from 'url';
-import { BddStepRegistry } from '@aisdlc/core';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { ListRootsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import { BddStepRegistry } from '../../packages/core/src/index.js';
+import { Client } from '../../packages/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js';
+import { InMemoryTransport } from '../../packages/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/inMemory.js';
+import { ListRootsRequestSchema } from '../../packages/mcp/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js';
 import {
   CODE_GRAPH_LIMITS,
   type CodeGraphDocument,

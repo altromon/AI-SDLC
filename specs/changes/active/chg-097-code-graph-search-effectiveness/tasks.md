@@ -34,7 +34,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm run typecheck && pnpm test -- packages/core/tests/code-graph-service.spec.ts packages/core/tests/import-resolver.spec.ts packages/core/tests/code-graph-cache.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-097-02
     title: Exclude .NET Build Artifact Directories and Implement Dedicated Linear-Time Razor/Blazor Extractor (razor-extractor.ts) with Strict Sanitization (#287, B3, B4, A1)
@@ -58,7 +58,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/code-graph-service.spec.ts packages/core/tests/import-resolver.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-097-03
     title: Emit Real Truncated Signatures with Exact 1-Indexed Line Numbers (Map-Preserving) and 5-Tier Target Matching with Tier-5 Min Length (#288, B3, A2)
@@ -79,7 +79,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/code-graph-service.spec.ts packages/core/tests/code-graph-cache.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-097-04
     title: Implement Compact Subgraph Projection (projectCompactNode) and Expose direction/compact Parameters on MCP query_code_graph (#289)
@@ -101,7 +101,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: pnpm test -- packages/core/tests/code-graph-service.spec.ts packages/mcp/tests/mcp-code-graph.spec.ts
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-097-05
     title: Implement Priority MCP Root Resolution with Symlink/UNC FS-Jail Confinement, Home-Dir-Redacted ERR_TARGET_NOT_FOUND Diagnostics, and Full BDD/Gate Verification (#290, B1, B5, A3)
@@ -124,7 +124,7 @@ tasks:
       method: quality-gate
       command-or-criteria: pnpm run check:fix && pnpm run typecheck && pnpm test && pnpm run verify:quality && pnpm run verify:all
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 supersedes: null
 superseded-by: null
 ---

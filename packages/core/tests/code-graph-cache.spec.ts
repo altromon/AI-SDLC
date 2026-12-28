@@ -53,6 +53,7 @@ describe('TSK-065001: CodeGraphCachePort & FS-Jail (code-graph-cache.spec.ts)', 
       MAX_PAYLOAD_BYTES: 65536,
       MAX_DEPTH: 5,
       DEFAULT_DEPTH: 1,
+      MAX_SUBSTRING_START_NODES: 10,
     });
   });
 

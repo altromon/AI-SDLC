@@ -90,13 +90,32 @@ export function redactSensitiveText(text: string, repoRoot: string): string {
   return result.replace(EMAIL_PATTERN, '[REDACTED:EMAIL]');
 }
 
+export function sanitizeControlAndFences(raw: string, maxLen: number): string {
+  return raw
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/```+/g, '')
+    .replace(/<\|[^|]*\|>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
 export function sanitizeSymbols(symbols: readonly SymbolSignature[], repoRoot: string): SymbolSignature[] {
-  return symbols.slice(0, CODE_GRAPH_LIMITS.MAX_SYMBOLS_PER_NODE).map((sym) => ({
-    name: redactSensitiveText(sym.name, repoRoot),
-    kind: sym.kind,
-    signature: redactSensitiveText(sym.signature, repoRoot).slice(0, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS),
-    exported: Boolean(sym.exported),
-  }));
+  return symbols.slice(0, CODE_GRAPH_LIMITS.MAX_SYMBOLS_PER_NODE).map((sym) => {
+    const clean: SymbolSignature = {
+      name: sanitizeControlAndFences(redactSensitiveText(sym.name, repoRoot), CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS),
+      kind: sym.kind,
+      signature: sanitizeControlAndFences(
+        redactSensitiveText(sym.signature, repoRoot),
+        CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS
+      ),
+      exported: Boolean(sym.exported),
+    };
+    if (typeof sym.line === 'number' && Number.isInteger(sym.line) && sym.line >= 1) {
+      return { ...clean, line: sym.line };
+    }
+    return clean;
+  });
 }
 
 export function sanitizeNode(node: CodeGraphNode, repoRoot: string): CodeGraphNode {
@@ -107,10 +126,17 @@ export function sanitizeNode(node: CodeGraphNode, repoRoot: string): CodeGraphNo
     mtimeMs: Number(node.mtimeMs) || 0,
     sha256: String(node.sha256 || ''),
     symbols: sanitizeSymbols(node.symbols || [], repoRoot),
-    imports: (node.imports || []).map((imp) => redactSensitiveText(imp, repoRoot)),
+    imports: (node.imports || [])
+      .map((raw) => sanitizeControlAndFences(redactSensitiveText(raw, repoRoot), CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS))
+      .filter(Boolean),
   };
   if (Array.isArray(node.reexports) && node.reexports.length > 0) {
-    return { ...base, reexports: node.reexports.map((reexp) => redactSensitiveText(reexp, repoRoot)) };
+    const cleanReexports = node.reexports
+      .map((raw) => sanitizeControlAndFences(redactSensitiveText(raw, repoRoot), CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS))
+      .filter(Boolean);
+    if (cleanReexports.length > 0) {
+      return { ...base, reexports: cleanReexports };
+    }
   }
   return base;
 }
