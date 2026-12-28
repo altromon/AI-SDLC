@@ -1,0 +1,34 @@
+id: HOF-CHG-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
+type: handoff
+title: Canonical Product Handoff for Code Graph Search Effectiveness, Bidirectional Traversal, Razor Support, Compact Output, and Root Resolution
+changeId: CHG-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
+version: 1.0.0
+createdAt: '2026-12-28T20:25:00.000Z'
+subgraph:
+  requirements:
+    - FR-097-CODE-GRAPH-SEARCH-EFFECTIVENESS-001
+  useCases:
+    - UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
+  domainTerms:
+    - TERM-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
+  domainLifecycles:
+    - LC-097-CODE-GRAPH-QUERY-LIFECYCLE
+  structuredBehaviours:
+    - SB-097-NOMINAL-CODE-GRAPH-SEARCH-EFFECTIVENESS
+    - SB-097-FAIL-1-UNMATCHED-TARGET-AND-ROOT-DIAGNOSTICS
+citations:
+  - id: UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
+    digest: sha256:59e954f20ddfe716754c711d1efa4a0b94af97d69c0e79dd170139fd14e8006f
+    comment: Primary use case (1 UC-* = 1 CHG-*).
+  - id: FR-097-CODE-GRAPH-SEARCH-EFFECTIVENESS-001
+    digest: sha256:7b244e234163b4ec1b8116615e5eecbdbea4d7e30aff4ef58d95afc34f99206d
+    comment: Functional requirements covering Issues #286-#290.
+  - id: SB-097-NOMINAL-CODE-GRAPH-SEARCH-EFFECTIVENESS
+    digest: sha256:6521fd0f16fbdb5642b4fc398a6aba837ba837d56c8ff71ec55586410007680c
+    comment: Nominal structured behaviour scenario.
+  - id: SB-097-FAIL-1-UNMATCHED-TARGET-AND-ROOT-DIAGNOSTICS
+    digest: sha256:65bb998afae0c79d280648cf0c5ff4271583892039d38376ed53d11c1c4dab53
+    comment: Fail-closed unmatched target and root diagnostics scenario.
+  - id: CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
+    digest: sha256:e78b579a09db2e381e613b777ef315545cfc2d8a54dca2ab94c86ed4af143bb8
+    comment: Architecture component implementing UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS.
