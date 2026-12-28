@@ -200,8 +200,8 @@ export function resolveRoot(
 ): string {
   const base = defaultRoot || process.cwd();
   if (!customRoot) return path.resolve(base);
-  if (customRoot.includes('\0')) {
-    throw new Error(`Security violation: ${paramName} contains null byte (Path Traversal blocked).`);
+  if (customRoot.includes('\0') || /^\\\\|^\/\//.test(customRoot)) {
+    throw new Error(`Security violation: ${paramName} contains null byte or UNC network prefix (Path Traversal blocked).`);
   }
 
   const allowExternal =

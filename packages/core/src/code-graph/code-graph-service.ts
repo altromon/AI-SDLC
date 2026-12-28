@@ -173,22 +173,30 @@ function normalizeQueryOptions(
   };
 }
 
+export function replaceHomePrefix(rawPath: string, variant: string, caseInsensitive: boolean): string {
+  if (!caseInsensitive) {
+    return rawPath.startsWith(variant) ? '<HOME>' + rawPath.slice(variant.length) : rawPath.split(variant).join('<HOME>');
+  }
+  const lowerVariant = variant.toLowerCase();
+  let result = rawPath;
+  let searchFrom = 0;
+  while (searchFrom < result.length) {
+    const idx = result.toLowerCase().indexOf(lowerVariant, searchFrom);
+    if (idx === -1) break;
+    result = result.slice(0, idx) + '<HOME>' + result.slice(idx + variant.length);
+    searchFrom = idx + 6;
+  }
+  return result;
+}
+
 function redactHomeDir(rawPath: string): string {
   const home = os.homedir();
   if (!home || home.length <= 1) return rawPath;
-  const variants = new Set<string>([home, home.replace(/\\/g, '/')]);
-  for (const v of [...variants]) {
-    if (/^[A-Za-z]:/.test(v)) {
-      variants.add(v[0].toLowerCase() + v.slice(1));
-      variants.add(v[0].toUpperCase() + v.slice(1));
-    }
-  }
+  const caseInsensitive = process.platform === 'win32';
+  const variants = [...new Set([home, home.replace(/\\/g, '/')])].sort((a, b) => b.length - a.length);
   let result = rawPath;
-  for (const v of [...variants].sort((a, b) => b.length - a.length)) {
-    if (result.startsWith(v)) {
-      return '<HOME>' + result.slice(v.length);
-    }
-    result = result.split(v).join('<HOME>');
+  for (const v of variants) {
+    result = replaceHomePrefix(result, v, caseInsensitive);
   }
   return result;
 }
@@ -267,7 +275,7 @@ function addSpecTargets(
   }
 }
 
-function createTargetPusher(
+export function createTargetPusher(
   doc: CodeGraphDocument,
   fromPath: string,
   targets: Array<{ to: string; kind: CodeGraphEdge['kind'] }>

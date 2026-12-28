@@ -91,13 +91,17 @@ export function redactSensitiveText(text: string, repoRoot: string): string {
 }
 
 export function sanitizeControlAndFences(raw: string, maxLen: number): string {
-  return raw
-    .replace(/[\u0000-\u001f\u007f]/g, ' ')
-    .replace(/```+/g, '')
-    .replace(/<\|[^|]*\|>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
+  let current = raw;
+  for (let pass = 0; pass < 8; pass++) {
+    const next = current
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .replace(/```+/g, '')
+      .replace(/<\|.*?\|>/g, '')
+      .replace(/<\||\|>/g, '');
+    if (next === current) break;
+    current = next;
+  }
+  return current.replace(/\s+/g, ' ').trim().slice(0, maxLen);
 }
 
 export function sanitizeSymbols(symbols: readonly SymbolSignature[], repoRoot: string): SymbolSignature[] {

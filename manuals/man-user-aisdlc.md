@@ -75,6 +75,7 @@ use-cases-covered:
   - UC-091-OPERATIONAL-MANUALS-AND-SITE
   - UC-095-OUTPUT-TOKEN-OPTIMIZATION
   - UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE
+  - UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
   - UC-OBS-001
 supersedes: null
 superseded-by: null
@@ -290,6 +291,8 @@ AI-SDLC `v6.0.0` (`CMP-083-PDAC-V03-ENGINE`) implements **58 canonical diagnosti
   Use `aisdlc verify quality --files <paths...>` to run AST quality checks strictly on modified workspace-confined files (failing closed on traversal, missing targets, or `--update-baseline`), keep `design.md` contract-only with `patch` sizing `<= 2` files, and follow the non-overlapping QA/Dev test boundary (`agent-qa-engineer` owns BDD/E2E, `agent-developer` owns per-function unit tests).
 - **How does indirect line coverage work for `private` / non-public methods (`UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE`)?**
   Gate 1 merges line-level hits from LCOV, Cobertura XML (including recursive `.NET` `TestResults`), JaCoCo XML, and Go coverprofile using exact `[line, endLine]` bounds. By default (`thresholds.test_enforcement.indirect_coverage_scope: 'non-public'`), indirect coverage satisfies non-public helpers while `public`/exported methods still require direct unit tests. Set `all` or `none` in `quality-policy.yaml` to adjust.
+- **How do I query bidirectional callers/callees, Razor/Blazor files, and compact subgraphs via `query_code_graph` (`UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS`)?**
+  Invoke `query_code_graph` with `target` (exact path, symbol, basename, case-insensitive match, or `>= 3`-char substring), optional `direction` (`'both'` default, `'in'`, or `'out'`), and optional `compact` (`true` default to trim neighbor hashes/non-exported symbols while preserving full hop-0 nodes). Configure the default workspace root via `params.root`, CLI `--root`, `AISDLC_WORKSPACE_ROOT`, or MCP `roots/list` within FS-jail confinement.
 
 ---
 

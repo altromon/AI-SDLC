@@ -40,6 +40,7 @@ components-covered:
   - CMP-083-PDAC-V03-ENGINE
   - CMP-095-OUTPUT-TOKEN-OPTIMIZATION
   - CMP-096-POLYGLOT-INDIRECT-COVERAGE
+  - CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
   - CMP-CLI
   - CMP-CORE
   - CMP-MCP-SERVER
@@ -254,6 +255,9 @@ GitHub Pages deploys `site/index.html` and `site/dashboard.html` automatically f
 
 #### Component Note: `CMP-096-POLYGLOT-INDIRECT-COVERAGE`
 - **Polyglot Line Merging & Visibility Gate**: Merges LCOV, Cobertura XML (recursive `.NET` `TestResults`), JaCoCo XML (linear comment-safe scanner), and Go coverprofile (bounded DoS caps) with `isSafeWithinRoot` confinement, exact `[line, endLine]` function bounds, and fail-closed `thresholds.test_enforcement.indirect_coverage_scope` (`'non-public'` default, `'all'`, `'none'`).
+
+#### Component Note: `CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS`
+- **Bidirectional Code Graph, Razor Extractor & MCP Root Confinement**: Provides $O(N)$ C# multi-target namespace & same-namespace resolution, pure in-memory bidirectional `traverseKHop` (`both`/`in`/`out`) with compact projection (`projectCompactNode`), linear-time `.razor`/`.cshtml` extraction (`razor-extractor.ts`) with `.NET` build artifact exclusion, 5-tier target resolution, fixed-point prompt-injection sanitization, `<HOME>`-redacted `ERR_TARGET_NOT_FOUND` diagnostics, and priority MCP root resolution with UNC/null-byte/symlink FS-jail confinement.
 
 ### 5.2 Escalation Protocol
 

@@ -4,6 +4,7 @@
 
 import * as path from 'path';
 import { extractFunctionsPolyglot } from '../../verifiers/ast/polyglot-scanner.js';
+import { sanitizeControlAndFences } from '../cache/fs-code-graph-cache.js';
 import {
   CODE_GRAPH_LIMITS,
   type AdapterExtractResult,
@@ -52,12 +53,7 @@ function isCommentLine(trimmed: string): boolean {
 const UNTRUSTED_MARKER = '[UNTRUSTED_SRC] ';
 
 export function sanitizeUntrustedSignature(raw: string): string {
-  const cleaned = raw
-    .replace(/[\u0000-\u001f\u007f]/g, ' ')
-    .replace(/```+/g, '')
-    .replace(/<\|[^|]*\|>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const cleaned = sanitizeControlAndFences(raw, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
   return `${UNTRUSTED_MARKER}${cleaned}`.slice(0, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
 }
 

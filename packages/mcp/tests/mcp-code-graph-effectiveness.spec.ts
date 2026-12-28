@@ -16,6 +16,7 @@ import { createMcpServer, queryMcpClientRoot } from '../src/server.js';
 import { isDirectCliExecution, parseMcpCliArgs } from '../src/cli.js';
 import {
   assertWithinRoot,
+  checkAllowedRoots,
   resolveEffectiveTargetRoot,
   resolveRoot,
 } from '../src/tools/security.js';
@@ -284,15 +285,38 @@ describe('CHG-097: MCP Code Graph Effectiveness & Root Confinement (@aisdlc/mcp)
       const outside = makeTmpDir('aisdlc-mcp-097-sec-out-');
       writeRel(outside, 'secret.txt', 'classified');
 
-      // Null byte rejection
+      // Null byte & UNC network-share rejection (even when allowedRoots is set)
       expect(() => resolveRoot(`${workspace}\0evil`, workspace)).toThrow(/Security violation/i);
+      expect(() => resolveRoot('\\\\attacker\\share\\repo', workspace, { allowedRoots: [workspace] })).toThrow(
+        /Security violation/i
+      );
+      expect(() => resolveRoot('//attacker/share/repo', workspace, { allowedRoots: [workspace] })).toThrow(
+        /Security violation/i
+      );
 
-      // Symlink escape rejection
+      // Symlink escape rejection in assertWithinRoot and checkAllowedRoots
       const linkPath = path.join(workspace, 'escape-link');
       fs.symlinkSync(outside, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
       expect(() => assertWithinRoot('escape-link/secret.txt', workspace, 'path')).toThrow(
         /Security violation/i
       );
+      expect(checkAllowedRoots(path.join(linkPath, 'secret.txt'), workspace, [workspace])).toBe(false);
+    });
+
+    it('rejects external AISDLC_WORKSPACE_ROOT in resolveEffectiveTargetRoot when allowExternalRoots is false', async () => {
+      const workspace = makeTmpDir('aisdlc-mcp-097-env-ws-');
+      const outside = makeTmpDir('aisdlc-mcp-097-env-out-');
+      const prevEnv = process.env.AISDLC_WORKSPACE_ROOT;
+      process.env.AISDLC_WORKSPACE_ROOT = outside;
+      try {
+        await expect(
+          resolveEffectiveTargetRoot(undefined, { allowExternalRoots: false })
+        ).rejects.toThrow(/Security violation/i);
+        expect(workspace).toBeTruthy();
+      } finally {
+        if (prevEnv === undefined) delete process.env.AISDLC_WORKSPACE_ROOT;
+        else process.env.AISDLC_WORKSPACE_ROOT = prevEnv;
+      }
     });
 
     it('directly exercises parseMcpCliArgs, isDirectCliExecution, queryMcpClientRoot, and resolveEffectiveTargetRoot', async () => {

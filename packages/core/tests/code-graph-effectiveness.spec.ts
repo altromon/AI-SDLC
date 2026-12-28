@@ -17,11 +17,13 @@ import {
   buildQueryContext,
   buildReverseEdgeIndex,
   collectOutgoingTargets,
+  createTargetPusher,
   DefaultCodeGraphService,
   enqueueIncomingNeighbors,
   expandHopNeighbors,
   formatTargetNotFoundError,
   projectCompactNode,
+  replaceHomePrefix,
   resolveStartNodes,
   traverseKHop,
   visitBfsEntry,
@@ -31,6 +33,7 @@ import {
   extractDeclarationSignature,
   mapFnMetricToSymbol,
   PolyglotFallbackAdapter,
+  sanitizeUntrustedSignature,
 } from '../src/code-graph/adapters/polyglot-fallback-adapter.js';
 import {
   advanceCommentOrVerbatim,
@@ -636,6 +639,44 @@ describe('CHG-097: Code Graph Search Effectiveness (@aisdlc/core)', () => {
       expandHopNeighbors(doc, nodes['Services/BillingService.cs'], 0, 'both', bfsQueue, bfsState, ctx, rev);
       expect(visitBfsEntry(doc, { path: 'Services/BillingService.cs', hop: 0 }, 1, 'both', true, bfsQueue, bfsState, ctx, rev)).toBe(true);
       expect(buildQueryContext(os.tmpdir(), doc, ['Services/BillingService.cs'], 0, 'both').lookupIndex).toBeDefined();
+      expect(replaceHomePrefix('c:\\users\\alice\\repo', 'C:\\Users\\Alice', true)).toBe('<HOME>\\repo');
+      const pushed: Array<{ to: string; kind: 'import' | 're-export' | 'include' }> = [];
+      const pusher = createTargetPusher(doc, 'Services/BillingService.cs', pushed);
+      pusher('Services/HelperService.cs', 'import');
+      pusher('Services/BillingService.cs', 'import');
+      expect(pushed).toEqual([{ to: 'Services/HelperService.cs', kind: 'import' }]);
+    });
+
+    it('enforces fixed-point prompt-injection sanitization against nested tokens, embedded pipes, and split fences, plus @$ verbatim interpolated strings in Razor', () => {
+      const poc1 = '<|<|x|>im_start|>';
+      const poc2 = '<|system|user|>';
+      const poc3 = '`<|x|>``';
+
+      for (const sanitize of [
+        (s: string) => sanitizeControlAndFences(s, 240),
+        (s: string) => sanitizeUntrustedSignature(s),
+        (s: string) => sanitizeRazorToken(s),
+      ]) {
+        const out1 = sanitize(poc1);
+        const out2 = sanitize(poc2);
+        const out3 = sanitize(poc3);
+        expect(out1).not.toContain('<|');
+        expect(out1).not.toContain('|>');
+        expect(out2).not.toContain('<|');
+        expect(out2).not.toContain('|>');
+        expect(out3).not.toContain('```');
+        expect(out3).not.toContain('<|');
+        expect(out3).not.toContain('|>');
+      }
+
+      const verbatimInterpLines = [
+        '@code {',
+        '  private string _tpl = @$"brace } inside verbatim interpolated";',
+        '  public void AfterVerbatimInterp() {}',
+        '}',
+      ];
+      const extracted = extractRazorFile('Pages/Interp.razor', verbatimInterpLines);
+      expect(extracted.symbols.some((s) => s.name === 'AfterVerbatimInterp' && s.exported)).toBe(true);
     });
   });
 });

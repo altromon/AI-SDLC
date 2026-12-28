@@ -6,6 +6,7 @@
 import * as path from 'path';
 import type { FunctionMetrics } from '../../types/index.js';
 import { extractFunctionsPolyglot } from '../../verifiers/ast/polyglot-scanner.js';
+import { sanitizeControlAndFences } from '../cache/fs-code-graph-cache.js';
 import {
   CODE_GRAPH_LIMITS,
   type AdapterExtractResult,
@@ -39,13 +40,7 @@ export interface BraceScanState {
 }
 
 export function sanitizeRazorToken(raw: string): string {
-  return raw
-    .replace(/[\u0000-\u001f\u007f]/g, ' ')
-    .replace(/```+/g, '')
-    .replace(/<\|[^|]*\|>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
+  return sanitizeControlAndFences(raw, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
 }
 
 export function parsePageOrInheritsDirective(
@@ -146,32 +141,44 @@ export function advanceQuotedLiteral(ch: string, idx: number, state: BraceScanSt
   return -1;
 }
 
-export function enterLiteralOrComment(ch: string, next: string, idx: number, state: BraceScanState): number {
-  if (ch === '/' && next === '*') {
+export function enterLiteralOrComment(
+  ch: string,
+  next: string,
+  idx: number,
+  state: BraceScanState,
+  next2 = ''
+): number {
+  const pair = ch + next;
+  if (pair === '/*') {
     state.inBlockComment = true;
     return idx + 1;
   }
-  if (ch === '@' && next === '"') {
+  if (next2 === '"' && (pair === '@$' || pair === '$@')) {
+    state.inVerbatim = true;
+    return idx + 2;
+  }
+  if (pair === '@"') {
     state.inVerbatim = true;
     return idx + 1;
   }
-  if (ch === '"') {
-    state.inString = true;
-    return idx;
-  }
-  if (ch === "'") {
-    state.inChar = true;
-    return idx;
-  }
-  return -1;
+  if (ch === '"') state.inString = true;
+  else if (ch === "'") state.inChar = true;
+  else return -1;
+  return idx;
 }
 
-export function advanceRazorToken(ch: string, next: string, idx: number, state: BraceScanState): number {
+export function advanceRazorToken(
+  ch: string,
+  next: string,
+  idx: number,
+  state: BraceScanState,
+  next2 = ''
+): number {
   const skip = advanceCommentOrVerbatim(ch, next, idx, state);
   if (skip !== -1) return skip;
   const quoted = advanceQuotedLiteral(ch, idx, state);
   if (quoted !== -1) return quoted;
-  return enterLiteralOrComment(ch, next, idx, state);
+  return enterLiteralOrComment(ch, next, idx, state, next2);
 }
 
 export function isInsideLiteralOrComment(state: BraceScanState): boolean {
@@ -191,8 +198,9 @@ export function scanCodeBlockLine(line: string, state: BraceScanState): boolean 
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     const next = line[i + 1] ?? '';
+    const next2 = line[i + 2] ?? '';
     if (!isInsideLiteralOrComment(state) && ch === '/' && next === '/') break;
-    const nextIdx = advanceRazorToken(ch, next, i, state);
+    const nextIdx = advanceRazorToken(ch, next, i, state, next2);
     if (nextIdx !== -1) {
       i = nextIdx;
       continue;
