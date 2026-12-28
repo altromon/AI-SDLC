@@ -86,7 +86,7 @@ export function isTypeExported(prefix: string, name: string, ext: string): boole
   return /\b(?:export|public)\b/.test(prefix);
 }
 
-function withOptionalLine(sym: SymbolSignature, lineNumber?: number): SymbolSignature {
+export function withOptionalLine(sym: SymbolSignature, lineNumber?: number): SymbolSignature {
   return lineNumber !== undefined ? { ...sym, line: lineNumber } : sym;
 }
 

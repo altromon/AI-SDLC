@@ -12,11 +12,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { ListRootsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
-import { createMcpServer, queryMcpClientRoot } from '../src/server.js';
+import { createMcpServer, parseSafeFileRootUri, queryMcpClientRoot } from '../src/server.js';
 import { isDirectCliExecution, parseMcpCliArgs } from '../src/cli.js';
 import {
   assertWithinRoot,
+  canonicalizeViaNearestAncestor,
   checkAllowedRoots,
+  isPathEscaping,
   resolveEffectiveTargetRoot,
   resolveRoot,
 } from '../src/tools/security.js';
@@ -335,6 +337,21 @@ describe('CHG-097: MCP Code Graph Effectiveness & Root Confinement (@aisdlc/mcp)
         resolveMcpClientRoot: async () => fallbackDir,
       });
       expect(path.resolve(resolved)).toBe(path.resolve(fallbackDir));
+
+      // parseSafeFileRootUri (valid file:// URI, non-file scheme, UNC remote host, malformed URI)
+      const validUri = pathToFileURL(fallbackDir).href;
+      expect(parseSafeFileRootUri(validUri)).toBe(fallbackDir);
+      expect(parseSafeFileRootUri('https://example.com/repo')).toBeUndefined();
+      expect(parseSafeFileRootUri('file://attacker/share/repo')).toBeUndefined();
+      expect(parseSafeFileRootUri('not-a-valid-uri')).toBeUndefined();
+
+      // canonicalizeViaNearestAncestor & isPathEscaping
+      const existingReal = canonicalizeViaNearestAncestor(fallbackDir);
+      const nonExistentChild = path.join(fallbackDir, 'future-dir', 'file.ts');
+      const canonChild = canonicalizeViaNearestAncestor(nonExistentChild);
+      expect(canonChild).toBe(path.join(existingReal, 'future-dir', 'file.ts'));
+      expect(isPathEscaping(existingReal, canonChild)).toBe(false);
+      expect(isPathEscaping(existingReal, path.dirname(existingReal))).toBe(true);
     });
   });
 });

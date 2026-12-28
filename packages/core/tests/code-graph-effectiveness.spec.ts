@@ -14,15 +14,21 @@ import {
   type CodeGraphQueryResult,
 } from '../src/code-graph/types.js';
 import {
+  addSpecTargets,
   buildQueryContext,
   buildReverseEdgeIndex,
+  buildSourceIdentifiersMap,
   collectOutgoingTargets,
   createTargetPusher,
   DefaultCodeGraphService,
   enqueueIncomingNeighbors,
   expandHopNeighbors,
   formatTargetNotFoundError,
+  matchBoundedSubstring,
+  matchCaseInsensitiveExact,
+  normalizeQueryOptions,
   projectCompactNode,
+  redactHomeDir,
   replaceHomePrefix,
   resolveStartNodes,
   traverseKHop,
@@ -34,6 +40,7 @@ import {
   mapFnMetricToSymbol,
   PolyglotFallbackAdapter,
   sanitizeUntrustedSignature,
+  withOptionalLine,
 } from '../src/code-graph/adapters/polyglot-fallback-adapter.js';
 import {
   advanceCommentOrVerbatim,
@@ -677,6 +684,78 @@ describe('CHG-097: Code Graph Search Effectiveness (@aisdlc/core)', () => {
       ];
       const extracted = extractRazorFile('Pages/Interp.razor', verbatimInterpLines);
       expect(extracted.symbols.some((s) => s.name === 'AfterVerbatimInterp' && s.exported)).toBe(true);
+    });
+
+    it('directly unit-tests internal core helpers (withOptionalLine, matchCaseInsensitiveExact, matchBoundedSubstring, normalizeQueryOptions, redactHomeDir, buildSourceIdentifiersMap, addSpecTargets)', () => {
+      // withOptionalLine
+      const baseSym = { name: 'Foo', kind: 'class' as const, signature: '[UNTRUSTED_SRC] class Foo', exported: true };
+      expect(withOptionalLine(baseSym).line).toBeUndefined();
+      expect(withOptionalLine(baseSym, 12).line).toBe(12);
+
+      // normalizeQueryOptions
+      expect(normalizeQueryOptions(undefined)).toEqual({ depth: 1, direction: 'both', compact: false });
+      expect(normalizeQueryOptions(2)).toEqual({ depth: 2, direction: 'both', compact: false });
+      expect(normalizeQueryOptions({ depth: 3, direction: 'in', compact: true })).toEqual({
+        depth: 3,
+        direction: 'in',
+        compact: true,
+      });
+      expect(() => normalizeQueryOptions({ direction: 'sideways' as never })).toThrow(/ERR_INVALID_DIRECTION/);
+
+      // redactHomeDir
+      const underHome = path.join(os.homedir(), 'projects', 'demo');
+      expect(redactHomeDir(underHome)).toContain('<HOME>');
+      expect(redactHomeDir(underHome)).not.toContain(os.homedir());
+
+      // matchCaseInsensitiveExact & matchBoundedSubstring
+      const doc: CodeGraphDocument = {
+        version: '1.1',
+        generatedAt: '2026-01-01T00:00:00Z',
+        nodes: {
+          'Services/BillingService.cs': {
+            path: 'Services/BillingService.cs',
+            language: 'csharp',
+            extractor: 'polyglot-scanner',
+            mtimeMs: 1,
+            sha256: 'a',
+            symbols: [{ name: 'BillingService', kind: 'class', signature: '[UNTRUSTED_SRC] class BillingService', exported: true, line: 1 }],
+            imports: ['App.Services'],
+          },
+          'Services/HelperService.cs': {
+            path: 'Services/HelperService.cs',
+            language: 'csharp',
+            extractor: 'polyglot-scanner',
+            mtimeMs: 1,
+            sha256: 'b',
+            symbols: [{ name: 'HelperService', kind: 'class', signature: '[UNTRUSTED_SRC] class HelperService', exported: true, line: 1 }],
+            imports: [],
+          },
+        },
+      };
+      const keys = Object.keys(doc.nodes).sort();
+      expect(matchCaseInsensitiveExact(doc, keys, 'billingservice')).toEqual(['Services/BillingService.cs']);
+      expect(matchCaseInsensitiveExact(doc, keys, 'missing')).toEqual([]);
+      expect(matchBoundedSubstring(doc, keys, 'service')).toEqual(keys);
+
+      // buildSourceIdentifiersMap
+      const tmp = makeTmpDir('aisdlc-097-ids-');
+      writeRel(tmp, 'Services/BillingService.cs', 'public class BillingService { HelperService h; }');
+      const idMap = buildSourceIdentifiersMap(tmp, doc, ['Services/BillingService.cs', 'nonexistent.cs']);
+      expect(idMap.get('Services/BillingService.cs')?.has('HelperService')).toBe(true);
+      expect(idMap.has('nonexistent.cs')).toBe(false);
+
+      // addSpecTargets
+      const collected: Array<{ to: string; kind: 'import' | 're-export' | 'include' }> = [];
+      const push = createTargetPusher(doc, 'Services/BillingService.cs', collected);
+      addSpecTargets(
+        doc,
+        doc.nodes['Services/BillingService.cs'],
+        ['App.Services'],
+        false,
+        { lookupIndex: buildGraphLookupIndex(doc.nodes), sourceIdentifiers: idMap },
+        push
+      );
+      expect(collected).toEqual([{ to: 'Services/HelperService.cs', kind: 'import' }]);
     });
   });
 });

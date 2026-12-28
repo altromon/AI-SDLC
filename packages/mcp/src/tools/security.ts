@@ -110,7 +110,7 @@ export function hashParams(params: unknown): string {
   }
 }
 
-function canonicalizeViaNearestAncestor(targetPath: string): string {
+export function canonicalizeViaNearestAncestor(targetPath: string): string {
   let cursor = path.resolve(targetPath);
   const tail: string[] = [];
   while (!fs.existsSync(cursor)) {
@@ -123,7 +123,7 @@ function canonicalizeViaNearestAncestor(targetPath: string): string {
   return tail.length > 0 ? path.join(realBase, ...tail) : realBase;
 }
 
-function isPathEscaping(basePath: string, candidatePath: string): boolean {
+export function isPathEscaping(basePath: string, candidatePath: string): boolean {
   const relative = path.relative(basePath, candidatePath);
   return /^\.\.(?:[\\/]|$)/.test(relative) || path.isAbsolute(relative);
 }

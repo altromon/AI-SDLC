@@ -124,7 +124,7 @@ export function resolveImportToNodePath(
   return resolveImportTarget(fromPath, specifier, nodes, context);
 }
 
-function matchCaseInsensitiveExact(doc: CodeGraphDocument, keys: readonly string[], lower: string): string[] {
+export function matchCaseInsensitiveExact(doc: CodeGraphDocument, keys: readonly string[], lower: string): string[] {
   return keys.filter(
     (k) =>
       k.toLowerCase() === lower ||
@@ -133,7 +133,7 @@ function matchCaseInsensitiveExact(doc: CodeGraphDocument, keys: readonly string
   );
 }
 
-function matchBoundedSubstring(doc: CodeGraphDocument, keys: readonly string[], lower: string): string[] {
+export function matchBoundedSubstring(doc: CodeGraphDocument, keys: readonly string[], lower: string): string[] {
   return keys
     .filter(
       (k) =>
@@ -156,7 +156,7 @@ export function resolveStartNodes(doc: CodeGraphDocument, normTarget: string): s
   return normTarget.length >= 3 ? matchBoundedSubstring(doc, keys, lower) : [];
 }
 
-function normalizeQueryOptions(
+export function normalizeQueryOptions(
   depthOrOptions?: number | CodeGraphQueryOptions
 ): { depth: number; direction: CodeGraphDirection; compact: boolean } {
   if (typeof depthOrOptions === 'number' || depthOrOptions === undefined) {
@@ -189,7 +189,7 @@ export function replaceHomePrefix(rawPath: string, variant: string, caseInsensit
   return result;
 }
 
-function redactHomeDir(rawPath: string): string {
+export function redactHomeDir(rawPath: string): string {
   const home = os.homedir();
   if (!home || home.length <= 1) return rawPath;
   const caseInsensitive = process.platform === 'win32';
@@ -231,7 +231,7 @@ export function projectCompactNode(node: CodeGraphNode): CodeGraphNode {
   };
 }
 
-function buildSourceIdentifiersMap(
+export function buildSourceIdentifiersMap(
   repoRoot: string,
   doc: CodeGraphDocument,
   candidatePaths: readonly string[]
@@ -259,7 +259,7 @@ function buildSourceIdentifiersMap(
   return result;
 }
 
-function addSpecTargets(
+export function addSpecTargets(
   doc: CodeGraphDocument,
   node: CodeGraphNode,
   specifiers: readonly string[],

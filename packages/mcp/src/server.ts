@@ -13,7 +13,7 @@ export interface CreateMcpServerOptions extends RegisterToolsOptions, RegisterRe
   version?: string;
 }
 
-function parseSafeFileRootUri(uri: string): string | undefined {
+export function parseSafeFileRootUri(uri: string): string | undefined {
   try {
     const parsed = new URL(uri);
     if (parsed.protocol !== 'file:') return undefined;
