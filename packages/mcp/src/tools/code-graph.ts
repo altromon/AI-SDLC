@@ -16,11 +16,17 @@ export function registerQueryCodeGraphTool(server: McpServer, options: RegisterT
     {
       target: z.string().min(1),
       depth: z.number().int().min(0).max(5).optional(),
+      direction: z.enum(['both', 'out', 'in']).optional(),
+      compact: z.boolean().optional(),
       root: z.string().optional(),
     },
     async (params) => {
       return executeSecuredTool('query_code_graph', params, options, async (root) => {
-        const data = await graphService.query(root, params.target, params.depth);
+        const data = await graphService.query(root, params.target, {
+          depth: params.depth,
+          direction: params.direction ?? 'both',
+          compact: params.compact ?? true,
+        });
         return { data, root };
       });
     }

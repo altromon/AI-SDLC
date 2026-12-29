@@ -4,6 +4,7 @@
 
 import * as path from 'path';
 import { extractFunctionsPolyglot } from '../../verifiers/ast/polyglot-scanner.js';
+import { sanitizeControlAndFences } from '../cache/fs-code-graph-cache.js';
 import {
   CODE_GRAPH_LIMITS,
   type AdapterExtractResult,
@@ -11,11 +12,12 @@ import {
   type SymbolKind,
   type SymbolSignature,
 } from '../types.js';
+import { extractRazorFile } from './razor-extractor.js';
 
 export const MAX_LINE_CHARS = 4096;
 
 const SUPPORTED_EXTENSIONS = new Set([
-  '.java', '.cs', '.py', '.pyi', '.go', '.rs',
+  '.java', '.cs', '.razor', '.cshtml', '.py', '.pyi', '.go', '.rs',
   '.c', '.cpp', '.cc', '.cxx', '.h', '.hpp', '.hh',
   '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.mts', '.cts',
 ]);
@@ -51,13 +53,31 @@ function isCommentLine(trimmed: string): boolean {
 const UNTRUSTED_MARKER = '[UNTRUSTED_SRC] ';
 
 export function sanitizeUntrustedSignature(raw: string): string {
-  const cleaned = raw
-    .replace(/[\u0000-\u001f\u007f]/g, ' ')
-    .replace(/```+/g, '')
-    .replace(/<\|[^|]*\|>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const cleaned = sanitizeControlAndFences(raw, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
   return `${UNTRUSTED_MARKER}${cleaned}`.slice(0, CODE_GRAPH_LIMITS.MAX_SIGNATURE_CHARS);
+}
+
+export function extractDeclarationSignature(
+  boundedLines: readonly string[],
+  startLine1Based: number
+): string {
+  const startIdx = Math.max(0, startLine1Based - 1);
+  const parts: string[] = [];
+  for (let i = startIdx; i < Math.min(boundedLines.length, startIdx + 5); i++) {
+    const line = boundedLines[i].trim();
+    if (!line) continue;
+    const stopMatch = line.match(/^(.*?)(?:\{|=>|;)/);
+    if (stopMatch) {
+      if (stopMatch[1].trim()) parts.push(stopMatch[1].trim());
+      break;
+    }
+    if (line.endsWith(':')) {
+      parts.push(line.slice(0, -1).trim());
+      break;
+    }
+    parts.push(line);
+  }
+  return sanitizeUntrustedSignature(parts.join(' '));
 }
 
 export function isTypeExported(prefix: string, name: string, ext: string): boolean {
@@ -66,29 +86,36 @@ export function isTypeExported(prefix: string, name: string, ext: string): boole
   return /\b(?:export|public)\b/.test(prefix);
 }
 
-export function parseTypeLine(line: string, ext: string): SymbolSignature | null {
+export function withOptionalLine(sym: SymbolSignature, lineNumber?: number): SymbolSignature {
+  return lineNumber !== undefined ? { ...sym, line: lineNumber } : sym;
+}
+
+export function parseTypeLine(line: string, ext: string, lineNumber?: number): SymbolSignature | null {
   const signature = sanitizeUntrustedSignature(line.trim().replace(/\{.*$/, ''));
   const goMatch = line.match(GO_TYPE_DECL_REGEX);
   if (goMatch) {
-    return { name: goMatch[1], kind: goMatch[2] as SymbolKind, signature, exported: /^[A-Z]/.test(goMatch[1]) };
+    return withOptionalLine(
+      { name: goMatch[1], kind: goMatch[2] as SymbolKind, signature, exported: /^[A-Z]/.test(goMatch[1]) },
+      lineNumber
+    );
   }
   const match = line.match(TYPE_DECL_REGEX);
   if (!match) return null;
   const prefix = line.slice(0, match.index ?? 0);
   if (/[=(,]\s*$/.test(prefix.trim())) return null;
-  return {
-    name: match[2],
-    kind: KIND_MAP[match[1]] ?? 'class',
-    signature,
-    exported: isTypeExported(prefix, match[2], ext),
-  };
+  return withOptionalLine(
+    { name: match[2], kind: KIND_MAP[match[1]] ?? 'class', signature, exported: isTypeExported(prefix, match[2], ext) },
+    lineNumber
+  );
 }
 
 export function extractTypeSymbols(content: string, ext = ''): SymbolSignature[] {
   const symbols: SymbolSignature[] = [];
-  for (const line of content.split('\n')) {
+  const lines = content.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (line.length > MAX_LINE_CHARS || isCommentLine(line.trimStart())) continue;
-    const sym = parseTypeLine(line, ext);
+    const sym = parseTypeLine(line, ext, i + 1);
     if (sym) symbols.push(sym);
   }
   return symbols;
@@ -202,6 +229,22 @@ export function mergePolyglotSymbols(typeSymbols: SymbolSignature[], fnSymbols: 
   return combined;
 }
 
+export function mapFnMetricToSymbol(
+  fn: { functionName: string; line?: number; visibility?: string },
+  ext: string,
+  boundedLines: readonly string[]
+): SymbolSignature {
+  const signature =
+    fn.line !== undefined
+      ? extractDeclarationSignature(boundedLines, fn.line)
+      : sanitizeUntrustedSignature(`function ${fn.functionName}()`);
+  const exported =
+    fn.visibility !== undefined
+      ? fn.visibility === 'public'
+      : isFunctionExported(fn.functionName, ext, boundedLines);
+  return withOptionalLine({ name: fn.functionName, kind: 'function', signature, exported }, fn.line);
+}
+
 export class PolyglotFallbackAdapter implements LanguageGraphAdapter {
   readonly id = 'polyglot-scanner';
 
@@ -211,17 +254,12 @@ export class PolyglotFallbackAdapter implements LanguageGraphAdapter {
 
   async extract(_repoRoot: string, relativePath: string, content: string): Promise<AdapterExtractResult> {
     const ext = path.extname(relativePath).toLowerCase();
-    const boundedLines = content.split('\n').filter((l) => l.length <= MAX_LINE_CHARS);
+    const boundedLines = content.split('\n').map((l) => (l.length <= MAX_LINE_CHARS ? l : ''));
+    if (ext === '.razor' || ext === '.cshtml') return extractRazorFile(relativePath, boundedLines);
     const safeContent = boundedLines.join('\n');
-    const fnMetrics = extractFunctionsPolyglot(safeContent, relativePath);
-    const fnSymbols: SymbolSignature[] = fnMetrics
+    const fnSymbols = extractFunctionsPolyglot(safeContent, relativePath)
       .filter((fn) => Boolean(fn.functionName) && fn.functionName !== 'main_module')
-      .map((fn) => ({
-        name: fn.functionName,
-        kind: 'function',
-        signature: `function ${fn.functionName}()`,
-        exported: isFunctionExported(fn.functionName, ext, boundedLines),
-      }));
+      .map((fn) => mapFnMetricToSymbol(fn, ext, boundedLines));
     return {
       symbols: mergePolyglotSymbols(extractTypeSymbols(safeContent, ext), fnSymbols),
       imports: extractPolyglotImports(content),

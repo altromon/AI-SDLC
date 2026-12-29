@@ -8,15 +8,28 @@ import * as path from 'path';
 import { assertConfinedPath } from './cache/fs-code-graph-cache.js';
 import type { CodeGraphEdge, CodeGraphNode } from './types.js';
 
+export interface GraphLookupIndex {
+  readonly csFilesByDir: ReadonlyMap<string, readonly string[]>;
+  readonly csDirsSorted: readonly string[];
+  readonly nodesByExportedSymbol: ReadonlyMap<string, readonly string[]>;
+  readonly razorByBasename: ReadonlyMap<string, readonly string[]>;
+}
+
 export interface ResolverContext {
   readonly goModulePrefix?: string;
   readonly tsConfigPaths?: Record<string, string[]>;
+  readonly lookupIndex?: GraphLookupIndex;
+  readonly sourceIdentifiers?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
 const MAX_MANIFEST_BYTES = 2 * 1024 * 1024;
+const MAX_FALLBACK_NAMESPACE_TARGETS = 8;
 const FORBIDDEN_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const TS_JS_EXTENSIONS = ['', '.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'];
 const CPP_EXTS = new Set(['.c', '.cpp', '.cc', '.cxx', '.h', '.hpp', '.hh']);
+const DOTNET_EXTS = new Set(['.cs', '.razor', '.cshtml']);
+const RAZOR_EXTS = new Set(['.razor', '.cshtml']);
+const IDENTIFIER_TOKEN_REGEX = /[A-Za-z_][A-Za-z0-9_]*/g;
 
 export function sanitizeRelativeCandidate(rawPath: string): string | null {
   if (!rawPath || rawPath.includes('\0')) return null;
@@ -304,8 +317,154 @@ export function resolveCsharpUsing(specifier: string, nodes: Record<string, Code
   return null;
 }
 
+export function pushMapEntry(map: Map<string, string[]>, key: string, value: string): void {
+  const existing = map.get(key);
+  if (existing) existing.push(value);
+  else map.set(key, [value]);
+}
+
+export function indexSingleNode(
+  key: string,
+  node: CodeGraphNode,
+  csFilesByDir: Map<string, string[]>,
+  nodesByExportedSymbol: Map<string, string[]>,
+  razorByBasename: Map<string, string[]>
+): void {
+  const ext = path.posix.extname(key).toLowerCase();
+  if (ext === '.cs') pushMapEntry(csFilesByDir, path.posix.dirname(key), key);
+  if (RAZOR_EXTS.has(ext)) pushMapEntry(razorByBasename, path.posix.basename(key, ext), key);
+  if (!DOTNET_EXTS.has(ext)) return;
+  for (const sym of node.symbols) {
+    if (sym.exported && sym.name) pushMapEntry(nodesByExportedSymbol, sym.name, key);
+  }
+}
+
+export function buildGraphLookupIndex(nodes: Record<string, CodeGraphNode>): GraphLookupIndex {
+  const csFilesByDir = new Map<string, string[]>();
+  const nodesByExportedSymbol = new Map<string, string[]>();
+  const razorByBasename = new Map<string, string[]>();
+  for (const key of Object.keys(nodes).sort()) {
+    indexSingleNode(key, nodes[key], csFilesByDir, nodesByExportedSymbol, razorByBasename);
+  }
+  return {
+    csFilesByDir,
+    csDirsSorted: [...csFilesByDir.keys()].sort(),
+    nodesByExportedSymbol,
+    razorByBasename,
+  };
+}
+
+export function extractIdentifierTokens(content: string): ReadonlySet<string> {
+  const tokens = new Set<string>();
+  IDENTIFIER_TOKEN_REGEX.lastIndex = 0;
+  let match = IDENTIFIER_TOKEN_REGEX.exec(content);
+  while (match) {
+    tokens.add(match[0]);
+    match = IDENTIFIER_TOKEN_REGEX.exec(content);
+  }
+  return tokens;
+}
+
+export function collectCsFilesMatchingSuffix(
+  fromPath: string,
+  suffix: string,
+  index: GraphLookupIndex
+): string[] {
+  const matched: string[] = [];
+  for (const dir of index.csDirsSorted) {
+    if (dir !== suffix && !dir.endsWith(`/${suffix}`)) continue;
+    for (const key of index.csFilesByDir.get(dir) ?? []) {
+      if (key !== fromPath) matched.push(key);
+    }
+  }
+  return matched;
+}
+
+export function collectCsharpNamespaceCandidates(
+  fromPath: string,
+  specifier: string,
+  nodes: Record<string, CodeGraphNode>,
+  lookupIndex?: GraphLookupIndex
+): string[] {
+  const safe = sanitizeRelativeCandidate(specifier);
+  if (!safe || safe.includes('/')) return [];
+  const segments = safe.split('.').filter(Boolean);
+  if (segments.length === 0) return [];
+  const index = lookupIndex ?? buildGraphLookupIndex(nodes);
+  for (let start = 0; start < segments.length; start++) {
+    const matched = collectCsFilesMatchingSuffix(fromPath, segments.slice(start).join('/'), index);
+    if (matched.length > 0) return matched;
+  }
+  return [];
+}
+
+export function filterCandidatesByExportedSymbols(
+  candidates: readonly string[],
+  nodes: Record<string, CodeGraphNode>,
+  sourceIds: ReadonlySet<string> | undefined
+): string[] {
+  if (sourceIds && sourceIds.size > 0) {
+    const referenced = candidates.filter((key) =>
+      nodes[key]?.symbols.some((sym) => sym.exported && sourceIds.has(sym.name))
+    );
+    if (referenced.length > 0) return referenced;
+  }
+  return candidates.slice(0, MAX_FALLBACK_NAMESPACE_TARGETS);
+}
+
+export function resolveCsharpUsingTargets(
+  fromPath: string,
+  specifier: string,
+  nodes: Record<string, CodeGraphNode>,
+  context?: ResolverContext
+): string[] {
+  const candidates = collectCsharpNamespaceCandidates(fromPath, specifier, nodes, context?.lookupIndex);
+  if (candidates.length === 0) return [];
+  return filterCandidatesByExportedSymbols(candidates, nodes, context?.sourceIdentifiers?.get(fromPath));
+}
+
+export function resolveSameNamespaceCsharpTargets(
+  fromPath: string,
+  nodes: Record<string, CodeGraphNode>,
+  context?: ResolverContext
+): string[] {
+  const sourceIds = context?.sourceIdentifiers?.get(fromPath);
+  if (!sourceIds || sourceIds.size === 0) return [];
+  const index = context?.lookupIndex ?? buildGraphLookupIndex(nodes);
+  const siblings = index.csFilesByDir.get(path.posix.dirname(fromPath)) ?? [];
+  return siblings.filter(
+    (key) => key !== fromPath && nodes[key]?.symbols.some((sym) => sym.exported && sourceIds.has(sym.name))
+  );
+}
+
+export function addNonSelfTargets(results: Set<string>, items: readonly string[] | undefined, fromPath: string): void {
+  if (!items) return;
+  for (const item of items) {
+    if (item !== fromPath) results.add(item);
+  }
+}
+
+export function resolveRazorReferenceTargets(
+  fromPath: string,
+  specifier: string,
+  nodes: Record<string, CodeGraphNode>,
+  context?: ResolverContext
+): string[] {
+  const safe = sanitizeRelativeCandidate(specifier);
+  if (!safe || safe.includes('/')) return [];
+  const index = context?.lookupIndex ?? buildGraphLookupIndex(nodes);
+  const results = new Set<string>();
+  addNonSelfTargets(results, index.nodesByExportedSymbol.get(safe), fromPath);
+  addNonSelfTargets(results, index.razorByBasename.get(safe), fromPath);
+  if (safe.includes('.')) {
+    addNonSelfTargets(results, resolveCsharpUsingTargets(fromPath, safe, nodes, context), fromPath);
+  }
+  return [...results];
+}
+
 const EXT_LANG_MAP: Record<string, string> = {
-  '.py': 'python', '.pyi': 'python', '.go': 'go', '.rs': 'rust', '.java': 'java', '.cs': 'csharp',
+  '.py': 'python', '.pyi': 'python', '.go': 'go', '.rs': 'rust',
+  '.java': 'java', '.cs': 'csharp', '.razor': 'razor', '.cshtml': 'razor',
 };
 
 export function detectLangFromPath(filePath: string): string {
@@ -345,4 +504,25 @@ export function resolveImportTarget(
   }
   const lang = nodes[fromPath]?.language ?? detectLangFromPath(fromPath);
   return dispatchLangResolver(lang, fromPath, specifier, nodes, context);
+}
+
+export function resolveImportTargets(
+  fromPath: string,
+  specifier: string,
+  nodes: Record<string, CodeGraphNode>,
+  context?: ResolverContext
+): string[] {
+  const preCheck = specifier.replace(/\\/g, '/');
+  if (!preCheck || preCheck.includes('\0') || preCheck.startsWith('/') || /^[A-Za-z]:/.test(preCheck)) {
+    return [];
+  }
+  const lang = nodes[fromPath]?.language ?? detectLangFromPath(fromPath);
+  if (lang === 'csharp') {
+    return resolveCsharpUsingTargets(fromPath, specifier, nodes, context).filter((t) => t !== fromPath);
+  }
+  if (lang === 'razor') {
+    return resolveRazorReferenceTargets(fromPath, specifier, nodes, context).filter((t) => t !== fromPath);
+  }
+  const single = dispatchLangResolver(lang, fromPath, specifier, nodes, context);
+  return single && single !== fromPath ? [single] : [];
 }

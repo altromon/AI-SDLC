@@ -14,7 +14,16 @@ export const CODE_GRAPH_LIMITS = {
   MAX_PAYLOAD_BYTES: 65536,
   MAX_DEPTH: 5,
   DEFAULT_DEPTH: 1,
+  MAX_SUBSTRING_START_NODES: 10,
 } as const;
+
+export type CodeGraphDirection = 'both' | 'out' | 'in';
+
+export interface CodeGraphQueryOptions {
+  readonly depth?: number;
+  readonly direction?: CodeGraphDirection;
+  readonly compact?: boolean;
+}
 
 export type SymbolKind = 'function' | 'class' | 'interface' | 'struct' | 'type' | 'enum' | 'const' | 'method';
 
@@ -23,14 +32,15 @@ export interface SymbolSignature {
   readonly kind: SymbolKind;
   readonly signature: string;
   readonly exported: boolean;
+  readonly line?: number;
 }
 
 export interface CodeGraphNode {
   readonly path: string;
   readonly language: string;
   readonly extractor: string;
-  readonly mtimeMs: number;
-  readonly sha256: string;
+  readonly mtimeMs?: number;
+  readonly sha256?: string;
   readonly symbols: readonly SymbolSignature[];
   readonly imports: readonly string[];
   readonly reexports?: readonly string[];
@@ -92,8 +102,12 @@ export interface TaskContextPayload {
 
 export interface CodeGraphService {
   indexRepository(repoRoot: string): Promise<CodeGraphDocument>;
-  query(repoRoot: string, target: string, depth?: number): Promise<CodeGraphQueryResult>;
-  queryMultiple(repoRoot: string, targets: readonly string[], depth?: number): Promise<CodeGraphQueryResult>;
+  query(repoRoot: string, target: string, depthOrOptions?: number | CodeGraphQueryOptions): Promise<CodeGraphQueryResult>;
+  queryMultiple(
+    repoRoot: string,
+    targets: readonly string[],
+    depthOrOptions?: number | CodeGraphQueryOptions
+  ): Promise<CodeGraphQueryResult>;
 }
 
 export interface TaskContextPacker {
@@ -101,7 +115,12 @@ export interface TaskContextPacker {
 }
 
 export interface McpCodeGraphTools {
-  queryCodeGraph(args: { target: string; depth?: number }): Promise<CodeGraphQueryResult>;
+  queryCodeGraph(args: {
+    target: string;
+    depth?: number;
+    direction?: CodeGraphDirection;
+    compact?: boolean;
+  }): Promise<CodeGraphQueryResult>;
   getTaskContext(args: { taskId: string; depth?: number }): Promise<TaskContextPayload>;
 }
 
