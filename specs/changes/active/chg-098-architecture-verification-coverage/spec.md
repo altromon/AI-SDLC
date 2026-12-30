@@ -15,25 +15,25 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:d73577b136fc2c15202553f00c3e7205759eaf3f4412d0e11c23cafc88850291
+    digest: sha256:fa3a9e26dd85b1234802d5a09e3501f35e338ae206b96f08b64c970bcfc8d484
     comment: Primary use case.
   - id: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
-    digest: sha256:2a25854e19ca202d569b9f9b993caf371c3984fb584a2b924d7b693e11c5b92c
+    digest: sha256:fb76665beb93fa95165ebfb6e8df6d8fd1886450942fcf46cf18ee6b079fac75
     comment: Functional requirements (cited by ID).
   - id: SB-098-NOMINAL-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:75718e15d89424a1ec806a2e56fd73ec82fe7a071b30ae4107b0da501a28fde8
+    digest: sha256:51104b08a449370c886f0401ad44c9ab9d035c5a378c636094946b5c757387bc
     comment: Nominal structured behaviour.
   - id: SB-098-FAIL-ARCHITECTURE-VERIFICATION-GAPS
-    digest: sha256:d3ae04e8d7f5b58795fcfa4cac3c7e30cd14c3aa3c5717b2a66397157f9ea37e
+    digest: sha256:8d0f3d997a623e2b9a26dc1b80a012449e43f964f8a7fac6937b663bd25252d2
     comment: Fail-closed structured behaviour.
   - id: SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
-    digest: sha256:140fe443f7c265089e412cb98d6e18a461b7e2f5b27f93c7596490962659fa8a
+    digest: sha256:c7aabb6b9419008bad6dd630ae5e3fc260549596c3a815aa685d2bfb53d996bc
     comment: Security confinement, ReDoS-safe globs, and gate integrity requirement.
   - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
-    digest: sha256:bb6b2fdabb4e1b2408790569ee2d704995bdb4f695d93fbfc5d6b67ebb1232b1
+    digest: sha256:4b6c7acdd7b6a74c1a60191ee05e9e144966d44d551f3722af4b622278016cc5
     comment: Privacy workspace-relative diagnostics and data-minimization requirement.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:dc96929057dcbbbd750a2ad80b3aad08973accc1ff4870acd614bda8bb984246
+    digest: sha256:4d6c8fa8c6ece834260e9e632417dd05802b72551c21224af1050e3d0e7ca84c
     comment: Implementing architecture component.
 ---
 
@@ -65,7 +65,7 @@ Feature: Deterministic Architecture Verification Coverage for Minimal and Full a
 
   @nominal
   Scenario: Minimal and full arc42 artifacts with linked executable verification, non-executable rationale, and compliant CMP boundaries pass all gates
-    Given a repository with instantiated minimal and full arc42 documents under docs/architecture/ or specs/architecture/
+    Given a repository with instantiated minimal and full arc42 documents under architecture/, docs/architecture/, or specs/architecture/
     And executable verification[] entries linked to automated tests or .feature tags plus a non-executable entry with a non-empty rationale
     And a CMP-* component declaring architecture-boundaries whose source-paths match source files in code-graph with zero forbidden or out-of-policy imports
     When aisdlc verify schemas, verify testing, and verify traceability execute

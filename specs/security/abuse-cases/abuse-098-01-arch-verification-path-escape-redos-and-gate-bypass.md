@@ -22,20 +22,20 @@ superseded-by: null
 <!--
 citations:
   - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:d73577b136fc2c15202553f00c3e7205759eaf3f4412d0e11c23cafc88850291
+    digest: sha256:fa3a9e26dd85b1234802d5a09e3501f35e338ae206b96f08b64c970bcfc8d484
   - id: LC-098-ARCHITECTURE-VERIFICATION-LIFECYCLE
-    digest: sha256:bc100b320f82bb2cc042d543e50246589b8be7f4718ff663da1b11dd7a1d2ba0
+    digest: sha256:323751c87ccc6118c4ba10b167354628661c550f813b42fcc63e5b7434879238
   - id: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
-    digest: sha256:2a25854e19ca202d569b9f9b993caf371c3984fb584a2b924d7b693e11c5b92c
+    digest: sha256:fb76665beb93fa95165ebfb6e8df6d8fd1886450942fcf46cf18ee6b079fac75
 -->
 
 # ABUSE-098-01-ARCH-VERIFICATION-PATH-ESCAPE-REDOS-AND-GATE-BYPASS: Architecture Verification Path Escape, Glob ReDoS, and Gate Bypass
 
 ## 1. Attack Vector and Exploitation Mechanics
-An adversary (`ACT-THREAT-COMPLIANCE-SPOOFER`) submits crafted `minimal` or `full` arc42 Markdown artifacts under `docs/architecture/` or `specs/architecture/` to subvert `verify schemas`, `verify testing`, `verify traceability`, and the `code-graph` component boundary fitness gate:
+An adversary (`ACT-THREAT-COMPLIANCE-SPOOFER`) submits crafted `minimal` or `full` arc42 Markdown artifacts under `architecture/`, `docs/architecture/`, or `specs/architecture/` to subvert `verify schemas`, `verify testing`, `verify traceability`, and the `code-graph` component boundary fitness gate:
 1. **Workspace Path Traversal & Symlink Escape (`CWE-22`, `CWE-59`)**:
    - Declaring `verification[].verified-by-tests` paths or `CMP-*` `architecture-boundaries.source-paths` / `allowed-dependencies` / `forbidden-dependencies` globs containing `..` segments, absolute or Windows drive-prefixed paths, null bytes (`\0`), or targeting `.git/`.
-   - Planting symbolic links or Windows NTFS junctions under `docs/architecture/`, `specs/architecture/`, or test directories so dynamic architecture discovery, test-linkage verification, or boundary glob scanning reads files outside canonical `repoRoot`.
+   - Planting symbolic links or Windows NTFS junctions under `architecture/`, `docs/architecture/`, `specs/architecture/`, or test directories so dynamic architecture discovery, test-linkage verification, or boundary glob scanning reads files outside canonical `repoRoot`.
 2. **Catastrophic Glob Backtracking (ReDoS) & Unbounded Scanning (`CWE-1333`, `CWE-400`)**:
    - Authoring pathological `source-paths`, `allowed-dependencies`, or `forbidden-dependencies` glob patterns with deeply nested wildcards, repeated `**/**/**` segments, massive brace expansions (`{a,b}{a,b}...`), or oversized pattern lists that trigger exponential backtracking when compiled to regular expressions or force unbounded filesystem/graph traversal across `node_modules` or `.git`, stalling local CLI runs and CI runners.
 3. **Malformed YAML Gate Bypass, Prototype Pollution, and `non-executable` / Linkage Spoofing (`CWE-1321`, `CWE-693`, `CWE-776`)**:
@@ -43,7 +43,7 @@ An adversary (`ACT-THREAT-COMPLIANCE-SPOOFER`) submits crafted `minimal` or `ful
    - Evading executable architecture verification by marking `kind: non-executable` with an empty, whitespace-only, or control-character `rationale` (e.g., `"   \t\n"`), or declaring `verified-by-tests` paths pointing to non-existent/unlinked files so the gate falsely reports coverage.
 
 ## 2. Attack Preconditions
-- Pull requests or AI-agent-authored architecture documents in `docs/architecture/` or `specs/architecture/` are validated by `aisdlc verify schemas`, `aisdlc verify testing`, or `aisdlc verify traceability`.
+- Pull requests or AI-agent-authored architecture documents in `architecture/`, `docs/architecture/`, or `specs/architecture/` are validated by `aisdlc verify schemas`, `aisdlc verify testing`, or `aisdlc verify traceability`.
 - Path resolution, glob matching, YAML frontmatter parsing, or `non-executable` rationale validation lacks canonical `repoRoot` confinement, linear-time bounded glob matching, shared hardened YAML parsing, or semantic non-whitespace validation.
 
 ## 3. Potential Impact

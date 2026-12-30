@@ -43,13 +43,13 @@ uses-terms:
 <!--
 citations:
   - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:d73577b136fc2c15202553f00c3e7205759eaf3f4412d0e11c23cafc88850291
+    digest: sha256:fa3a9e26dd85b1234802d5a09e3501f35e338ae206b96f08b64c970bcfc8d484
   - id: LC-098-ARCHITECTURE-VERIFICATION-LIFECYCLE
-    digest: sha256:bc100b320f82bb2cc042d543e50246589b8be7f4718ff663da1b11dd7a1d2ba0
+    digest: sha256:323751c87ccc6118c4ba10b167354628661c550f813b42fcc63e5b7434879238
   - id: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
-    digest: sha256:2a25854e19ca202d569b9f9b993caf371c3984fb584a2b924d7b693e11c5b92c
+    digest: sha256:fb76665beb93fa95165ebfb6e8df6d8fd1886450942fcf46cf18ee6b079fac75
   - id: SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
-    digest: sha256:140fe443f7c265089e412cb98d6e18a461b7e2f5b27f93c7596490962659fa8a
+    digest: sha256:c7aabb6b9419008bad6dd630ae5e3fc260549596c3a815aa685d2bfb53d996bc
   - id: DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS
     digest: sha256:7afdac3501e805ed2a9d850888158eb8593dfca165b7020c5db3119138754cf1
   - id: PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION
@@ -65,11 +65,11 @@ citations:
 ## 1. Technical Privacy Control Statement
 `@aisdlc/core`, `@aisdlc/cli`, and `@aisdlc/mcp` tools executing architecture schema verification (`verify schemas`), dynamic architecture coverage auditing (`verify testing`, `verify traceability`), and `code-graph` component boundary fitness checks for `UC-098-ARCHITECTURE-VERIFICATION-COVERAGE` MUST enforce GDPR Art. 5(1)(c) / Art. 25 data minimization and `privacy-policy.yaml` (`CONFIDENTIAL_PII`: `allow_in_logs: false`, `allow_in_llm_prompts: false`) across all diagnostic, report, and evidence surfaces:
 1. **Workspace-Relative POSIX Paths Only Across Diagnostics, Reports, and Evidence**:
-   - Every file path emitted in CLI text/`--json` diagnostics, Markdown reports (`reports/TRACEABILITY_MATRIX.md`, testing coverage reports), MCP tool responses, and `reports/verification-evidence.json` — including discovered `docs/architecture/` and `specs/architecture/` documents, `verification[].verified-by-tests` paths, and `CMP-*` `architecture-boundaries` offending source and target import files — MUST be normalized strictly to a `repoRoot`-relative POSIX path (`/` separators).
+   - Every file path emitted in CLI text/`--json` diagnostics, Markdown reports (`reports/TRACEABILITY_MATRIX.md`, testing coverage reports), MCP tool responses, and `reports/verification-evidence.json` — including discovered `architecture/`, `docs/architecture/`, and `specs/architecture/` documents, `verification[].verified-by-tests` paths, and `CMP-*` `architecture-boundaries` offending source and target import files — MUST be normalized strictly to a `repoRoot`-relative POSIX path (`/` separators).
    - Absolute host filesystem paths containing OS usernames (`/home/<user>/`, `/Users/<user>/`, `C:\Users\<user>\`), Windows drive/UNC prefixes, or resolved out-of-workspace symlink targets MUST NEVER appear in any diagnostic, report, CI log, or LLM prompt context.
 2. **Bounded Safe Structural Metadata Only (Zero Raw Source Echo, Secrets, or Unbounded Scalar Leakage)**:
    - Schema validation errors, missing test-linkage diagnostics, `code-graph` boundary violation reports, and `non-executable` rationale failures MUST report only bounded safe structural metadata: canonical artifact ID (`ARCH-INTRO-*`, `CMP-*`, `ADR-*`, or `full` arc42 section ID), verification entry ID, `CMP-*` boundary rule kind, workspace-relative POSIX path, RFC 6901 JSON Pointer, and deterministic violation code/category.
-   - Verifiers and reporters MUST NEVER echo arbitrary source-file or test-file contents, raw code lines, comment bodies, `process.env` tokens/secrets, Git author emails, or unbounded raw scalar strings from scanned files or `verification[].rationale` fields into CLI output, Markdown reports, `reports/verification-evidence.json`, or MCP responses.
+   - Verifiers and reporters MUST NEVER echo arbitrary source-file or test-file contents, raw `js-yaml` `mark.snippet` excerpts, raw untrusted path/glob inputs or `assertConfinedPath` `err.message`, raw code lines, comment bodies, `process.env` tokens/secrets, Git author emails, or unbounded raw scalar strings from scanned files or `verification[].rationale` fields into CLI output, Markdown reports, `reports/verification-evidence.json`, or MCP responses.
 3. **Closed-Schema Verification Evidence Integrity**:
    - Architecture verification execution results recorded in `reports/verification-evidence.json` MUST conform strictly to the closed `schemas/product/verification-evidence.schema.json` contract (`additionalProperties: false`), never persisting host paths, OS usernames, Git author emails, environment variables, or raw `rationale` text.
 

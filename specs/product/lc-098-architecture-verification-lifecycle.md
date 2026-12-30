@@ -43,7 +43,7 @@ Defines the deterministic state machine governing `TERM-098-ARCHITECTURE-VERIFIC
 
 ## Invariants
 
-Every non-terminal state (`AVC-PENDING`, `AVC-AUDITING`) has a directed path to a terminal state. Only instantiated architecture files under `docs/architecture/` and `specs/architecture/` are audited, preserving backward compatibility for `minimal` and legacy repositories. Executable verification entries MUST link deterministically to automated tests, `non-executable` entries MUST provide a non-empty `rationale`, and `CMP-*` `architecture-boundaries` rules MUST fail closed whenever `source-paths` matches zero files or code-graph imports violate dependency boundaries.
+Every non-terminal state (`AVC-PENDING`, `AVC-AUDITING`) has a directed path to a terminal state. Only instantiated architecture files under `architecture/`, `docs/architecture/`, and `specs/architecture/` are audited, preserving backward compatibility for `minimal` and legacy repositories. Executable verification entries MUST link deterministically to automated tests, `non-executable` entries MUST provide a non-empty `rationale`, and `CMP-*` `architecture-boundaries` rules MUST fail closed whenever `source-paths` matches zero files or code-graph imports violate dependency boundaries.
 
 ## State Semantics
 

@@ -14,7 +14,7 @@ Feature: Deterministic Architecture Verification Coverage for Minimal and Full a
 
   @nominal
   Scenario: Minimal and full arc42 artifacts with linked executable verification, non-executable rationale, and compliant CMP boundaries pass all gates
-    Given a repository with instantiated minimal and full arc42 documents under docs/architecture/ or specs/architecture/
+    Given a repository with instantiated minimal and full arc42 documents under architecture/, docs/architecture/, or specs/architecture/
     And executable verification[] entries linked to automated tests or .feature tags plus a non-executable entry with a non-empty rationale
     And a CMP-* component declaring architecture-boundaries whose source-paths match source files in code-graph with zero forbidden or out-of-policy imports
     When aisdlc verify schemas, verify testing, and verify traceability execute
