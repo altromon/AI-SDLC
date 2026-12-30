@@ -13,6 +13,7 @@ import {
   detectMutationEngineTargets,
   parseQualityPolicy,
   resolveMutationEngineReportPath,
+  verifyArchitectureCoverage,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -36,6 +37,7 @@ import {
   runPolyglotLinters,
   serializeSarifDocument,
   writeSecuritySarifReport,
+  type ArchitectureVerificationResult,
   type MutationEngineId,
   type MutationGateResult,
   type PolyglotLinterResult,
@@ -1762,6 +1764,7 @@ export function collectSyncNonAsyncGates(options: QualityVerifyOptions, root: st
     duplicates: { success: runVerifyDuplicates({ root, silent: isSilent, json: false }) },
     friction: { success: runVerifyFriction({ root, silent: isSilent, json: false }) },
     privacy: { success: runVerifyPrivacy({ root, silent: isSilent, json: false }) },
+    architecture: { success: runVerifyArchitecture({ root, silent: isSilent, json: false }) },
   };
 }
 
@@ -2043,6 +2046,7 @@ const VERIFY_ALL_GATES_LIST: Array<{ key: string; title: string }> = [
   { key: 'privacy', title: '  12. Data Protection & Privacy (GDPR/PII-SAST): ' },
   { key: 'polyglotLinters', title: '  13. Polyglot Linters & Compilers:            ' },
   { key: 'mutation', title: '  14. Mutation Testing Gate (AISDLC007):         ' },
+  { key: 'architecture', title: '  15. Architecture Verification & Boundaries:    ' },
 ];
 
 export function formatGateStatusLabel(entry?: { success: boolean; state?: string }): string {
@@ -2145,6 +2149,70 @@ export function runVerifySkills(options: VerifyBaseOptions & { skill?: string } 
     printSkillsIntegrityOutput(integrity, evidence, success);
   }
   return success;
+}
+
+export type ArchitectureVerifyOptions = VerifyBaseOptions;
+
+export function buildArchitectureViolations(result: ArchitectureVerificationResult) {
+  return result.violations.map((v) => ({
+    code: v.code,
+    artifactId: v.artifactId,
+    artifactType: v.artifactType,
+    file: v.file,
+    ruleKind: v.ruleKind,
+    ...(v.checkId ? { checkId: v.checkId } : {}),
+    ...(v.sourceFile ? { sourceFile: v.sourceFile } : {}),
+    ...(v.targetImport ? { targetImport: v.targetImport } : {}),
+    message: v.message,
+  }));
+}
+
+export function emitArchitectureJson(result: ArchitectureVerificationResult): void {
+  const payload: VerifyJsonPayload = {
+    gate: 'architecture',
+    success: result.success,
+    exitCode: result.success ? 0 : 1,
+    summary: {
+      evaluatedArtifacts: result.evaluatedArtifacts,
+      compliantArtifacts: result.compliantArtifacts,
+      failedArtifacts: result.failedArtifacts,
+      violationsCount: result.violations.length,
+    },
+    violations: buildArchitectureViolations(result),
+  };
+  console.log(JSON.stringify(payload, null, 2));
+}
+
+export function printArchitectureConsole(result: ArchitectureVerificationResult): void {
+  console.log(`  Evaluated architecture artifacts: ${pc.bold(String(result.evaluatedArtifacts))}`);
+  console.log(`  Compliant artifacts:              ${pc.green(String(result.compliantArtifacts))}`);
+  console.log(`  Violations detected:              ${result.violations.length > 0 ? pc.red(String(result.violations.length)) : pc.green('0')}`);
+  for (const v of result.violations) {
+    console.log(`    ${pc.red('✖')} [${v.code}] ${v.file} (${v.artifactId}): ${v.message}`);
+  }
+  console.log(
+    result.success
+      ? pc.green('\n✔ Architecture Verification & Boundaries COMPLIANT (Gate 15)\n')
+      : pc.red('\n✖ Architecture Verification & Boundaries BLOCKED (Gate 15)\n')
+  );
+}
+
+export function runVerifyArchitecture(options: ArchitectureVerifyOptions = {}): boolean {
+  const rootDir = options.root || process.cwd();
+  const useJson = isJsonOutput(options);
+  const isSilent = Boolean(options.silent || useJson);
+  if (!isSilent) {
+    console.log(pc.bold(pc.cyan('\n🔍 [AI-SDLC] Verifying Architecture Coverage & Boundaries (Gate 15)...')));
+  }
+  const result = verifyArchitectureCoverage({ rootDir });
+  if (useJson) {
+    emitArchitectureJson(result);
+    return result.success;
+  }
+  if (!options.silent) {
+    printArchitectureConsole(result);
+  }
+  return result.success;
 }
 
 

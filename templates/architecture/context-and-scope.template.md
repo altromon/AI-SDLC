@@ -13,6 +13,11 @@ context-boundaries:
   - CTX-PERIMETER-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-CTX-001
+    kind: non-executable
+    rule: "System context boundaries and external exchanges are reviewed with stakeholders."
+    rationale: "High-level business and technical context diagrams are documentation artifacts."
 ---
 
 # 03. Context and Scope (arc42 Sec. 3 / NAF Operational)

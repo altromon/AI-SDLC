@@ -3,7 +3,7 @@
  */
 
 import * as path from 'path';
-import type { SourceFile } from 'ts-morph';
+import { Node, SyntaxKind, type CallExpression, type SourceFile } from 'ts-morph';
 import { getSharedProject } from '../../verifiers/ast/typescript-ast.js';
 import {
   CODE_GRAPH_LIMITS,
@@ -31,11 +31,45 @@ export function pushSymbol(
   list.push({ name, kind, signature: headerOnly(signature), exported });
 }
 
+function extractStaticLiteralValue(node: Node | undefined): string | null {
+  if (!node) return null;
+  if (Node.isStringLiteral(node) || Node.isNoSubstitutionTemplateLiteral(node)) {
+    const val = node.getLiteralValue();
+    return val.length > 0 ? val : null;
+  }
+  return null;
+}
+
+function isRequireOrDynamicImportCall(call: CallExpression): boolean {
+  const expr = call.getExpression();
+  if (expr.getKind() === SyntaxKind.ImportKeyword) return true;
+  return Node.isIdentifier(expr) && expr.getText() === 'require';
+}
+
+function collectCallImports(sourceFile: SourceFile, imports: Set<string>): void {
+  for (const call of sourceFile.getDescendantsOfKind(SyntaxKind.CallExpression)) {
+    if (!isRequireOrDynamicImportCall(call)) continue;
+    const spec = extractStaticLiteralValue(call.getArguments()[0]);
+    if (spec) imports.add(spec);
+  }
+}
+
+function collectImportEquals(sourceFile: SourceFile, imports: Set<string>): void {
+  for (const eq of sourceFile.getDescendantsOfKind(SyntaxKind.ImportEqualsDeclaration)) {
+    const ref = eq.getModuleReference();
+    if (!Node.isExternalModuleReference(ref)) continue;
+    const spec = extractStaticLiteralValue(ref.getExpression());
+    if (spec) imports.add(spec);
+  }
+}
+
 export function extractTsImports(sourceFile: SourceFile): string[] {
   const imports = new Set<string>();
   for (const imp of sourceFile.getImportDeclarations()) {
     imports.add(imp.getModuleSpecifierValue());
   }
+  collectCallImports(sourceFile, imports);
+  collectImportEquals(sourceFile, imports);
   return [...imports];
 }
 

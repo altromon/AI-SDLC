@@ -15,6 +15,10 @@ enclaves-mapped:
   - SEC-ENC-INTERNAL-002
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-DEP-001
+    kind: infra-test
+    rule: "Deployment topology and enclave isolation constraints are verified by infrastructure checks."
 ---
 
 # 07. Deployment View (arc42 Sec. 7 / NAF Resource Deployment)

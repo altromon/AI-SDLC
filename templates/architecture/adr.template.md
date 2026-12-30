@@ -13,6 +13,10 @@ affects-components:
   - CMP-NAME-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-ADR-001
+    kind: contract-test
+    rule: "Automated tests verify that the selected architectural decision is enforced."
 ---
 
 # ADR-001: Clear Title of Technical Decision

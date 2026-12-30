@@ -28,6 +28,17 @@ superseded-by: null
 citations:
   - id: UC-ACTION-001
     digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+verification:
+  - id: VER-CMP-001
+    kind: fitness-function
+    rule: "Component source files respect declared dependency boundaries and interface contracts."
+architecture-boundaries:
+  source-paths:
+    - "src/component/**"
+  allowed-dependencies:
+    - "src/shared/**"
+  forbidden-dependencies:
+    - "src/infrastructure/**"
 ---
 
 # CMP-NAME-001: Architecture Component Name

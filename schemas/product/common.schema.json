@@ -245,6 +245,31 @@
     "lifecycleScopeId": {
       "type": "string",
       "pattern": "^(JRN|UC|BC|LC)-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "evidenceTargetId": {
+      "description": "Closed union of canonical Product, Security, Privacy, and Architecture artifact IDs allowed in verification-evidence citations.",
+      "type": "string",
+      "pattern": "^(ACT|JRN|UC|BR|TERM|BC|FR|QR|CON|SB|LC|SEC-REQ|PRIV-REQ|ARCH-INTRO|ARCH-CONSTR|ARCH-CTX|ARCH-STRAT|ARCH-L1|CMP|ARCH-RUN|ARCH-DEP|ARCH-CROSS|ADR|ARCH-QUAL|ARCH-RISK|ARCH-GLOSS)-[A-Z0-9]+(-[A-Z0-9]+)*$"
+    },
+    "evidenceCitationRecord": {
+      "description": "Closed citation record for verification-evidence entries supporting canonical cross-layer targets and optional check anchors.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/evidenceTargetId"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "anchor": {
+          "$ref": "#/$defs/citationAnchor"
+        }
+      }
     }
   }
 }

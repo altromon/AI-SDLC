@@ -27,6 +27,22 @@ export const EVIDENCE_ALLOWED_TARGET_KINDS = new Set([
   'domain-lifecycle',
   'security-requirement',
   'privacy-requirement',
+  // Architecture v7 canonical + alias kinds (15 total)
+  'architecture-introduction',
+  'architecture-constraints',
+  'context-and-scope',
+  'solution-strategy',
+  'building-blocks-level-1',
+  'level-1-whitebox',
+  'component',
+  'runtime-view',
+  'deployment-view',
+  'cross-cutting-concepts',
+  'architecture-decision-record',
+  'quality-requirements',
+  'risks-and-technical-debt',
+  'architecture-glossary',
+  'glossary',
 ]);
 
 export function diag(code: string, file: string, message: string, field?: string): PdacDiagnostic {
@@ -128,16 +144,70 @@ export function checkSingleSddConsumer(
   return diags;
 }
 
+function normalizeDriveForConfinement(p: string): string {
+  const norm = path.resolve(p).replace(/\\/g, '/');
+  return /^[A-Z]:\//.test(norm) ? norm[0].toLowerCase() + norm.slice(1) : norm;
+}
+
+function isConfinedCrossLayerFile(rootDir: string, realRootPrefix: string, full: string): boolean {
+  try {
+    const rel = path.relative(rootDir, full).replace(/\\/g, '/');
+    if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return false;
+    let cursor = path.resolve(rootDir);
+    for (const seg of rel.split('/').filter(Boolean)) {
+      cursor = path.join(cursor, seg);
+      if (fs.lstatSync(cursor).isSymbolicLink()) return false;
+    }
+    const real = normalizeDriveForConfinement(fs.realpathSync(full));
+    if (!real.startsWith(realRootPrefix)) return false;
+    return !real.slice(realRootPrefix.length).split('/').includes('.git');
+  } catch {
+    return false;
+  }
+}
+
+function indexSingleCrossLayerFile(
+  rootDir: string,
+  realRootPrefix: string,
+  full: string,
+  byId: Map<string, ParsedProductArtifact>
+): void {
+  if (!isConfinedCrossLayerFile(rootDir, realRootPrefix, full)) return;
+  const relFile = path.relative(rootDir, full).replace(/\\/g, '/');
+  const parsed = parseSafeYamlFrontmatter(fs.readFileSync(full, 'utf8'), relFile);
+  const id = typeof parsed.data?.id === 'string' ? parsed.data.id : '';
+  if (!id || byId.has(id)) return;
+  byId.set(id, {
+    relFile,
+    id,
+    type: String(parsed.data?.type ?? ''),
+    status: String(parsed.data?.status ?? 'active'),
+    data: parsed.data ?? {},
+    body: parsed.body ?? '',
+  });
+}
+
+const CROSS_LAYER_DIRS = [
+  'security',
+  'privacy',
+  'architecture',
+  path.join('docs', 'architecture'),
+  path.join('specs', 'security'),
+  path.join('specs', 'privacy'),
+  path.join('specs', 'architecture'),
+];
+
 export function indexCrossLayerTargets(rootDir: string, byId: Map<string, ParsedProductArtifact>): void {
-  const dirs = ['security', 'privacy', 'architecture', path.join('specs', 'security'), path.join('specs', 'privacy'), path.join('specs', 'architecture')];
-  for (const d of dirs) {
+  let realRootPrefix: string;
+  try {
+    const realRoot = normalizeDriveForConfinement(fs.realpathSync(rootDir));
+    realRootPrefix = realRoot.endsWith('/') ? realRoot : `${realRoot}/`;
+  } catch {
+    return;
+  }
+  for (const d of CROSS_LAYER_DIRS) {
     for (const full of walkFilesByExt(path.join(rootDir, d), ['.md'])) {
-      const relFile = path.relative(rootDir, full).replace(/\\/g, '/');
-      const parsed = parseSafeYamlFrontmatter(fs.readFileSync(full, 'utf8'), relFile);
-      const id = typeof parsed.data?.id === 'string' ? parsed.data.id : '';
-      if (id && !byId.has(id)) {
-        byId.set(id, { relFile, id, type: String(parsed.data?.type ?? ''), status: String(parsed.data?.status ?? 'active'), data: parsed.data ?? {}, body: parsed.body ?? '' });
-      }
+      indexSingleCrossLayerFile(rootDir, realRootPrefix, full, byId);
     }
   }
 }
@@ -309,6 +379,39 @@ export function parseBoundedEvidenceJson(
   return { data: parsed as Record<string, unknown>, diagnostics: [] };
 }
 
+interface EvidenceTargetBuckets {
+  passedSbIds: Set<string>;
+  passedTargetIds: Set<string>;
+  passedCheckAnchors: Map<string, Set<string>>;
+}
+
+function recordPassedCitationTarget(
+  cit: Record<string, unknown>,
+  target: ParsedProductArtifact,
+  buckets: EvidenceTargetBuckets
+): void {
+  const id = target.id;
+  if (target.type === 'structured-behaviour') buckets.passedSbIds.add(id);
+  const anchor = typeof cit.anchor === 'string' ? cit.anchor.trim() : '';
+  if (anchor.length > 0) {
+    const existing = buckets.passedCheckAnchors.get(id) ?? new Set<string>();
+    existing.add(anchor);
+    buckets.passedCheckAnchors.set(id, existing);
+    return;
+  }
+  buckets.passedTargetIds.add(id);
+}
+
+function recordPassedOutcome(
+  cit: Record<string, unknown>,
+  target: ParsedProductArtifact,
+  passedSbIds: Set<string>,
+  buckets?: EvidenceTargetBuckets
+): void {
+  if (buckets) recordPassedCitationTarget(cit, target, buckets);
+  else if (target.type === 'structured-behaviour') passedSbIds.add(target.id);
+}
+
 export function checkSingleCitationFreshness(
   rootDir: string,
   rel: string,
@@ -317,7 +420,8 @@ export function checkSingleCitationFreshness(
   cit: Record<string, unknown>,
   outcome: string,
   byId: Map<string, ParsedProductArtifact>,
-  passedSbIds: Set<string>
+  passedSbIds: Set<string>,
+  buckets?: EvidenceTargetBuckets
 ): PdacDiagnostic[] {
   const id = String(cit?.id ?? '');
   const target = byId.get(id);
@@ -326,7 +430,7 @@ export function checkSingleCitationFreshness(
   if (String(cit?.digest ?? '') !== live) {
     return [diag('AISDLC006', rel, `Stale evidence citation digest for '${id}'`, `/results/${idx}/citations/${cIdx}/digest`)];
   }
-  if (outcome === 'passed' && target.type === 'structured-behaviour') passedSbIds.add(id);
+  if (outcome === 'passed') recordPassedOutcome(cit, target, passedSbIds, buckets);
   return [];
 }
 
@@ -336,7 +440,8 @@ export function checkEvidenceEntryFreshness(
   entry: Record<string, unknown>,
   idx: number,
   byId: Map<string, ParsedProductArtifact>,
-  passedSbIds: Set<string>
+  passedSbIds: Set<string>,
+  buckets?: EvidenceTargetBuckets
 ): PdacDiagnostic[] {
   const diags: PdacDiagnostic[] = [];
   const outcome = String(entry.outcome ?? '');
@@ -345,7 +450,7 @@ export function checkEvidenceEntryFreshness(
   }
   const citations = Array.isArray(entry.citations) ? (entry.citations as Array<Record<string, unknown>>) : [];
   citations.forEach((cit, cIdx) => {
-    diags.push(...checkSingleCitationFreshness(rootDir, rel, idx, cIdx, cit, outcome, byId, passedSbIds));
+    diags.push(...checkSingleCitationFreshness(rootDir, rel, idx, cIdx, cit, outcome, byId, passedSbIds, buckets));
   });
   return diags;
 }
@@ -422,22 +527,59 @@ export function loadValidatedEvidenceJson(
   return { data: parsed.data, diagnostics: [] };
 }
 
-export function verifyVerificationEvidenceFile(
+export interface VerificationEvidenceTargetsResult {
+  diagnostics: PdacDiagnostic[];
+  passedTargetIds: ReadonlySet<string>;
+  passedCheckAnchors: ReadonlyMap<string, ReadonlySet<string>>;
+}
+
+function createEmptyTargets(): {
+  passedTargetIds: Set<string>;
+  passedCheckAnchors: Map<string, Set<string>>;
+} {
+  return { passedTargetIds: new Set<string>(), passedCheckAnchors: new Map<string, Set<string>>() };
+}
+
+function collectEvidenceBuckets(
+  rootDir: string,
+  rel: string,
+  data: Record<string, unknown>,
+  byId: Map<string, ParsedProductArtifact>
+): { diags: PdacDiagnostic[]; buckets: EvidenceTargetBuckets } {
+  const buckets: EvidenceTargetBuckets = { passedSbIds: new Set<string>(), ...createEmptyTargets() };
+  const diags: PdacDiagnostic[] = [];
+  const results = Array.isArray(data.results) ? (data.results as Array<Record<string, unknown>>) : [];
+  results.forEach((entry, idx) => diags.push(...checkEvidenceEntryFreshness(rootDir, rel, entry, idx, byId, buckets.passedSbIds, buckets)));
+  diags.push(...checkActiveSbCompleteness(rootDir, byId, buckets.passedSbIds));
+  return { diags, buckets };
+}
+
+export function verifyVerificationEvidenceWithTargets(
   rootDir: string,
   evidenceRelPath = 'reports/verification-evidence.json'
-): PdacDiagnostic[] {
+): VerificationEvidenceTargetsResult {
   const rel = (path.isAbsolute(evidenceRelPath) ? path.relative(rootDir, evidenceRelPath) : evidenceRelPath).replace(/\\/g, '/');
   const registry = createPdacSchemaRegistry(rootDir);
   const loaded = loadValidatedEvidenceJson(rootDir, evidenceRelPath, rel, registry);
-  if (!loaded.data) return loaded.diagnostics;
+  if (!loaded.data) return { diagnostics: loaded.diagnostics, ...createEmptyTargets() };
 
   const byId = new Map(validateBaselineArtifacts(rootDir, registry).artifacts.map((a) => [a.id, a]));
   indexCrossLayerTargets(rootDir, byId);
   const diags = checkEvidenceTargetAndTestId(rel, loaded.data, byId, new Set<string>());
-  if (!isEvidenceOnlyFollowupCommit(rootDir, rel, String(loaded.data.revision || ''))) {
+  const revisionValid = isEvidenceOnlyFollowupCommit(rootDir, rel, String(loaded.data.revision || ''));
+  if (!revisionValid) {
     diags.push(diag('AISDLC006', rel, 'Verification evidence revision does not match current Git HEAD', '/revision'));
   }
 
-  diags.push(...checkEvidenceResultsAndCompleteness(rootDir, rel, loaded.data, byId));
-  return diags;
+  const collected = collectEvidenceBuckets(rootDir, rel, loaded.data, byId);
+  diags.push(...collected.diags);
+  if (!revisionValid) return { diagnostics: diags, ...createEmptyTargets() };
+  return { diagnostics: diags, passedTargetIds: collected.buckets.passedTargetIds, passedCheckAnchors: collected.buckets.passedCheckAnchors };
+}
+
+export function verifyVerificationEvidenceFile(
+  rootDir: string,
+  evidenceRelPath = 'reports/verification-evidence.json'
+): PdacDiagnostic[] {
+  return verifyVerificationEvidenceWithTargets(rootDir, evidenceRelPath).diagnostics;
 }

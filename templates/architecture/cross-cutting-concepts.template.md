@@ -15,6 +15,10 @@ security-policies:
   - SEC-POL-TLS-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-CROSS-001
+    kind: contract-test
+    rule: "Cross-cutting security, observability, and data model invariants are verified by automated tests."
 ---
 
 # 08. Cross-Cutting Concepts (arc42 Sec. 8 / NAF Information & Security)

@@ -164,15 +164,21 @@ export function resolveTsJsImport(
   nodes: Record<string, CodeGraphNode>,
   tsConfigPaths?: Record<string, string[]>
 ): string | null {
-  const preCheck = sanitizeRelativeCandidate(specifier);
-  if (!preCheck) return null;
+  if (!specifier || specifier.includes('\0')) return null;
+  const normSpec = specifier.replace(/\\/g, '/');
+  if (normSpec.startsWith('/') || /^[A-Za-z]:/.test(normSpec)) return null;
+  if (normSpec.startsWith('.')) {
+    const fromDir = path.posix.dirname(fromPath);
+    const joined = path.posix.join(fromDir === '.' ? '' : fromDir, normSpec);
+    return matchTsCandidate(joined, nodes);
+  }
+  const safeSpec = sanitizeRelativeCandidate(normSpec);
+  if (!safeSpec) return null;
   if (tsConfigPaths) {
-    const aliased = resolveTsAlias(preCheck, nodes, tsConfigPaths);
+    const aliased = resolveTsAlias(safeSpec, nodes, tsConfigPaths);
     if (aliased) return aliased;
   }
-  if (!preCheck.startsWith('.')) return matchTsCandidate(preCheck, nodes);
-  const fromDir = path.posix.dirname(fromPath);
-  return matchTsCandidate(path.posix.join(fromDir === '.' ? '' : fromDir, preCheck), nodes);
+  return matchTsCandidate(safeSpec, nodes);
 }
 
 export function matchPythonCandidates(base: string, nodes: Record<string, CodeGraphNode>): string | null {

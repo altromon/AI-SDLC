@@ -15,6 +15,11 @@ contains-components:
   - CMP-NAME-002
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-L1-001
+    kind: non-executable
+    rule: "Level 1 whitebox decomposition aligns with declared Bounded Contexts and CMP-* specs."
+    rationale: "Logical whitebox decomposition is verified via child CMP-* boundary fitness."
 ---
 
 # 05. Building Blocks View: Level 1 Whitebox (arc42 Sec. 5 / NAF Services & Systems)

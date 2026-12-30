@@ -29,6 +29,7 @@ import {
   readYamlPolicyLanguage,
   scaffoldLanguageMismatches,
   scaffoldMissingStepFiles,
+  verifyArchitectureCoverage,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -430,6 +431,25 @@ export function auditPrivacyGate(rootDir: string): PreflightGateSummary {
   };
 }
 
+export function auditArchitectureGate(rootDir: string): PreflightGateSummary {
+  const res = verifyArchitectureCoverage({ rootDir });
+  if (res.success) {
+    return {
+      name: 'Architecture Verification & Boundaries (Gate 15)',
+      status: 'PASSED',
+      message: `${res.compliantArtifacts}/${res.evaluatedArtifacts} compliant architecture artifacts (0 violations)`,
+    };
+  }
+  const first = res.violations[0];
+  const detail = first ? ` (e.g. ${first.code} in ${first.file})` : '';
+  return {
+    name: 'Architecture Verification & Boundaries (Gate 15)',
+    status: 'FAILED',
+    message: `${res.violations.length} architecture violation(s) detected${detail}`,
+    remediation: "Run 'aisdlc verify architecture' and resolve verification linkage or boundary violations.",
+  };
+}
+
 export function renderGateBadge(status: string): string {
   if (status === 'PASSED') return pc.green('✔ PASSED    ');
   if (status === 'FIXED') return pc.cyan('🔧 AUTO-FIX ');
@@ -508,6 +528,7 @@ export function collectPreflightGates(
     auditFrictionGate(rootDir),
     auditSecurityGate(rootDir),
     auditPrivacyGate(rootDir),
+    auditArchitectureGate(rootDir),
   ];
 }
 

@@ -1070,3 +1070,26 @@ export type {
   PrLifecycleSyncOptions,
   PrLifecycleSyncResult,
 } from './reporters/pr-lifecycle.js';
+export {
+  assertAllAncestorConfinedFile,
+  containsTokenOnBoundary,
+  discoverArchitectureArtifacts,
+  evaluateArchitectureVerificationEntries,
+  evaluateComponentBoundaries,
+  matchSafeGlob,
+  scanWorkspaceTestsForArchitectureIds,
+  validateBoundaryGlobPattern,
+  verifyArchitectureCoverage,
+} from './verifiers/architecture-verification.js';
+export type {
+  ArchitectureArtifactAuditItem,
+  ArchitectureVerificationEntry,
+  ArchitectureVerificationKind,
+  ArchitectureVerificationOptions,
+  ArchitectureVerificationResult,
+  ArchitectureVerificationViolation,
+  ArchitectureViolationCode,
+  ComponentArchitectureBoundaries,
+} from './types/index.js';
+export { verifyVerificationEvidenceWithTargets } from './pdac/validators-citations-evidence.js';
+export type { VerificationEvidenceTargetsResult } from './pdac/validators-citations-evidence.js';

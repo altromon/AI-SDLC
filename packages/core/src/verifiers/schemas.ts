@@ -97,10 +97,22 @@ export const TYPE_TO_SCHEMA_MAP: Record<string, string> = {
   'privacy-requirement': 'schemas/privacy/privacy-req.schema.json',
   'privacy-policy': 'schemas/privacy/privacy-policy.schema.json',
 
-  // Architecture
+  // Architecture (all 13 arc42 + NAF v4 v7 schemas + canonical aliases; legacy 'adr' omitted)
   'architecture-introduction': 'schemas/architecture/introduction-and-goals.schema.json',
-  'architecture-decision-record': 'schemas/architecture/adr.schema.json',
+  'architecture-constraints': 'schemas/architecture/architecture-constraints.schema.json',
+  'context-and-scope': 'schemas/architecture/context-and-scope.schema.json',
+  'solution-strategy': 'schemas/architecture/solution-strategy.schema.json',
+  'building-blocks-level-1': 'schemas/architecture/level-1-whitebox.schema.json',
+  'level-1-whitebox': 'schemas/architecture/level-1-whitebox.schema.json',
   component: 'schemas/architecture/component.schema.json',
+  'runtime-view': 'schemas/architecture/runtime-view.schema.json',
+  'deployment-view': 'schemas/architecture/deployment-view.schema.json',
+  'cross-cutting-concepts': 'schemas/architecture/cross-cutting-concepts.schema.json',
+  'architecture-decision-record': 'schemas/architecture/adr.schema.json',
+  'quality-requirements': 'schemas/architecture/quality-requirements.schema.json',
+  'risks-and-technical-debt': 'schemas/architecture/risks-and-technical-debt.schema.json',
+  'architecture-glossary': 'schemas/architecture/glossary.schema.json',
+  glossary: 'schemas/architecture/glossary.schema.json',
 
   // Safety
   hazard: 'schemas/safety/hazard.schema.json',
@@ -159,6 +171,16 @@ const PREFIX_TAXONOMY: Array<[string, string]> = [
   ['SAF-REQ-', 'safety-requirement'],
   ['SAF-', 'safety-requirement'],
   ['ARCH-INTRO-', 'architecture-introduction'],
+  ['ARCH-CONSTR-', 'architecture-constraints'],
+  ['ARCH-CTX-', 'context-and-scope'],
+  ['ARCH-STRAT-', 'solution-strategy'],
+  ['ARCH-L1-', 'building-blocks-level-1'],
+  ['ARCH-RUN-', 'runtime-view'],
+  ['ARCH-DEP-', 'deployment-view'],
+  ['ARCH-CROSS-', 'cross-cutting-concepts'],
+  ['ARCH-QUAL-', 'quality-requirements'],
+  ['ARCH-RISK-', 'risks-and-technical-debt'],
+  ['ARCH-GLOSS-', 'architecture-glossary'],
   ['ADR-', 'architecture-decision-record'],
   ['CMP-', 'component'],
   ['MAN-USER-', 'user-manual'],
@@ -465,14 +487,102 @@ function buildEvaluationSuccess(
   };
 }
 
+const ARCH_ROOT_PREFIXES = ['architecture/', 'docs/architecture/', 'specs/architecture/'];
+
+function isArchitectureArtifactPath(relPath: string): boolean {
+  if (!relPath.endsWith('.md') || relPath.endsWith('.template.md')) return false;
+  if (relPath.includes('/templates/')) return false;
+  return ARCH_ROOT_PREFIXES.some((prefix) => relPath.startsWith(prefix));
+}
+
+function normalizeDrivePath(p: string): string {
+  const norm = path.resolve(p).replace(/\\/g, '/');
+  return /^[A-Z]:\//.test(norm) ? norm[0].toLowerCase() + norm.slice(1) : norm;
+}
+
+function hasSymlinkAncestor(rootDir: string, relPath: string): boolean {
+  const parts = relPath.split('/').filter(Boolean);
+  let cursor = path.resolve(rootDir);
+  for (const part of parts) {
+    cursor = path.join(cursor, part);
+    const stat = fs.lstatSync(cursor);
+    if (stat.isSymbolicLink()) return true;
+  }
+  return false;
+}
+
+function checkArchitectureFileConfinement(rootDir: string, file: string, relPath: string): string | null {
+  try {
+    if (hasSymlinkAncestor(rootDir, relPath)) {
+      return 'Architecture artifact path contains a disallowed symbolic link';
+    }
+    const realRoot = normalizeDrivePath(fs.realpathSync(rootDir));
+    const realFile = normalizeDrivePath(fs.realpathSync(file));
+    const prefix = realRoot.endsWith('/') ? realRoot : `${realRoot}/`;
+    if (!realFile.startsWith(prefix)) {
+      return 'Architecture artifact resolves outside confined workspace root';
+    }
+    const relReal = realFile.slice(prefix.length);
+    if (relReal.split('/').includes('.git')) {
+      return 'Architecture artifact resolves into disallowed .git directory';
+    }
+    return null;
+  } catch {
+    return 'Architecture artifact failed confinement verification';
+  }
+}
+
+function buildSanitizedFailure(
+  relPath: string,
+  message: string
+): { result: ArtifactValidationResult; violations: ArtifactSchemaViolation[] } {
+  return {
+    result: { valid: false, filePath: relPath, errors: [message] },
+    violations: [{ filePath: relPath, message }],
+  };
+}
+
 function buildEvaluationFailure(
   relPath: string,
   err: unknown
 ): { result: ArtifactValidationResult; violations: ArtifactSchemaViolation[] } {
+  if (isArchitectureArtifactPath(relPath)) {
+    return buildSanitizedFailure(relPath, 'Failed to read or parse architecture artifact frontmatter');
+  }
   return {
     result: { valid: false, filePath: relPath, errors: [`Failed: ${String(err)}`] },
     violations: [{ filePath: relPath, message: `Failed to read or parse frontmatter: ${String(err)}` }],
   };
+}
+
+function validateParsedArchitectureData(
+  data: Record<string, unknown>,
+  relPath: string,
+  rootDir: string
+): { result: ArtifactValidationResult; violations: ArtifactSchemaViolation[] } {
+  const id = typeof data.id === 'string' ? data.id.trim() : '';
+  if (!id) return buildSanitizedFailure(relPath, "Architecture artifact missing required 'id' field");
+  const schemaInfo = resolveSchemaForArtifact(data, rootDir);
+  if (!schemaInfo) {
+    const rawType = typeof data.type === 'string' ? data.type : 'missing';
+    return buildSanitizedFailure(relPath, `Architecture artifact has unmapped or disallowed type '${rawType}'`);
+  }
+  const errors = validateAgainstSchema(data, schemaInfo.schema);
+  return buildEvaluationSuccess(relPath, id, String(data.type || ''), schemaInfo.schemaPath, errors);
+}
+
+function evaluateArchitectureArtifactFile(
+  file: string,
+  relPath: string,
+  rootDir: string
+): { result: ArtifactValidationResult; violations: ArtifactSchemaViolation[] } {
+  const confinementErr = checkArchitectureFileConfinement(rootDir, file, relPath);
+  if (confinementErr) return buildSanitizedFailure(relPath, confinementErr);
+  const parsed = parseSafeYamlFrontmatter(fs.readFileSync(file, 'utf-8'), relPath);
+  if (!parsed.ok || !parsed.data) {
+    return buildSanitizedFailure(relPath, parsed.diagnostics[0]?.message || 'Missing or malformed YAML frontmatter');
+  }
+  return validateParsedArchitectureData(parsed.data, relPath, rootDir);
 }
 
 function evaluateArtifactFile(
@@ -481,6 +591,9 @@ function evaluateArtifactFile(
   rootDir: string
 ): { result: ArtifactValidationResult; violations: ArtifactSchemaViolation[] } | null {
   try {
+    if (isArchitectureArtifactPath(relPath)) {
+      return evaluateArchitectureArtifactFile(file, relPath, rootDir);
+    }
     const content = fs.readFileSync(file, 'utf-8');
     const frontmatter = extractArtifactData(file, content);
     if (!frontmatter || !frontmatter.id) return null;

@@ -1911,6 +1911,86 @@ export interface InspectOptions {
   rootDir?: string;
 }
 
+// --- Architecture Verification & Gate 15 Types (CHG-098) ---
+export type ArchitectureVerificationKind =
+  | 'fitness-function'
+  | 'contract-test'
+  | 'e2e'
+  | 'bdd'
+  | 'infra-test'
+  | 'performance'
+  | 'non-executable';
+
+export interface ArchitectureVerificationEntry {
+  id: string;
+  kind: ArchitectureVerificationKind;
+  rule: string;
+  'verified-by-tests'?: string[];
+  rationale?: string;
+}
+
+export interface ComponentArchitectureBoundaries {
+  'source-paths': string[];
+  'allowed-dependencies'?: string[];
+  'forbidden-dependencies'?: string[];
+}
+
+export type ArchitectureViolationCode =
+  | 'INVALID_FRONTMATTER'
+  | 'INVALID_VERIFICATION_CONTRACT'
+  | 'MISSING_NON_EXECUTABLE_RATIONALE'
+  | 'UNSAFE_PATH_REFERENCE'
+  | 'MISSING_TEST_LINKAGE'
+  | 'MISSING_VERIFICATION_EVIDENCE'
+  | 'UNSAFE_BOUNDARY_GLOB'
+  | 'ZERO_MATCH_SOURCE_PATHS'
+  | 'CODE_GRAPH_INDEX_TRUNCATED'
+  | 'FORBIDDEN_DEPENDENCY_IMPORT'
+  | 'DISALLOWED_DEPENDENCY_IMPORT';
+
+export interface ArchitectureVerificationViolation {
+  code: ArchitectureViolationCode;
+  artifactId: string;
+  artifactType: string;
+  file: string;
+  ruleKind: 'frontmatter' | 'verification' | 'architecture-boundaries';
+  checkId?: string;
+  jsonPointer?: string;
+  sourceFile?: string;
+  targetImport?: string;
+  message: string;
+}
+
+export interface ArchitectureArtifactAuditItem {
+  id: string;
+  type: string;
+  file: string;
+  executableChecks: number;
+  verifiedExecutableChecks: number;
+  nonExecutableChecks: number;
+  boundaryRulesChecked: number;
+  matchedSourceFiles: number;
+  status: 'COMPLIANT' | 'FAILED';
+  violations: ArchitectureVerificationViolation[];
+}
+
+export interface ArchitectureVerificationOptions {
+  rootDir?: string;
+  featureTagMap?: ReadonlyMap<string, readonly string[]>;
+  customTestPatterns?: readonly string[];
+  enforceEvidence?: boolean;
+  evidenceRelPath?: string;
+}
+
+export interface ArchitectureVerificationResult {
+  success: boolean;
+  evaluatedArtifacts: number;
+  compliantArtifacts: number;
+  failedArtifacts: number;
+  artifacts: ArchitectureArtifactAuditItem[];
+  violations: ArchitectureVerificationViolation[];
+}
+
 export * from './regulatory-compliance.js';
 export * from './doctor.js';
 export * from './migrate.js';

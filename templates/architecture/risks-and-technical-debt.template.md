@@ -12,6 +12,11 @@ risks:
   - RSK-DEP-002
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-RISK-001
+    kind: non-executable
+    rule: "Architectural risks and technical debt register is reviewed each release cycle."
+    rationale: "Risk register is a governance tracking artifact."
 ---
 
 # 11. Risks and Technical Debt (arc42 Sec. 11 / NAF Risk & Debt)

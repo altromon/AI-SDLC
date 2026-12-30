@@ -14,6 +14,11 @@ cites-bounded-contexts:
   - BC-CORE-GOVERNANCE
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-GLOSS-001
+    kind: non-executable
+    rule: "Canonical architecture terms stay aligned with ProductShape domain terms."
+    rationale: "Glossary is a non-runtime documentation vocabulary."
 ---
 
 # 12. Architecture Glossary (arc42 Sec. 12 / NAF Taxonomy)

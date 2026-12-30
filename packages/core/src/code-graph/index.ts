@@ -7,4 +7,6 @@ export { assertConfinedPath, FsCodeGraphCache, redactSensitiveText } from './cac
 export * from './adapters/index.js';
 export { DefaultCodeGraphService } from './code-graph-service.js';
 export * from './import-resolver.js';
+export { buildCodeGraphDocumentSync, collectOutgoingTargets } from './sync-index.js';
+export type { OutgoingTargetsResult, SyncCodeGraphBuildResult } from './sync-index.js';
 export { DefaultTaskContextPacker } from './task-context-packer.js';

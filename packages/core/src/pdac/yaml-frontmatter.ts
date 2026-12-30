@@ -123,6 +123,18 @@ export function findPoisonedKeys(
   return diags;
 }
 
+function formatSafeYamlError(err: unknown): { message: string; line?: number } {
+  if (err && typeof err === 'object') {
+    const rec = err as { reason?: unknown; mark?: { line?: unknown } };
+    const line = typeof rec.mark?.line === 'number' ? rec.mark.line + 1 : undefined;
+    if (typeof rec.reason === 'string' && rec.reason.trim().length > 0) {
+      return { message: `YAML parse error: ${rec.reason.trim()}`, line };
+    }
+    return { message: 'YAML parse error: malformed syntax', line };
+  }
+  return { message: 'YAML parse error: malformed syntax' };
+}
+
 /**
  * Parses a standalone YAML mapping safely using scanSafeYamlPreLexer + yaml.JSON_SCHEMA.
  */
@@ -139,8 +151,8 @@ export function parseSafeYamlObject(rawYaml: string, file = 'unknown'): SafeYaml
     if (poisoned.length > 0) return { ok: false, diagnostics: poisoned };
     return { ok: true, data: parsed as Record<string, unknown>, diagnostics: [] };
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return { ok: false, diagnostics: [makeYamlDiag(file, `YAML parse error: ${msg}`)] };
+    const { message, line } = formatSafeYamlError(err);
+    return { ok: false, diagnostics: [makeYamlDiag(file, message, line)] };
   }
 }
 

@@ -420,12 +420,14 @@ describe('CHG-098: Breaking v7 Architecture Verification Coverage & Gate 15 (@ai
     it('@nominal @invalid B6-R2 verification-evidence.schema.json accepts architecture IDs, rejects extra properties, and keeps productArtifactId untouched', () => {
       const sha = 'sha256:' + 'a'.repeat(64);
       const validEvidence = {
-        schemaVersion: 'pdac-verification-evidence/v1alpha1',
-        generatedAt: '2026-12-30T00:00:00.000Z',
+        format: 'pdac-verification-evidence/v1alpha1',
+        provider: 'vitest',
+        'run-id': 'run-arch-1',
         revision: '0123456789abcdef0123456789abcdef01234567',
         results: [
           {
-            id: 'EV-ARCH-1',
+            'test-id': 'EV-ARCH-1',
+            level: 'component',
             outcome: 'passed',
             citations: [
               { id: 'CMP-CORE', digest: sha, anchor: 'VER-CMP-01' },
@@ -442,7 +444,8 @@ describe('CHG-098: Breaking v7 Architecture Verification Coverage & Gate 15 (@ai
         ...validEvidence,
         results: [
           {
-            id: 'EV-ARCH-2',
+            'test-id': 'EV-ARCH-2',
+            level: 'component',
             outcome: 'passed',
             citations: [{ id: 'CMP-CORE', digest: sha, unexpectedField: 'disallowed' }],
           },
@@ -530,12 +533,14 @@ describe('CHG-098: Breaking v7 Architecture Verification Coverage & Gate 15 (@ai
         dir,
         'reports/verification-evidence.json',
         JSON.stringify({
-          schemaVersion: 'pdac-verification-evidence/v1alpha1',
-          generatedAt: '2026-12-30T00:00:00.000Z',
+          format: 'pdac-verification-evidence/v1alpha1',
+          provider: 'vitest',
+          'run-id': 'run-tsk09802',
           revision: rev,
           results: [
             {
-              id: 'EV-1',
+              'test-id': 'EV-1',
+              level: 'component',
               outcome: 'passed',
               citations: [
                 { id: 'CMP-10', digest: contentDigestFile(path.join(dir, 'specs/architecture/CMP-10.md')) },
@@ -623,7 +628,7 @@ describe('CHG-098: Breaking v7 Architecture Verification Coverage & Gate 15 (@ai
           reexports: [],
         },
       };
-      const resolved = resolveImportTargets('src/domain/svc.ts', 'typescript', '../infra/db.js', nodes as never);
+      const resolved = resolveImportTargets('src/domain/svc.ts', '../infra/db.js', nodes as never);
       expect(resolved).toContain('src/infra/db.ts');
 
       // 2. Full engine test: require(), dynamic import(), export * from, allowed-dependencies: [], stale cache
@@ -735,22 +740,26 @@ describe('CHG-098: Breaking v7 Architecture Verification Coverage & Gate 15 (@ai
         dir,
         'reports/verification-evidence.json',
         JSON.stringify({
-          schemaVersion: 'pdac-verification-evidence/v1alpha1',
-          generatedAt: '2026-12-30T00:00:00.000Z',
+          format: 'pdac-verification-evidence/v1alpha1',
+          provider: 'vitest',
+          'run-id': 'run-ev-1',
           revision: rev,
           results: [
             {
-              id: 'EV-U',
+              'test-id': 'EV-U',
+              level: 'component',
               outcome: 'passed',
               citations: [{ id: 'CMP-UNANCHORED', digest: uDigest }],
             },
             {
-              id: 'EV-A1',
+              'test-id': 'EV-A1',
+              level: 'component',
               outcome: 'passed',
               citations: [{ id: 'CMP-ANCHORED', digest: aDigest, anchor: 'ARCH-CHK-001' }],
             },
             {
-              id: 'EV-A2',
+              'test-id': 'EV-A2',
+              level: 'component',
               outcome: 'failed',
               citations: [{ id: 'CMP-ANCHORED', digest: aDigest, anchor: 'ARCH-CHK-002' }],
             },
@@ -769,12 +778,14 @@ describe('CHG-098: Breaking v7 Architecture Verification Coverage & Gate 15 (@ai
         dir,
         'reports/verification-evidence.json',
         JSON.stringify({
-          schemaVersion: 'pdac-verification-evidence/v1alpha1',
-          generatedAt: '2026-12-30T00:00:00.000Z',
+          format: 'pdac-verification-evidence/v1alpha1',
+          provider: 'vitest',
+          'run-id': 'run-ev-stale',
           revision: 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef',
           results: [
             {
-              id: 'EV-STALE',
+              'test-id': 'EV-STALE',
+              level: 'component',
               outcome: 'passed',
               citations: [{ id: 'CMP-UNANCHORED', digest: uDigest }],
             },
