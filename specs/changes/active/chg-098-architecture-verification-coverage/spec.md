@@ -36,7 +36,7 @@ citations:
     digest: sha256:80e10ef10b36a508d0142aab0da99d823a9ec2f937253d36701f1a9459e24728
     comment: Implementing architecture component.
   - id: ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS
-    digest: sha256:49b1b850cd51e0852156576adf0abeb662ffecd2825f547b9f59934b24011377
+    digest: sha256:b370719ea07c14b228eea63b700b0d7875bf117693803869c93aa82363d0a2b5
     comment: Immutable breaking v7 ADR governing Gate 15, mandatory closed schemas, B6-R2 evidence contract, and manual v6-to-v7 migration guide.
 ---
 
