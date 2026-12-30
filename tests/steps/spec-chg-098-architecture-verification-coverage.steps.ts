@@ -97,10 +97,18 @@ export function registerSteps(registry: BddStepRegistry): void {
       writeRel(
         'reports/verification-evidence.json',
         JSON.stringify({
-          schemaVersion: 'pdac-verification-evidence/v1alpha1',
-          generatedAt: '2026-12-30T00:00:00.000Z',
+          format: 'pdac-verification-evidence/v1alpha1',
+          provider: 'vitest-bdd',
+          'run-id': 'bdd-spec098-nominal',
           revision: rev,
-          results: [{ id: 'EV-SPEC-1', outcome: 'passed', citations: [{ id: 'CMP-SPEC-098', digest }] }],
+          results: [
+            {
+              'test-id': 'EV-SPEC-1',
+              level: 'component',
+              outcome: 'passed',
+              citations: [{ id: 'CMP-SPEC-098', digest }],
+            },
+          ],
         })
       );
     }

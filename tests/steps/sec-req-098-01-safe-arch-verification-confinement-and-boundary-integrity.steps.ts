@@ -41,7 +41,7 @@ export function registerSteps(registry: BddStepRegistry): void {
 
   registry.given(
     /^a repository with a confined root containing an arc42 artifact or MCP request declaring unsafe path or glob "([^"]+)" in "([^"]+)"$/,
-    (unsafeVal: string, field: string) => {
+    ([unsafeVal, field]: string[]) => {
       resetRepo('aisdlc-bdd-sec098-path-');
       activeUnsafe = unsafeVal;
       activeField = field;
@@ -144,7 +144,7 @@ export function registerSteps(registry: BddStepRegistry): void {
 
   registry.given(
     /^a repository with a "CMP-\*" artifact exercising boundary-engine hardening case "([^"]+)"$/,
-    (hardeningCase: string) => {
+    ([hardeningCase]: string[]) => {
       resetRepo('aisdlc-bdd-sec098-hard-');
       activeHardening = hardeningCase;
       writeRel('src/infra/secret.ts', 'export const s = 1;\n');
@@ -210,7 +210,7 @@ export function registerSteps(registry: BddStepRegistry): void {
 
   registry.given(
     /^an instantiated arc42 artifact or evidence report exhibiting gate-bypass payload "([^"]+)"$/,
-    (bypassVector: string) => {
+    ([bypassVector]: string[]) => {
       resetRepo('aisdlc-bdd-sec098-bypass-');
       activeField = 'bypass';
       activeBypass = bypassVector;

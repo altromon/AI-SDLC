@@ -116,6 +116,36 @@ describe('BDD Feature Execution: SentinelCore PDaC v0.3', () => {
             },
           ],
         },
+        {
+          'test-id': 'ARCH-SENTINEL-TELEMETRY-GATEWAY',
+          level: 'component',
+          outcome: 'passed',
+          citations: [
+            {
+              id: 'ARCH-RUN-SENTINEL-001',
+              digest: contentDigestFile(path.resolve(sentinelRoot, 'architecture/06_runtime_view.md')),
+            },
+            {
+              id: 'ARCH-CROSS-SENTINEL-001',
+              digest: contentDigestFile(path.resolve(sentinelRoot, 'architecture/08_security_concept.md')),
+            },
+            {
+              id: 'CMP-TELEMETRY-INGEST',
+              digest: contentDigestFile(path.resolve(sentinelRoot, 'architecture/components/CMP-TELEMETRY-INGEST.md')),
+            },
+          ],
+        },
+        {
+          'test-id': 'ARCH-SENTINEL-WEBSOCKET-BENCHMARK',
+          level: 'component',
+          outcome: 'passed',
+          citations: [
+            {
+              id: 'ADR-001-WEBSOCKET-STACK',
+              digest: contentDigestFile(path.resolve(sentinelRoot, 'architecture/09_decisions/ADR-001-WEBSOCKET-STACK.md')),
+            },
+          ],
+        },
       ],
     });
   });

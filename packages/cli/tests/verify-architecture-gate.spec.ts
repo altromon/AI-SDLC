@@ -171,7 +171,7 @@ describe('CHG-098: CLI Dedicated Gate 15 (verify architecture, verify all, check
     expect(jsonPayload.gate).toBe('architecture');
     expect(jsonPayload.exitCode).toBe(1);
 
-    printArchitectureConsole(sampleRes, false);
+    printArchitectureConsole(sampleRes);
     expect(logSpy.mock.calls.some((c) => String(c[0]).includes('Architecture Verification'))).toBe(true);
     logSpy.mockRestore();
   });

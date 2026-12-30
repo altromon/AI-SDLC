@@ -131,12 +131,14 @@ export function registerSteps(registry: BddStepRegistry): void {
       writeRel(
         'reports/verification-evidence.json',
         JSON.stringify({
-          schemaVersion: 'pdac-verification-evidence/v1alpha1',
-          generatedAt: '2026-12-30T00:00:00.000Z',
+          format: 'pdac-verification-evidence/v1alpha1',
+          provider: 'vitest-bdd',
+          'run-id': 'bdd-sb098-fail',
           revision: rev,
           results: [
             {
-              id: 'EV-MASK-A',
+              'test-id': 'EV-MASK-A',
+              level: 'component',
               outcome: 'passed',
               citations: [{ id: 'CMP-MASK', digest: maskDigest, anchor: 'CHK-A' }],
             },
@@ -164,6 +166,19 @@ export function registerSteps(registry: BddStepRegistry): void {
       assert.equal(archRes.success, false, 'Gate 15 must fail closed on architecture verification gaps');
       const codes = new Set(archRes.violations.map((v) => v.code));
       assert.ok(codes.has('MISSING_VERIFICATION_EVIDENCE'), 'Anchored CHK-A must NOT mask sibling CHK-B');
+      const missingForMask = archRes.violations.filter(
+        (v) => v.code === 'MISSING_VERIFICATION_EVIDENCE' && v.artifactId === 'CMP-MASK'
+      );
+      assert.equal(
+        missingForMask.some((v) => v.checkId === 'CHK-A'),
+        false,
+        'Anchored CHK-A with fresh passing evidence must NOT be flagged as MISSING_VERIFICATION_EVIDENCE'
+      );
+      assert.equal(
+        missingForMask.some((v) => v.checkId === 'CHK-B'),
+        true,
+        'Unverified sibling CHK-B must be flagged as MISSING_VERIFICATION_EVIDENCE'
+      );
       assert.ok(codes.has('ZERO_MATCH_SOURCE_PATHS'), 'Zero-match source-paths must fail closed');
       assert.ok(
         codes.has('FORBIDDEN_DEPENDENCY_IMPORT') || codes.has('DISALLOWED_DEPENDENCY_IMPORT'),

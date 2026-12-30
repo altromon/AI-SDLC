@@ -37,7 +37,7 @@ export function registerSteps(registry: BddStepRegistry): void {
 
   registry.given(
     /^a repository located under "([^"]+)" containing breaking v7 minimal and full arc42 artifacts across all 13 closed schemas with required verification\[\] entries and required executable CMP architecture-boundaries$/,
-    (hostPrefix: string) => {
+    ([hostPrefix]: string[]) => {
       resetRepo('aisdlc-bdd-priv098-nom-');
       activeHostPrefix = hostPrefix;
       writeRel(
@@ -63,7 +63,7 @@ export function registerSteps(registry: BddStepRegistry): void {
     }
   );
 
-  registry.when(/^"([^"]+)" executes against the repository$/, async (surface: string) => {
+  registry.when(/^"([^"]+)" executes against the repository$/, async ([surface]: string[]) => {
     if (surface === 'MCP verify_architecture') {
       const [ct, st] = InMemoryTransport.createLinkedPair();
       const server = createMcpServer({ rootDir: repoRoot, enableAuditLog: false });
@@ -96,7 +96,7 @@ export function registerSteps(registry: BddStepRegistry): void {
 
   registry.given(
     /^zero occurrences of "([^"]+)", OS usernames, Git author emails, raw "rationale" prose, or environment secrets appear in the outputs$/,
-    (hostPrefix: string) => {
+    ([hostPrefix]: string[]) => {
       assert.equal(lastPayload.includes(hostPrefix), false, `Host prefix ${activeHostPrefix} must not leak`);
       assert.equal(lastPayload.includes('PRIVATE_RATIONALE_TOKEN_DO_NOT_ECHO'), false, 'Raw rationale must not leak');
       fs.rmSync(repoRoot, { recursive: true, force: true });

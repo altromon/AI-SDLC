@@ -172,12 +172,14 @@ export function registerSteps(registry: BddStepRegistry): void {
         'reports/verification-evidence.json',
         JSON.stringify(
           {
-            schemaVersion: 'pdac-verification-evidence/v1alpha1',
-            generatedAt: '2026-12-30T00:00:00.000Z',
+            format: 'pdac-verification-evidence/v1alpha1',
+            provider: 'vitest-bdd',
+            'run-id': 'bdd-sb098-nominal',
             revision: rev,
             results: [
               {
-                id: 'EV-ARCH-NOM-1',
+                'test-id': 'EV-ARCH-NOM-1',
+                level: 'component',
                 outcome: 'passed',
                 citations: [
                   { id: 'ADR-0981-NOMINAL', digest: adrDigest, anchor: 'VER-ADR-001' },
