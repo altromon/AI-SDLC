@@ -2,7 +2,7 @@
   "format": "pdac-verification-evidence/v1alpha1",
   "provider": "vitest-bdd",
   "run-id": "chg-091-root-bdd",
-  "revision": "9bc280182907fa457c18486fc12b964fa71030d7",
+  "revision": "558a0d9d3d2044023d96d0bfc973091bdfffbbd7",
   "results": [
     {
       "test-id": "ARCH-VERIFICATION-GATE-15",
@@ -618,6 +618,17 @@
         {
           "id": "LC-OBS-RUNTIME-OBSERVABILITY-LIFECYCLE",
           "digest": "sha256:d07f9e81f071bc3b6215c44bd098bd8e6a6645099e3052aaf2f1fa58886a5602"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION",
+          "digest": "sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0"
         }
       ]
     },
@@ -1788,6 +1799,28 @@
       ]
     },
     {
+      "test-id": "BDD-SB-098-FAIL-ARCHITECTURE-VERIFICATION-GAPS",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-098-FAIL-ARCHITECTURE-VERIFICATION-GAPS",
+          "digest": "sha256:dc4c699507613f0a337b81d326c596919019d8c6c3e3ae9644cda667f7860e42"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-098-NOMINAL-ARCHITECTURE-VERIFICATION-COVERAGE",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-098-NOMINAL-ARCHITECTURE-VERIFICATION-COVERAGE",
+          "digest": "sha256:6108e749fee87c78c576444bd64108ab2e45f1a752d366a3a98457e4d0ff0c5b"
+        }
+      ]
+    },
+    {
       "test-id": "BDD-SB-OBS-FAIL-1-RUNTIME-OBSERVABILITY",
       "level": "integration",
       "outcome": "passed",
@@ -1806,6 +1839,17 @@
         {
           "id": "SB-OBS-NOMINAL-RUNTIME-OBSERVABILITY",
           "digest": "sha256:df24031c44e5cc476ae44641a413cafd991b48740800ffd8310b8bdff66a9f40"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY",
+          "digest": "sha256:3dfe6c7d274812c412e7e742cafd19f1998b39e2e4e643818d50236af976ea44"
         }
       ]
     }
