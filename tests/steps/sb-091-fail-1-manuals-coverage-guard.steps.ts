@@ -45,7 +45,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       const wsMissing = createFailGuardWorkspace('sb-091-fail-miss-', { missingManuals: true });
       const wsOmitted = createFailGuardWorkspace('sb-091-fail-omit-', { omitUc: true, omitCmp: true });
       const wsCode = createFailGuardWorkspace('sb-091-fail-code-', { omitCode: 'PRODUCT113' });
-      const wsDrift = createFailGuardWorkspace('sb-091-fail-drift-', { bumpManifestTo: '7.0.0' });
+      const wsDrift = createFailGuardWorkspace('sb-091-fail-drift-', { bumpManifestTo: '8.0.0' });
       tmpDirs.push(wsMissing, wsOmitted, wsCode, wsDrift);
       gapWorkspaceDir = wsOmitted;
     }
@@ -99,7 +99,7 @@ export function registerSteps(registry: BddStepRegistry): void {
   });
 
   registry.given('version consistency verification flags any manifest drift away from 6.0.0', () => {
-    assert.ok(driftedManifests.some((d) => d.includes('package.json') && d.includes('7.0.0')));
+    assert.ok(driftedManifests.some((d) => d.includes('package.json') && d.includes('8.0.0')));
     resetAll();
   });
 }

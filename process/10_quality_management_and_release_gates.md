@@ -1,10 +1,10 @@
-# 10. Quality Management, Coding Rules, and Release Gates (v6.0.0 / PDaC v0.3)
+# 10. Quality Management, Coding Rules, and Release Gates (v7.0.0 / PDaC v0.3)
 
 ## 1. Quality Management in AI-SDLC: Software Quality as Code
 
 The exponential speed with which AI agents generate code introduces severe risks of rapid structural degradation unless strict controls are enforced.
 
-**In the AI-SDLC v6.0.0 framework, software quality is not a subjective aspiration; it is an auditable, declarative policy enforced through deterministic tooling (`quality-policy.yaml`) and PDaC v0.3 (`v1alpha2`) verification evidence (`reports/verification-evidence.json`)**.
+**In the AI-SDLC v7.0.0 framework, software quality is not a subjective aspiration; it is an auditable, declarative policy enforced through deterministic tooling (`quality-policy.yaml`), 15 deterministic Quality Gates (including Gate 15 Architecture Verification & Component Boundaries), and PDaC v0.3 (`v1alpha2`) verification evidence (`reports/verification-evidence.json`)**.
 
 The quality model is structured into **three lines of defense**:
 1. **Coding Rules**: Prevention at design and authoring time.
@@ -70,6 +70,15 @@ The framework quantitatively evaluates all source code against industry metrics 
     ├── Principle: Inverted Dependency (requirements store no downstream links).
     ├── Mandatory Threshold: 100% compliant requirements without orphans or drift.
     └── Violation Action: IMMEDIATE MERGE / RELEASE BLOCK.
+
+ 7. ARCHITECTURE VERIFICATION & COMPONENT BOUNDARIES (DEDICATED GATE 15)
+    ├── Command: `aisdlc verify architecture` (CLI) / `verify_architecture` (MCP)
+    ├── Scope: All instantiated arc42/NAF v4 files under `architecture/`, `docs/architecture/`,
+    │   `specs/architecture/` against 13 closed Draft 2020-12 schemas.
+    ├── Enforcement: Mandatory `verification[]` (`minItems: 1`), anti-spoofing test linkage,
+    │   `B6-R2` anchored/unanchored passing evidence in `reports/verification-evidence.json`,
+    │   and fresh-disk `code-graph` executable `CMP-*` `architecture-boundaries` fitness.
+    └── Violation Action: IMMEDIATE MERGE / RELEASE BLOCK (Exit Code 1).
 ```
 
 ---

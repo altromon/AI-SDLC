@@ -183,14 +183,17 @@ AI-SDLC provides a comprehensive standardized set of Markdown templates with str
    cp templates/architecture/adr.template.md docs/architecture/09_decisions/ADR-001-CHOSEN-STACK.md
    ```
 
-3. **Deterministic Verification and Traceability**:
-   Once architecture artifacts are instantiated or edited, audit schema compliance and 360° resolution:
+3. **Deterministic Verification, Strict v7 Schemas (Gate 8), and Gate 15 (`verify architecture`)**:
+   Once architecture artifacts are instantiated or edited, audit closed v7 schema compliance, 360° traceability, and dedicated Gate 15 architecture verification:
    ```bash
-   # Validate JSON schemas for components and ADRs
+   # Gate 8: Validate all 13 closed Draft 2020-12 arc42 JSON schemas (minimal + full)
    npx aisdlc verify schemas --path docs/architecture
 
-   # Validate 360° RTM traceability (Upstream -> Midstream -> Downstream)
+   # Gate 2: Validate 360° RTM traceability (Upstream -> Midstream -> Downstream)
    npx aisdlc verify traceability
+
+   # Gate 15: Verify mandatory verification[] linkage, anchored B6-R2 evidence, and fresh-disk code-graph CMP-* boundaries
+   npx aisdlc verify architecture
    ```
 
 ---
@@ -231,3 +234,22 @@ To ensure architectural models never diverge from running software or product sp
    - Once delivery finishes successfully and passes all tests, `aisdlc sdd integrate --change <id>` automatically updates architectural building blocks in `specs/architecture/`:
      - Inserts newly implemented requirements into the `satisfies-requirements` list of each responsible component.
      - Ensures architecture continuously mirrors the verified production state of the system.
+
+---
+
+## 7. Breaking v7.0.0 Strict arc42 Schemas & Dedicated Quality Gate 15 (`ADR-098`)
+
+Starting in **AI-SDLC v7.0.0**, architecture governance is enforced fail-closed across both **Gate 8 (`aisdlc verify schemas`)** and dedicated **Gate 15 (`aisdlc verify architecture` / MCP `verify_architecture`)**:
+
+1. **All 13 Closed Draft 2020-12 arc42 Schemas (`schemas/architecture/*.schema.json`)**:
+   - Both the 3 `minimal` schemas (`introduction-and-goals`, `component`, `adr`) and the 10 `full` arc42 schemas strictly enforce `additionalProperties: false` and require `verification[]` (`minItems: 1`).
+   - Non-runtime architectural documents (e.g., Glossary or organizational constraints) declare `kind: non-executable` with a required non-blank printable `rationale`.
+   - Legacy `type: adr` is rejected with zero exemptions; ADRs MUST use canonical `type: architecture-decision-record`.
+2. **Executable `CMP-*` `architecture-boundaries` & `composite` Level-1 Rule**:
+   - Every executable component (`implementation-type` in `service | dll | function`) MUST declare `architecture-boundaries` (`source-paths` matching at least one workspace file, plus optional `allowed-dependencies` and/or `forbidden-dependencies` safe relative globs).
+   - Logical containers (`implementation-type: "composite"`) MUST declare `level: 1`; `architecture-boundaries` is optional on `composite` containers (and enforced fail-closed when present).
+3. **Dedicated Gate 15 (`aisdlc verify architecture` + MCP `verify_architecture`)**:
+   - Dynamically discovers only instantiated architecture files under `architecture/`, `docs/architecture/`, and `specs/architecture/` (so `minimal` repositories are not penalized for uninstantiated `full` sections).
+   - Verifies anti-spoofing test linkage (`verified-by-tests` and workspace token-boundary ID references), exact `B6-R2` passing evidence in `reports/verification-evidence.json` (anchored citations never mask sibling checks on the same document), and fresh-disk uncached `code-graph` component boundary fitness (failing closed on `MAX_INDEX_FILES` truncation, parent-relative `../` imports, `reexports`, `require()`, dynamic `import()`, and `allowed-dependencies: []`).
+4. **Manual v6 → v7 Migration**:
+   - External v6.x repositories upgrading to `v7.0.0` follow the 5-step manual migration checklist in [`specs/architecture/ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS.md`](../specs/architecture/ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS.md).

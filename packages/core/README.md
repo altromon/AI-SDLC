@@ -1,6 +1,6 @@
 # @aisdlc/core
 
-Core library for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework focused on **PDaC v0.3 (`v1alpha2`)**, engineering governance, traceability, quality gates, operational manuals, and controlled AI-assisted software delivery.
+Core library for **AI-SDLC v7.0.0**, an AI-native Software Development Lifecycle framework focused on **PDaC v0.3 (`v1alpha2`)**, 13 closed arc42/NAF v4 schemas with Gate 15 architecture verification, engineering governance, traceability, 15 quality gates, operational manuals, and controlled AI-assisted software delivery.
 
 📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC)
 
@@ -135,6 +135,7 @@ This separation allows the core functionality to be reused by different interfac
 | **Duplicate Requirements Detection** | Tokenizes and computes lexical similarity (Jaccard $\ge 85\%$), duplicate hashes, and BDD scenario collisions before code authoring. | `verifyArtifactDuplicates`, `calculateJaccardSimilarity`, `generateDuplicatesReportMarkdown` |
 | **Operational Manuals Verification** | Scans `manuals/` (`MAN-USER-AISDLC`, `MAN-PROD-AISDLC`) and enforces 100% coverage of `JRN-*`, `UC-*`, `CMP-*`, and `SEC-ENC-*` in strict mode. | `verifyManuals`, `scanManualsInWorkspace` |
 | **Mutation Testing Gate (Gate 14)** | Evaluates mutation testing scores (`AISDLC007`) across TypeScript/JS, .NET, Python, and Go against `quality-policy.yaml`. | `verifyMutationGate`, `detectMutationEngineTargets` |
+| **Architecture Verification Gate (Gate 15)** | Validates instantiated arc42/NAF v4 artifacts across all 13 closed schemas, mandatory `verification[]` linkage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness. | `verifyArchitectureCoverage`, `evaluateComponentBoundaries`, `evaluateArchitectureVerificationEntries` |
 | **BDD Gherkin Synchronization** | Extracts ````gherkin```` blocks from Markdown specifications and synchronizes them to standalone executable `.feature` files under `tests/features/`. | `extractGherkinFeatures`, `checkGherkinInSync`, `extractGherkinBlock` |
 
 ### 4. Security & Software Supply Chain (SCA / SAST)
@@ -171,7 +172,7 @@ This separation allows the core functionality to be reused by different interfac
 
 | Capability | Description | Primary Exports |
 | --- | --- | --- |
-| **AI-SDLC Project Bootstrapping** | Configures policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), all 45 schemas (`schemas/`), 67 templates (`templates/`), arc42 architecture templates, CI workflows, and AI agent rules (10 specialized agents + 9 playbook skills). Injects standard npm scripts into consumer `package.json`. | `initProject`, `resolveAgentTargets`, `collectAgentFiles` |
+| **AI-SDLC Project Bootstrapping** | Configures policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), all 55 schemas (`schemas/`, including 13 closed arc42 schemas), 67 templates (`templates/`), arc42 architecture templates, CI workflows, and AI agent rules (10 specialized agents + 9 playbook skills). Injects standard npm scripts (including `verify:architecture`) into consumer `package.json`. | `initProject`, `resolveAgentTargets`, `collectAgentFiles` |
 | **Canonical Starter Templates & Schemas** | Pre-bundled, typed constants for Draft 2020-12 JSON schemas and starter templates (Product, Security, Privacy, Safety, Manuals, Compliance, SDD, CI/CD). Provides automatic in-memory fallback during schema validation. | `STARTER_BASE_TEMPLATES`, `STARTER_SCHEMAS`, `STARTER_SCHEMAS_MAP`, `STARTER_QUALITY_POLICY`, `STARTER_LICENSE_POLICY`, `STARTER_PRIVACY_POLICY`, `STARTER_PULL_REQUEST_TEMPLATE`, `STARTER_GITHUB_PULL_REQUEST_TEMPLATE` |
 | **Universal MCP Scaffolding** | Pre-bundled Model Context Protocol server configuration files for immediate IDE integration without manual setup. | `STARTER_CURSOR_MCP`, `STARTER_ANTIGRAVITY_MCP`, `STARTER_VSCODE_MCP` |
 | **Multi-Provider CI/CD Pipelines** | Production-ready pipeline definitions using `npx @aisdlc/cli` across GitHub Actions (including automated PR KPI aggregation), GitLab CI, Azure DevOps, and Bitbucket Pipelines. | `STARTER_GITHUB_CI`, `STARTER_GITHUB_SDD_INTEGRATE`, `STARTER_GITHUB_PR_KPI`, `STARTER_GITHUB_DEPLOY_DASHBOARD`, `STARTER_GITLAB_CI`, `STARTER_AZURE_PIPELINES`, `STARTER_BITBUCKET_PIPELINES` |

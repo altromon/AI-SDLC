@@ -37,7 +37,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: "pnpm run typecheck && pnpm test -- packages/core/tests/schemas-coverage.spec.ts packages/core/tests/architecture-templates.spec.ts packages/core/tests/verifiers-schemas-discovery-paths.spec.ts"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-098-02
     title: Implement Hardened architecture-verification.ts Engine, Parent-Relative Code-Graph Import Resolver, Fresh-Disk Boundary Fitness, and Anti-Spoofing Linkage
@@ -68,7 +68,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: "pnpm run typecheck && pnpm test -- packages/core/tests/architecture-verification.spec.ts packages/core/tests/code-graph-service.spec.ts packages/core/tests/code-graph-effectiveness.spec.ts"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-098-03
     title: Expose Dedicated Gate 15 (CLI verify architecture, verify all Gate 15, MCP verify_architecture) and B6-R2 Unanchored-Only Evidence Target Resolution
@@ -97,7 +97,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: "pnpm run typecheck && pnpm test -- packages/cli/tests/verify-cli-orchestration.spec.ts packages/cli/tests/verify-commands.spec.ts packages/cli/tests/verify-json.spec.ts packages/cli/tests/verify-async-skills-paths.spec.ts packages/mcp/tests/mcp-server.spec.ts packages/mcp/tests/m2-tools-gates.spec.ts packages/mcp/tests/m2-tools-registrars.spec.ts packages/mcp/tests/m2-tools-security.spec.ts"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-098-04
     title: Self-Dogfood v7 Architecture Migration Across Repo, ADR-098, Sentinel-Core Example, BDD Steps, and Affected Test Fixtures
@@ -119,7 +119,7 @@ tasks:
       method: quality-gate
       command-or-criteria: "pnpm test -- packages/core/tests/m3-init.spec.ts packages/core/tests/schemas-scribe.spec.ts packages/core/tests/init-full-scaffolding.spec.ts packages/core/tests/schemas-coverage.spec.ts packages/cli/tests/standalone-project.spec.ts packages/cli/tests/verify-json.spec.ts packages/cli/tests/verify-async-skills-paths.spec.ts packages/mcp/tests/mcp-server.spec.ts packages/mcp/tests/m2-tools-gates.spec.ts packages/mcp/tests/m2-tools-registrars.spec.ts && pnpm run test:bdd && pnpm run verify:architecture && pnpm run verify:all && pnpm run verify:example"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-098-05
     title: Synchronize 5-IDE Specialist Agent Directives for Breaking v7 Architecture Verification and Dedicated Gate 15
@@ -141,7 +141,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: "pnpm run sync:agents && pnpm test -- packages/core/tests/agent-native-configs-drift.spec.ts packages/core/tests/init-agents.spec.ts"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-098-06
     title: Update GitHub Page, SEO/LLM Docs, Zensical Docs, Package READMEs, Manuals, and Process Documentation for v7.0.0 Gate 15
@@ -162,7 +162,7 @@ tasks:
       method: quality-gate
       command-or-criteria: "pnpm test -- packages/core/tests/manual-schemas.spec.ts packages/core/tests/chg-091-manuals-and-site.spec.ts && pnpm run site:generate && pnpm run docs:stage && pnpm run check:fix && pnpm run typecheck && pnpm test && pnpm run verify:quality && pnpm run verify:architecture && pnpm run verify:all"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 supersedes: null
 superseded-by: null
 ---

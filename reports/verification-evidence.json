@@ -2,8 +2,163 @@
   "format": "pdac-verification-evidence/v1alpha1",
   "provider": "vitest-bdd",
   "run-id": "chg-091-root-bdd",
-  "revision": "e9a3e07bf0fac943d317d81eba2bb1efc6ffd091",
+  "revision": "9bc280182907fa457c18486fc12b964fa71030d7",
   "results": [
+    {
+      "test-id": "ARCH-VERIFICATION-GATE-15",
+      "level": "component",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "ADR-081-YAML-FRONTMATTER-CITATIONS",
+          "digest": "sha256:21dd49f66056491456d0f8c7172dfdeb956a0a4287ca6435ebb3483de30f99ce"
+        },
+        {
+          "id": "ADR-083-PDAC-V03-DETERMINISTIC-CORE",
+          "digest": "sha256:89f9c04aa874c1ccdd7a6df92e5a8bdb4d7b2002bd994f0d0d95c458499d03c8"
+        },
+        {
+          "id": "ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE",
+          "digest": "sha256:5521a7ca2e41352ebebdaccef6ae69c0ea669d3bc06fa14f5db518cecbdceb8a"
+        },
+        {
+          "id": "ADR-085-01-SDD-GRAPH-MCP-MIGRATE-V5-AND-AGENTS-SYNC",
+          "digest": "sha256:ffce7fd42b30c7d1cf9bb4ec077feb7350b9c0e7ac021fbac56b7dc5df397fa5"
+        },
+        {
+          "id": "ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS",
+          "digest": "sha256:05a95968a934b4077b1512ce761d42cfe389607b07dbe163b2b447a464759618"
+        },
+        {
+          "id": "CMP-051-REGULATORY-COMPLIANCE-ENGINE",
+          "digest": "sha256:76af7132f8a4eb608bb1a6e77167cced08731d0ef8f08fc8d1e1ba052799877f"
+        },
+        {
+          "id": "CMP-052-DOCTOR-ENGINE",
+          "digest": "sha256:502177f50644a68307063dcc499fb50556c18f490a3d65bdf154b48229dccd3c"
+        },
+        {
+          "id": "CMP-053-MIGRATE-ENGINE",
+          "digest": "sha256:aecfe0f55da17086dad25153b5a817a4e93ecd2e861c28117c104ad0dd1ade85"
+        },
+        {
+          "id": "CMP-054-SCA-LICENSE-RESOLUTION",
+          "digest": "sha256:440790a9980fa57143e0dce6d92db2a308423fa67e69158c3930355ac2be6290"
+        },
+        {
+          "id": "CMP-057-SARIF-SAST-INGESTION",
+          "digest": "sha256:1dd1ce0a9f3f6c5e667ce28494348566fb27ab70552b44d875b273d86b487978"
+        },
+        {
+          "id": "CMP-058-POLYGLOT-PII-LOGGING",
+          "digest": "sha256:fd72d8ca1ab427ae6eeae3d7cd6317a5c7bd0667986327e4e4da42338f93a703"
+        },
+        {
+          "id": "CMP-059-POLYGLOT-CLI-ORCHESTRATION",
+          "digest": "sha256:facd7209c17b7d8489d9adc91ed08d9c042f430d8f8e393155cfa9f61754927f"
+        },
+        {
+          "id": "CMP-060-DOCTOR-SECURITY-TOOLS",
+          "digest": "sha256:a5e6f69ab7fa18b95d123d7d3ca405b135ed2e875a0472f7a844e36aca7d7f51"
+        },
+        {
+          "id": "CMP-063-UI-E2E-MODALITY-GATE",
+          "digest": "sha256:35ce272b3078c2ba1f64802f786467eba730769462430d6c3c499d1b06805f5f"
+        },
+        {
+          "id": "CMP-064-REASONING-EFFORT-TRAILER",
+          "digest": "sha256:a227ba82dbde792349a1ec25dd4ef73ff17e81df775d3b5e85fe3fe7d0b00b63"
+        },
+        {
+          "id": "CMP-065-CODE-GRAPH-CONTEXT-ENGINE",
+          "digest": "sha256:a95789d036558aeb8fef76df16c8d39f2307c330f1e73f0d8b7ba13bd7540c17"
+        },
+        {
+          "id": "CMP-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY",
+          "digest": "sha256:3ca3dcaaa07a95e91cd4674340e002c1b7cfc4923f0f72462b8043b9f52ead55"
+        },
+        {
+          "id": "CMP-068-LANGUAGE-AGNOSTIC-TEST-STACK",
+          "digest": "sha256:e7852497e0f1c0e3f4dca32f3b115ba42fdd22855b6f8ccc29d364ecd4d2b1e7"
+        },
+        {
+          "id": "CMP-069-LANGUAGE-AGNOSTIC-CODING-RULES",
+          "digest": "sha256:08e809f41307aaaec487cfd056c084a92a348b2bcba97aff2563bff621d4cfb8"
+        },
+        {
+          "id": "CMP-070-BDD-STEP-LANGUAGE-SYNC",
+          "digest": "sha256:e7697613a33fbfed911f5b08d4cdaca7c10054276a37681c190fcb4d118bb040"
+        },
+        {
+          "id": "CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX",
+          "digest": "sha256:e784249ca7489e1377ccf79e39240164f4c7e7ac294a344651b6979fe9bdbff9"
+        },
+        {
+          "id": "CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP",
+          "digest": "sha256:ca65d888c23fbe78f52f70f4c88c3ea884cf39af1459fbe6e4de111a73c33d88"
+        },
+        {
+          "id": "CMP-073-EXECUTABLE-STRICT-CODING-RULES",
+          "digest": "sha256:7584e762c7131a675eeaf0fda2a1f10a948feea5f655d812e5eb88cdc636247d"
+        },
+        {
+          "id": "CMP-074-POLYGLOT-LINTER-VERIFY-ALL",
+          "digest": "sha256:9f8c17908f3a1a0bd3ad2bea2905afb9368adbd0ee030db9c855275a5c25647d"
+        },
+        {
+          "id": "CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS",
+          "digest": "sha256:28553ea820a31dbc8267a93127aae88c057d9665096cee0a3707f72fdce33c95"
+        },
+        {
+          "id": "CMP-076-GHERKIN-RESOLVER-MCP-PARITY",
+          "digest": "sha256:dd9b93d98826995d0bbe99b460b3a4a30f75fbc7fdec37fc5156bb825acfe500"
+        },
+        {
+          "id": "CMP-077-POLYGLOT-VERIFY-PARITY",
+          "digest": "sha256:e277e55d73d929a85bb2533adb7a001eefc199bd46b121f2212e19fba968deb8"
+        },
+        {
+          "id": "CMP-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS",
+          "digest": "sha256:39a1f3964e2ff3128a2e97e4b514f6ed05ac6799e11cf0fe8a667a0a62466fe0"
+        },
+        {
+          "id": "CMP-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS",
+          "digest": "sha256:9c6f9c04771862821364600a302e255d25c4a11fef56964a744b7afe40ba1924"
+        },
+        {
+          "id": "CMP-081-UNIFY-YAML-FRONTMATTER-CITATIONS",
+          "digest": "sha256:8f3003cf93e81ba7866b30b16dfb7f82439f899e492528f577a111e79a65e379"
+        },
+        {
+          "id": "CMP-083-PDAC-V03-ENGINE",
+          "digest": "sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd"
+        },
+        {
+          "id": "CMP-095-OUTPUT-TOKEN-OPTIMIZATION",
+          "digest": "sha256:944817c08f433221961dcf3d4ba45670f9f134629a2f080daa36bc5739ace0a0"
+        },
+        {
+          "id": "CMP-096-POLYGLOT-INDIRECT-COVERAGE",
+          "digest": "sha256:536ed841917d8d27b2c5c1decee048011d0a5942c1c7df3550a0e36e1aad63e7"
+        },
+        {
+          "id": "CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS",
+          "digest": "sha256:510ad53a4197625478b4f49b9de5438dc76a46363cc6f11f8b5d2575d373683a"
+        },
+        {
+          "id": "CMP-CLI",
+          "digest": "sha256:c4489e32cbc5f5421136f3ab3e428f6b11861b4cc80c25aac3a415725c6f5dda"
+        },
+        {
+          "id": "CMP-CORE",
+          "digest": "sha256:ace5238f9ccfd407ec7034323fa35af89a6553148982e5598911da14bb4c80ab"
+        },
+        {
+          "id": "CMP-MCP-SERVER",
+          "digest": "sha256:c9a90ade0774a8df7c284588e63525d3cae99e7789439c0625273a94e04fae74"
+        }
+      ]
+    },
     {
       "test-id": "BDD-FR-084-01-SB-LC-GHERKIN-COMPILER",
       "level": "integration",
@@ -1589,6 +1744,50 @@
       ]
     },
     {
+      "test-id": "BDD-SB-095-FAIL-1-UNSCOPED-OR-BLOATED-ARTIFACTS",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-095-FAIL-1-UNSCOPED-OR-BLOATED-ARTIFACTS",
+          "digest": "sha256:def291d27443255886a3a50c7b53c3360b0434cce32c9a7c7c52356658dd37a3"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-095-NOMINAL-OUTPUT-TOKEN-OPTIMIZATION",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-095-NOMINAL-OUTPUT-TOKEN-OPTIMIZATION",
+          "digest": "sha256:7c3027d42e8bc33088566e3fe99ad30e1aed4f94861d6619d5485d6fdc681fda"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-097-FAIL-1-UNMATCHED-TARGET-AND-ROOT-DIAGNOSTICS",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-097-FAIL-1-UNMATCHED-TARGET-AND-ROOT-DIAGNOSTICS",
+          "digest": "sha256:65bb998afae0c79d280648cf0c5ff4271583892039d38376ed53d11c1c4dab53"
+        }
+      ]
+    },
+    {
+      "test-id": "BDD-SB-097-NOMINAL-CODE-GRAPH-SEARCH-EFFECTIVENESS",
+      "level": "integration",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "SB-097-NOMINAL-CODE-GRAPH-SEARCH-EFFECTIVENESS",
+          "digest": "sha256:6521fd0f16fbdb5642b4fc398a6aba837ba837d56c8ff71ec55586410007680c"
+        }
+      ]
+    },
+    {
       "test-id": "BDD-SB-OBS-FAIL-1-RUNTIME-OBSERVABILITY",
       "level": "integration",
       "outcome": "passed",
@@ -1607,161 +1806,6 @@
         {
           "id": "SB-OBS-NOMINAL-RUNTIME-OBSERVABILITY",
           "digest": "sha256:df24031c44e5cc476ae44641a413cafd991b48740800ffd8310b8bdff66a9f40"
-        }
-      ]
-    },
-    {
-      "test-id": "ARCH-VERIFICATION-GATE-15",
-      "level": "component",
-      "outcome": "passed",
-      "citations": [
-        {
-          "id": "CMP-051-REGULATORY-COMPLIANCE-ENGINE",
-          "digest": "sha256:76af7132f8a4eb608bb1a6e77167cced08731d0ef8f08fc8d1e1ba052799877f"
-        },
-        {
-          "id": "CMP-052-DOCTOR-ENGINE",
-          "digest": "sha256:502177f50644a68307063dcc499fb50556c18f490a3d65bdf154b48229dccd3c"
-        },
-        {
-          "id": "CMP-053-MIGRATE-ENGINE",
-          "digest": "sha256:aecfe0f55da17086dad25153b5a817a4e93ecd2e861c28117c104ad0dd1ade85"
-        },
-        {
-          "id": "CMP-054-SCA-LICENSE-RESOLUTION",
-          "digest": "sha256:440790a9980fa57143e0dce6d92db2a308423fa67e69158c3930355ac2be6290"
-        },
-        {
-          "id": "CMP-057-SARIF-SAST-INGESTION",
-          "digest": "sha256:1dd1ce0a9f3f6c5e667ce28494348566fb27ab70552b44d875b273d86b487978"
-        },
-        {
-          "id": "CMP-058-POLYGLOT-PII-LOGGING",
-          "digest": "sha256:fd72d8ca1ab427ae6eeae3d7cd6317a5c7bd0667986327e4e4da42338f93a703"
-        },
-        {
-          "id": "CMP-059-POLYGLOT-CLI-ORCHESTRATION",
-          "digest": "sha256:facd7209c17b7d8489d9adc91ed08d9c042f430d8f8e393155cfa9f61754927f"
-        },
-        {
-          "id": "CMP-060-DOCTOR-SECURITY-TOOLS",
-          "digest": "sha256:a5e6f69ab7fa18b95d123d7d3ca405b135ed2e875a0472f7a844e36aca7d7f51"
-        },
-        {
-          "id": "CMP-065-CODE-GRAPH-CONTEXT-ENGINE",
-          "digest": "sha256:a95789d036558aeb8fef76df16c8d39f2307c330f1e73f0d8b7ba13bd7540c17"
-        },
-        {
-          "id": "CMP-CLI",
-          "digest": "sha256:c4489e32cbc5f5421136f3ab3e428f6b11861b4cc80c25aac3a415725c6f5dda"
-        },
-        {
-          "id": "CMP-CORE",
-          "digest": "sha256:ace5238f9ccfd407ec7034323fa35af89a6553148982e5598911da14bb4c80ab"
-        },
-        {
-          "id": "CMP-MCP-SERVER",
-          "digest": "sha256:c9a90ade0774a8df7c284588e63525d3cae99e7789439c0625273a94e04fae74"
-        },
-        {
-          "id": "ADR-085-01-SDD-GRAPH-MCP-MIGRATE-V5-AND-AGENTS-SYNC",
-          "digest": "sha256:ffce7fd42b30c7d1cf9bb4ec077feb7350b9c0e7ac021fbac56b7dc5df397fa5"
-        },
-        {
-          "id": "ADR-081-YAML-FRONTMATTER-CITATIONS",
-          "digest": "sha256:21dd49f66056491456d0f8c7172dfdeb956a0a4287ca6435ebb3483de30f99ce"
-        },
-        {
-          "id": "ADR-083-PDAC-V03-DETERMINISTIC-CORE",
-          "digest": "sha256:89f9c04aa874c1ccdd7a6df92e5a8bdb4d7b2002bd994f0d0d95c458499d03c8"
-        },
-        {
-          "id": "ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE",
-          "digest": "sha256:5521a7ca2e41352ebebdaccef6ae69c0ea669d3bc06fa14f5db518cecbdceb8a"
-        },
-        {
-          "id": "ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS",
-          "digest": "sha256:05a95968a934b4077b1512ce761d42cfe389607b07dbe163b2b447a464759618"
-        },
-        {
-          "id": "CMP-063-UI-E2E-MODALITY-GATE",
-          "digest": "sha256:35ce272b3078c2ba1f64802f786467eba730769462430d6c3c499d1b06805f5f"
-        },
-        {
-          "id": "CMP-064-REASONING-EFFORT-TRAILER",
-          "digest": "sha256:a227ba82dbde792349a1ec25dd4ef73ff17e81df775d3b5e85fe3fe7d0b00b63"
-        },
-        {
-          "id": "CMP-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY",
-          "digest": "sha256:3ca3dcaaa07a95e91cd4674340e002c1b7cfc4923f0f72462b8043b9f52ead55"
-        },
-        {
-          "id": "CMP-068-LANGUAGE-AGNOSTIC-TEST-STACK",
-          "digest": "sha256:e7852497e0f1c0e3f4dca32f3b115ba42fdd22855b6f8ccc29d364ecd4d2b1e7"
-        },
-        {
-          "id": "CMP-069-LANGUAGE-AGNOSTIC-CODING-RULES",
-          "digest": "sha256:08e809f41307aaaec487cfd056c084a92a348b2bcba97aff2563bff621d4cfb8"
-        },
-        {
-          "id": "CMP-070-BDD-STEP-LANGUAGE-SYNC",
-          "digest": "sha256:e7697613a33fbfed911f5b08d4cdaca7c10054276a37681c190fcb4d118bb040"
-        },
-        {
-          "id": "CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX",
-          "digest": "sha256:e784249ca7489e1377ccf79e39240164f4c7e7ac294a344651b6979fe9bdbff9"
-        },
-        {
-          "id": "CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP",
-          "digest": "sha256:ca65d888c23fbe78f52f70f4c88c3ea884cf39af1459fbe6e4de111a73c33d88"
-        },
-        {
-          "id": "CMP-073-EXECUTABLE-STRICT-CODING-RULES",
-          "digest": "sha256:7584e762c7131a675eeaf0fda2a1f10a948feea5f655d812e5eb88cdc636247d"
-        },
-        {
-          "id": "CMP-074-POLYGLOT-LINTER-VERIFY-ALL",
-          "digest": "sha256:9f8c17908f3a1a0bd3ad2bea2905afb9368adbd0ee030db9c855275a5c25647d"
-        },
-        {
-          "id": "CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS",
-          "digest": "sha256:28553ea820a31dbc8267a93127aae88c057d9665096cee0a3707f72fdce33c95"
-        },
-        {
-          "id": "CMP-076-GHERKIN-RESOLVER-MCP-PARITY",
-          "digest": "sha256:dd9b93d98826995d0bbe99b460b3a4a30f75fbc7fdec37fc5156bb825acfe500"
-        },
-        {
-          "id": "CMP-077-POLYGLOT-VERIFY-PARITY",
-          "digest": "sha256:e277e55d73d929a85bb2533adb7a001eefc199bd46b121f2212e19fba968deb8"
-        },
-        {
-          "id": "CMP-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS",
-          "digest": "sha256:39a1f3964e2ff3128a2e97e4b514f6ed05ac6799e11cf0fe8a667a0a62466fe0"
-        },
-        {
-          "id": "CMP-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS",
-          "digest": "sha256:9c6f9c04771862821364600a302e255d25c4a11fef56964a744b7afe40ba1924"
-        },
-        {
-          "id": "CMP-081-UNIFY-YAML-FRONTMATTER-CITATIONS",
-          "digest": "sha256:8f3003cf93e81ba7866b30b16dfb7f82439f899e492528f577a111e79a65e379"
-        },
-        {
-          "id": "CMP-083-PDAC-V03-ENGINE",
-          "digest": "sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd"
-        },
-        {
-          "id": "CMP-095-OUTPUT-TOKEN-OPTIMIZATION",
-          "digest": "sha256:944817c08f433221961dcf3d4ba45670f9f134629a2f080daa36bc5739ace0a0"
-        },
-        {
-          "id": "CMP-096-POLYGLOT-INDIRECT-COVERAGE",
-          "digest": "sha256:536ed841917d8d27b2c5c1decee048011d0a5942c1c7df3550a0e36e1aad63e7"
-        },
-        {
-          "id": "CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS",
-          "digest": "sha256:510ad53a4197625478b4f49b9de5438dc76a46363cc6f11f8b5d2575d373683a"
         }
       ]
     }

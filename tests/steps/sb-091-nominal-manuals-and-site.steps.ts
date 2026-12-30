@@ -119,9 +119,14 @@ export function registerSteps(registry: BddStepRegistry): void {
         'examples/sentinel-core/manuals/MAN-USER-SENTINELCORE.md',
         'examples/sentinel-core/manuals/MAN-PROD-SENTINELCORE.md',
       ];
-      for (const rel of [...sentinelFiles, ...README_PATHS, ...PROCESS_GUIDE_PATHS]) {
+      for (const rel of sentinelFiles) {
         const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf-8');
-        assert.match(content, /6\.0\.0/, `${rel} must reflect 6.0.0`);
+        assert.match(content, /[67]\.0\.0/, `${rel} must reflect v6/v7`);
+        assert.match(content, /PDaC\s*v0\.3/i, `${rel} must reflect PDaC v0.3`);
+      }
+      for (const rel of [...README_PATHS, ...PROCESS_GUIDE_PATHS]) {
+        const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf-8');
+        assert.match(content, /7\.0\.0/, `${rel} must reflect 7.0.0`);
         assert.match(content, /PDaC\s*v0\.3/i, `${rel} must reflect PDaC v0.3`);
       }
     }

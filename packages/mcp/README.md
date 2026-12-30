@@ -1,6 +1,6 @@
 # @aisdlc/mcp
 
-MCP integration for **AI-SDLC v6.0.0**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 14 deterministic Quality Gates to be exposed through the Model Context Protocol.
+MCP integration for **AI-SDLC v7.0.0**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, 13 closed arc42/NAF v4 schemas with Gate 15 architecture verification, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 15 deterministic Quality Gates to be exposed through the Model Context Protocol.
 
 📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/mcp)](https://www.npmjs.com/package/@aisdlc/mcp)
 
@@ -107,7 +107,7 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 
 ## Available MCP Tools
 
-`@aisdlc/mcp` provides 33 deterministic tools divided into 4 functional categories:
+`@aisdlc/mcp` provides 34 deterministic tools divided into 4 functional categories:
 
 ### 1. Workflow & Scaffolding Tools (Consolidated Entrypoints)
 
@@ -115,7 +115,7 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 | --- | --- | --- |
 | `new` | Initializes a new project or configures AI-SDLC governance and structure in an existing repository (policies, templates, hooks, and optional CI). | `targetDir` *(string)*, `ci` *(enum: github, gitlab, azure, bitbucket)*, `dryRun` *(boolean)*, `agents` *(string)*, `architecture` *(enum: minimal, full, complete, none)* |
 | `migrate` | Safely upgrades schemas, templates, policies, and skills with backup and policy-ratchet protection. | `root` *(string)*, `dryRun` *(boolean)* |
-| `verify` | Executes deterministic AI-SDLC Quality Gates (all 14 gates in `full` profile, or essential gates [quality, security, licenses] in `lite` profile) in a consolidated run and returns overall repository health. | `root` *(string)*, `profile` *(enum: full, lite)* |
+| `verify` | Executes deterministic AI-SDLC Quality Gates (all 15 gates including Gate 15 architecture verification in `full` profile, or essential gates [quality, security, licenses] in `lite` profile) in a consolidated run and returns overall repository health. | `root` *(string)*, `profile` *(enum: full, lite)* |
 | `report` | Generates all AI-SDLC reports combined: interactive web dashboard with PDaC v0.3 graph (HTML) and formal code quality report (Markdown). | `root` *(string)*, `dashboardOutput` *(string)*, `qualityPolicy` *(string)* |
 | `doctor` | Diagnoses AI-SDLC environment health, Git hooks, and security/analysis binaries. | `root` *(string)* |
 
@@ -151,6 +151,7 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 | `verify_pdac` | Audits the PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`) graph and deterministically verifies the absence of cryptographic drift in citations. | `root` *(string)*, `autoSync` *(boolean)* |
 | `verify_gherkin` | Verifies `.feature` files match specification Gherkin scenarios with identical SHA-256 digests. | `root` *(string)* |
 | `verify_skills` | Audits `.agent/skills/` integrity and skill execution evidence. | `root` *(string)*, `skill` *(string)* |
+| `verify_architecture` | Gate 15: Audits instantiated arc42/NAF v4 artifacts (`verification[]` coverage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness) under strict workspace confinement. | `root` *(string)* |
 
 ### 4. Reporting & Telemetry Tools
 

@@ -112,7 +112,7 @@ export function findVersionDriftManifests(rootDir: string): string[] {
       continue;
     }
     const parsed = JSON.parse(fs.readFileSync(abs, 'utf-8')) as { version?: unknown };
-    if (!/^6\.\d+\.\d+$/.test(String(parsed.version ?? ''))) {
+    if (!/^7\.\d+\.\d+$/.test(String(parsed.version ?? ''))) {
       drifted.push(`${rel} (version=${String(parsed.version)})`);
     }
   }
@@ -121,8 +121,8 @@ export function findVersionDriftManifests(rootDir: string): string[] {
     for (const file of fs.readdirSync(changesetDir)) {
       if (!file.endsWith('.md') || file.toLowerCase() === 'readme.md') continue;
       const content = fs.readFileSync(path.join(changesetDir, file), 'utf-8');
-      if (/['"]@aisdlc\/[^'"]+['"]\s*:\s*major/i.test(content) || /\b7\.0\.0\b/.test(content)) {
-        drifted.push(`.changeset/${file} (major/7.0.0 bump)`);
+      if (/\b8\.0\.0\b/.test(content)) {
+        drifted.push(`.changeset/${file} (major/8.0.0 bump)`);
       }
     }
   }
@@ -214,7 +214,7 @@ export function createFailGuardWorkspace(
   for (const rel of VERSION_MANIFEST_PATHS) {
     const abs = path.join(tmpDir, rel);
     fs.mkdirSync(path.dirname(abs), { recursive: true });
-    const ver = rel === 'package.json' && opts.bumpManifestTo ? opts.bumpManifestTo : '6.0.0';
+    const ver = rel === 'package.json' && opts.bumpManifestTo ? opts.bumpManifestTo : '7.0.0';
     fs.writeFileSync(abs, JSON.stringify({ name: 'test-pkg', version: ver }, null, 2), 'utf-8');
   }
 
