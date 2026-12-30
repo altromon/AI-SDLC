@@ -47,5 +47,5 @@ citations:
     digest: sha256:712112abd67def3509749804779698abd4dac6ce3a9b70dee530f057f3dfba31
     comment: MCP server adapter documented across READMEs and operational manuals
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:bf28d50e9d044b04c737566d61df739c5fc724a7fcaeb42262c323119ac8a7b7
+    digest: sha256:dc96929057dcbbbd750a2ad80b3aad08973accc1ff4870acd614bda8bb984246
     comment: PDaC v0.3 engine component owning PRODUCT001-113 and AISDLC001-008 diagnostic codes and TERM/LC/SB/CON graph nodes

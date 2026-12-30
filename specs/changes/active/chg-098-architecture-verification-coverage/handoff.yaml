@@ -1,0 +1,52 @@
+id: HOF-CHG-098-ARCHITECTURE-VERIFICATION-COVERAGE
+type: handoff
+title: Canonical Product Handoff for Architecture Verification Coverage (Minimal and Full arc42)
+changeId: CHG-098-ARCHITECTURE-VERIFICATION-COVERAGE
+version: 1.0.0
+createdAt: '2026-12-30T00:38:50.320Z'
+subgraph:
+  requirements:
+    - FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
+  useCases:
+    - UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
+  domainTerms:
+    - TERM-098-ARCHITECTURE-VERIFICATION-COVERAGE
+  domainLifecycles:
+    - LC-098-ARCHITECTURE-VERIFICATION-LIFECYCLE
+  structuredBehaviours:
+    - SB-098-NOMINAL-ARCHITECTURE-VERIFICATION-COVERAGE
+    - SB-098-FAIL-ARCHITECTURE-VERIFICATION-GAPS
+  securityRequirements:
+    - SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
+  abuseCases:
+    - ABUSE-098-01-ARCH-VERIFICATION-PATH-ESCAPE-REDOS-AND-GATE-BYPASS
+  privacyRequirements:
+    - PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
+  dataAssets:
+    - DATA-ASSET-083-01-PDAC-OPERATOR-IDENTIFIERS
+    - DATA-ASSET-084-01-BDD-COMPILER-EVIDENCE-OPERATOR-IDENTIFIERS
+  privacyRopa:
+    - PRIV-ROPA-083-01-PDAC-OPERATOR-IDENTIFIER-MINIMIZATION
+    - PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION
+citations:
+  - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
+    digest: sha256:d73577b136fc2c15202553f00c3e7205759eaf3f4412d0e11c23cafc88850291
+    comment: Primary use case (1 UC-* = 1 CHG-*).
+  - id: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
+    digest: sha256:2a25854e19ca202d569b9f9b993caf371c3984fb584a2b924d7b693e11c5b92c
+    comment: Functional requirement for minimal and full arc42 verification coverage.
+  - id: SB-098-NOMINAL-ARCHITECTURE-VERIFICATION-COVERAGE
+    digest: sha256:75718e15d89424a1ec806a2e56fd73ec82fe7a071b30ae4107b0da501a28fde8
+    comment: Nominal architecture verification coverage structured behaviour.
+  - id: SB-098-FAIL-ARCHITECTURE-VERIFICATION-GAPS
+    digest: sha256:d3ae04e8d7f5b58795fcfa4cac3c7e30cd14c3aa3c5717b2a66397157f9ea37e
+    comment: Fail-closed architecture verification gaps structured behaviour.
+  - id: SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
+    digest: sha256:140fe443f7c265089e412cb98d6e18a461b7e2f5b27f93c7596490962659fa8a
+    comment: Security confinement, ReDoS-safe glob, and gate integrity control.
+  - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
+    digest: sha256:bb6b2fdabb4e1b2408790569ee2d704995bdb4f695d93fbfc5d6b67ebb1232b1
+    comment: Privacy data-minimization and workspace-relative path normalization control.
+  - id: CMP-083-PDAC-V03-ENGINE
+    digest: sha256:dc96929057dcbbbd750a2ad80b3aad08973accc1ff4870acd614bda8bb984246
+    comment: Existing architecture component extended to own architecture verification coverage.
