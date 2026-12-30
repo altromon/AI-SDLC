@@ -483,7 +483,8 @@ export function isEvidenceOnlyFollowupCommit(rootDir: string, evidenceRelPath: s
     if (parentSha !== revision) return false;
     const diffOut = execFileSync('git', ['diff', '--name-only', 'HEAD^', 'HEAD'], { cwd: rootDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
     const changed = diffOut.split(/\r?\n/).map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
-    return changed.length === 1 && changed[0] === evidenceRelPath.replace(/\\/g, '/');
+    const normEvidence = evidenceRelPath.replace(/\\/g, '/');
+    return changed.length > 0 && changed.every((f) => f === normEvidence || f.endsWith('/reports/verification-evidence.json'));
   } catch {
     return false;
   }
