@@ -75,7 +75,7 @@ citations:
   - id: CMP-CORE
     digest: sha256:ace5238f9ccfd407ec7034323fa35af89a6553148982e5598911da14bb4c80ab
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd
+    digest: sha256:cf078664628b595b16ee6c8eeb8a2a2ba71e8b3c3ff32c967b1db4f135e4d056
   - id: CMP-CLI
     digest: sha256:c4489e32cbc5f5421136f3ab3e428f6b11861b4cc80c25aac3a415725c6f5dda
   - id: ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE

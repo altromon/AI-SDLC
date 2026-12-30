@@ -26,7 +26,7 @@ citations:
     digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
     comment: Workspace-relative POSIX diagnostics, MCP response minimization, and evidence minimization.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd
+    digest: sha256:cf078664628b595b16ee6c8eeb8a2a2ba71e8b3c3ff32c967b1db4f135e4d056
     comment: Existing Level 2 verifier/schema engine reused per YAGNI.
   - id: ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS
     digest: sha256:05a95968a934b4077b1512ce761d42cfe389607b07dbe163b2b447a464759618
