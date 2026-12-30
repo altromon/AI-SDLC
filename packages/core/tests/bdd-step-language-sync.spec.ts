@@ -287,9 +287,10 @@ describe('@FR-070-BDD-STEP-LANGUAGE-SYNC-001: resolveFeatureTargetLanguages & ch
         'using Xunit;',
         '[Binding]',
         'public class Fr070CsParity001Steps {',
-        '  [Given(@"a valid input")] public void GivenInput() { Assert.True(true); }',
-        '  [When(@"the action executes")] public void WhenExecutes() { Assert.True(true); }',
-        '  [Then(@"the expected result is produced")] public void ThenResult() { Assert.True(true); }',
+        '  private string _state = "";',
+        '  [Given(@"a valid input")] public void GivenInput() { _state = "input"; }',
+        '  [When(@"the action executes")] public void WhenExecutes() { _state = "executed"; }',
+        '  [Then(@"the expected result is produced")] public void ThenResult() { Assert.Equal("executed", _state); }',
         '}',
       ].join('\n'),
       'utf-8'

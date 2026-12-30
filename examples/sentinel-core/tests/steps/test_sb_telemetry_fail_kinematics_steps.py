@@ -10,11 +10,11 @@ def step_1():
 
 @given('el dron "UAV-ALPHA-01" ha completado el handshake mTLS con certificado de CA válido')
 def step_2():
-    assert True
+    _state["mtls_verified"] = True
 
 @given("la última posición registrada del dron fue latitud 40.4168 y longitud -3.7038")
 def step_3():
-    assert True
+    _state["last_pos"] = (40.4168, -3.7038)
 
 @when("el dron envía 100ms después una trama con salto imposible de 50.0 km")
 def step_4():

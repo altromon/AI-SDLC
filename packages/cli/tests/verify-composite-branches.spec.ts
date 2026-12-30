@@ -207,9 +207,10 @@ describe('CLI verify composite flow branches (Happy / Sad / Boundary / Malformed
       [
         "import { BddStepRegistry } from '@aisdlc/core';",
         'export function registerSteps(registry: BddStepRegistry): void {',
-        "  registry.given('ok module is ready', () => { expect(true).toBe(true); });",
-        "  registry.when('ok runs', () => { expect(true).toBe(true); });",
-        "  registry.then('ok returns 1', () => { expect(true).toBe(true); });",
+        '  let result = 0;',
+        "  registry.given('ok module is ready', () => { result = 0; });",
+        "  registry.when('ok runs', () => { result = 1; });",
+        "  registry.then('ok returns 1', () => { expect(result).toBe(1); });",
         '}',
         '',
       ].join('\n'),
