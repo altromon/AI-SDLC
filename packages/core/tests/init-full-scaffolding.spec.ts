@@ -10,6 +10,7 @@ import {
   STARTER_PULL_REQUEST_TEMPLATE,
   validateArtifactSchema,
 } from '../src/index.js';
+import { STARTER_SCHEMAS_MAP } from '../src/init/starter-schemas.js';
 
 describe('Core initProject: Full Scaffolding, Templates, Schemas & CI Suite', () => {
   const tempDir = path.join(os.tmpdir(), 'test-core-init-full-scaffolding');
@@ -29,7 +30,8 @@ describe('Core initProject: Full Scaffolding, Templates, Schemas & CI Suite', ()
 
   it('exports starter templates and schemas correctly', () => {
     expect(STARTER_BASE_TEMPLATES.length).toBeGreaterThanOrEqual(30);
-    expect(STARTER_SCHEMAS).toHaveLength(45);
+    expect(STARTER_SCHEMAS).toHaveLength(55);
+    expect(Object.keys(STARTER_SCHEMAS_MAP)).toHaveLength(55);
     expect(STARTER_GITHUB_PULL_REQUEST_TEMPLATE).toContain('Plan Execution Matrix');
     expect(STARTER_PULL_REQUEST_TEMPLATE).toContain('Plan Execution Matrix');
   });

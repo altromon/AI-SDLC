@@ -22,7 +22,7 @@ citations:
     digest: sha256:1e185d436cd2cc21f9b4a7c42d81f04d6f7682efd2e18d1adc22620afd296847
     comment: Requerimiento derivado de UC-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
   - id: CMP-079-SCA-RECURSIVE-DOCTOR-TOOLCHAINS
-    digest: sha256:215a78817f21541ef6c8ed26693b1f47bf3b870dec7503d1aa07f22adfafc5d2
+    digest: sha256:39a1f3964e2ff3128a2e97e4b514f6ed05ac6799e11cf0fe8a667a0a62466fe0
     comment: Subcomponente arquitectónico en CMP-CORE para SCA recursivo y Doctor Toolchains
 pdac-scope: cited
 ---

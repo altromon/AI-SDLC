@@ -30,6 +30,18 @@ citations:
   - id: FR-095-OUTPUT-TOKEN-OPTIMIZATION-001
     digest: sha256:0d72013d6c8abc2f26c6652341aa8d05e4fa27feba0b2d2fb79a74edc20815b2
     comment: Functional requirements across all four optimization levers.
+verification:
+  - id: ARCH-VER-CMP-095-01
+    kind: contract-test
+    rule: "Output token optimization keeps CLI/MCP governance payloads concise and bounded."
+    verified-by-tests:
+      - packages/core/tests/chg-095-output-token-optimization.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/adapters/sdd/scaffold.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-095-OUTPUT-TOKEN-OPTIMIZATION: Output Token Optimization Across Rules, SDD Templates, and Targeted Quality CLI

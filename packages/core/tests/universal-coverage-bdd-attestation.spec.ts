@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-068-LANGUAGE-AGNOSTIC-TEST-STACK
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';

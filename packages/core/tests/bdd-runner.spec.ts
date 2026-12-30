@@ -1,3 +1,4 @@
+// Architecture Verification: ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';

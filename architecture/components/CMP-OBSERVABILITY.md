@@ -5,10 +5,10 @@ version: "1.0.0"
 schema-version: "1.0"
 title: "Módulo de Observabilidad Runtime (@ai-sdlc/observability)"
 status: accepted
-level: 2
+level: 1
 bounded-context: "AI-SDLC Governance"
 parent-component: null
-implementation-type: dll
+implementation-type: composite
 implements-use-cases:
   - UC-OBS-001
 satisfies-requirements:
@@ -26,6 +26,11 @@ interfaces:
     contract-spec: "specs/changes/active/chg-009-runtime-observability/design.md"
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-OBSERVABILITY-01
+    kind: non-executable
+    rule: "Runtime observability capability container awaits dedicated @ai-sdlc/observability package implementation in chg-009-runtime-observability."
+    rationale: "Logical Level 1 composite capability container; no runtime source package exists yet until chg-009-runtime-observability is implemented."
 ---
 
 # CMP-OBSERVABILITY: Módulo de Observabilidad Runtime

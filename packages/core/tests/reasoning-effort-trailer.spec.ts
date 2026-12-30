@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-064-REASONING-EFFORT-TRAILER
 /**
  * AI-SDLC: Reasoning Effort Trailer & Dashboard Telemetry Tests
  * Traceability: FR-064-REASONING-EFFORT-TRAILER-001, UC-064-REASONING-EFFORT-TRAILER, CHG-064-REASONING-EFFORT-TRAILER, TSK-064-001

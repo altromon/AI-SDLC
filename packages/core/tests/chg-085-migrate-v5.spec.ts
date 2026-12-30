@@ -1,3 +1,4 @@
+// Architecture Verification: ADR-085-01-SDD-GRAPH-MCP-MIGRATE-V5-AND-AGENTS-SYNC
 /**
  * RED Tests for TSK-085-03:
  * Safe aisdlc migrate v5.0.0 Engine (type-aware D2 stripping, symlink confinement,

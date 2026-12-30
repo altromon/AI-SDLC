@@ -594,6 +594,14 @@ unknown-extra-property: "disallowed"
       'cites-product-actors': ['ACT-USER-001'],
       'cites-quality-goals': ['QR-PERF-001'],
       'cites-journeys': ['JRN-AUTH-001'],
+      verification: [
+        {
+          id: 'ARCH-VER-INTRO-001',
+          kind: 'non-executable',
+          rule: 'Enterprise vision and quality goals align with ProductShape.',
+          rationale: 'Governance vision artifact validated through architecture review.',
+        },
+      ],
     };
     const archIntroResValid = validateArtifactSchema(validArchIntro, 'architecture-introduction', repoRoot);
     expect(archIntroResValid.valid).toBe(true);

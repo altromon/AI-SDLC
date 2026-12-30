@@ -460,6 +460,7 @@ describe('verify.ts Secrets, SAST, Security & VerifyAll Composite Helpers', () =
 
       const syncTen = collectSyncNonAsyncGates({ requireCoverageReport: false }, tmpDir, true);
       expect(Object.keys(syncTen).sort()).toEqual([
+        'architecture',
         'duplicates',
         'friction',
         'gherkin',
@@ -474,11 +475,11 @@ describe('verify.ts Secrets, SAST, Security & VerifyAll Composite Helpers', () =
       expect(syncTen.quality.success).toBe(true);
 
       const syncTwelve = collectAllGates({ requireCoverageReport: false }, tmpDir, true);
-      expect(Object.keys(syncTwelve)).toHaveLength(13);
+      expect(Object.keys(syncTwelve)).toHaveLength(14);
       expect(syncTwelve.security.success).toBe(true);
 
       const asyncThirteen = await collectAllGatesAsync({ requireCoverageReport: false }, tmpDir, true);
-      expect(Object.keys(asyncThirteen)).toHaveLength(14);
+      expect(Object.keys(asyncThirteen)).toHaveLength(15);
       expect(asyncThirteen.security.success).toBe(true);
       expect(asyncThirteen.polyglotLinters.success).toBe(true);
     });

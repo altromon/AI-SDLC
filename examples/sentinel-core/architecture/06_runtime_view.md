@@ -1,3 +1,23 @@
+---
+id: ARCH-RUN-SENTINEL-001
+type: runtime-view
+title: "06. Vista de Ejecución de SentinelCore"
+status: accepted
+version: "1.0.0"
+schema-version: "1.0"
+arc42-section: 6
+naf-perspective: "Operational Behaviour"
+satisfies-requirements:
+  - FR-TELEMETRY-STREAM-001
+  - SEC-REQ-MTLS-STREAM
+verification:
+  - id: ARCH-VER-RUN-SENTINEL-01
+    kind: contract-test
+    rule: "Runtime ingestion flow rejects unauthenticated peers and validates telemetry kinematics."
+    verified-by-tests:
+      - tests/unit/telemetry_gateway.spec.ts
+---
+
 # 06. Vista de Ejecución (Runtime View - arc42 Sec. 6 / NAF Behaviour)
 
 ## Flujo 1: Recepción de Telemetría con Mitigación de Spoofing (mTLS)

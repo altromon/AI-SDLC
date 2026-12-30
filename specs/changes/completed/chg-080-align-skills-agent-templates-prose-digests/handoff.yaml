@@ -19,5 +19,5 @@ citations:
     digest: sha256:fbb0e9eba93e4d55a4288839f66096c93ffd06aeba3a5ebab8a0bb9f741e5241
     comment: Requerimiento derivado de UC-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
   - id: CMP-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
-    digest: sha256:e22b34ac463a2e661885fb424bd3bbf957ee8f49eb595d7037f151a24bc5d815
+    digest: sha256:9c6f9c04771862821364600a302e255d25c4a11fef56964a744b7afe40ba1924
     comment: Subcomponente arquitectónico en CMP-CORE para alineación de plantillas, remediación CLI, citaciones en prosa PDaC y cierre de CHG-070

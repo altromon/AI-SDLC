@@ -28,7 +28,7 @@ citations:
     digest: sha256:68b0809544f5b7b992c48920674926db7b46e4337ba7cfe3875039f1f27eb6d6
     comment: Requerimiento derivado de UC-077-POLYGLOT-VERIFY-PARITY
   - id: CMP-077-POLYGLOT-VERIFY-PARITY
-    digest: sha256:586b39e6a8f10ff8df7bcd392a60b4b5df3fd4ee8902df537b717f1351b504dc
+    digest: sha256:e277e55d73d929a85bb2533adb7a001eefc199bd46b121f2212e19fba968deb8
     comment: Componente arquitectónico que materializa la paridad polyglot en traceability, quality-gate y test-discovery
 pdac-scope: cited
 ---

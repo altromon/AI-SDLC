@@ -15,6 +15,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createMcpServer } from '../src/server.js';
 import * as toolsMod from '../src/tools/index.js';
+import { registerVerifyArchitectureTool } from '../src/tools/verification.js';
 
 describe('CHG-098: MCP verify_architecture Tool, Strict Confinement & Composite Gate 15', () => {
   let tmpDir: string;
@@ -107,5 +108,16 @@ describe('CHG-098: MCP verify_architecture Tool, Strict Confinement & Composite 
   it('@nominal MCP verify({ profile: "full" }) includes Gate 15 (architecture) in runExtendedGates', () => {
     const gates = toolsMod.runExtendedGates(tmpDir);
     expect(gates.map((g) => g.name)).toContain('architecture');
+  });
+
+  it('registerVerifyArchitectureTool registers the verify_architecture tool directly on an MCP server', () => {
+    const registered: string[] = [];
+    const fakeServer = {
+      tool: (name: string) => {
+        registered.push(name);
+      },
+    } as unknown as Parameters<typeof registerVerifyArchitectureTool>[0];
+    registerVerifyArchitectureTool(fakeServer, { rootDir: tmpDir, enableAuditLog: false });
+    expect(registered).toEqual(['verify_architecture']);
   });
 });

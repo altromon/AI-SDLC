@@ -36,5 +36,5 @@ citations:
     digest: sha256:eae5bb9894b9681d454630b54f115502778becba4bb2887e75388757bfb8aa4f
     comment: Citación de security-requirement (Delimitación Estricta de Timeouts en Sondas de Red y Resiliencia Anti-DoS)
   - id: CMP-052-DOCTOR-ENGINE
-    digest: sha256:39bbdd27aeb99099778093841a5d800c4ea474444c126dde8df52d47751aff50
+    digest: sha256:502177f50644a68307063dcc499fb50556c18f490a3d65bdf154b48229dccd3c
     comment: Citación de architecture-component (Motor Determinista de Diagnóstico de Salud de Entorno y Repositorio)

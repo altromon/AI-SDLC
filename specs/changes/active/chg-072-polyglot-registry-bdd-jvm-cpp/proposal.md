@@ -12,7 +12,7 @@ citations:
     digest: sha256:6d527e25d85ebcf6a040d253946d539b1d64e39c258999028923c0540eaddc04
     comment: Requerimiento derivado de UC-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
   - id: CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP
-    digest: sha256:fc63bbd771c0d4a2c5bd770b24a45e73a7d4b6642d4dd7ec59e274122100b954
+    digest: sha256:ca65d888c23fbe78f52f70f4c88c3ea884cf39af1459fbe6e4de111a73c33d88
     comment: Componente arquitectónico que materializa el registro políglota unificado y el soporte BDD para Java, Kotlin, C y C++
 pdac-scope: cited
 ---

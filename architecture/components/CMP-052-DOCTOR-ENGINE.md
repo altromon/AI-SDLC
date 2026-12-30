@@ -27,6 +27,18 @@ interfaces:
     protocol: IPC
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-052-01
+    kind: contract-test
+    rule: "Doctor engine diagnoses environment health, hooks, and toolchains deterministically."
+    verified-by-tests:
+      - packages/core/tests/doctor.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/doctor/**
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

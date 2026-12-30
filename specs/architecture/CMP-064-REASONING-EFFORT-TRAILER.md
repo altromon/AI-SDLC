@@ -25,6 +25,19 @@ interfaces:
     protocol: In-Process API
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-064-01
+    kind: contract-test
+    rule: "Reasoning effort trailer engine extracts and reports AI-Reasoning-Effort git trailers."
+    verified-by-tests:
+      - packages/core/tests/reasoning-effort-trailer.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/git/agent-detector.ts
+    - packages/core/src/git/trailers.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-064-REASONING-EFFORT-TRAILER: AI Reasoning Effort Git Trailer and Dashboard Telemetry Breakdown

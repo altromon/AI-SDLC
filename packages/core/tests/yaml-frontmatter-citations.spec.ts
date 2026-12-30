@@ -1,3 +1,4 @@
+// Architecture Verification: ADR-081-YAML-FRONTMATTER-CITATIONS, CMP-081-UNIFY-YAML-FRONTMATTER-CITATIONS
 /**
  * @file yaml-frontmatter-citations.spec.ts
  * @implements FR-081-UNIFY-YAML-FRONTMATTER-CITATIONS-001

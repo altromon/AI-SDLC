@@ -1,6 +1,7 @@
 /**
  * ==============================================================================
  * SentinelCore: Pruebas Unitarias del Gateway de Ingesta (FR-TELEMETRY-STREAM-001 / SEC-REQ-MTLS-STREAM)
+ * Architecture Verification: CMP-TELEMETRY-INGEST, ARCH-RUN-SENTINEL-001, ARCH-CROSS-SENTINEL-001
  * ==============================================================================
  */
 

@@ -26,6 +26,18 @@ interfaces:
     protocol: IPC
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-051-01
+    kind: contract-test
+    rule: "Regulatory compliance engine generates deterministic evidence bundles and OSCAL/in-toto outputs."
+    verified-by-tests:
+      - packages/core/tests/m3-compliance.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/compliance/**
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

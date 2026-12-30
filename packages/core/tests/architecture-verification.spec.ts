@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-083-PDAC-V03-ENGINE
 /**
  * RED Phase Unit, Contract, Security & Privacy Test Suite for CHG-098 (@aisdlc/core)
  * Cites: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001,
@@ -23,7 +24,20 @@ import {
 } from '../src/index.js';
 import { parseSafeYamlObject } from '../src/pdac/yaml-frontmatter.js';
 import * as evidenceMod from '../src/pdac/validators-citations-evidence.js';
+import { verifyVerificationEvidenceWithTargets } from '../src/pdac/validators-citations-evidence.js';
 import { resolveImportTargets } from '../src/code-graph/import-resolver.js';
+import { extractPolyglotFileSync } from '../src/code-graph/adapters/polyglot-fallback-adapter.js';
+import { buildCodeGraphDocumentSync } from '../src/code-graph/sync-index.js';
+import {
+  assertAllAncestorConfinedFile,
+  containsTokenOnBoundary,
+  discoverArchitectureArtifacts,
+  evaluateArchitectureVerificationEntries,
+  evaluateComponentBoundaries,
+  matchSafeGlob,
+  scanWorkspaceTestsForArchitectureIds,
+  validateBoundaryGlobPattern,
+} from '../src/verifiers/architecture-verification.js';
 
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 
@@ -796,6 +810,112 @@ describe('CHG-098: Breaking v7 Architecture Verification Coverage & Gate 15 (@ai
       const staleRes = verifyEvidenceWithTargets(dir);
       expect(staleRes.passedTargetIds.size).toBe(0);
       expect(staleRes.passedCheckAnchors.size).toBe(0);
+    });
+  });
+
+  describe('Direct Unit Tests for Exported Gate 15 & Code-Graph Helpers', () => {
+    it('exercises exported architecture-verification, sync-index, polyglot-adapter, and evidence helpers directly', () => {
+      const dir = makeTmpDir('aisdlc-direct-helpers-');
+      writeRel(dir, 'src/a.ts', 'export const a = 1;\n');
+      writeRel(dir, 'src/mod.py', 'import os\ndef run():\n    return 1\n');
+      writeRel(dir, 'tests/a.spec.ts', '// CMP-DIRECT-1\nexport const ok = true;\n');
+      writeRel(
+        dir,
+        'architecture/CMP-DIRECT-1.md',
+        [
+          '---',
+          'id: CMP-DIRECT-1',
+          'type: component',
+          'title: Direct Helper Component',
+          'status: accepted',
+          'version: 1.0.0',
+          'level: 2',
+          'implementation-type: dll',
+          'implements-use-cases: [UC-001]',
+          'hosted-in-enclave: SEC-ENC-DMZ',
+          'verification:',
+          '  - id: VER-DIRECT-1',
+          '    kind: non-executable',
+          '    rule: Direct unit check.',
+          '    rationale: Verified directly in unit test.',
+          'architecture-boundaries:',
+          '  source-paths:',
+          '    - src/a.ts',
+          '---',
+          '# CMP-DIRECT-1',
+        ].join('\n')
+      );
+
+      expect(assertAllAncestorConfinedFile(dir, 'src/a.ts').ok).toBe(true);
+      expect(assertAllAncestorConfinedFile(dir, '../escape.ts').ok).toBe(false);
+      expect(discoverArchitectureArtifacts(dir)).toHaveLength(1);
+      expect(validateBoundaryGlobPattern('src/**/*.ts')).toBeNull();
+      expect(validateBoundaryGlobPattern('src/**/**/**/*.ts')).not.toBeNull();
+      expect(matchSafeGlob('src/*.ts', 'src/a.ts')).toBe(true);
+      expect(matchSafeGlob('other/*.ts', 'src/a.ts')).toBe(false);
+      expect(containsTokenOnBoundary('// CMP-DIRECT-1 ok', 'CMP-DIRECT-1')).toBe(true);
+      expect(containsTokenOnBoundary('XCMP-DIRECT-1X', 'CMP-DIRECT-1')).toBe(false);
+
+      const scanned = scanWorkspaceTestsForArchitectureIds(dir, new Set(['CMP-DIRECT-1']));
+      expect(scanned.has('CMP-DIRECT-1')).toBe(true);
+
+      const graph = buildCodeGraphDocumentSync(dir);
+      expect(graph.truncated).toBe(false);
+      expect(Object.keys(graph.doc.nodes).length).toBeGreaterThanOrEqual(1);
+
+      const pyRes = extractPolyglotFileSync('src/mod.py', 'import os\ndef run():\n    return 1\n');
+      expect(pyRes.imports).toContain('os');
+
+      const verViolations: core.ArchitectureVerificationViolation[] = [];
+      const verRes = evaluateArchitectureVerificationEntries(
+        [{ id: 'VER-DIRECT-1', kind: 'non-executable', rule: 'Direct check.', rationale: 'Auditable rationale.' }],
+        {
+          rootDir: dir,
+          artifactId: 'CMP-DIRECT-1',
+          artifactType: 'component',
+          relPath: 'architecture/CMP-DIRECT-1.md',
+          featureTagMap: new Map(),
+          scannedTestIds: scanned,
+          enforceEvidence: false,
+          passedTargetIds: new Set(),
+          passedCheckAnchors: new Map(),
+        },
+        verViolations
+      );
+      expect(verViolations).toEqual([]);
+      expect(verRes.nonExecutableChecks).toBe(1);
+
+      const boundViolations: core.ArchitectureVerificationViolation[] = [];
+      const boundRes = evaluateComponentBoundaries(
+        {
+          'implementation-type': 'dll',
+          level: 2,
+          'architecture-boundaries': { 'source-paths': ['src/a.ts'] },
+        },
+        'CMP-DIRECT-1',
+        'architecture/CMP-DIRECT-1.md',
+        () => graph,
+        boundViolations
+      );
+      expect(boundViolations).toEqual([]);
+      expect(boundRes.matchedSourceFiles).toBe(1);
+
+      const missingBoundViolations: core.ArchitectureVerificationViolation[] = [];
+      evaluateComponentBoundaries(
+        { 'implementation-type': 'service', level: 2 },
+        'CMP-MISSING-B',
+        'architecture/CMP-MISSING-B.md',
+        () => graph,
+        missingBoundViolations
+      );
+      expect(missingBoundViolations).toHaveLength(1);
+
+      writeRel(dir, 'architecture/NO-FM.md', '# Missing Frontmatter\n');
+      const failItemRes = core.verifyArchitectureCoverage({ rootDir: dir, enforceEvidence: false });
+      expect(failItemRes.violations.some((v) => v.code === 'INVALID_FRONTMATTER')).toBe(true);
+
+      const evRes = verifyVerificationEvidenceWithTargets(dir);
+      expect(evRes.passedTargetIds.size).toBe(0);
     });
   });
 });

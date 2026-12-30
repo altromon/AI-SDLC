@@ -27,6 +27,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-072-01
+    kind: contract-test
+    rule: "Polyglot registry supports JVM, C++, and multi-language BDD/test/license discovery."
+    verified-by-tests:
+      - packages/core/tests/polyglot-registry.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/polyglot-registry.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP: Unified Polyglot Language Registry and BDD Support for Java, Kotlin, C, and C++

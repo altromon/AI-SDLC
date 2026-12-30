@@ -27,7 +27,7 @@ citations:
     digest: sha256:839c86ab3ad8dc1f2767862e4cd28c959a475ecfa3dd5520ef6ac92b5ec53b23
     comment: Control de privacidad y minimización de datos AST/especificaciones y redacción de literales
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
-    digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
+    digest: sha256:a95789d036558aeb8fef76df16c8d39f2307c330f1e73f0d8b7ba13bd7540c17
     comment: Componente arquitectónico hexagonal del motor de Code Graph y Task Context Packer
 pdac-scope: cited
 ---

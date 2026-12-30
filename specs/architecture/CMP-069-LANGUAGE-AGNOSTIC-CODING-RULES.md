@@ -23,6 +23,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-069-01
+    kind: contract-test
+    rule: "Language-agnostic coding rules templates scaffold ecosystem-appropriate linter configs."
+    verified-by-tests:
+      - packages/core/tests/coding-rules-templates.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/init/coding-rules-templates.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-069-LANGUAGE-AGNOSTIC-CODING-RULES: Language-Agnostic Recursive Coding Rules Detection and Verification

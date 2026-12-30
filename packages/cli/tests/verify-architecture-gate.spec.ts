@@ -12,6 +12,11 @@ import * as os from 'os';
 import * as path from 'path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as verifyCmd from '../src/commands/verify.js';
+import {
+  buildArchitectureViolations,
+  emitArchitectureJson,
+  printArchitectureConsole,
+} from '../src/commands/verify.js';
 import * as checkCmd from '../src/commands/check.js';
 
 type RunVerifyArchFn = (opts: { root: string; json?: boolean; silent?: boolean }) => boolean;
@@ -136,5 +141,38 @@ describe('CHG-098: CLI Dedicated Gate 15 (verify architecture, verify all, check
     );
     const checkSummary = auditArchitectureGate!(tmpDir);
     expect(checkSummary.name.toLowerCase()).toContain('architecture');
+  });
+
+  it('exercises buildArchitectureViolations, emitArchitectureJson, and printArchitectureConsole directly', () => {
+    const sampleRes = {
+      success: false,
+      evaluatedArtifacts: 1,
+      compliantArtifacts: 0,
+      failedArtifacts: 1,
+      artifacts: [],
+      violations: [
+        {
+          code: 'INVALID_VERIFICATION_CONTRACT' as const,
+          artifactId: 'CMP-SAMPLE',
+          artifactType: 'component',
+          file: 'architecture/CMP-SAMPLE.md',
+          ruleKind: 'verification' as const,
+          message: 'Missing verification[]',
+        },
+      ],
+    };
+    const formatted = buildArchitectureViolations(sampleRes);
+    expect(formatted).toHaveLength(1);
+    expect(formatted[0].code).toBe('INVALID_VERIFICATION_CONTRACT');
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    emitArchitectureJson(sampleRes);
+    const jsonPayload = JSON.parse(String(logSpy.mock.calls.at(-1)?.[0]));
+    expect(jsonPayload.gate).toBe('architecture');
+    expect(jsonPayload.exitCode).toBe(1);
+
+    printArchitectureConsole(sampleRes, false);
+    expect(logSpy.mock.calls.some((c) => String(c[0]).includes('Architecture Verification'))).toBe(true);
+    logSpy.mockRestore();
   });
 });

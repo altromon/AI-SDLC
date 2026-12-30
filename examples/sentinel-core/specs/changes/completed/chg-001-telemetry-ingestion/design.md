@@ -18,7 +18,7 @@ citations:
     digest: "sha256:39abea0efb7a117091e61de3a5c0076008a06a40d9713d07ce5d2311255ad24a"
     comment: "Autenticación mTLS obligatoria en enclave perimetral."
   - id: "CMP-TELEMETRY-INGEST"
-    digest: "sha256:47392488b8bacab46e832c3d68b130e3115f49d87f7830e663933ea53072fcc6"
+    digest: "sha256:2c12a3bd2752b33bcf396f9d86cda246d88c7be2d94b04dc52f7264a3576e99c"
     comment: "Servicio de arquitectura Whitebox L2."
 ---
 

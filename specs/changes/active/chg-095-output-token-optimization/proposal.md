@@ -19,7 +19,7 @@ citations:
     digest: sha256:def291d27443255886a3a50c7b53c3360b0434cce32c9a7c7c52356658dd37a3
     comment: Fail-closed confinement and violation rejection behaviour.
   - id: CMP-095-OUTPUT-TOKEN-OPTIMIZATION
-    digest: sha256:fde37bf41a81f0ba9cb0233061fd442fe13af929e7f1cd251876243cb4076f66
+    digest: sha256:944817c08f433221961dcf3d4ba45670f9f134629a2f080daa36bc5739ace0a0
     comment: Target architecture component.
 ---
 

@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-059-POLYGLOT-CLI-ORCHESTRATION
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';

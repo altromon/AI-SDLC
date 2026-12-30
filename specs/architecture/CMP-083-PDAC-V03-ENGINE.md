@@ -92,6 +92,19 @@ citations:
     digest: sha256:3dfe6c7d274812c412e7e742cafd19f1998b39e2e4e643818d50236af976ea44
   - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
     digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
+verification:
+  - id: ARCH-VER-CMP-083-01
+    kind: contract-test
+    rule: "PDaC v0.3 engine enforces closed schemas, evidence attestation, and Gate 15 architecture verification."
+    verified-by-tests:
+      - packages/core/tests/architecture-verification.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/pdac/**
+    - packages/core/src/verifiers/architecture-verification.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

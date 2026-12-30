@@ -21,7 +21,7 @@ citations:
     digest: sha256:171b5c35c1d7a667dd534d1bc841c3a7ac02f96030b9fc140b16e7675aa64366
     comment: Control de privacidad PDaC para enmascaramiento de logs políglotas y redacción de diagnósticos
   - id: CMP-058-POLYGLOT-PII-LOGGING
-    digest: sha256:1df2a1c2cbe7e763fc2ef019ea980386e75c6e70c40c601364c3d4a3d620fdf1
+    digest: sha256:fd72d8ca1ab427ae6eeae3d7cd6317a5c7bd0667986327e4e4da42338f93a703
     comment: Componente arquitectónico de inspección políglota de PII-SAST en logs
 pdac-scope: cited
 ---

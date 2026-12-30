@@ -24,5 +24,5 @@ citations:
     digest: sha256:52a740288b83d3bf5b65cccbac0d9de41c350fba4a0e19905afeea52d6201203
     comment: Control de seguridad para orquestación de CLIs SAST e instalación segura sin shell ni sudo
   - id: CMP-059-POLYGLOT-CLI-ORCHESTRATION
-    digest: sha256:6ff91a81b90456f507454a66a363f9c8fc65a35627fd66ee2115207094168736
+    digest: sha256:facd7209c17b7d8489d9adc91ed08d9c042f430d8f8e393155cfa9f61754927f
     comment: Componente arquitectónico de orquestación políglota e instalador de herramientas

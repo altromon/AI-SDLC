@@ -16,6 +16,11 @@ affects-components:
   - CMP-MCP-SERVER
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-ADR-002-OBS-01
+    kind: non-executable
+    rule: "Runtime observability adopts OpenTelemetry, Prometheus OpenMetrics, and structured JSON logging without vendor lock-in."
+    rationale: "Technology standardization ADR awaiting chg-009-runtime-observability implementation; license and no_console_logs_in_prod constraints are enforced by Gate 1 and Gate 6."
 ---
 
 # ADR-002: Estandarización de Observabilidad Runtime con OpenTelemetry, Prometheus y JSON Logging

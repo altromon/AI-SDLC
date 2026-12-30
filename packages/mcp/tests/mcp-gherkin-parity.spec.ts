@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-076-GHERKIN-RESOLVER-MCP-PARITY
 /**
  * Unit Tests for MCP Gherkin Parity: sdd_check_fix (featuresOnly + autoScaffoldMissingSteps) & verify_gherkin (RED Phase)
  * Cites: FR-076-GHERKIN-RESOLVER-MCP-PARITY-001, UC-076-GHERKIN-RESOLVER-MCP-PARITY, DSG-CHG-076-GHERKIN-RESOLVER-MCP-PARITY, TSK-076-002

@@ -25,6 +25,18 @@ interfaces:
     contract-spec: "telemetry.normalized.v1"
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-TELEMETRY-INGEST-01
+    kind: contract-test
+    rule: "TelemetryGateway enforces mTLS authentication and kinematic validation rules."
+    verified-by-tests:
+      - tests/unit/telemetry_gateway.spec.ts
+architecture-boundaries:
+  source-paths:
+    - src/telemetry/**
+  forbidden-dependencies:
+    - src/telemetry_python/**
+    - src/telemetry_go/**
 ---
 
 # CMP-TELEMETRY-INGEST: Componente de Ingesta Telemétrica

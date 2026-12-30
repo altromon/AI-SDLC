@@ -2,7 +2,7 @@
   "format": "pdac-verification-evidence/v1alpha1",
   "provider": "vitest-bdd",
   "run-id": "sentinel-core-bdd",
-  "revision": "7139dcaa16ffb583608be5edafd7e0df06aaa7e8",
+  "revision": "e9a3e07bf0fac943d317d81eba2bb1efc6ffd091",
   "results": [
     {
       "test-id": "BDD-FR-TELEMETRY-STREAM-001",
@@ -67,6 +67,36 @@
         {
           "id": "SB-MTLS-STREAM-AUTH",
           "digest": "sha256:582591846e38243ee11b8967092a2597ab2c60d0362cb7b538f39a2c4fe44615"
+        }
+      ]
+    },
+    {
+      "test-id": "ARCH-SENTINEL-TELEMETRY-GATEWAY",
+      "level": "component",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "ARCH-RUN-SENTINEL-001",
+          "digest": "sha256:763a7d3f46dbfa41eecef025d93e152c472cbf3cef44b8da5f5eb5223c782551"
+        },
+        {
+          "id": "ARCH-CROSS-SENTINEL-001",
+          "digest": "sha256:94284f2f244261182e55ff7d9495b018bb6f494050afa134aebb401268cabd6d"
+        },
+        {
+          "id": "CMP-TELEMETRY-INGEST",
+          "digest": "sha256:2c12a3bd2752b33bcf396f9d86cda246d88c7be2d94b04dc52f7264a3576e99c"
+        }
+      ]
+    },
+    {
+      "test-id": "ARCH-SENTINEL-WEBSOCKET-BENCHMARK",
+      "level": "component",
+      "outcome": "passed",
+      "citations": [
+        {
+          "id": "ADR-001-WEBSOCKET-STACK",
+          "digest": "sha256:939fa2427f5d9631b529fb21414fb69b199b79bc97d5055561e53efab1c9d19c"
         }
       ]
     }

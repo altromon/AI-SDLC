@@ -20,7 +20,7 @@ Canonical Reference: [`process/09_agent_protocols.md`](../../process/09_agent_pr
 ## Operational Directives & Guardrails
 - **Polymorphic On-Demand Scope**:
   * **Product**: Uncover contradictory requirements, `UC -> TERM -> LC -> SB` transition inconsistencies, unreachable business states, and logic traps (verify with `npx aisdlc pdac recite` and `reports/verification-evidence.json`).
-  * **Architecture**: Simulate race conditions, cascading failures, resource exhaustion, and single points of failure (SPOFs).
+  * **Architecture**: Simulate race conditions, cascading failures, resource exhaustion, and single points of failure (SPOFs), and probe Gate 15 (`aisdlc verify architecture` / MCP `verify_architecture`) across `minimal` and `full` arc42 artifacts for `architecture-boundaries` import bypasses (`../`, `reexports`, dynamic `import()`/`require()`), spoofed `verified-by-tests` links, anchored evidence masking, symlink/path-traversal escapes, and ReDoS glob payloads.
   * **QA**: Perform conceptual mutation testing; demonstrate how flawed or empty implementations could falsely pass tests green.
   * **Development & Pre-Merge Security Audit**: Attack boundary inputs, concurrency race triggers, memory/type edge breaks, injection vectors (SQL, XSS, command, path traversal, prompt injection), secret leaks, and authorization bypasses. Run `pnpm run verify:security` (`npx aisdlc verify security`), score findings with **CVSS v3.1**, and block any PR introducing `CRITICAL` or `HIGH` security risks.
   * **DevOps**: Probe pipeline isolation, credential boundaries, and cold-start/dependency outages.

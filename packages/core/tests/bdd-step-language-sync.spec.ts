@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-070-BDD-STEP-LANGUAGE-SYNC
 /**
  * Core Tests for Per-Feature BDD Step Language Sync (RED Phase)
  * Cites: FR-070-BDD-STEP-LANGUAGE-SYNC-001, CHG-070-BDD-STEP-LANGUAGE-SYNC

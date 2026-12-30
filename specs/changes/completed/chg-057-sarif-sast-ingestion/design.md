@@ -24,7 +24,7 @@ citations:
     digest: sha256:4a4830d3e83f9dd70e40e8d5a3b49d6510be453539a276030a473c38f06ecac2
     comment: Control de saneamiento de salida y normalización de URIs SARIF
   - id: CMP-057-SARIF-SAST-INGESTION
-    digest: sha256:54e762513718eb7d64fd9506cf2f38378fc31da4ae4d7978a77648e3b80b690c
+    digest: sha256:1dd1ce0a9f3f6c5e667ce28494348566fb27ab70552b44d875b273d86b487978
     comment: Componente arquitectónico de ingesta SARIF v2.1.0
 pdac-scope: cited
 ---

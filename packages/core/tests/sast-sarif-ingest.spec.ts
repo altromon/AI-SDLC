@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-057-SARIF-SAST-INGESTION
 import fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';

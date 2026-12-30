@@ -123,6 +123,16 @@ describe('Standalone Unknown Project End-to-End Suite', () => {
           return { id: m ? m[1].trim() : f.replace(/\.md$/i, ''), digest: contentDigestFile(full) };
         }),
     ];
+    const archCitations = [
+      'architecture/06_runtime_view.md',
+      'architecture/08_security_concept.md',
+      'architecture/09_decisions/ADR-001-WEBSOCKET-STACK.md',
+      'architecture/components/CMP-TELEMETRY-INGEST.md',
+    ].map((rel) => {
+      const full = path.join(tempProjectDir, rel);
+      const m = fs.readFileSync(full, 'utf8').match(/^id:\s*([^\r\n]+)/m);
+      return { id: m ? m[1].trim() : rel, digest: contentDigestFile(full) };
+    });
     const evidenceDoc = buildVerificationEvidence({
       rootDir: tempProjectDir,
       results: [
@@ -130,7 +140,7 @@ describe('Standalone Unknown Project End-to-End Suite', () => {
           'test-id': 'standalone-sb-001',
           level: 'integration',
           outcome: 'passed',
-          citations: sbCitations,
+          citations: [...sbCitations, ...archCitations],
         },
       ],
     });

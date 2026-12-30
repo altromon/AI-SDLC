@@ -23,6 +23,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-073-01
+    kind: contract-test
+    rule: "Executable strict coding rules enforce non-bypassable linter rules across languages."
+    verified-by-tests:
+      - packages/core/tests/executable-coding-rules.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/coding-rules-bypass.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

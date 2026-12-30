@@ -23,6 +23,18 @@ interfaces:
     protocol: In-Process API
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-054-01
+    kind: contract-test
+    rule: "SCA license resolution identifies SPDX licenses and enforces license-policy.yaml across ecosystems."
+    verified-by-tests:
+      - packages/core/tests/sca-license-resolve.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/sca/**
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-054-SCA-LICENSE-RESOLUTION: Resolución de licencias, PURL e ingesta de SBOM (SCA)

@@ -23,6 +23,18 @@ interfaces:
     protocol: IPC
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-076-01
+    kind: contract-test
+    rule: "Gherkin resolver maintains parity between CLI and MCP verification tools."
+    verified-by-tests:
+      - packages/mcp/tests/mcp-gherkin-parity.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/gherkin-language-resolver.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

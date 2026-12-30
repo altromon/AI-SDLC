@@ -30,6 +30,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-065-01
+    kind: contract-test
+    rule: "Code graph context engine builds polyglot dependency graphs and packs task context."
+    verified-by-tests:
+      - packages/core/tests/code-graph-service.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/code-graph/**
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-065-CODE-GRAPH-CONTEXT-ENGINE: Motor Hexagonal de Code Graph (Repo-Map) y Task Context Packer

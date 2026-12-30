@@ -17,6 +17,12 @@ affects-components:
   - CMP-083-PDAC-V03-ENGINE
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-ADR-083-01
+    kind: contract-test
+    rule: "PDaC v0.3 deterministic core enforces closed v1alpha2 schemas and fail-closed verification."
+    verified-by-tests:
+      - packages/core/tests/pdac-schema-fail-closed.spec.ts
 ---
 
 

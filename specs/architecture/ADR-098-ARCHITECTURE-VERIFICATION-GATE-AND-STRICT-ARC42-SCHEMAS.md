@@ -17,9 +17,6 @@ affects-components:
   - CMP-083-PDAC-V03-ENGINE
 supersedes: null
 superseded-by: null
----
-
-<!--
 citations:
   - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
     digest: sha256:bf1ea824a353e54fa7df86b34ca8808ce38166c23c3e594bdfe1ac09c7d02520
@@ -31,7 +28,14 @@ citations:
     digest: sha256:3dfe6c7d274812c412e7e742cafd19f1998b39e2e4e643818d50236af976ea44
   - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
     digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
--->
+verification:
+  - id: ARCH-VER-ADR-098-01
+    kind: fitness-function
+    rule: "Gate 15 enforces strict v7 arc42 closed schemas, verification[] linkage, B6-R2 evidence precision, and component boundary fitness."
+    verified-by-tests:
+      - packages/core/tests/architecture-verification.spec.ts
+      - packages/cli/tests/verify-architecture-gate.spec.ts
+---
 
 # ADR-098: Dedicated Architecture Verification Gate 15, Strict v7 arc42 Closed Schemas, B6-R2 Evidence Contract, and v6-to-v7 Migration Guide
 

@@ -19,7 +19,7 @@ citations:
     digest: sha256:65bb998afae0c79d280648cf0c5ff4271583892039d38376ed53d11c1c4dab53
     comment: Fail-closed unmatched target and root diagnostics scenario.
   - id: CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
-    digest: sha256:e78b579a09db2e381e613b777ef315545cfc2d8a54dca2ab94c86ed4af143bb8
+    digest: sha256:510ad53a4197625478b4f49b9de5438dc76a46363cc6f11f8b5d2575d373683a
     comment: Target architecture component.
 ---
 

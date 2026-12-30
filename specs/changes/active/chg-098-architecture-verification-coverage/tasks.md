@@ -136,7 +136,7 @@ tasks:
     implements-contracts:
       - ArchitectureDirectiveSynchronizer.SPECIALIZED_AGENT_TEMPLATES
       - ArchitectureDirectiveSynchronizer.renderAntigravityAgentFile
-      - ArchitectureDirectiveSynchronizer.syncAgents
+      - ArchitectureDirectiveSynchronizer.initProject
     verification:
       method: automated-unit-test
       command-or-criteria: "pnpm run sync:agents && pnpm test -- packages/core/tests/agent-native-configs-drift.spec.ts packages/core/tests/init-agents.spec.ts"

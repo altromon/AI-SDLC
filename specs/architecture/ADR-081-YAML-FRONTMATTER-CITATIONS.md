@@ -1,20 +1,26 @@
 ---
 id: ADR-081-YAML-FRONTMATTER-CITATIONS
-type: adr
+type: architecture-decision-record
 title: Unify PDaC Upstream Citations into YAML Frontmatter and Deprecate Prose Blockquotes
 status: accepted
-date: 2026-11-28
+decision-date: "2026-11-28"
 version: 1.0.0
 schema-version: '1.0'
 deciders:
   - agent-system-architect
-related-components:
+affects-components:
   - CMP-081-UNIFY-YAML-FRONTMATTER-CITATIONS
 citations:
   - id: UC-081-UNIFY-YAML-FRONTMATTER-CITATIONS
     digest: sha256:9941e79b269875f7401c1d52a4e1c88a45e18d8a6ded5fab36e6da667f09b0b6
   - id: FR-081-UNIFY-YAML-FRONTMATTER-CITATIONS-001
     digest: sha256:4bf9281b79458d680ecf1b01e555fcd013de29160b930c8e3cfec188618c9970
+verification:
+  - id: ARCH-VER-ADR-081-01
+    kind: contract-test
+    rule: "PDaC upstream citations are parsed and validated exclusively from YAML frontmatter citations[] arrays."
+    verified-by-tests:
+      - packages/core/tests/yaml-frontmatter-citations.spec.ts
 ---
 
 # ADR-081: Unify PDaC Upstream Citations into YAML Frontmatter and Deprecate Prose Blockquotes

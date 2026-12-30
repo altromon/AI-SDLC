@@ -22,7 +22,7 @@ citations:
     digest: sha256:3b3ce9137c43f39c2814e6b769477ec31b097fadeae8ec3afd7e833c19314a8c
     comment: Requerimiento derivado de UC-075-POLYGLOT-CODING-RULES-ANTIBYPASS
   - id: CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS
-    digest: sha256:c58d45fb5ad4a75c25372ac2e65a40429a365b32ed71436d36da14552de5d1cf
+    digest: sha256:28553ea820a31dbc8267a93127aae88c057d9665096cee0a3707f72fdce33c95
     comment: Componente arquitectónico de detección anti-bypass políglota y alineación de rutas protegidas
 pdac-scope: cited
 ---

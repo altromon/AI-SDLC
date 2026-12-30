@@ -52,7 +52,7 @@ contracts:
     methods:
       - "SPECIALIZED_AGENT_TEMPLATES"
       - "renderAntigravityAgentFile"
-      - "syncAgents"
+      - "initProject"
 citations:
   - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
     digest: sha256:bf1ea824a353e54fa7df86b34ca8808ce38166c23c3e594bdfe1ac09c7d02520
@@ -73,10 +73,10 @@ citations:
     digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
     comment: Data minimization, MCP verify_architecture payload minimization, and workspace-relative POSIX path normalization.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:80e10ef10b36a508d0142aab0da99d823a9ec2f937253d36701f1a9459e24728
+    digest: sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd
     comment: Existing Level 2 verifier/schema component extended per YAGNI.
   - id: ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS
-    digest: sha256:b370719ea07c14b228eea63b700b0d7875bf117693803869c93aa82363d0a2b5
+    digest: sha256:05a95968a934b4077b1512ce761d42cfe389607b07dbe163b2b447a464759618
     comment: Immutable breaking v7 ADR defining Gate 15, mandatory closed schemas, B6-R2 evidence contract, and manual v6-to-v7 migration guide.
 ---
 

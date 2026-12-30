@@ -21,7 +21,7 @@ citations:
     digest: sha256:560db345ff073a5ef6412eda9395e5cbadd41cc4b6fc1f64df676786bb645524
     comment: Requerimiento derivado de UC-066-MULTILANG-CODE-GRAPH-RESOLUTION
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
-    digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
+    digest: sha256:a95789d036558aeb8fef76df16c8d39f2307c330f1e73f0d8b7ba13bd7540c17
     comment: Componente de arquitectura hexagonal extendido para resolución multi-lenguaje
 pdac-scope: cited
 ---

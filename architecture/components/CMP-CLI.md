@@ -94,6 +94,17 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-CLI-01
+    kind: contract-test
+    rule: "CLI driving adapter routes commands to @aisdlc/core without coupling to @aisdlc/mcp."
+    verified-by-tests:
+      - packages/cli/tests/cli.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/cli/src/**
+  forbidden-dependencies:
+    - packages/mcp/src/**
 ---
 
 
