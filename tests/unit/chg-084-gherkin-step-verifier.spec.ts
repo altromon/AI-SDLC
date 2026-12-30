@@ -351,4 +351,83 @@ describe('@FR-084-02 @TSK-084-02: ReDoS-Safe 5-Language AISDLC005 Step Verifier'
     const st = { stack: [], consecutiveRepeating: 2, totalRepeating: 2 };
     expect(verifier.updateRepeatingCounts({ endIdx: 1, unbounded: true, nullable: false, repeating: true, valid: true }, st)).toBe(false);
   });
+
+  it('rejects tautological step assertions (Assert.True(true), expect(true).toBe(true), assert True, assert!(true)) as pending across all 5 languages', async () => {
+    const verifier = await loadStepVerifier();
+
+    // C# tautological stubs vs real assertions
+    const csParsed = verifier.parsePolyglotStepDefinitions(
+      [
+        '[Given(@"^stub arrow$")]',
+        'public static void Step1() => Assert.True(true);',
+        '[When(@"^stub block$")]',
+        'public void Step2() { Assert.IsTrue(true); }',
+        '[Then(@"^stub equal$")]',
+        'public void Step3() { Assert.Equal(true, true); }',
+        '[Then(@"^stub nunit$")]',
+        'public void Step4() { Assert.That(true, Is.True); }',
+        '[Then(@"^real check$")]',
+        'public void Step5() { Assert.True(response.IsSuccessStatusCode); }',
+      ].join('\n'),
+      'csharp'
+    );
+    expect(csParsed.map((s) => s.isPending)).toEqual([true, true, true, true, false]);
+
+    // TypeScript tautological stubs vs real assertions
+    const tsParsed = verifier.parsePolyglotStepDefinitions(
+      [
+        'registry.given("ts expect true", () => { expect(true).toBe(true); });',
+        'registry.when("ts assert ok", () => { assert.ok(true); });',
+        'registry.then("ts assert strictEqual", () => { assert.strictEqual(true, true); });',
+        'registry.then("ts real", () => { expect(result.ok).toBe(true); });',
+      ].join('\n'),
+      'typescript'
+    );
+    expect(tsParsed.map((s) => s.isPending)).toEqual([true, true, true, false]);
+
+    // Python tautological stubs vs real assertions
+    const pyParsed = verifier.parsePolyglotStepDefinitions(
+      [
+        '@given("py assert true")',
+        'def step_a(ctx):',
+        '    assert True',
+        '@when("py assert 1 eq 1")',
+        'def step_b(ctx):',
+        '    assert 1 == 1',
+        '@then("py real")',
+        'def step_c(ctx):',
+        '    assert ctx.ok is True',
+      ].join('\n'),
+      'python'
+    );
+    expect(pyParsed.map((s) => s.isPending)).toEqual([true, true, false]);
+
+    // Rust tautological stubs vs real assertions
+    const rsParsed = verifier.parsePolyglotStepDefinitions(
+      [
+        '#[given("rs assert true")]',
+        'fn step_a() { assert!(true); }',
+        '#[when("rs assert eq")]',
+        'fn step_b() { assert_eq!(true, true); }',
+        '#[then("rs real")]',
+        'fn step_c() { assert!(result.is_ok()); }',
+      ].join('\n'),
+      'rust'
+    );
+    expect(rsParsed.map((s) => s.isPending)).toEqual([true, true, false]);
+
+    // Go tautological stubs vs real assertions
+    const goParsed = verifier.parsePolyglotStepDefinitions(
+      [
+        'ctx.Step(`^go assert true$`, func() error { assert.True(t, true); return nil })',
+        'ctx.Step(`^go real$`, func() error { if !ok { return fmt.Errorf("failed") }; return nil })',
+      ].join('\n'),
+      'go'
+    );
+    expect(goParsed.map((s) => s.isPending)).toEqual([true, false]);
+
+    // Direct helper coverage for quality-gate unit-test mapping
+    expect((verifier as unknown as { isTautologicalBody: (b: string, l: string) => boolean }).isTautologicalBody('Assert.True(true);', 'csharp')).toBe(true);
+    expect((verifier as unknown as { isTautologicalBody: (b: string, l: string) => boolean }).isTautologicalBody('Assert.True(ok);', 'csharp')).toBe(false);
+  });
 });

@@ -105,9 +105,10 @@ describe('Standalone Unknown Project End-to-End Suite', () => {
       [
         "import { BddStepRegistry } from '@aisdlc/core';",
         'export function registerSteps(registry: BddStepRegistry): void {',
-        "  registry.given('telemetry stream is connected', () => { expect(true).toBe(true); });",
-        "  registry.when('telemetry packet arrives', () => { expect(true).toBe(true); });",
-        "  registry.then('packet is ingested', () => { expect(true).toBe(true); });",
+        "  let ingested = false;",
+        "  registry.given('telemetry stream is connected', () => { ingested = false; });",
+        "  registry.when('telemetry packet arrives', () => { ingested = true; });",
+        "  registry.then('packet is ingested', () => { expect(ingested).toBe(true); });",
         '}',
         '',
       ].join('\n'),

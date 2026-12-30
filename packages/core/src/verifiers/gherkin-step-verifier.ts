@@ -260,12 +260,41 @@ const PENDING_MARKER_BY_LANG: Readonly<Record<StepVerifierLanguage, RegExp[]>> =
   csharp: [/\bNotImplementedException\b/, /\bPendingStepException\b/, /\/\/\s*TODO\b/i],
 };
 
+const TAUTOLOGICAL_BODY_BY_LANG: Readonly<Record<StepVerifierLanguage, RegExp[]>> = {
+  typescript: [
+    /^expect\s*\(\s*(?:true|1|false)\s*\)\s*\.\s*(?:toBe|toEqual|toStrictEqual)\s*\(\s*(?:true|1|false)\s*\)\s*;?$/,
+    /^expect\s*\(\s*true\s*\)\s*\.\s*toBeTruthy\s*\(\s*\)\s*;?$/,
+    /^assert(?:\.(?:ok|strictEqual|equal))?\s*\(\s*true(?:\s*,\s*(?:true|['"][^'"]*['"]))?\s*\)\s*;?$/,
+  ],
+  python: [
+    /^assert\s+(?:True(?:\s+is\s+True)?|1\s*==\s*1)(?:\s*,\s*['"][^'"]*['"])?$/,
+    /^self\.assertTrue\s*\(\s*True\s*\)$/,
+  ],
+  go: [
+    /^(?:assert|require)\.(?:True|Equal)\s*\(\s*[^,)]+\s*,\s*true(?:\s*,\s*true)?\s*\)\s*(?:;|\r?\n)\s*return\s+nil\s*;?$/,
+  ],
+  rust: [
+    /^assert!\s*\(\s*true\s*\)\s*;?$/,
+    /^assert_eq!\s*\(\s*(?:true\s*,\s*true|1\s*,\s*1)\s*\)\s*;?$/,
+  ],
+  csharp: [
+    /^Assert\.(?:True|IsTrue)\s*\(\s*true(?:\s*,\s*"[^"]*")?\s*\)\s*;?$/,
+    /^Assert\.(?:Equal|AreEqual)\s*\(\s*(?:true\s*,\s*true|1\s*,\s*1)\s*\)\s*;?$/,
+    /^Assert\.That\s*\(\s*true\s*,\s*Is\.True\s*\)\s*;?$/,
+    /^true\.Should\s*\(\s*\)\s*\.BeTrue\s*\(\s*\)\s*;?$/,
+  ],
+};
+
+export function isTautologicalBody(strippedBody: string, language: StepVerifierLanguage): boolean {
+  return TAUTOLOGICAL_BODY_BY_LANG[language].some((re) => re.test(strippedBody));
+}
+
 export function isPendingBody(rawBody: string, language: StepVerifierLanguage): boolean {
   if (PENDING_MARKER_BY_LANG[language].some((re) => re.test(rawBody))) {
     return true;
   }
   const stripped = stripCommentsForPendingCheck(rawBody, language);
-  if (!stripped) return true;
+  if (!stripped || isTautologicalBody(stripped, language)) return true;
   if (language === 'python') return stripped === 'pass' || stripped === '...' || /^return(?:\s+None)?$/.test(stripped);
   if (language === 'go') return /^(?:_\s*=\s*[^;\r\n]+[\r\n;\s]*)?return\s+nil\s*;?$/.test(stripped);
   if (language === 'rust') return /^(?:let\s+_\s*=\s*\(\s*\)\s*;?\s*)?(?:\(\s*\)|return(?:\s+\(\s*\))?\s*;?)?$/.test(stripped);

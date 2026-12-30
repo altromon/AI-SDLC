@@ -53,9 +53,10 @@ describe('Deterministic Gherkin & Step Scaffold Enforcement (checkGherkinInSync)
       [
         "import { BddStepRegistry } from '@aisdlc/core';",
         'export function registerSteps(registry: BddStepRegistry): void {',
-        "  registry.given('a valid input', () => { expect(true).toBe(true); });",
-        "  registry.when('the action runs', () => { expect(true).toBe(true); });",
-        "  registry.then('it succeeds', () => { expect(true).toBe(true); });",
+        "  let status = 'init';",
+        "  registry.given('a valid input', () => { status = 'ready'; });",
+        "  registry.when('the action runs', () => { status = 'done'; });",
+        "  registry.then('it succeeds', () => { expect(status).toBe('done'); });",
         '}',
       ].join('\n'),
       'utf-8'
