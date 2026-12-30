@@ -1,54 +1,64 @@
 ---
 id: CHG-098-ARCHITECTURE-VERIFICATION-COVERAGE
 type: spec-change-proposal
-title: "Architecture Verification Coverage for Minimal and Full arc42"
+title: "Breaking v7 Architecture Verification Coverage and Dedicated Gate 15 for Minimal and Full arc42"
 status: draft
 author: "agent-system-architect"
 handoff: "HOF-CHG-098-ARCHITECTURE-VERIFICATION-COVERAGE"
 pdac-scope: cited
 citations:
   - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:fa3a9e26dd85b1234802d5a09e3501f35e338ae206b96f08b64c970bcfc8d484
-    comment: Primary use case driving this increment.
+    digest: sha256:bf1ea824a353e54fa7df86b34ca8808ce38166c23c3e594bdfe1ac09c7d02520
+    comment: Primary use case driving this v7.0.0 major increment.
   - id: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
-    digest: sha256:fb76665beb93fa95165ebfb6e8df6d8fd1886450942fcf46cf18ee6b079fac75
-    comment: Normative functional requirement across minimal and full arc42 profiles.
+    digest: sha256:d0e2082df98a1dd8008f9c6ccc277ab45b86f91fca9bb00ffb723e41d848f083
+    comment: Normative breaking v7 functional requirement across minimal and full arc42 profiles.
   - id: SB-098-NOMINAL-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:51104b08a449370c886f0401ad44c9ab9d035c5a378c636094946b5c757387bc
+    digest: sha256:6108e749fee87c78c576444bd64108ab2e45f1a752d366a3a98457e4d0ff0c5b
     comment: Nominal architecture verification coverage scenario.
   - id: SB-098-FAIL-ARCHITECTURE-VERIFICATION-GAPS
-    digest: sha256:8d0f3d997a623e2b9a26dc1b80a012449e43f964f8a7fac6937b663bd25252d2
+    digest: sha256:dc4c699507613f0a337b81d326c596919019d8c6c3e3ae9644cda667f7860e42
     comment: Fail-closed architecture verification gaps scenario.
   - id: SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
-    digest: sha256:c7aabb6b9419008bad6dd630ae5e3fc260549596c3a815aa685d2bfb53d996bc
-    comment: Workspace confinement, ReDoS-safe glob evaluation, and anti-spoofing gate integrity.
+    digest: sha256:3dfe6c7d274812c412e7e742cafd19f1998b39e2e4e643818d50236af976ea44
+    comment: Workspace confinement, ReDoS-safe glob evaluation, B6-R2 anti-masking, and gate integrity.
   - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
-    digest: sha256:4b6c7acdd7b6a74c1a60191ee05e9e144966d44d551f3722af4b622278016cc5
-    comment: Workspace-relative POSIX diagnostics and bounded metadata data minimization.
+    digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
+    comment: Workspace-relative POSIX diagnostics, MCP response minimization, and evidence minimization.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:4d6c8fa8c6ece834260e9e632417dd05802b72551c21224af1050e3d0e7ca84c
+    digest: sha256:80e10ef10b36a508d0142aab0da99d823a9ec2f937253d36701f1a9459e24728
     comment: Existing Level 2 verifier/schema engine reused per YAGNI.
+  - id: ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS
+    digest: sha256:49b1b850cd51e0852156576adf0abeb662ffecd2825f547b9f59934b24011377
+    comment: Breaking v7 ADR defining Gate 15, mandatory v7 schemas, B6-R2 evidence contract, and manual v6-to-v7 migration guide.
 ---
 
 # Change Proposal: CHG-098-ARCHITECTURE-VERIFICATION-COVERAGE
 
-## 1. Motivation and Scope
-Implements `UC-098-ARCHITECTURE-VERIFICATION-COVERAGE`, `FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001`, `SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY`, and `PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION` within existing component `CMP-083-PDAC-V03-ENGINE` (consuming `packages/core/src/code-graph/`):
+## 1. Motivation and Scope (`profile: major`, SemVer `6.4.0 -> 7.0.0`)
+Implements `UC-098-ARCHITECTURE-VERIFICATION-COVERAGE`, `FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001`, `SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY`, `PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION`, and `ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS` as a **breaking Major release (`SemVer 6.4.0 -> 7.0.0`)** with **zero backward-compatibility exemptions** and **zero legacy exemptions**, reusing `CMP-083-PDAC-V03-ENGINE` (`packages/core`), `CMP-CLI` (`packages/cli`), `CMP-MCP-SERVER` (`packages/mcp`), and `packages/core/src/code-graph/`:
 
-1. **Additive Closed Schemas for All 13 `minimal` + `full` arc42 Sections (`TSK-098-01`)**:
-   - Extend the 3 existing `minimal` schemas (`introduction-and-goals.schema.json`, `component.schema.json`, `adr.schema.json`) with backward-compatible optional `verification[]` (plus optional `architecture-boundaries` with safe-relative-glob patterns on `component.schema.json`, optional `arc42-section`, and `draft` status support).
-   - Add 10 closed Draft 2020-12 JSON Schemas (`additionalProperties: false`) for the remaining `full` arc42 sections matching all `templates/architecture/*.template.md` and `architecture/ARCH-CROSS-001.md`, register all 13 (plus `level-1-whitebox` and `glossary` aliases, omitting any legacy `adr` alias) in `TYPE_TO_SCHEMA_MAP`, regenerate `packages/core/src/init/starter-schemas.ts` via `npx tsx scripts/generate-starters.ts`, and synchronize `templates/architecture/*.template.md` and `packages/core/src/init/architecture-templates.ts`.
-   - Harden `verifyArtifactsSchemas` so malformed/unsafe YAML frontmatter (duplicate keys, anchors/aliases, `__proto__`) inside architecture directories (`architecture/`, `docs/architecture/`, `specs/architecture/`) fails closed (with `js-yaml` `mark.snippet` stripped and zero impact on historical `specs/changes/` files).
-2. **Hardened Architecture Verification & Code-Graph Boundary Fitness Engine (`TSK-098-02`)**:
-   - Introduce `packages/core/src/verifiers/architecture-verification.ts` (with non-recursive two-pointer/DP linear glob helper capping total `**` segments `<= 4`) to dynamically discover only instantiated architecture artifacts under `architecture/`, `docs/architecture/`, and `specs/architecture/` with strict `repoRoot` confinement (all-ancestor `lstatSync` no-symlink + post-`realpathSync` `.git/` denylist + Windows case-insensitive drive normalization) and single-parser YAML reuse (`parseSafeYamlFrontmatter` without `mark.snippet` echo).
-   - Enforce executable `verification[]` test linkage with anti-spoofing (`verified-by-tests` must match `isPolyglotTestArtifact`, exclude `architecture/`/`docs/architecture/`/`specs/architecture/`/`specs/product/`, and match `entry.id`/`artifact.id` on token boundaries; implicit discovery scans confined workspace tests for discovered architecture/check IDs), non-empty non-control-character `rationale` on `kind: non-executable`, and fresh disk-backed `code-graph` `CMP-*` `architecture-boundaries` evaluation (fixing parent-relative `resolveTsJsImport`, extracting static `require`/`import()`/`import = require`, covering `reexports` via `collectOutgoingTargets`, treating `allowed-dependencies: []` as active zero-cross-component policy, and failing closed on `MAX_INDEX_FILES` truncation or zero-matched `source-paths`), emitting strictly workspace-relative POSIX paths and bounded safe structural metadata without echoing raw untrusted inputs or `assertConfinedPath` messages.
-3. **Gate, Evidence & CLI/MCP Reporting Integration (`TSK-098-03`)**:
-   - Wire `verifyArchitectureCoverage` into `verifyTestingCoverage`, `verifyTraceability`, and CLI/MCP verification outputs while keeping existing repositories without `verification[]` or `architecture-boundaries` 100% backward-compatible.
-   - Export `verifyVerificationEvidenceWithTargets` in `validators-citations-evidence.ts` (using canonical file-level `artifact.id` raw-LF SHA-256 digests with optional `anchor`/`test-id`), register all 13 canonical arc42 types plus `'level-1-whitebox'` and `'glossary'` in `EVIDENCE_ALLOWED_TARGET_KINDS`, and add symlink-confined `'docs/architecture'` alongside `'architecture'` and `'specs/architecture'` in `indexCrossLayerTargets`.
-4. **Specialist Agent Directives, 5-IDE Parity & Process Sync (`TSK-098-04`)**:
-   - Synchronize `packages/core/src/init/agent-templates.ts`, run `pnpm run sync:agents` across all 5 IDE targets (`.agent/agents/*.md`, `.claude/agents/*.md`, `.claude/skills/*/SKILL.md`, `.cursor/rules/*.mdc`, `.github/agents/*.agent.md`), verify `packages/core/tests/agent-native-configs-drift.spec.ts`, and update `process/05_architecture_arc42_nafv4.md` so `minimal` and `full` architecture verification contracts are authored, RED-tested, and audited in Checkpoints 1 and 2.
+1. **Breaking v7 Closed Schemas & `B6-R2` Evidence Contract (`TSK-098-01`)**:
+   - Enforce required `verification[]` (`minItems: 1`) across all **13 closed Draft 2020-12 JSON Schemas** (`additionalProperties: false`) in `schemas/architecture/` (3 updated `minimal` + 10 new `full` arc42 sections), rejecting legacy `type: adr` in favor of canonical `type: architecture-decision-record`.
+   - Enforce required `architecture-boundaries` on all executable `CMP-*` (`implementation-type` in `service | dll | function`) via Draft 2020-12 `if/then` in `schemas/architecture/component.schema.json` (keeping it optional—yet fail-closed when declared—on `composite` Level-1 logical containers).
+   - Implement the **`B6-R2` closed evidence schema fix**: add `#/$defs/evidenceTargetId` and closed `#/$defs/evidenceCitationRecord` (`additionalProperties: false`, `required: ["id", "digest"]`, optional `anchor`) in `schemas/product/common.schema.json` (leaving `#/$defs/productArtifactId` untouched) and point `schemas/product/verification-evidence.schema.json` `results[].citations.items.$ref` to `urn:aisdlc:schema:product:common:v1alpha2#/$defs/evidenceCitationRecord`.
+   - Register all 13 canonical arc42 types (plus `level-1-whitebox` and `glossary` aliases; omitting any legacy `adr` alias) in `TYPE_TO_SCHEMA_MAP` and `PREFIX_TAXONOMY`, regenerate `packages/core/src/init/starter-schemas.ts` via `npx tsx scripts/generate-starters.ts`, synchronize `templates/architecture/*.template.md` and `packages/core/src/init/architecture-templates.ts`, enforce `schemas.ts` confinement + fail-closed architecture YAML diagnostics, and strip `js-yaml` `mark.snippet`.
+2. **Hardened Architecture Verification & Fresh-Disk Code-Graph Boundary Engine (`TSK-098-02`)**:
+   - Implement `packages/core/src/verifiers/architecture-verification.ts` and `packages/core/src/code-graph/sync-index.ts`, fix parent-relative `../` imports in `resolveTsJsImport`, extract static `require()`, dynamic `import()`, `import = require()`, and `NoSubstitutionTemplateLiteral` specifiers in `typescript-graph-adapter.ts`, cover `reexports` via `collectOutgoingTargets`, build fresh disk-only `code-graph` (bypassing `.aisdlc/cache/code-graph.json`), fail closed on `CODE_GRAPH_LIMITS.MAX_INDEX_FILES` truncation, enforce linear DP glob matching (`<= 256` chars, `<= 64` items, `<= 4` `**`, `<= 4` `*`/segment), enforce anti-spoofing `verified-by-tests` + `scanWorkspaceTestsForArchitectureIds`, require non-blank printable `rationale` on `kind: non-executable`, and emit strictly `PRIV-REQ-098-01` workspace-relative POSIX bounded metadata.
+3. **Dedicated Quality Gate 15 (`aisdlc verify architecture` + MCP `verify_architecture`) & `B6-R2` Anchored Evidence Precision (`TSK-098-03`)**:
+   - Introduce dedicated **Gate 15**: CLI `aisdlc verify architecture` (`packages/cli/src/commands/verify.ts`, `packages/cli/src/index.ts`, root `package.json` `verify:architecture`), orchestrated inside `aisdlc verify all` (`collectSyncNonAsyncGates` + `VERIFY_ALL_GATES_LIST`), and MCP tool `verify_architecture` (`packages/mcp/src/tools/verification.ts`) via `executeSecuredTool` with canonical `root` confinement and privacy-minimized payloads.
+   - Keep Gate 2 (`verify traceability`) and Gate 4 (`verify testing`) cleanly decoupled from Gate 15 with zero duplicate execution.
+   - Implement `verifyVerificationEvidenceWithTargets` in `validators-citations-evidence.ts` (15 target kinds, symlink-confined `docs/architecture`), inserting `cit.id` into file-wide `passedTargetIds` **ONLY** for unanchored citations (`!cit.anchor`) while anchored citations populate **ONLY** `passedCheckAnchors.get(cit.id)` (eliminating `B6-R2` partial-pass masking).
+4. **Self-Dogfooding v7 Migration & Test Fixture Alignment (`TSK-098-04`)**:
+   - Migrate all existing architecture artifacts in this repository (`16` in `architecture/`, `24` in `specs/architecture/` + `ADR-098`, normalizing `ADR-081` from `type: adr` to `type: architecture-decision-record`) and `5` in `examples/sentinel-core/architecture/` with truthful `verification[]` and executable `CMP-*` `architecture-boundaries`, update affected test fixtures and root BDD steps/evidence, and prove `pnpm run verify:architecture`, `pnpm run verify:all`, and `pnpm run verify:example` pass 100%.
+5. **5-IDE Specialist Agent Parity (`TSK-098-05`)**:
+   - Update `packages/core/src/init/agent-templates.ts` (`agent-system-architect`, `agent-qa-engineer`, `agent-auditor`, `agent-adversary`) and run `pnpm run sync:agents` across all 5 IDE targets (`.agent/`, `.claude/`, `.cursor/`, `.github/`), verified by `packages/core/tests/agent-native-configs-drift.spec.ts`.
+6. **Full Documentation, Manuals, Process & GitHub Page Update (`TSK-098-06`)**:
+   - Synchronize `site/index.html`, `site/llms.txt`, `site/llms-full.txt`, `docs/index.md`, `docs/roadmap.md` (`zensical.toml` if needed), `README.md`, `packages/{cli,core,mcp}/README.md`, `manuals/man-user-aisdlc.md`, `manuals/man-prod-aisdlc.md`, and `process/{05_architecture_arc42_nafv4,09_agent_protocols,10_quality_management_and_release_gates}.md` to document v7.0.0 strict schemas, Gate 15, and the manual v6 → v7 migration path.
 
-**Explicit Non-Goal**: General AST anti-vacuous test assertion auditing is excluded from `CHG-098` and deferred to `CHG-099`.
+**Explicit Non-Goals**:
+- General AST anti-vacuous test assertion auditing is excluded from `CHG-098` and deferred to `CHG-099`.
+- Automated `aisdlc migrate` transformation of external v6 architecture artifacts is explicitly out of scope for `CHG-098` (manual v6 → v7 migration steps are documented in `ADR-098`).
 
 ## 2. Evaluated External Dependencies
 - None. Uses existing Node.js built-ins (`fs`, `path`, `crypto`), `ajv`, `js-yaml`, and `ts-morph` already approved under `license-policy.yaml`.

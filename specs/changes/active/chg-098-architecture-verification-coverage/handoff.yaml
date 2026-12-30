@@ -1,8 +1,8 @@
 id: HOF-CHG-098-ARCHITECTURE-VERIFICATION-COVERAGE
 type: handoff
-title: Canonical Product Handoff for Architecture Verification Coverage (Minimal and Full arc42)
+title: Canonical Product Handoff for Breaking v7 Architecture Verification Coverage and Dedicated Gate 15
 changeId: CHG-098-ARCHITECTURE-VERIFICATION-COVERAGE
-version: 1.0.0
+version: 2.0.0
 createdAt: '2026-12-30T00:38:50.320Z'
 subgraph:
   requirements:
@@ -30,23 +30,26 @@ subgraph:
     - PRIV-ROPA-084-01-BDD-COMPILER-EVIDENCE-MINIMIZATION
 citations:
   - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:fa3a9e26dd85b1234802d5a09e3501f35e338ae206b96f08b64c970bcfc8d484
-    comment: Primary use case (1 UC-* = 1 CHG-*).
+    digest: sha256:bf1ea824a353e54fa7df86b34ca8808ce38166c23c3e594bdfe1ac09c7d02520
+    comment: Primary use case (1 UC-* = 1 CHG-*, breaking v7.0.0 major release).
   - id: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
-    digest: sha256:fb76665beb93fa95165ebfb6e8df6d8fd1886450942fcf46cf18ee6b079fac75
-    comment: Functional requirement for minimal and full arc42 verification coverage.
+    digest: sha256:d0e2082df98a1dd8008f9c6ccc277ab45b86f91fca9bb00ffb723e41d848f083
+    comment: Functional requirement for breaking v7 arc42 schemas, dedicated Gate 15, B6-R2 evidence, and self-dogfooding.
   - id: SB-098-NOMINAL-ARCHITECTURE-VERIFICATION-COVERAGE
-    digest: sha256:51104b08a449370c886f0401ad44c9ab9d035c5a378c636094946b5c757387bc
+    digest: sha256:6108e749fee87c78c576444bd64108ab2e45f1a752d366a3a98457e4d0ff0c5b
     comment: Nominal architecture verification coverage structured behaviour.
   - id: SB-098-FAIL-ARCHITECTURE-VERIFICATION-GAPS
-    digest: sha256:8d0f3d997a623e2b9a26dc1b80a012449e43f964f8a7fac6937b663bd25252d2
+    digest: sha256:dc4c699507613f0a337b81d326c596919019d8c6c3e3ae9644cda667f7860e42
     comment: Fail-closed architecture verification gaps structured behaviour.
   - id: SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
-    digest: sha256:c7aabb6b9419008bad6dd630ae5e3fc260549596c3a815aa685d2bfb53d996bc
-    comment: Security confinement, ReDoS-safe glob, and gate integrity control.
+    digest: sha256:3dfe6c7d274812c412e7e742cafd19f1998b39e2e4e643818d50236af976ea44
+    comment: Security confinement, ReDoS-safe glob, B6-R2 anti-masking, and gate integrity control.
   - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
-    digest: sha256:4b6c7acdd7b6a74c1a60191ee05e9e144966d44d551f3722af4b622278016cc5
-    comment: Privacy data-minimization and workspace-relative path normalization control.
+    digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
+    comment: Privacy data-minimization, MCP verify_architecture minimization, and workspace-relative path normalization control.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:4d6c8fa8c6ece834260e9e632417dd05802b72551c21224af1050e3d0e7ca84c
-    comment: Existing architecture component extended to own architecture verification coverage.
+    digest: sha256:80e10ef10b36a508d0142aab0da99d823a9ec2f937253d36701f1a9459e24728
+    comment: Existing architecture component extended to own architecture verification coverage and Gate 15.
+  - id: ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS
+    digest: sha256:49b1b850cd51e0852156576adf0abeb662ffecd2825f547b9f59934b24011377
+    comment: Immutable breaking v7 ADR defining Gate 15, mandatory closed schemas, B6-R2 evidence contract, and manual v6-to-v7 migration guide.
