@@ -23,7 +23,7 @@ citations:
     digest: sha256:292bfc270f623ce4be4f9a04b330d47a1d926c8308d8b343d5ccf8e2bda95045
     comment: Fail-closed public-method, none-scope, and exact-boundary rejection behaviour.
   - id: CMP-096-POLYGLOT-INDIRECT-COVERAGE
-    digest: sha256:1ff32fde687fb6556eb54a581a62249c54f980337b139cf0e5e0e7aed3524e6f
+    digest: sha256:536ed841917d8d27b2c5c1decee048011d0a5942c1c7df3550a0e36e1aad63e7
     comment: Implementing architecture component.
 ---
 

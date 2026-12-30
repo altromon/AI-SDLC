@@ -37,6 +37,18 @@ interfaces:
     protocol: IPC
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-053-01
+    kind: contract-test
+    rule: "Migrate engine upgrades schemas, policies, and templates safely with backup and ratchet protection."
+    verified-by-tests:
+      - packages/core/tests/migrate.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/migrate/**
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

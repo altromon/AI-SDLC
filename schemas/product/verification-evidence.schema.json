@@ -63,7 +63,7 @@
           "citations": {
             "type": "array",
             "items": {
-              "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/citationRecord"
+              "$ref": "urn:aisdlc:schema:product:common:v1alpha2#/$defs/evidenceCitationRecord"
             },
             "minItems": 1
           }

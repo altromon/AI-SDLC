@@ -1,17 +1,17 @@
-# AI-SDLC v6.3.2 — Consolidated Documentation
+# AI-SDLC v7.0.0 — Consolidated Documentation
 
 Canonical Portal: https://altromon.github.io/AI-SDLC/
 Documentation Site: https://altromon.github.io/AI-SDLC/docs/
 Repository: https://github.com/altromon/AI-SDLC
-Generated: 2026-12-26
+Generated: 2026-12-30
 
 ---
 
 <!-- SOURCE: README.md (Root README) -->
 
-# AI-SDLC: Hybrid Software Development Lifecycle for Humans and AI Agents
+# AI-SDLC v7.0.0: Hybrid Software Development Lifecycle for Humans and AI Agents
 
-> **Next-Generation Software Lifecycle based on Git, "As-Code", PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`), ProductShape, NAF v4, arc42, End-to-End Cybersecurity, Data Protection & Privacy-by-Design, Operational Manuals (`MAN-USER-*` / `MAN-PROD-*`), and Open Source License Governance.**
+> **Next-Generation Software Lifecycle based on Git, "As-Code", PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`), ProductShape, NAF v4, 13 Closed arc42 Schemas & Gate 15 Architecture Verification, End-to-End Cybersecurity, Data Protection & Privacy-by-Design, Operational Manuals (`MAN-USER-*` / `MAN-PROD-*`), and Open Source License Governance.**
 
 - **Documentation Portal:** [altromon.github.io/AI-SDLC](https://altromon.github.io/AI-SDLC/)
 - **AI & LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · [`llms-full.txt`](https://altromon.github.io/AI-SDLC/llms-full.txt)
@@ -83,7 +83,7 @@ In the age of AI-assisted engineering, the speed of code authoring is no longer 
   ├── Bounded Increments (Changes: Proposal, Spec, Design, Tasks)
   ├── Gherkin Acceptance Criteria & Cucumber BDD Tests
   ├── AI Agent Authoring + Unit & Mitigation Tests
-  └── Deterministic CI/CD Gates: 14 Quality Gates (AST, RTM, Gherkin, SAST, PII-SAST, SCA, SBOM, Linters, Mutation AISDLC007)
+  └── Deterministic CI/CD Gates: 15 Quality Gates (AST, RTM, Gherkin, SAST, PII-SAST, SCA, SBOM, Linters, Mutation AISDLC007, Gate 15 Architecture Verification)
 ```
 
 ---
@@ -103,7 +103,7 @@ AI-SDLC/
 │   └── cli/                                  # @aisdlc/cli: Binary CLI executable (npx aisdlc)
 │
 ├── process/                                  # Normative Process Specification
-│   ├── README.md                             # Process index, 10 agents workflow, and 14 Quality Gates
+│   ├── README.md                             # Process index, 10 agents workflow, and 15 Quality Gates
 │   ├── 00_principles_and_manifesto.md        # Manifesto and core principles
 │   ├── 01_governance_and_roles.md            # Human-Agent RACI matrix and authorization levels
 │   ├── 02_product_definition.md              # ProductShape & PDaC v0.3 guide (UC -> TERM -> LC -> SB)
@@ -112,22 +112,22 @@ AI-SDLC/
 │   ├── 04b_data_protection_and_privacy.md    # Privacy-by-Design as Code (LINDDUN, GDPR, DATA-ASSET, PRIV-ROPA, PRIV-REQ)
 │   ├── 05_architecture_arc42_nafv4.md        # arc42 structure augmented with NAF v4 grid
 │   ├── 06_spec_driven_development.md         # SDD delivery lifecycle citing Product and Architecture
-│   ├── 07_security_and_license_validation.md # CI/CD Gates (14 Gates): SAST, Secrets, Privacy PII-SAST, SBOM, Licenses, Linters & Mutation
+│   ├── 07_security_and_license_validation.md # CI/CD Gates (15 Gates): SAST, Secrets, Privacy PII-SAST, SBOM, Licenses, Linters, Mutation & Architecture Verification
 │   ├── 08_citation_contract_and_drift.md     # Anti-drift cryptographic citation protocol
 │   ├── 09_agent_protocols.md                 # Prompts, skill contracts, and guardrails for LLMs (10 Agents)
 │   ├── 10_quality_management_and_release_gates.md # Coding rules, Cyclomatic Complexity, Manuals, and Release Gates
 │   └── 11_git_branching_and_lifecycle.md     # Streamlined 2-tier Git branching model, Living PR sync, and optional 4-tier release extension
 
-├── manuals/                                  # Canonical English Operational Manuals (v6.0.0)
+├── manuals/                                  # Canonical English Operational Manuals (v7.0.0)
 │   ├── man-user-aisdlc.md                    # MAN-USER-AISDLC (100% JRN/UC + 58 canonical diagnostic codes)
 │   └── man-prod-aisdlc.md                    # MAN-PROD-AISDLC (100% CMP/SEC-ENC runbooks & release gates)
 │
-├── schemas/                                  # JSON Schemas (45 Deterministic Schemas - Draft 2020-12)
+├── schemas/                                  # JSON Schemas (55 Deterministic Schemas - Draft 2020-12)
 │   ├── product/                              # Schemas: actor, use-case, domain-term, domain-lifecycle, structured-behaviour, constraint, etc.
 │   ├── security/                             # Schemas: threat-actor, abuse-case, security-req, enclave
 │   ├── privacy/                              # Schemas: privacy-policy, data-asset, privacy-ropa, privacy-req
 │   ├── compliance/                           # Schemas: license-policy, dependency-manifest
-│   ├── architecture/                         # Schemas: introduction-and-goals, component, adr
+│   ├── architecture/                         # 13 Closed arc42 Schemas (3 minimal + 10 full, mandatory verification[] & executable CMP boundaries)
 │   ├── sdd/                                  # Schemas: tasks, handoff
 │   └── manuals/                              # Schemas: user-manual, production-manual
 │
@@ -181,7 +181,7 @@ This accelerated flow demonstrates how to create, implement, verify, and integra
 ### 2. Fast 7-Step Workflow with Simplified Commands
 
 ```bash
-# 0. Turnkey Bootstrapping: initialize 45 schemas, 67 starter templates, universal MCP, and CI/CD:
+# 0. Turnkey Bootstrapping: initialize 55 schemas, 67 starter templates, universal MCP, and CI/CD:
 npx @aisdlc/cli init
 
 # 1. Define canonical product (ProductShape / PDaC) upstream in specs/product/
@@ -205,7 +205,7 @@ pnpm run git:checkout TSK-001 --streamlined
 pnpm run check:fix
 # or via npx: npx aisdlc check --fix
 
-# 6. Execute consolidated CI/CD suite (all 14 quality and governance gates)
+# 6. Execute consolidated CI/CD suite (all 15 quality and governance gates)
 pnpm run verify:all
 # or via npx: npx aisdlc verify all
 # or with structured JSON output for AI agents / CI pipelines: npx aisdlc verify all --json
@@ -222,7 +222,7 @@ npx aisdlc sdd integrate --auto
 
 | CLI Tool / Command | Equivalent pnpm Command | Lifecycle Phase | Output / Action Performed |
 |---|---|---|---|
-| `npx aisdlc init [dir] [options]` | - | **Repository Initialization** | Bootstraps repository with all 45 JSON schemas (Draft 2020-12), 67 canonical templates, Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent rules (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configs (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Injects standard npm scripts into consumer `package.json`. Interactive TTY wizard prompts for CI/CD provider, Architecture granularity, and AI Agents. Supports `--dry-run`, `--json`, and `-F, --format <format>` |
+| `npx aisdlc init [dir] [options]` | - | **Repository Initialization** | Bootstraps repository with all 55 JSON schemas (Draft 2020-12, including 13 closed arc42 schemas), 67 canonical templates, Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent rules (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configs (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Injects standard npm scripts into consumer `package.json`. Interactive TTY wizard prompts for CI/CD provider, Architecture granularity, and AI Agents. Supports `--dry-run`, `--json`, and `-F, --format <format>` |
 | `npx aisdlc migrate [options]` | - | **Safe Framework Upgrade** | Upgrades schemas, templates, policies, and skills with automatic backups and policy-ratchet protection |
 | `npx aisdlc git hook install` | `pnpm run git:hook:install` | **Git Telemetry Setup** | Installs `prepare-commit-msg` hook for zero-friction commit trailer injection |
 | `npx aisdlc doctor` | - | **Environment & Hooks Check** | Verifies Git hooks, toolchain, and security/analysis binaries at session or increment start |
@@ -230,20 +230,21 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc search <query>` | - | **Spec & Symbol Search** | Searches across product, security, privacy, architecture, and SDD specifications |
 | `npx aisdlc graph query <target>` | - | **Code Graph (k-hop)** | Queries bounded k-hop import/symbol subgraph (`query_code_graph` MCP tool) for Read-First architecture & impact analysis |
 | `npx aisdlc context pack <TSK-ID>` | - | **Task Context Packer** | Packs minimal cited spec summaries and k-hop code subgraph (`get_task_context` MCP tool) for QA/Dev Read-First execution |
-| `npx aisdlc mcp` / `npx @aisdlc/mcp` | `pnpm run mcp` | **Native MCP Server** | Launches Model Context Protocol server over `stdio` with 33 typed tools (including `new`, `migrate`, `verify`, `verify_privacy`, `report`) and 6 canonical resources |
+| `npx aisdlc mcp` / `npx @aisdlc/mcp` | `pnpm run mcp` | **Native MCP Server** | Launches Model Context Protocol server over `stdio` with 34 typed tools (including `new`, `migrate`, `verify`, `verify_architecture`, `verify_privacy`, `report`) and 6 canonical resources |
 | `npx aisdlc change new <name>` | `pnpm run change:new -- <name>` | **SDD Scaffolding** | Generates `proposal.md`, `spec.md`, `design.md`, `tasks.md`, and `handoff.yaml` sidecar (`HOF-*`) with SHA-256 digests |
 | `npx aisdlc verify duplicates [--json]` | - | **Anti-Redundancy** | Audits lexical collisions and requirement overlaps before coding (`--json`) |
 | `npx aisdlc verify friction [change]` | - | **Progressive Friction** | Validates Anti-Bypass rules and thresholds according to risk profile (`patch`/`standard`/`critical`, `--json`) |
 | `npx aisdlc git plan` | `pnpm run git:plan` | **Git Planning** | Renders visual branch hierarchy tree before starting work |
 | `npx aisdlc git checkout <TSK-ID> [--streamlined]` | `pnpm run git:checkout <TSK-ID>` | **Git Branching** | Resolves version and switches to feature branch (`feat/CHG-*`) by default, or cascade-creates 4-tier hierarchy |
 | `npx aisdlc git validate <branch>` | `pnpm run git:validate <branch>` | **Git Governance** | Validates strict naming rules for any branch according to its Tier (1 to 4) |
-| `npx aisdlc check [--fix]` | `pnpm run check` / `check:fix` | **Unified Pre-Flight** | Syncs Gherkin to `.feature`, updates PDaC SHA-256 digests, audits security & privacy, and checks all 14 Quality Gates |
+| `npx aisdlc check [--fix]` | `pnpm run check` / `check:fix` | **Unified Pre-Flight** | Syncs Gherkin to `.feature`, updates PDaC SHA-256 digests, audits security & privacy, and checks all 15 Quality Gates |
 | `npx aisdlc pdac recite` | - | **PDaC v0.3 Recitation** | Compiles and recites the `UC -> TERM -> LC -> SB` graph and emits `reports/verification-evidence.json` |
 | `npx aisdlc pr sync` | - | **Living PR Tracker** | Synchronizes Section 0 (`<!-- AI-SDLC-LIFECYCLE-START -->`) of Draft PRs/MRs (`--stdin` or `--update-file`) preserving Sections 1–8 |
 | `npx aisdlc verify schemas [--json]` | `pnpm run verify:schemas` | **Structural Compliance** | Validates Markdown artifacts and `handoff.yaml` sidecars against canonical JSON schemas (Draft 2020-12, `--json`) |
 | `npx aisdlc verify pdac [--json]` | `pnpm run verify:pdac` | **Cryptographic Integrity** | Detects drift in PDaC v0.3 graph comparing SHA-256 hashes and diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`, `--json`) |
 | `npx aisdlc report dashboard` | - | **Operational Manuals** | Invokes `verifyManuals` (`@aisdlc/core`) to audit `MAN-USER-*` (`JRN-*`/`UC-*`) and `MAN-PROD-*` (`CMP-*`/`SEC-ENC-*`) coverage and render the Operational Manuals tab |
-| `npx aisdlc verify mutation [--json]` | - | **Mutation Gate (Gate 14)** | Evaluates mutation testing score (`AISDLC007`) across TypeScript/JS, .NET, Python, and Go |
+| `npx aisdlc verify mutation [--json]` | `pnpm run verify:mutation` | **Mutation Gate (Gate 14)** | Evaluates mutation testing score (`AISDLC007`) across TypeScript/JS, .NET, Python, and Go |
+| `npx aisdlc verify architecture [--json]` | `pnpm run verify:architecture` | **Architecture Verification (Gate 15)** | Audits instantiated arc42/NAF v4 artifacts (`verification[]` coverage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness) |
 | `npx aisdlc verify quality [--json]` | `pnpm run verify:quality` | **Code Release Gate** | Evaluates Cyclomatic Complexity ($\le 10$), Cognitive ($\le 15$), and Maintainability ($\ge 50$) with `--json` |
 | `npx aisdlc verify gherkin [--json]` | - | **BDD Synchronization** | Verifies `.feature` files match specification Gherkin scenarios with identical hashes (`--json`) |
 | `npx aisdlc verify security [options]` | `pnpm run verify:security` | **Shift-Left Security (Gate 11)** | Unified secret verification (Gitleaks) and deterministic SAST (OWASP Top 10, `--json`, exit code 4 on leaks) |
@@ -255,7 +256,7 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc verify governance [--json]` | `pnpm run verify:governance` | **Task Governance** | Audits task autonomy modes (`AUTONOMOUS`, `HUMAN_REVIEW_PLAN`, etc., supports `--json`) |
 | `npx aisdlc verify licenses [options]` | `pnpm run verify:licenses` | **IP / OSS Governance & SCA** | Dynamic dependency scan, CycloneDX 1.5 SBOM, vulnerability threshold audit (`--vuln`), and legal attribution against `license-policy.yaml` (`--json`) |
 | `npx aisdlc sdd verify` | - | **SDD Compliance** | Audits active changes for specification compliance and valid sidecars |
-| `npx aisdlc verify all [--json]` | `pnpm run verify:all` | **Consolidated CI/CD Suite** | Evaluates all 14 Quality Gates (supports deterministic `--json` without ANSI for autonomous agents) |
+| `npx aisdlc verify all [--json]` | `pnpm run verify:all` | **Consolidated CI/CD Suite** | Evaluates all 15 Quality Gates (supports deterministic `--json` without ANSI for autonomous agents) |
 | `npx tsx scripts/verify-checkpoint-1.ts [--with-licenses]` | `pnpm run verify:checkpoint-1` | **Checkpoint 1 Pre-Code Gates** | Runs shift-left deterministic gates before coding: `schemas` (8), `duplicates` (9), `gherkin` (4), `pdac` (7), `governance` (3), `friction` (10), `privacy` (12), `secrets` (11), and optional `licenses` (6) |
 | `npx aisdlc kpi pr [options]` | `pnpm run kpi:pr` | **Pull Request Metrics** | Computes aggregated KPI table (time, tokens, authorship, and task-level rework & churn breakdown) for PRs (supports `--json`) |
 | `npx aisdlc sdd integrate [--auto]` | - | **Baseline Promotion** | Promotes requirements to `active`, links architecture, marks proposal `applied`, and archives change |
@@ -584,12 +585,12 @@ Verify code meets quality thresholds in `quality-policy.yaml`:
    - **Architecture (Midstream)**: arc42 / NAF v4 views (`CMP-*`, `ADR-*`, `SEC-ENC-*`).
    - **Testing (Downstream)**: BDD/Gherkin suites (`.feature`) and unit tests.
 
-2. **Consolidated CI/CD Suite Execution (All 14 Quality Gates)**:
+2. **Consolidated CI/CD Suite Execution (All 15 Quality Gates)**:
    ```bash
    pnpm run verify:all
    # or: npx aisdlc verify all
    ```
-   *Gates evaluated*: 1) Quality Gate (AST Complexity & Cleanliness), 2) 360° Traceability (RTM), 3) Task Governance & Autonomy, 4) Test Coverage (Reqs & Tasks), 5) BDD Gherkin Synchronization, 6) Open Source Licenses & SCA, 7) PDaC Cryptographic Integrity & Drift, 8) JSON Schemas Compliance (including `handoff.yaml` sidecars), 9) Duplicate Check (Shift-Left Gate), 10) Progressive Friction (Risk Profile Gates), 11) Shift-Left Security (Secret Scanning & SAST), 12) Data Protection & Privacy (GDPR/PII-SAST), 13) Polyglot Linters & Compilers, 14) Mutation Testing Gate (`AISDLC007`).
+   *Gates evaluated*: 1) Quality Gate (AST Complexity & Cleanliness), 2) 360° Traceability (RTM), 3) Task Governance & Autonomy, 4) Test Coverage (Reqs & Tasks), 5) BDD Gherkin Synchronization, 6) Open Source Licenses & SCA, 7) PDaC Cryptographic Integrity & Drift, 8) JSON Schemas Compliance (55 schemas incl. 13 closed arc42 & `handoff.yaml`), 9) Duplicate Check (Shift-Left Gate), 10) Progressive Friction (Risk Profile Gates), 11) Shift-Left Security (Secret Scanning & SAST), 12) Data Protection & Privacy (GDPR/PII-SAST), 13) Polyglot Linters & Compilers, 14) Mutation Testing Gate (`AISDLC007`), 15) Architecture Verification & Boundaries (`verify architecture` — mandatory `verification[]`, anchored `B6-R2` evidence, and fresh-disk `code-graph` `CMP-*` boundaries).
 
 3. **Pull Request and Human Approval**:
    - PR is opened from task branch to feature branch, and onward to release branch.
@@ -813,13 +814,13 @@ AI-SDLC bundles an official **Model Context Protocol (MCP)** server in `@aisdlc/
 
 ### 1. High-Level Workflows
 - **`new`**: Initializes a project or adopts AI-SDLC in an existing repo, configuring folders, schemas, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and CI templates (`github`, `gitlab`, `azure`, `bitbucket`).
-- **`verify`**: Runs all 14 deterministic Quality Gates simultaneously (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `polyglotLinters`, and conditional `mutation`).
+- **`verify`**: Runs all 15 deterministic Quality Gates simultaneously (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `polyglotLinters`, `architecture`, and conditional `mutation`).
 - **`report`**: Concurrently generates interactive HTML dashboard (`reports/dashboard.html`) and Markdown quality report (`reports/QUALITY_REPORT.md`).
 
-### 2. Complete Tools (33 Tools) and Resources (6 Resources)
+### 2. Complete Tools (34 Tools) and Resources (6 Resources)
 - **Lifecycle & SDD**: `new`, `migrate`, `verify`, `report`, `sdd_change_new`, `sdd_check_fix`, `sdd_deposit`, `sdd_integrate`, `get_active_handoff`, `review_submit`.
 - **Inspection & Context**: `inspect_element`, `search_specs`, `query_code_graph`, `get_task_context`, `doctor`.
-- **Individual Quality Gates**: `verify_quality`, `verify_traceability`, `verify_governance`, `verify_skills`, `verify_licenses`, `verify_schemas`, `verify_duplicates`, `verify_friction`, `verify_security`, `verify_privacy`, `verify_testing`, `verify_gherkin`, `verify_pdac`.
+- **Individual Quality Gates**: `verify_quality`, `verify_traceability`, `verify_governance`, `verify_skills`, `verify_licenses`, `verify_schemas`, `verify_duplicates`, `verify_friction`, `verify_security`, `verify_privacy`, `verify_testing`, `verify_gherkin`, `verify_pdac`, `verify_architecture`.
 - **Reports & KPIs**: `report_quality`, `report_dashboard`, `kpi_pr`, `kpi_release`, `git_detect_author`.
 - **Canonical Resources (`aisdlc://`)**: `aisdlc://policies/quality`, `aisdlc://policies/licenses`, `aisdlc://policies/privacy`, `aisdlc://changes/active`, `aisdlc://changes/completed`, `aisdlc://status/summary`.
 
@@ -978,19 +979,20 @@ This framework is published under the [Apache-2.0](https://www.apache.org/licens
 
 <!-- SOURCE: process/README.md (Process Index) -->
 
-# AI-SDLC v6.0.0: Process & Governance Framework
+# AI-SDLC v7.0.0: Process & Governance Framework
 
-This directory hosts the deterministic governance, verification gates (14 Quality Gates), operational manuals (`manuals/`), and lifecycle protocols for AI-assisted software development under **PDaC v0.3 (`v1alpha2`)**.
+This directory hosts the deterministic governance, verification gates (15 Quality Gates including Gate 15 Architecture Verification & Component Boundaries), operational manuals (`manuals/`), and lifecycle protocols for AI-assisted software development under **PDaC v0.3 (`v1alpha2`)**.
 
 ## Core Protocols & Lifecycle
 - **Phase 0 (Product Definition — PDaC v0.3)**: `specs/product/` (`ARCH-INTRO-*`, Actors `ACT-*`, Journeys `JRN-*`, Use Cases `UC-*`, Domain Terms `TERM-*`, Lifecycles `LC-*`, Structured Behaviours `SB-*`, Constraints `CON-*`, Rules `BR-*`, Requirements `FR-*`/`QR-*`).
-- **Phase 1 (System Architecture)**: `templates/architecture/` (arc42 + NAF v4, `CMP-*`, Decisions `ADR-*`).
+- **Phase 1 (System Architecture — 13 Closed arc42 Schemas)**: `templates/architecture/` (arc42 + NAF v4, `CMP-*` with executable `architecture-boundaries`, Decisions `ADR-*`, mandatory `verification[]` on all 13 schemas).
 - **Phase 2 (Cybersecurity Triad)**: `templates/security/` (Threat Actors `ACT-THREAT-*`, Abuse Cases `ABUSE-*`, Security Reqs `SEC-REQ-*`).
 - **Phase 2b (Privacy-by-Design as Code)**: `templates/privacy/` (Data Assets `DATA-ASSET-*`, ROPA `PRIV-ROPA-*`, Privacy Reqs `PRIV-REQ-*`).
 - **Phase 3 (Spec-Driven Delivery - SDD)**: `specs/changes/active/<change-id>/` (`proposal.md`, `spec.md`, `design.md`, `tasks.md`, `handoff.yaml`), synchronized via `npx aisdlc pr sync`.
 - **Phase 4 (Continuous Quality Gates & Operational Manuals)**:
   - Quality Gate: `npx aisdlc verify quality` (CC $\le 10$, MI $\ge 50$, LOC $\le 40$)
   - Mutation Gate (Gate 14, `AISDLC007`): `npx aisdlc verify mutation`
+  - Architecture Verification Gate (Gate 15): `npx aisdlc verify architecture` (13 closed arc42 schemas, `verification[]`, anchored `B6-R2` evidence, and fresh-disk `code-graph` `CMP-*` boundaries)
   - BDD Testing: `npx aisdlc verify testing` & `npx aisdlc verify gherkin`
   - PDaC v0.3 Recitation: `npx aisdlc pdac recite` (emits `reports/verification-evidence.json`)
   - Operational Manuals: `npx aisdlc report dashboard` / `verifyManuals({ strict: true })` from `@aisdlc/core` (`MAN-USER-AISDLC` & `MAN-PROD-AISDLC` in `manuals/`)
@@ -998,7 +1000,7 @@ This directory hosts the deterministic governance, verification gates (14 Qualit
   - Licenses: `npx aisdlc verify licenses`
   - Privacy & Data Protection: `npx aisdlc verify privacy`
   - Schemas: `npx aisdlc verify schemas`
-  - Release Gates: `npx aisdlc check` / `npx aisdlc verify all` (14 Quality Gates)
+  - Release Gates: `npx aisdlc check` / `npx aisdlc verify all` (15 Quality Gates)
 
 ---
 
@@ -1006,7 +1008,7 @@ This directory hosts the deterministic governance, verification gates (14 Qualit
 
 # @aisdlc/core
 
-Core library for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework focused on **PDaC v0.3 (`v1alpha2`)**, engineering governance, traceability, quality gates, operational manuals, and controlled AI-assisted software delivery.
+Core library for **AI-SDLC v7.0.0**, an AI-native Software Development Lifecycle framework focused on **PDaC v0.3 (`v1alpha2`)**, 13 closed arc42/NAF v4 schemas with Gate 15 architecture verification, engineering governance, traceability, 15 quality gates, operational manuals, and controlled AI-assisted software delivery.
 
 📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC)
 
@@ -1141,6 +1143,7 @@ This separation allows the core functionality to be reused by different interfac
 | **Duplicate Requirements Detection** | Tokenizes and computes lexical similarity (Jaccard $\ge 85\%$), duplicate hashes, and BDD scenario collisions before code authoring. | `verifyArtifactDuplicates`, `calculateJaccardSimilarity`, `generateDuplicatesReportMarkdown` |
 | **Operational Manuals Verification** | Scans `manuals/` (`MAN-USER-AISDLC`, `MAN-PROD-AISDLC`) and enforces 100% coverage of `JRN-*`, `UC-*`, `CMP-*`, and `SEC-ENC-*` in strict mode. | `verifyManuals`, `scanManualsInWorkspace` |
 | **Mutation Testing Gate (Gate 14)** | Evaluates mutation testing scores (`AISDLC007`) across TypeScript/JS, .NET, Python, and Go against `quality-policy.yaml`. | `verifyMutationGate`, `detectMutationEngineTargets` |
+| **Architecture Verification Gate (Gate 15)** | Validates instantiated arc42/NAF v4 artifacts across all 13 closed schemas, mandatory `verification[]` linkage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness. | `verifyArchitectureCoverage`, `evaluateComponentBoundaries`, `evaluateArchitectureVerificationEntries` |
 | **BDD Gherkin Synchronization** | Extracts ````gherkin```` blocks from Markdown specifications and synchronizes them to standalone executable `.feature` files under `tests/features/`. | `extractGherkinFeatures`, `checkGherkinInSync`, `extractGherkinBlock` |
 
 ### 4. Security & Software Supply Chain (SCA / SAST)
@@ -1177,7 +1180,7 @@ This separation allows the core functionality to be reused by different interfac
 
 | Capability | Description | Primary Exports |
 | --- | --- | --- |
-| **AI-SDLC Project Bootstrapping** | Configures policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), all 45 schemas (`schemas/`), 67 templates (`templates/`), arc42 architecture templates, CI workflows, and AI agent rules (10 specialized agents + 9 playbook skills). Injects standard npm scripts into consumer `package.json`. | `initProject`, `resolveAgentTargets`, `collectAgentFiles` |
+| **AI-SDLC Project Bootstrapping** | Configures policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), all 55 schemas (`schemas/`, including 13 closed arc42 schemas), 67 templates (`templates/`), arc42 architecture templates, CI workflows, and AI agent rules (10 specialized agents + 9 playbook skills). Injects standard npm scripts (including `verify:architecture`) into consumer `package.json`. | `initProject`, `resolveAgentTargets`, `collectAgentFiles` |
 | **Canonical Starter Templates & Schemas** | Pre-bundled, typed constants for Draft 2020-12 JSON schemas and starter templates (Product, Security, Privacy, Safety, Manuals, Compliance, SDD, CI/CD). Provides automatic in-memory fallback during schema validation. | `STARTER_BASE_TEMPLATES`, `STARTER_SCHEMAS`, `STARTER_SCHEMAS_MAP`, `STARTER_QUALITY_POLICY`, `STARTER_LICENSE_POLICY`, `STARTER_PRIVACY_POLICY`, `STARTER_PULL_REQUEST_TEMPLATE`, `STARTER_GITHUB_PULL_REQUEST_TEMPLATE` |
 | **Universal MCP Scaffolding** | Pre-bundled Model Context Protocol server configuration files for immediate IDE integration without manual setup. | `STARTER_CURSOR_MCP`, `STARTER_ANTIGRAVITY_MCP`, `STARTER_VSCODE_MCP` |
 | **Multi-Provider CI/CD Pipelines** | Production-ready pipeline definitions using `npx @aisdlc/cli` across GitHub Actions (including automated PR KPI aggregation), GitLab CI, Azure DevOps, and Bitbucket Pipelines. | `STARTER_GITHUB_CI`, `STARTER_GITHUB_SDD_INTEGRATE`, `STARTER_GITHUB_PR_KPI`, `STARTER_GITHUB_DEPLOY_DASHBOARD`, `STARTER_GITLAB_CI`, `STARTER_AZURE_PIPELINES`, `STARTER_BITBUCKET_PIPELINES` |
@@ -1228,7 +1231,7 @@ See the repository license for the current licensing terms.
 
 # @aisdlc/cli
 
-Command-line interface for **AI-SDLC v6.0.0**, an AI-native Software Development Lifecycle framework for **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, governed, traceable, and quality-driven AI-assisted software engineering.
+Command-line interface for **AI-SDLC v7.0.0**, an AI-native Software Development Lifecycle framework for **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, 13 closed arc42/NAF v4 schemas with Gate 15 architecture verification, governed, traceable, and quality-driven AI-assisted software engineering.
 
 📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/cli)](https://www.npmjs.com/package/@aisdlc/cli)
 
@@ -1294,9 +1297,9 @@ The `aisdlc` CLI provides comprehensive commands across 6 functional categories 
 
 | Command | Description | Key Options |
 | --- | --- | --- |
-| `aisdlc init [directory]` | Bootstraps a repository with AI-SDLC folders, all 45 canonical JSON schemas (Draft 2020-12), 67 templates (Product, Security, Privacy, Safety, Manuals, Compliance, SDD, CI), Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent configs (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configurations (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Non-destructively injects standard npm scripts into consumer `package.json`. In interactive TTY mode, prompts for CI/CD provider, architecture level, and AI agent targets. | `-d, --dry-run`, `--ci <github\|gitlab\|azure\|bitbucket\|none>`, `--agents <all\|cursor\|claude\|antigravity\|copilot\|mcp\|none>`, `--arch <minimal\|full\|none>`, `--json`, `-F, --format <format>` |
-| `aisdlc check` | Unified pre-flight gate: runs Quality Gate checks with optional auto-repair (syncs Gherkin to `.feature` and recalculates PDaC SHA-256 digests). | `--fix`, `-r, --root <path>`, `--json`, `-F, --format <format>` |
-| `aisdlc mcp` | Starts the native Model Context Protocol (MCP) server over `stdio` exposing 33 deterministic tools and 6 context resources. | `-r, --root <path>` |
+| `aisdlc init [directory]` | Bootstraps a repository with AI-SDLC folders, all 55 canonical JSON schemas (Draft 2020-12, including 13 closed arc42 schemas), 67 templates (Product, Security, Privacy, Safety, Manuals, Compliance, SDD, CI), Pull Request templates, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and AI agent configs (10 specialized agents + 9 playbook skills). Unconditionally generates universal MCP configurations (`antigravity.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`). Non-destructively injects standard npm scripts (including `verify:architecture`) into consumer `package.json`. In interactive TTY mode, prompts for CI/CD provider, architecture level, and AI agent targets. | `-d, --dry-run`, `--ci <github\|gitlab\|azure\|bitbucket\|none>`, `--agents <all\|cursor\|claude\|antigravity\|copilot\|mcp\|none>`, `--arch <minimal\|full\|none>`, `--json`, `-F, --format <format>` |
+| `aisdlc check` | Unified pre-flight gate: runs Quality Gate checks (including Gate 15 architecture verification) with optional auto-repair (syncs Gherkin to `.feature` and recalculates PDaC SHA-256 digests). | `--fix`, `-r, --root <path>`, `--json`, `-F, --format <format>` |
+| `aisdlc mcp` | Starts the native Model Context Protocol (MCP) server over `stdio` exposing 34 deterministic tools (including `verify_architecture`) and 6 context resources. | `-r, --root <path>` |
 
 #### Repository Bootstrapping (`aisdlc init`)
 
@@ -1307,9 +1310,9 @@ Running `aisdlc init` (or `npx @aisdlc/cli init`) delivers a turnkey governance 
    - **AI Agents**: All (Cursor, Claude Code, Antigravity, Copilot, MCP - recommended) or granular environments.
 2. **Universal MCP Integration**: Regardless of CI provider or agent selection, automatically scaffolds `.cursor/mcp.json`, `antigravity.mcp.json`, and `.vscode/mcp.json` preconfigured for `@aisdlc/mcp`.
 3. **Canonical Starter Templates**: Deploys 67 templates into `templates/` (product, security, privacy, safety, manuals, compliance, SDD, and CI/CD reference templates).
-4. **JSON Schemas (Draft 2020-12)**: Scaffolds all 45 schemas under `schemas/` and provides automatic in-memory fallback during verification if disk files are deleted.
+4. **JSON Schemas (Draft 2020-12)**: Scaffolds all 55 schemas under `schemas/` (including all 13 closed arc42 schemas) and provides automatic in-memory fallback during verification if disk files are deleted.
 5. **Pull Request Templates**: Deposits `.github/PULL_REQUEST_TEMPLATE.md` with non-negotiable Plan Execution Matrix (`[X]` vs `[O]`), Weak Points hotspots, and automated KPI tables.
-6. **Automatic Script Injection**: Non-destructively registers standard shortcuts in consumer `package.json` (`check`, `check:fix`, `verify:quality`, `verify:privacy`, `verify:all`, `change:new`).
+6. **Automatic Script Injection**: Non-destructively registers standard shortcuts in consumer `package.json` (`check`, `check:fix`, `verify:quality`, `verify:architecture`, `verify:privacy`, `verify:all`, `change:new`).
 
 ### 2. Spec-Driven Development (SDD) & Change Management
 
@@ -1325,7 +1328,7 @@ Running `aisdlc init` (or `npx @aisdlc/cli init`) delivers a turnkey governance 
 
 | Command | Description | Key Options |
 | --- | --- | --- |
-| `aisdlc verify [all]` | Executes the consolidated CI/CD suite evaluating all 14 quality and governance gates simultaneously. | `-r, --root <path>`, `-p, --policy <path>`, `-C <max-cc>`, `-K <max-cog>`, `-M <min-mi>`, `-L <max-lines>`, `-m <mode>`, `--with-mutation`, `--json` |
+| `aisdlc verify [all]` | Executes the consolidated CI/CD suite evaluating all 15 quality and governance gates simultaneously (including Gate 15 architecture verification). | `-r, --root <path>`, `-p, --policy <path>`, `-C <max-cc>`, `-K <max-cog>`, `-M <min-mi>`, `-L <max-lines>`, `-m <mode>`, `--with-mutation`, `--json` |
 | `aisdlc verify quality` | AST-based release gate evaluating Cyclomatic Complexity ($\le 10$), Cognitive ($\le 15$), Maintainability ($\ge 50$), and function length ($\le 40$). | `-p, --policy <path>`, `-C, --max-cyclomatic <n>`, `-K, --max-cognitive <n>`, `-M, --min-maintainability <n>`, `-m <STRICT\|PERMISSIVE>`, `--json` |
 | `aisdlc verify traceability` | Audits the 360° Requirements Traceability Matrix (Product HOF $\leftrightarrow$ Architecture CMP $\leftrightarrow$ Tests `.feature`). | `-r, --root <path>`, `--json` |
 | `aisdlc verify governance` | Audits task governance, human review plans, and autonomy modes (`AUTONOMOUS`, `HUMAN_REVIEW_PLAN`, etc.). | `-r, --root <path>`, `--json` |
@@ -1336,6 +1339,7 @@ Running `aisdlc init` (or `npx @aisdlc/cli init`) delivers a turnkey governance 
 | `aisdlc pdac recite` | Compiles and recites the PDaC v0.3 graph and emits `reports/verification-evidence.json`. | `-r, --root <path>`, `--json` |
 | `aisdlc report dashboard` | Generates the HTML traceability dashboard and invokes `verifyManuals({ strict: true })` (`@aisdlc/core`) to audit `manuals/` (`MAN-USER-AISDLC`, `MAN-PROD-AISDLC`) coverage of `JRN-*`, `UC-*`, `CMP-*`, and `SEC-ENC-*`. | `-o, --output <path>`, `-r, --root <path>` |
 | `aisdlc verify mutation` | Gate 14 (`AISDLC007`): Evaluates mutation testing score across TypeScript/JS, .NET, Python, and Go against `quality-policy.yaml`. | `-r, --root <path>`, `--engine <engine>`, `--run`, `--json` |
+| `aisdlc verify architecture` | Gate 15: Audits all instantiated arc42/NAF v4 artifacts across the 13 closed schemas, mandatory `verification[]` linkage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness. | `-r, --root <path>`, `--json`, `-F, --format <format>` |
 | `aisdlc verify schemas` | Validates specification Markdown artifacts and `handoff.yaml` sidecars against canonical JSON Schemas (Draft 2020-12). | `-p, --path <path>`, `-r, --root <path>`, `--json` |
 | `aisdlc verify duplicates` | Detects redundant requirements, ID collisions, title lexical redundancy ($\ge 85\%$), and BDD overlaps before coding. | `-s, --similarity <number>` *(default: 0.85)*, `-r, --root <path>`, `--json` |
 | `aisdlc verify friction [change]` | Evaluates progressive friction and Anti-Bypass rules (verifies change scope matches risk profile: `patch`, `standard`, `critical`). | `-r, --root <path>`, `--json` |
@@ -1417,7 +1421,7 @@ aisdlc git checkout TSK-001
 # 4. Run pre-flight check with auto-fix (syncs Gherkin and digests)
 aisdlc check --fix
 
-# 5. Run the consolidated CI/CD verification suite (all 14 gates)
+# 5. Run the consolidated CI/CD verification suite (all 15 gates)
 aisdlc verify all
 
 # 6. Generate the interactive web dashboard and open it in the browser
@@ -1515,7 +1519,7 @@ See the repository license for the current licensing terms.
 
 # @aisdlc/mcp
 
-MCP integration for **AI-SDLC v6.0.0**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 14 deterministic Quality Gates to be exposed through the Model Context Protocol.
+MCP integration for **AI-SDLC v7.0.0**, enabling **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, 13 closed arc42/NAF v4 schemas with Gate 15 architecture verification, operational manuals (`MAN-USER-*` / `MAN-PROD-*`), and all 15 deterministic Quality Gates to be exposed through the Model Context Protocol.
 
 📚 **Docs:** [altromon.github.io/AI-SDLC/docs/](https://altromon.github.io/AI-SDLC/docs/) · **LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · **Source:** [github.com/altromon/AI-SDLC](https://github.com/altromon/AI-SDLC) · [![npm](https://img.shields.io/npm/v/@aisdlc/mcp)](https://www.npmjs.com/package/@aisdlc/mcp)
 
@@ -1622,7 +1626,7 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 
 ## Available MCP Tools
 
-`@aisdlc/mcp` provides 33 deterministic tools divided into 4 functional categories:
+`@aisdlc/mcp` provides 34 deterministic tools divided into 4 functional categories:
 
 ### 1. Workflow & Scaffolding Tools (Consolidated Entrypoints)
 
@@ -1630,7 +1634,7 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 | --- | --- | --- |
 | `new` | Initializes a new project or configures AI-SDLC governance and structure in an existing repository (policies, templates, hooks, and optional CI). | `targetDir` *(string)*, `ci` *(enum: github, gitlab, azure, bitbucket)*, `dryRun` *(boolean)*, `agents` *(string)*, `architecture` *(enum: minimal, full, complete, none)* |
 | `migrate` | Safely upgrades schemas, templates, policies, and skills with backup and policy-ratchet protection. | `root` *(string)*, `dryRun` *(boolean)* |
-| `verify` | Executes deterministic AI-SDLC Quality Gates (all 14 gates in `full` profile, or essential gates [quality, security, licenses] in `lite` profile) in a consolidated run and returns overall repository health. | `root` *(string)*, `profile` *(enum: full, lite)* |
+| `verify` | Executes deterministic AI-SDLC Quality Gates (all 15 gates including Gate 15 architecture verification in `full` profile, or essential gates [quality, security, licenses] in `lite` profile) in a consolidated run and returns overall repository health. | `root` *(string)*, `profile` *(enum: full, lite)* |
 | `report` | Generates all AI-SDLC reports combined: interactive web dashboard with PDaC v0.3 graph (HTML) and formal code quality report (Markdown). | `root` *(string)*, `dashboardOutput` *(string)*, `qualityPolicy` *(string)* |
 | `doctor` | Diagnoses AI-SDLC environment health, Git hooks, and security/analysis binaries. | `root` *(string)* |
 
@@ -1666,6 +1670,7 @@ To configure other clients (e.g. Claude Desktop) or add `@aisdlc/mcp` manually:
 | `verify_pdac` | Audits the PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`) graph and deterministically verifies the absence of cryptographic drift in citations. | `root` *(string)*, `autoSync` *(boolean)* |
 | `verify_gherkin` | Verifies `.feature` files match specification Gherkin scenarios with identical SHA-256 digests. | `root` *(string)* |
 | `verify_skills` | Audits `.agent/skills/` integrity and skill execution evidence. | `root` *(string)*, `skill` *(string)* |
+| `verify_architecture` | Gate 15: Audits instantiated arc42/NAF v4 artifacts (`verification[]` coverage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness) under strict workspace confinement. | `root` *(string)* |
 
 ### 4. Reporting & Telemetry Tools
 

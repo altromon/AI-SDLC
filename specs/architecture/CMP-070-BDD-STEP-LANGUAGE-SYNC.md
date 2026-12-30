@@ -25,6 +25,19 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-070-01
+    kind: contract-test
+    rule: "BDD step language resolver synchronizes Gherkin step definitions with detected workspace languages."
+    verified-by-tests:
+      - packages/core/tests/bdd-step-language-sync.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/gherkin-language-resolver.ts
+    - packages/core/src/verifiers/gherkin.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

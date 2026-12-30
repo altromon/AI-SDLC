@@ -13,6 +13,11 @@ constraints:
 license-policy: "license-policy.yaml"
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-CONSTR-001
+    kind: non-executable
+    rule: "Technical and organizational constraints are reviewed against governance policies."
+    rationale: "Constraints are governed by repository policies and architectural review."
 ---
 
 # 02. Architecture Constraints (arc42 Sec. 2 / NAF Constraints)

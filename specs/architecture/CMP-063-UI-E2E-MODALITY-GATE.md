@@ -23,6 +23,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-063-01
+    kind: contract-test
+    rule: "UI E2E modality gate enforces UI test coverage when UI modalities are declared."
+    verified-by-tests:
+      - packages/core/tests/ui-e2e-modality-gate.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/testing-coverage.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-063-UI-E2E-MODALITY-GATE: Deterministic Polyglot UI and E2E Modality Test Gate

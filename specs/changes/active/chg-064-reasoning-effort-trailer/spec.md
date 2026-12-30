@@ -19,7 +19,7 @@ citations:
     digest: sha256:360d83d9b15e46ac3a49dad348ba8cd4f4c7015659c63d15ac20e7c60b743313
     comment: Requisito funcional para parsing/formateo de AI-Reasoning-Effort, detección en hooks y desglose en dashboard.html
   - id: CMP-064-REASONING-EFFORT-TRAILER
-    digest: sha256:140afac3557c3bcbfe471a6de1395c5d7bc958241416f2655fcba824939d154e
+    digest: sha256:a227ba82dbde792349a1ec25dd4ef73ff17e81df775d3b5e85fe3fe7d0b00b63
     comment: Componente arquitectónico para el trailer AI-Reasoning-Effort y desglose en el Dashboard
 pdac-scope: cited
 ---

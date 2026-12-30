@@ -23,6 +23,18 @@ interfaces:
     protocol: IPC
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-060-01
+    kind: contract-test
+    rule: "Doctor security tools check validates availability and safety of local security scanners."
+    verified-by-tests:
+      - packages/core/tests/doctor-security-tools.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/doctor/security-tools-check.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

@@ -1,5 +1,5 @@
 /**
- * Benchmark de Latencia para QR-LATENCY-REALTIME
+ * Benchmark de Latencia para QR-LATENCY-REALTIME (ADR-001-WEBSOCKET-STACK)
  * Verifica que el p99.9 del procesamiento de tramas sea < 50ms.
  */
 

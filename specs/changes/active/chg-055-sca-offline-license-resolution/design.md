@@ -24,7 +24,7 @@ citations:
     digest: sha256:bdb2501d6c256f712161be6ca84deda0606eb280db16a9109ac2195b532b38a7
     comment: Citación upstream
   - id: CMP-054-SCA-LICENSE-RESOLUTION
-    digest: sha256:6415b7c4495732b493b658c9046e4a579564a708b99e7edd9bd65283d97a7996
+    digest: sha256:440790a9980fa57143e0dce6d92db2a308423fa67e69158c3930355ac2be6290
     comment: Citación upstream
 pdac-scope: cited
 ---

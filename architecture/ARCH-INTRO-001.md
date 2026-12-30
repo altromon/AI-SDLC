@@ -18,6 +18,11 @@ cites-journeys:
   - JRN-AI-ASSISTED-SDLC
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-ARCH-INTRO-001
+    kind: non-executable
+    rule: "Enterprise vision, capability goals, and stakeholder mappings align with AI-SDLC ProductShape and governance gates."
+    rationale: "Enterprise vision and strategic architecture goals are governance commitments verified via architecture review and downstream quality/product gates."
 ---
 
 # 01. Introducción y Metas del Sistema (arc42 Sec. 1 / NAF v4 Enterprise & Capability)

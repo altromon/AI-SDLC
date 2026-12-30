@@ -12,6 +12,7 @@ import {
   inspectElement,
   searchSpecifications,
   type SastSeverity,
+  verifyArchitectureCoverage,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -298,6 +299,29 @@ export function registerVerifyGherkinTool(server: McpServer, options: RegisterTo
   );
 }
 
+const VERIFY_ARCHITECTURE_SCHEMA = {
+  root: z.string().optional().describe('Confined workspace root directory'),
+};
+
+export function registerVerifyArchitectureTool(server: McpServer, options: RegisterToolsOptions): void {
+  server.tool(
+    'verify_architecture',
+    'Verifies Gate 15 architecture verification coverage, anti-spoofing test linkage, and component dependency boundaries.',
+    VERIFY_ARCHITECTURE_SCHEMA,
+    async (params) =>
+      executeSecuredTool(
+        'verify_architecture',
+        params,
+        options,
+        (root) => {
+          const result = verifyArchitectureCoverage({ rootDir: root });
+          return { data: result, isError: !result.success, root };
+        },
+        { strictConfinement: true }
+      )
+  );
+}
+
 export function registerVerificationTools(server: McpServer, options: RegisterToolsOptions): void {
   registerInspectElementTool(server, options);
   registerSearchSpecsTool(server, options);
@@ -314,4 +338,5 @@ export function registerVerificationTools(server: McpServer, options: RegisterTo
   registerVerifyPdacTool(server, options);
   registerVerifyPrivacyTool(server, options);
   registerVerifyGherkinTool(server, options);
+  registerVerifyArchitectureTool(server, options);
 }

@@ -20,16 +20,16 @@ citations:
     digest: sha256:70e3bfed38ad3a4de8e498c8e8271b845c356b4a7c2bb21b3c60ad5d68b7b77d
     comment: Failure scenario verifying detection of manual coverage gaps, missing diagnostic codes, and version drift from 6.0.0
   - id: CMP-CORE
-    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
+    digest: sha256:ace5238f9ccfd407ec7034323fa35af89a6553148982e5598911da14bb4c80ab
     comment: Core engine component owning verifyManuals, dashboard generator, and diagnostic registries
   - id: CMP-CLI
-    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
+    digest: sha256:c4489e32cbc5f5421136f3ab3e428f6b11861b4cc80c25aac3a415725c6f5dda
     comment: CLI driving adapter exposing report dashboard, verify commands, and manuals workflows
   - id: CMP-MCP-SERVER
-    digest: sha256:712112abd67def3509749804779698abd4dac6ce3a9b70dee530f057f3dfba31
+    digest: sha256:c9a90ade0774a8df7c284588e63525d3cae99e7789439c0625273a94e04fae74
     comment: MCP server adapter documented across READMEs and operational manuals
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:bf28d50e9d044b04c737566d61df739c5fc724a7fcaeb42262c323119ac8a7b7
+    digest: sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd
     comment: PDaC v0.3 engine component owning PRODUCT001-113 and AISDLC001-008 diagnostic registries and TERM/LC/SB/CON graph nodes
 ---
 

@@ -7,7 +7,7 @@ This roadmap records delivered capabilities across recent releases and the proje
 ## What is available
 
 - **Stable (`@aisdlc/core`, `@aisdlc/cli`, `@aisdlc/mcp`)**: Published on npm and GitHub Releases from `main` via Changesets.
-- **On `main`**: Integrated development work validated by all 14 deterministic Quality Gates, BDD suites, and strict TypeScript checks.
+- **On `main`**: Integrated development work validated by all 15 deterministic Quality Gates (including Gate 15 Architecture Verification & Component Boundaries), BDD suites, and strict TypeScript checks.
 
 ---
 
@@ -15,6 +15,7 @@ This roadmap records delivered capabilities across recent releases and the proje
 
 | Stable release | Published | Delivered capabilities |
 | :--- | :--- | :--- |
+| **[v7.0.0](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@7.0.0)** | December 2026 | Breaking major release: all 13 closed Draft 2020-12 arc42/NAF v4 schemas (`minimal` + `full`) with mandatory `verification[]` and executable `CMP-*` `architecture-boundaries`, dedicated **Quality Gate 15** (`aisdlc verify architecture` + MCP `verify_architecture`, 34 MCP tools) with fresh-disk `code-graph` boundary fitness, `B6-R2` anchored evidence anti-masking, and manual v6→v7 migration guide (`ADR-098`). |
 | **[v6.3.2](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@6.3.2)** | December 2026 | Pinned root ESLint configuration with polyglot ignore boundaries (`templates/`, `bin/`, `obj/`). |
 | **[v6.3.1](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@6.3.1)** | December 2026 | Windows command spawn quoting hardening and direct unit test coverage for clean-CI Gate 1. |
 | **[v6.3.0](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@6.3.0)** | December 2026 | Polyglot indirect coverage verification, output token optimization for MCP/CLI tools, and unified YAML frontmatter citations. |

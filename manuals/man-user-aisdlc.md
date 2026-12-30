@@ -1,11 +1,11 @@
 ---
 id: MAN-USER-AISDLC
 type: user-manual
-title: "User Manual: AI-SDLC Framework (v6.0.0)"
+title: "User Manual: AI-SDLC Framework (v7.0.0)"
 status: active
-version: "6.0.0"
+version: "7.0.0"
 schema-version: "1.0"
-applies-to-version: "v6.0.0"
+applies-to-version: "v7.0.0"
 target-audience:
   - ACT-HUMAN-ENGINEER
   - ACT-PRODUCT-OWNER
@@ -76,19 +76,20 @@ use-cases-covered:
   - UC-095-OUTPUT-TOKEN-OPTIMIZATION
   - UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE
   - UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
+  - UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
   - UC-OBS-001
 supersedes: null
 superseded-by: null
 ---
 
-# MAN-USER-AISDLC: User Manual - AI-SDLC Framework (v6.0.0)
+# MAN-USER-AISDLC: User Manual - AI-SDLC Framework (v7.0.0)
 
 ## 1. System Purpose and Audience
 
-The **AI-SDLC Framework (`v6.0.0`)** is a deterministic, polyglot **Spec-Driven Development (SDD)** and **Product Definition as Code (PDaC v0.3)** governance platform. It bridges human product owners, software engineers, tech leads, and autonomous AI coding agents through machine-verifiable specifications, cryptographic SHA-256 citation digests, deterministic Gherkin BDD compilation, and 14 automated Quality Gates.
+The **AI-SDLC Framework (`v7.0.0`)** is a deterministic, polyglot **Spec-Driven Development (SDD)** and **Product Definition as Code (PDaC v0.3)** governance platform. It bridges human product owners, software engineers, tech leads, and autonomous AI coding agents through machine-verifiable specifications, 13 closed arc42/NAF v4 architecture schemas with executable component boundaries, cryptographic SHA-256 citation digests, deterministic Gherkin BDD compilation, and 15 automated Quality Gates.
 
 - **Application / System**: AI-SDLC Framework (`@aisdlc/core`, `@aisdlc/cli`, `@aisdlc/mcp`)
-- **Software Version**: `v6.0.0` (PDaC `v0.3` / `v1alpha2` schemas)
+- **Software Version**: `v7.0.0` (PDaC `v0.3` / `v1alpha2` schemas + v7 strict arc42 schemas)
 - **Target Audience**: Human Engineers (`ACT-HUMAN-ENGINEER`), Product Owners (`ACT-PRODUCT-OWNER`), Tech Leads (`ACT-TECH-LEAD`), and AI Coding Agents (`ACT-AI-AGENT`).
 
 ---
@@ -120,14 +121,14 @@ AI-SDLC enforces clear separation of duties across human decision-makers and spe
 
 ## 3. Version and User Platform Compatibility Matrix
 
-### 3.1 Package & Protocol Compatibility (`v6.0.0`)
+### 3.1 Package & Protocol Compatibility (`v7.0.0`)
 
 | Component | Package / Version | Schema / Protocol | Compatibility Status | Notes |
 | :--- | :---: | :---: | :---: | :--- |
-| **Core Engine** | `@aisdlc/core@6.0.0` | PDaC `v0.3` (`v1alpha2`) | ✅ Canonical | Pure TypeScript ESM engine. |
-| **CLI Adapter** | `@aisdlc/cli@6.0.0` | JSON / SARIF / Text | ✅ Canonical | Supports `--output json` and `--quiet`. |
-| **MCP Server** | `@aisdlc/mcp@6.0.0` | Model Context Protocol | ✅ Canonical | Hardened DLP & path confinement (`UC-047`). |
-| **Legacy v5 Specs** | `v5.x` (`v1alpha1`) | Ratchet Exemptions | ⚠️ Transitional | Supported via `aisdlc migrate` & `v5-ratchet`. |
+| **Core Engine** | `@aisdlc/core@7.0.0` | PDaC `v0.3` (`v1alpha2`) + v7 arc42 | ✅ Canonical | Pure TypeScript ESM engine (15 Quality Gates). |
+| **CLI Adapter** | `@aisdlc/cli@7.0.0` | JSON / SARIF / Text | ✅ Canonical | Supports `--output json`, `--quiet`, and `verify architecture`. |
+| **MCP Server** | `@aisdlc/mcp@7.0.0` | Model Context Protocol | ✅ Canonical | 34 tools (incl. `verify_architecture`), hardened DLP & strict root confinement (`UC-047`, `UC-098`). |
+| **Legacy v6 Specs** | `v6.x` | Manual v6→v7 Migration | ⚠️ Breaking | Requires manual `verification[]`, executable `CMP-*` `architecture-boundaries`, and `type: architecture-decision-record` per `ADR-098`. |
 
 ### 3.2 Supported Operating Systems & Polyglot Toolchains
 
@@ -149,7 +150,7 @@ AI-SDLC enforces clear separation of duties across human decision-makers and spe
 
 ```bash
 # Install CLI globally or run via npx
-npm install -g @aisdlc/cli@6.0.0
+npm install -g @aisdlc/cli@7.0.0
 
 # Initialize AI-SDLC in a repository (scaffolds .aisdlc.json, specs/, .agent/, CI)
 aisdlc init --name my-project
@@ -160,7 +161,7 @@ aisdlc doctor
 
 ### 4.2 Configuration Files (`specs/product/config.yaml` and `.aisdlc.json`)
 
-- **`.aisdlc.json`**: Stores project metadata, `version` (`"6.0.0"`), friction profile defaults, and active gate policies.
+- **`.aisdlc.json`**: Stores project metadata, `version` (`"7.0.0"`), friction profile defaults, and active gate policies.
 - **`specs/product/config.yaml`**: PDaC v0.3 configuration declaring `managed-files` digests and `v5-ratchet` exemptions.
 - **Policy Files**: `quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`, `security-policy.yaml`.
 
@@ -173,7 +174,8 @@ aisdlc doctor
 | `aisdlc gherkin extract` | Compile `SB-*` and `LC-*` specifications into deterministic `.feature` files under `tests/features/`. |
 | `aisdlc gherkin scaffold` | Generate RED (failing) step definitions across TypeScript, Python, Go, Rust, C#, Java, and C++. |
 | `aisdlc check` / `aisdlc check --fix` | Run pre-flight checks and auto-fix Gherkin sync and SHA-256 citation digests. |
-| `aisdlc verify all` | Execute all 14 Quality Gates (`quality`, `schemas`, `security`, `traceability`, `governance`, `skills`, `testing`, `licenses`, `duplicates`, `friction`, `pdac`, `privacy`, `gherkin`, `manuals`, `mutation`). |
+| `aisdlc verify architecture` | **Gate 15**: Audit instantiated arc42/NAF v4 artifacts across all 13 closed schemas, mandatory `verification[]` linkage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness (`verify_architecture` MCP tool). |
+| `aisdlc verify all` | Execute all 15 Quality Gates (`quality`, `schemas`, `security`, `traceability`, `governance`, `skills`, `testing`, `licenses`, `duplicates`, `friction`, `pdac`, `privacy`, `gherkin`, `manuals`, `mutation`, `architecture`). |
 | `aisdlc sdd change new <slug>` | Create a new SDD increment (`proposal.md`, `spec.md`, `design.md`, `tasks.md`) under `specs/changes/active/`. |
 | `aisdlc sdd integrate <chg-id>` | Promote completed increment specs into the canonical baseline. |
 | `aisdlc pr sync` | Synchronize Living PR body, checklist, and verification evidence (`UC-089`). |
@@ -293,6 +295,8 @@ AI-SDLC `v6.0.0` (`CMP-083-PDAC-V03-ENGINE`) implements **58 canonical diagnosti
   Gate 1 merges line-level hits from LCOV, Cobertura XML (including recursive `.NET` `TestResults`), JaCoCo XML, and Go coverprofile using exact `[line, endLine]` bounds. By default (`thresholds.test_enforcement.indirect_coverage_scope: 'non-public'`), indirect coverage satisfies non-public helpers while `public`/exported methods still require direct unit tests. Set `all` or `none` in `quality-policy.yaml` to adjust.
 - **How do I query bidirectional callers/callees, Razor/Blazor files, and compact subgraphs via `query_code_graph` (`UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS`)?**
   Invoke `query_code_graph` with `target` (exact path, symbol, basename, case-insensitive match, or `>= 3`-char substring), optional `direction` (`'both'` default, `'in'`, or `'out'`), and optional `compact` (`true` default to trim neighbor hashes/non-exported symbols while preserving full hop-0 nodes). Configure the default workspace root via `params.root`, CLI `--root`, `AISDLC_WORKSPACE_ROOT`, or MCP `roots/list` within FS-jail confinement.
+- **How do I use Gate 15 (`aisdlc verify architecture`) and migrate from v6.x to v7.0.0 (`UC-098-ARCHITECTURE-VERIFICATION-COVERAGE`)?**
+  In AI-SDLC `v7.0.0`, all 13 closed arc42 schemas (`3 minimal + 10 full`) strictly require `verification[]` (`minItems: 1`, using `kind: non-executable` with a non-blank `rationale` for non-runtime sections) and every executable `CMP-*` (`implementation-type` in `service|dll|function`) requires `architecture-boundaries` (`source-paths` + optional `allowed-dependencies`/`forbidden-dependencies`; `composite` components require `level: 1`). Legacy `type: adr` is rejected in favor of `type: architecture-decision-record`. Run `aisdlc verify architecture` (or MCP `verify_architecture`) to verify test linkage, anchored `B6-R2` evidence in `reports/verification-evidence.json`, and fresh-disk `code-graph` component boundaries. Manual v6→v7 migration steps are documented in `specs/architecture/ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS.md`.
 
 ---
 
@@ -300,4 +304,5 @@ AI-SDLC `v6.0.0` (`CMP-083-PDAC-V03-ENGINE`) implements **58 canonical diagnosti
 
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **7.0.0** | 2026-12-30 | `agent-developer` | Updated User Manual for AI-SDLC v7.0.0: added `UC-098-ARCHITECTURE-VERIFICATION-COVERAGE`, dedicated Gate 15 (`aisdlc verify architecture` / MCP `verify_architecture`), mandatory `verification[]` & executable `CMP-*` `architecture-boundaries` across all 13 closed arc42 schemas, and v6→v7 migration guide (`ADR-098`). | CHG-098 (TSK-098-06) |
 | **6.0.0** | 2026-12-11 | `agent-developer` | Initial English User Manual for AI-SDLC v6.0.0 covering 100% of `JRN-*`, `UC-*`, and all 58 canonical diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`). | CHG-091 (TSK-091-01) |

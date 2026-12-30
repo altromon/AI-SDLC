@@ -23,6 +23,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-068-01
+    kind: contract-test
+    rule: "Language-agnostic test discovery resolves polyglot test files and coverage artifacts."
+    verified-by-tests:
+      - packages/core/tests/universal-coverage-bdd-attestation.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/test-discovery.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-068-LANGUAGE-AGNOSTIC-TEST-STACK: Language-Agnostic Test Stack Alignment

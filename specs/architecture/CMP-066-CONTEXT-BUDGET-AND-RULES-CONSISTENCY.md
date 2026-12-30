@@ -21,6 +21,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-066-01
+    kind: contract-test
+    rule: "Context budget and rules templates maintain consistent MCP-first directives across IDEs."
+    verified-by-tests:
+      - packages/core/tests/context-budget-rules-consistency.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/init/agent-templates.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-066-CONTEXT-BUDGET-AND-RULES-CONSISTENCY: Cross-IDE Context Budget Rule and Rules/Skills Consistency Governance

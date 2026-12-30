@@ -90,6 +90,18 @@ interfaces:
     protocol: In-Process API
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-CORE-01
+    kind: contract-test
+    rule: "Core domain and verifier engine remains decoupled from CLI and MCP driving adapters."
+    verified-by-tests:
+      - packages/core/tests/verifiers.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/**
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

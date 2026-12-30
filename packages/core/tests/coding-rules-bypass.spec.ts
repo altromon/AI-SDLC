@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-075-POLYGLOT-CODING-RULES-ANTIBYPASS
 import { describe, it, expect, afterEach } from 'vitest';
 import * as fs from 'fs';
 import * as os from 'os';

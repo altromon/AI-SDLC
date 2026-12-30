@@ -23,6 +23,19 @@ interfaces:
     protocol: In-Process API
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-077-01
+    kind: contract-test
+    rule: "Polyglot verify parity ensures consistent quality and traceability checks across stacks."
+    verified-by-tests:
+      - packages/cli/tests/polyglot-check.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/quality-gate.ts
+    - packages/core/src/verifiers/traceability.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

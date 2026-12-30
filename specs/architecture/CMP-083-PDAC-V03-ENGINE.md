@@ -15,6 +15,7 @@ implements-use-cases:
   - UC-084-GHERKIN-SB-LC-COMPILER
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - UC-091-OPERATIONAL-MANUALS-AND-SITE
+  - UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
 satisfies-requirements:
   - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
   - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
@@ -40,6 +41,9 @@ satisfies-requirements:
   - SEC-REQ-085-01-SAFE-V5-MIGRATION-CONFINEMENT-AND-ATOMIC-RENAME
   - SEC-REQ-085-02-SDD-MCP-GRAPH-INPUT-HARDENING-AND-GUARD-INTEGRITY
   - PRIV-REQ-085-01-SDD-GRAPH-MIGRATE-GUARD-DATA-MINIMIZATION
+  - FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
+  - SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
+  - PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
 interfaces:
   - name: PDaC v0.3 Schema Registry & 50 Non-OpenSpec PRODUCT* Diagnostic Validation API
     protocol: In-Process API
@@ -50,6 +54,9 @@ interfaces:
   - name: AI-SDLC v5 Policy & Immutable Shrink-Only Ratchet Verifier API
     protocol: In-Process API
     contract-spec: specs/changes/active/chg-083-pdac-v03-core/design.md
+  - name: Architecture Verification Coverage & Code-Graph Boundary Fitness API
+    protocol: In-Process API
+    contract-spec: specs/changes/active/chg-098-architecture-verification-coverage/design.md
 supersedes: null
 superseded-by: null
 citations:
@@ -77,6 +84,27 @@ citations:
     digest: sha256:2e8d0cd8c91f67f42899d4f9104b83992bdd2355e1d939532c9a68c3eb3e95f1
   - id: PRIV-REQ-083-01-DIAGNOSTIC-EVIDENCE-BACKUP-MINIMIZATION
     digest: sha256:5cd9ad7f81110fe1706a25b51f40e97eb145eaba4fba4ac9d2343e210ea12474
+  - id: UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
+    digest: sha256:bf1ea824a353e54fa7df86b34ca8808ce38166c23c3e594bdfe1ac09c7d02520
+  - id: FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
+    digest: sha256:d0e2082df98a1dd8008f9c6ccc277ab45b86f91fca9bb00ffb723e41d848f083
+  - id: SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
+    digest: sha256:3dfe6c7d274812c412e7e742cafd19f1998b39e2e4e643818d50236af976ea44
+  - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
+    digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
+verification:
+  - id: ARCH-VER-CMP-083-01
+    kind: contract-test
+    rule: "PDaC v0.3 engine enforces closed schemas, evidence attestation, and Gate 15 architecture verification."
+    verified-by-tests:
+      - packages/core/tests/architecture-verification.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/pdac/**
+    - packages/core/src/verifiers/architecture-verification.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 
@@ -137,6 +165,7 @@ flowchart TD
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-30 | agent-system-architect | Map UC-098 / FR-098-001 / SEC-REQ-098-01 / PRIV-REQ-098-01 architecture verification coverage and code-graph boundary fitness interface | chg-098-architecture-verification-coverage |
 | **0.1.0** | 2026-12-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-091-operational-manuals-and-site | chg-091-operational-manuals-and-site |
 | **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |
 | **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-084-gherkin-sb-lc-compiler | chg-084-gherkin-sb-lc-compiler |

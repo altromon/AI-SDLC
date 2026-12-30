@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-077-POLYGLOT-VERIFY-PARITY
 /**
  * AI-SDLC: CLI Polyglot Stack Detection & Manifest Precedence Test Suite (RED Phase)
  * Cites: FR-072-POLYGLOT-REGISTRY-BDD-JVM-CPP-001, CMP-072-POLYGLOT-REGISTRY-BDD-JVM-CPP, CHG-072-POLYGLOT-REGISTRY-BDD-JVM-CPP

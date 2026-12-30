@@ -23,6 +23,19 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-057-01
+    kind: contract-test
+    rule: "SARIF SAST ingestion normalizes external SARIF findings and enforces security policy thresholds."
+    verified-by-tests:
+      - packages/core/tests/sast-sarif-ingest.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/sarif-ingest.ts
+    - packages/core/src/verifiers/sarif-sast.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

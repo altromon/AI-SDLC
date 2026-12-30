@@ -43,11 +43,11 @@ citations:
     digest: sha256:839c86ab3ad8dc1f2767862e4cd28c959a475ecfa3dd5520ef6ac92b5ec53b23
     comment: Control de privacidad y minimización de datos AST/especificaciones
   - id: CMP-065-CODE-GRAPH-CONTEXT-ENGINE
-    digest: sha256:a6015aff35c90e2330621fc111871b0d070e350573d01f7418ef0c62cbc24984
+    digest: sha256:a95789d036558aeb8fef76df16c8d39f2307c330f1e73f0d8b7ba13bd7540c17
     comment: Componente arquitectónico hexagonal del motor de Code Graph
   - id: CMP-MCP-SERVER
-    digest: sha256:712112abd67def3509749804779698abd4dac6ce3a9b70dee530f057f3dfba31
+    digest: sha256:c9a90ade0774a8df7c284588e63525d3cae99e7789439c0625273a94e04fae74
     comment: Puerto de entrada MCP para query_code_graph y get_task_context
   - id: CMP-CLI
-    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
+    digest: sha256:c4489e32cbc5f5421136f3ab3e428f6b11861b4cc80c25aac3a415725c6f5dda
     comment: Puerto de entrada CLI para graph query y context pack

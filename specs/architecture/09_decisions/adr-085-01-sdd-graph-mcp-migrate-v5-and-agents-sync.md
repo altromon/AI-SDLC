@@ -16,6 +16,12 @@ affects-components:
   - CMP-MCP-SERVER
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-ADR-085-01
+    kind: contract-test
+    rule: "SDD graph, MCP deposit, migrate v5, and agents sync adhere to canonical governance contracts."
+    verified-by-tests:
+      - packages/core/tests/chg-085-migrate-v5.spec.ts
 ---
 
 

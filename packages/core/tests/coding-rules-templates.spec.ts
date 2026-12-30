@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-069-LANGUAGE-AGNOSTIC-CODING-RULES
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';

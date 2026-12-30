@@ -1156,6 +1156,7 @@ const STANDARD_AISDLC_SCRIPTS: Record<string, string> = {
   'check:fix': 'aisdlc check --fix',
   'verify:quality': 'aisdlc verify quality',
   'verify:privacy': 'aisdlc verify privacy',
+  'verify:architecture': 'aisdlc verify architecture',
   'verify:all': 'aisdlc verify all',
   'change:new': 'aisdlc change new',
 };

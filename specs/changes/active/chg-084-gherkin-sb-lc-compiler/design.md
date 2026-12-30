@@ -73,13 +73,13 @@ citations:
   - id: PRIV-REQ-084-01-GHERKIN-EVIDENCE-AND-DIAGNOSTIC-MINIMIZATION
     digest: sha256:a11b32ebe6b71cbd49397c45b3cf96173ce34e310d1c8f22309b8c94eda3ee1f
   - id: CMP-CORE
-    digest: sha256:3c0c86c308b888a0c7e8c773eb004744518a3f04bea34cb73d4668c2952caedc
+    digest: sha256:ace5238f9ccfd407ec7034323fa35af89a6553148982e5598911da14bb4c80ab
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:bf28d50e9d044b04c737566d61df739c5fc724a7fcaeb42262c323119ac8a7b7
+    digest: sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd
   - id: CMP-CLI
-    digest: sha256:557b6957fbf74aed73c0507e2c77424a1c3b9d49f5f7d147a108cb66056e5ea4
+    digest: sha256:c4489e32cbc5f5421136f3ab3e428f6b11861b4cc80c25aac3a415725c6f5dda
   - id: ADR-084-01-SB-LC-GHERKIN-COMPILER-AND-VERIFICATION-EVIDENCE
-    digest: sha256:8d7c7998bc7050e9f70adc80b48c3eb9a95ed4f6e3e7e75c1b7fc079b4cab8e7
+    digest: sha256:5521a7ca2e41352ebebdaccef6ae69c0ea669d3bc06fa14f5db518cecbdceb8a
 ---
 
 # Technical Design: CHG-084-GHERKIN-SB-LC-COMPILER

@@ -14,6 +14,10 @@ cites-quality-requirements:
   - QR-OBS-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-QUAL-001
+    kind: performance
+    rule: "Quality tree scenarios and measurable SLA targets are validated by automated checks."
 ---
 
 # 10. Quality Requirements (arc42 Sec. 10 / NAF Quality)

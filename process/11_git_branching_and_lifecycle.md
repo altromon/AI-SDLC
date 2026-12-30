@@ -1,8 +1,8 @@
-# 11. Git Branching Model & Lifecycle (v6.0.0 / PDaC v0.3 — Streamlined 2-Tier & Hierarchical Extensions)
+# 11. Git Branching Model & Lifecycle (v7.0.0 / PDaC v0.3 — Streamlined 2-Tier & Hierarchical Extensions)
 
 ## 1. Principles of the Branching Model
 
-To govern collaborative development between humans and AI agents with maximum stability, traceability, and minimal friction, the AI-SDLC v6.0.0 framework implements a **Streamlined 2-Tier Git branching model by default** aligned with **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, with optional extensions for release milestones and parallel worktrees:
+To govern collaborative development between humans and AI agents with maximum stability, traceability, and minimal friction, the AI-SDLC v7.0.0 framework implements a **Streamlined 2-Tier Git branching model by default** aligned with **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)** and all **15 deterministic Quality Gates**, with optional extensions for release milestones and parallel worktrees:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -77,7 +77,7 @@ gitGraph
     commit id: "feat(TSK-002): Green adapter [push]"
     commit id: "verify all + Checkpoint 2 OK [PR Ready]"
     checkout main
-    merge feat/CHG-001-telemetry id: "PR: CHG-001 (14 Gates Green)"
+    merge feat/CHG-001-telemetry id: "PR: CHG-001 (15 Gates Green)"
     commit id: "Tag v1.1.0"
 ```
 

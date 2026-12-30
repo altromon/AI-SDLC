@@ -26,7 +26,7 @@ citations:
     digest: sha256:afc3ffe1bcd28d842571ffa7f9c20a6a2049ec9d0ca517a91d77bfa80b7bc2c1
     comment: Requerimiento derivado de UC-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
   - id: CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
-    digest: sha256:4a20ecee30a36309a3133bedee81751cbdead8b933db621d4c666f305175e0c0
+    digest: sha256:e784249ca7489e1377ccf79e39240164f4c7e7ac294a344651b6979fe9bdbff9
     comment: Componente arquitectónico que materializa las correcciones de scaffolding políglota en C#, Go y Rust
 pdac-scope: cited
 ---

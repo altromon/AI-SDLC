@@ -32,6 +32,19 @@ citations:
   - id: FR-097-CODE-GRAPH-SEARCH-EFFECTIVENESS-001
     digest: sha256:7b244e234163b4ec1b8116615e5eecbdbea4d7e30aff4ef58d95afc34f99206d
     comment: Functional requirements covering Issues #286-#290.
+verification:
+  - id: ARCH-VER-CMP-097-01
+    kind: contract-test
+    rule: "Code graph search effectiveness provides bidirectional traversal and accurate import resolution."
+    verified-by-tests:
+      - packages/core/tests/code-graph-effectiveness.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/code-graph/code-graph-service.ts
+    - packages/core/src/code-graph/import-resolver.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS: Code Graph Search Effectiveness, Bidirectional Traversal, Razor Indexing, Compact Projection, and MCP Root Resolver

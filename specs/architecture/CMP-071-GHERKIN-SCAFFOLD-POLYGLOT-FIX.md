@@ -21,6 +21,18 @@ interfaces:
     protocol: In-Process API
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-071-01
+    kind: contract-test
+    rule: "Gherkin scaffold generates valid failing RED step definitions across polyglot stacks."
+    verified-by-tests:
+      - packages/cli/tests/gherkin-scaffold.cli.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/gherkin-scaffold.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX: Polyglot Gherkin Scaffold Deterministic Templates, Unique Symbols, Go Regex, and Rust Clippy Compliance

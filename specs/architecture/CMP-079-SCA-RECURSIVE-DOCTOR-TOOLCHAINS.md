@@ -21,6 +21,19 @@ interfaces:
     protocol: In-Process API
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-079-01
+    kind: contract-test
+    rule: "Recursive SCA scanner and doctor toolchain checks cover nested polyglot ecosystems."
+    verified-by-tests:
+      - packages/core/tests/doctor-toolchain-polyglot.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/doctor/toolchain-check.ts
+    - packages/core/src/verifiers/sca/scanner.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

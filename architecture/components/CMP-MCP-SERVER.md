@@ -63,6 +63,17 @@ interfaces:
     protocol: IPC
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-MCP-01
+    kind: contract-test
+    rule: "MCP server adapter exposes confined governance tools without coupling to @aisdlc/cli."
+    verified-by-tests:
+      - packages/mcp/tests/mcp-server.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/mcp/src/**
+  forbidden-dependencies:
+    - packages/cli/src/**
 ---
 
 

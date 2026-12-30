@@ -19,5 +19,5 @@ citations:
     digest: sha256:70e11b08cdb306bf6db2bea1368d9af5532fc7f3819ff31965a345f17142cd47
     comment: Requerimiento derivado de UC-068-LANGUAGE-AGNOSTIC-TEST-STACK
   - id: CMP-068-LANGUAGE-AGNOSTIC-TEST-STACK
-    digest: sha256:04ba6e6b41942be1211212b8bb77cb89ceb71e1887564acef217645ef714f3a2
+    digest: sha256:e7852497e0f1c0e3f4dca32f3b115ba42fdd22855b6f8ccc29d364ecd4d2b1e7
     comment: Componente de arquitectura para alineamiento agnóstico al lenguaje

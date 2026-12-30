@@ -17,6 +17,10 @@ affects-components:
   - CMP-NAME-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-ADR-001
+    kind: contract-test
+    rule: "Automated tests verify that the selected architectural decision is enforced."
 ---
 
 # ADR-001: Clear Title of Technical Decision
@@ -59,6 +63,11 @@ constraints:
 license-policy: "license-policy.yaml"
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-CONSTR-001
+    kind: non-executable
+    rule: "Technical and organizational constraints are reviewed against governance policies."
+    rationale: "Constraints are governed by repository policies and architectural review."
 ---
 
 # 02. Architecture Constraints (arc42 Sec. 2 / NAF Constraints)
@@ -126,6 +135,17 @@ interfaces:
     contract-spec: "docs/architecture/08_cross_cutting/data_models/ingestion_asyncapi.yaml"
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-CMP-001
+    kind: fitness-function
+    rule: "Component source files respect declared dependency boundaries and interface contracts."
+architecture-boundaries:
+  source-paths:
+    - "src/component/**"
+  allowed-dependencies:
+    - "src/shared/**"
+  forbidden-dependencies:
+    - "src/infrastructure/**"
 ---
 
 # CMP-NAME-001: Architecture Component Name
@@ -168,6 +188,11 @@ context-boundaries:
   - CTX-PERIMETER-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-CTX-001
+    kind: non-executable
+    rule: "System context boundaries and external exchanges are reviewed with stakeholders."
+    rationale: "High-level business and technical context diagrams are documentation artifacts."
 ---
 
 # 03. Context and Scope (arc42 Sec. 3 / NAF Operational)
@@ -229,6 +254,10 @@ security-policies:
   - SEC-POL-TLS-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-CROSS-001
+    kind: contract-test
+    rule: "Cross-cutting security, observability, and data model invariants are verified by automated tests."
 ---
 
 # 08. Cross-Cutting Concepts (arc42 Sec. 8 / NAF Information & Security)
@@ -290,6 +319,10 @@ enclaves-mapped:
   - SEC-ENC-INTERNAL-002
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-DEP-001
+    kind: infra-test
+    rule: "Deployment topology and enclave isolation constraints are verified by infrastructure checks."
 ---
 
 # 07. Deployment View (arc42 Sec. 7 / NAF Resource Deployment)
@@ -362,6 +395,11 @@ cites-bounded-contexts:
   - BC-CORE-GOVERNANCE
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-GLOSS-001
+    kind: non-executable
+    rule: "Canonical architecture terms stay aligned with ProductShape domain terms."
+    rationale: "Glossary is a non-runtime documentation vocabulary."
 ---
 
 # 12. Architecture Glossary (arc42 Sec. 12 / NAF Taxonomy)
@@ -415,6 +453,11 @@ cites-journeys:
   - JRN-MAIN-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-INTRO-001
+    kind: non-executable
+    rule: "System mission, priority quality goals, and stakeholder expectations are reviewed."
+    rationale: "Introduction and goals is a narrative enterprise capability specification."
 ---
 
 # 01. Introduction and System Goals (arc42 Sec. 1 / NAF Enterprise)
@@ -473,6 +516,11 @@ contains-components:
   - CMP-NAME-002
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-L1-001
+    kind: non-executable
+    rule: "Level 1 whitebox decomposition aligns with declared Bounded Contexts and CMP-* specs."
+    rationale: "Logical whitebox decomposition is verified via child CMP-* boundary fitness."
 ---
 
 # 05. Building Blocks View: Level 1 Whitebox (arc42 Sec. 5 / NAF Services & Systems)
@@ -540,6 +588,10 @@ cites-quality-requirements:
   - QR-MAINTAINABILITY-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-QUAL-001
+    kind: performance
+    rule: "Quality tree scenarios and measurable SLA targets are validated by automated checks."
 ---
 
 # 10. Quality Requirements (arc42 Sec. 10 / NAF Quality)
@@ -594,6 +646,11 @@ risks:
   - RSK-DEP-002
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-RISK-001
+    kind: non-executable
+    rule: "Architectural risks and technical debt register is reviewed each release cycle."
+    rationale: "Risk register is a governance tracking artifact."
 ---
 
 # 11. Risks and Technical Debt (arc42 Sec. 11 / NAF Risk & Debt)
@@ -645,6 +702,10 @@ satisfies-requirements:
   - SEC-REQ-AUTH-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-RUN-001
+    kind: e2e
+    rule: "Runtime sequence flows and security rejection paths are verified end-to-end."
 ---
 
 # 06. Runtime View (arc42 Sec. 6 / NAF Behaviour)
@@ -724,6 +785,11 @@ strategies:
   - STRAT-DATA-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-STRAT-001
+    kind: non-executable
+    rule: "Solution strategies align with quality goals and downstream ADRs."
+    rationale: "Solution strategy is an architectural guiding narrative enforced through ADRs and CMP-* boundaries."
 ---
 
 # 04. Solution Strategy (arc42 Sec. 4 / NAF Strategy)

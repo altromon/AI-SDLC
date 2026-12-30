@@ -215,6 +215,33 @@ export function resolveRoot(
   return assertWithinRoot(customRoot, base, paramName);
 }
 
+export const STRICT_CONFINEMENT_REJECTION_MESSAGE =
+  'Security violation: requested workspace root is outside the confined workspace boundary.';
+
+export function resolveStrictConfinedRoot(
+  requested: string | undefined,
+  baseRoot: string,
+  allowedRoots?: string[]
+): string {
+  const base = path.resolve(baseRoot || process.cwd());
+  if (!requested) return base;
+  if (requested.includes('\0') || /^\\\\|^\/\//.test(requested)) {
+    throw new Error(STRICT_CONFINEMENT_REJECTION_MESSAGE);
+  }
+  const resolved = path.isAbsolute(requested) ? path.resolve(requested) : path.resolve(base, requested);
+  const realCandidate = canonicalizeViaNearestAncestor(resolved);
+  const extraAllowed = Array.isArray(allowedRoots)
+    ? allowedRoots.filter((r) => typeof r === 'string' && r.trim().length > 0)
+    : [];
+  const permitted = [base, ...extraAllowed].some(
+    (allowed) => !isPathEscaping(canonicalizeViaNearestAncestor(allowed), realCandidate)
+  );
+  if (!permitted) {
+    throw new Error(STRICT_CONFINEMENT_REJECTION_MESSAGE);
+  }
+  return resolved;
+}
+
 export async function resolveEffectiveTargetRoot(
   customRoot: string | undefined,
   options: RegisterToolsOptions
@@ -407,29 +434,46 @@ export function handleToolError(
   }
 }
 
+export interface ExecuteSecuredToolOptions {
+  strictConfinement?: boolean;
+}
+
+export async function resolveTargetRootForTool(
+  requestedRoot: string | undefined,
+  baseRoot: string,
+  options: RegisterToolsOptions,
+  strictConfinement?: boolean
+): Promise<string> {
+  if (strictConfinement) {
+    return resolveStrictConfinedRoot(requestedRoot, baseRoot, options.allowedRoots);
+  }
+  return resolveEffectiveTargetRoot(requestedRoot, options);
+}
+
+export function sanitizeToolCatchError(err: unknown, strictConfinement?: boolean): unknown {
+  return strictConfinement ? new Error(STRICT_CONFINEMENT_REJECTION_MESSAGE) : err;
+}
+
 export async function executeSecuredTool<T extends Record<string, unknown>>(
   toolName: string,
   params: T,
   options: RegisterToolsOptions,
-  executor: ToolExecutor
+  executor: ToolExecutor,
+  toolOptions?: ExecuteSecuredToolOptions
 ): Promise<McpToolResponse> {
   const start = Date.now();
   const role = resolveEffectiveRole(options.role, params.role);
   const hash = hashParams(params);
   const baseRoot = options.rootDir || process.cwd();
-
-  if (!isRoleAuthorized(toolName, role, params)) {
-    return handleUnauthRole(options, toolName, role, hash, start, baseRoot);
-  }
+  if (!isRoleAuthorized(toolName, role, params)) return handleUnauthRole(options, toolName, role, hash, start, baseRoot);
 
   let activeRoot = baseRoot;
   try {
-    const targetRoot = await resolveEffectiveTargetRoot(params.root as string | undefined, options);
-    activeRoot = targetRoot;
-    const res = await runToolExecutor(executor, targetRoot);
+    activeRoot = await resolveTargetRootForTool(params.root as string | undefined, baseRoot, options, toolOptions?.strictConfinement);
+    const res = await runToolExecutor(executor, activeRoot);
     recordToolAudit(options, toolName, role, hash, start, !res.isError);
     return formatResponse(res.data, res.isError, res.root);
   } catch (err: unknown) {
-    return handleToolError(options, toolName, role, hash, start, activeRoot, err);
+    return handleToolError(options, toolName, role, hash, start, activeRoot, sanitizeToolCatchError(err, toolOptions?.strictConfinement));
   }
 }

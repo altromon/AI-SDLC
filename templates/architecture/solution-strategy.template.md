@@ -12,6 +12,11 @@ strategies:
   - STRAT-DATA-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-STRAT-001
+    kind: non-executable
+    rule: "Solution strategies align with quality goals and downstream ADRs."
+    rationale: "Solution strategy is an architectural guiding narrative enforced through ADRs and CMP-* boundaries."
 ---
 
 # 04. Solution Strategy (arc42 Sec. 4 / NAF Strategy)

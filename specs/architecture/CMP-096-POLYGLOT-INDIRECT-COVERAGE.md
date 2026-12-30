@@ -30,6 +30,18 @@ citations:
   - id: FR-096-POLYGLOT-INDIRECT-COVERAGE-AND-VISIBILITY-001
     digest: sha256:d3df8346a2e4cb1d440b52e73c1cf858b074c97c71d8766bbf0c02c02530beb1
     comment: Functional requirements for polyglot coverage parsing, exact line ranges, visibility extraction, and policy scope.
+verification:
+  - id: ARCH-VER-CMP-096-01
+    kind: contract-test
+    rule: "Polyglot coverage normalizer evaluates exact line ranges and visibility-aware indirect coverage."
+    verified-by-tests:
+      - packages/core/tests/chg-096-polyglot-indirect-coverage.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/coverage-normalizer.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 # CMP-096-POLYGLOT-INDIRECT-COVERAGE: Polyglot Indirect Line Coverage Normalizer and Visibility-Aware Gate 1 Engine

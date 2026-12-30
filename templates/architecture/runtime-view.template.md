@@ -17,6 +17,10 @@ satisfies-requirements:
   - SEC-REQ-AUTH-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-RUN-001
+    kind: e2e
+    rule: "Runtime sequence flows and security rejection paths are verified end-to-end."
 ---
 
 # 06. Runtime View (arc42 Sec. 6 / NAF Behaviour)

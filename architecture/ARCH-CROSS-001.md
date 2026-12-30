@@ -15,6 +15,11 @@ security-policies:
   - SEC-POL-ZERO-LEAK
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-ARCH-CROSS-001
+    kind: non-executable
+    rule: "Zero Trust security policies, PII redaction, and runtime observability standards govern all framework components."
+    rationale: "Cross-cutting architectural policies are enforced transitively by Gate 11 (Secrets/SAST), Gate 12 (Privacy/PII-SAST), and ADR-002-RUNTIME-OBSERVABILITY."
 ---
 
 # 08. Conceptos Transversales (arc42 Sec. 8 / NAF Information & Security)

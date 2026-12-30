@@ -5,10 +5,10 @@ version: "1.0.0"
 schema-version: "1.0"
 title: "Módulo de Observabilidad Runtime (@ai-sdlc/observability)"
 status: accepted
-level: 2
+level: 1
 bounded-context: "AI-SDLC Governance"
 parent-component: null
-implementation-type: dll
+implementation-type: composite
 implements-use-cases:
   - UC-OBS-001
 satisfies-requirements:
@@ -26,12 +26,17 @@ interfaces:
     contract-spec: "specs/changes/active/chg-009-runtime-observability/design.md"
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-OBSERVABILITY-01
+    kind: non-executable
+    rule: "Runtime observability capability container awaits dedicated @ai-sdlc/observability package implementation in chg-009-runtime-observability."
+    rationale: "Logical Level 1 composite capability container; no runtime source package exists yet until chg-009-runtime-observability is implemented."
 ---
 
 # CMP-OBSERVABILITY: Módulo de Observabilidad Runtime
 
 ## 1. Responsabilidad y Límites
-Componente desacoplado de Nivel 2 responsable de la telemetría operativa en tiempo de ejecución para todos los subsistemas y servicios.
+Componente compuesto de Nivel 1 responsable de la telemetría operativa en tiempo de ejecución para todos los subsistemas y servicios.
 Proporciona:
 1. **Motor de Logging Estructurado (`ILogger`)**: Emisión de eventos en formato JSON determinista con niveles de severidad configurables dinámicamente (`LOG_LEVEL`) y enmascaramiento automático de datos sensibles o PII.
 2. **Propagación de Trazas Distribuidas (`ITracer`)**: Inyección y extracción de contexto W3C Trace Context (`traceparent`) conforme al estándar OpenTelemetry.
@@ -61,7 +66,7 @@ graph TD
 ---
 
 ## 3. Contratos de Interfaz y Políticas de Ejecución
-- **Mecanismo de Ejecución**: Biblioteca en proceso (`implementation-type: dll`) consumida de forma unidireccional por todos los componentes del sistema.
+- **Mecanismo de Ejecución**: Contenedor de capacidad compuesto (`implementation-type: composite`) consumido de forma unidireccional por todos los componentes del sistema.
 - **Tolerancia a Fallos**: Operaciones de telemetría no bloqueantes. En caso de error interno en el formateador o en la exportación de métricas, el componente aísla la falla y evita la degradación de los flujos de negocio.
 - **Cumplimiento de Privacidad y Licencias**: Enclave Zero Trust perimetral `SEC-ENC-DMZ` bajo `SEC-POL-ZERO-LEAK`, con dependencias 100% compatibles con `license-policy.yaml`.
 

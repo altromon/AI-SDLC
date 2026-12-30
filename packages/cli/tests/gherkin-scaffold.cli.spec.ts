@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-071-GHERKIN-SCAFFOLD-POLYGLOT-FIX
 /**
  * CLI Tests for `aisdlc gherkin scaffold` (RED Phase)
  * Cites: FR-051-GHERKIN-POLYGLOT-SCAFFOLD-001, CHG-051-GHERKIN-POLYGLOT-SCAFFOLD

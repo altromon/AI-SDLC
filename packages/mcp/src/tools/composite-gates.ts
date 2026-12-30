@@ -5,6 +5,7 @@
 
 import {
   checkGherkinInSync,
+  verifyArchitectureCoverage,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -60,6 +61,7 @@ export function runExtendedGates(root: string): GateSummaryItem[] {
   const dp = verifyArtifactDuplicates({ rootDir: root });
   const fr = verifyProgressiveFriction({ rootDir: root });
   const pv = verifyPrivacy({ rootDir: root });
+  const ar = verifyArchitectureCoverage({ rootDir: root });
 
   return [
     { name: 'testing', success: tc.success, summary: `${tc.passedRequirements}/${tc.totalRequirements} covered requirements` },
@@ -69,6 +71,7 @@ export function runExtendedGates(root: string): GateSummaryItem[] {
     { name: 'duplicates', success: dp.success, summary: `${dp.errorCount} errors, ${dp.warningCount} warnings` },
     { name: 'friction', success: fr.success, summary: `profile: ${fr.profile}, ${fr.bypassedRules.length} violations` },
     { name: 'privacy', success: pv.success, summary: `${pv.dataAssetsCount} assets, ${pv.ropaRecordsCount} ROPA, ${pv.violationsCount} violations` },
+    { name: 'architecture', success: ar.success, summary: `${ar.compliantArtifacts}/${ar.evaluatedArtifacts} compliant architecture artifacts (${ar.violations.length} violations)` },
   ];
 }
 

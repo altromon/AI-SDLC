@@ -16,6 +16,11 @@ cites-journeys:
   - JRN-PRIMARY-FLOW-001
 supersedes: null
 superseded-by: null
+verification:
+  - id: VER-INTRO-001
+    kind: non-executable
+    rule: "System mission, priority quality goals, and stakeholder expectations are reviewed."
+    rationale: "Introduction and goals is a narrative enterprise capability specification."
 ---
 
 # 01. Introduction and System Goals (arc42 Sec. 1 / NAF Enterprise)

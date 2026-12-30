@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-060-DOCTOR-SECURITY-TOOLS
 /**
  * AI-SDLC: Doctor Security Tools Diagnostics Test Suite (Red Phase)
  *

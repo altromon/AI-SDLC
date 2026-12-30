@@ -23,6 +23,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-074-01
+    kind: contract-test
+    rule: "Polyglot linter runner executes configured linters and reports violations in verify all."
+    verified-by-tests:
+      - packages/core/tests/polyglot-linter-runner.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/polyglot-linter-runner.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

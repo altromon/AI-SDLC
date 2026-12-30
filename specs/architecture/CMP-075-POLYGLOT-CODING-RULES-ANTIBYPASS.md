@@ -26,6 +26,19 @@ superseded-by: null
 citations:
   - id: FR-075-POLYGLOT-CODING-RULES-ANTIBYPASS-001
     digest: sha256:3b3ce9137c43f39c2814e6b769477ec31b097fadeae8ec3afd7e833c19314a8c
+verification:
+  - id: ARCH-VER-CMP-075-01
+    kind: contract-test
+    rule: "Anti-bypass guardrails block suppression directives and weakening of coding rules."
+    verified-by-tests:
+      - packages/core/tests/coding-rules-bypass.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/coding-rules-bypass.ts
+    - packages/core/src/verifiers/progressive-friction.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

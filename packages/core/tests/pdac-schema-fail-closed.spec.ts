@@ -1,3 +1,4 @@
+// Architecture Verification: ADR-083-PDAC-V03-DETERMINISTIC-CORE
 /**
  * AI-SDLC: Test Suite for ENT-02 / CHG-045
  * Verifies PDaC citation verification hardening, Ajv Draft 2020-12 schemas, and Fail-Closed policies.

@@ -25,7 +25,7 @@ citations:
     digest: sha256:774fd0e79f4c69f562395c57cf8956ba4122baba2853e4e0efecbe2ddc5b5c63
     comment: Requerimiento derivado de UC-076-GHERKIN-RESOLVER-MCP-PARITY
   - id: CMP-076-GHERKIN-RESOLVER-MCP-PARITY
-    digest: sha256:781ccaaa6c25270a2b26efb28d10d9563d54c6afc106b09aa7323ebd66a04816
+    digest: sha256:dd9b93d98826995d0bbe99b460b3a4a30f75fbc7fdec37fc5156bb825acfe500
     comment: Componente arquitectónico que materializa la precisión del resolver Gherkin y paridad MCP/CLI
 pdac-scope: cited
 ---

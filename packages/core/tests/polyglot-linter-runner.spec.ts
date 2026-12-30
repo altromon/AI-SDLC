@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-074-POLYGLOT-LINTER-VERIFY-ALL
 import * as child_process from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';

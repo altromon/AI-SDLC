@@ -23,6 +23,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-080-01
+    kind: contract-test
+    rule: "Skill references and agent templates stay synchronized across IDE targets."
+    verified-by-tests:
+      - packages/core/tests/chg-080-templates-alignment.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/init/skill-references.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

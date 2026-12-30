@@ -44,13 +44,15 @@ ${pkgLines}
 
 ## Core Documentation
 
-- [Main Overview (README)](${REPO_URL}/blob/main/README.md): Vision, 7 Pillars, PDaC v0.3 (UC -> TERM -> LC -> SB), CLI, MCP, and Quality Gates.
+- [Main Overview (README)](${REPO_URL}/blob/main/README.md): Vision, 7 Pillars, PDaC v0.3 (UC -> TERM -> LC -> SB), 13 closed arc42/NAF v4 schemas, CLI, 34 MCP tools, and 15 Quality Gates (including Gate 15 Architecture Verification & Component Boundaries).
 - [Process Index](${REPO_URL}/blob/main/process/README.md): Normative specifications (00 Principles through 11 Git Branching & Lifecycle).
-- [Agent Protocols](${REPO_URL}/blob/main/process/09_agent_protocols.md): Specialist agent roles, clean context isolation, and handoff rules.
-- [Quality Management & Release Gates](${REPO_URL}/blob/main/process/10_quality_management_and_release_gates.md): Deterministic verification gates.
-- [@aisdlc/core README](${REPO_URL}/blob/main/packages/core/README.md): Core domain verification and compliance engine.
-- [@aisdlc/cli README](${REPO_URL}/blob/main/packages/cli/README.md): CLI commands (\`aisdlc check\`, \`aisdlc verify all\`, \`aisdlc context pack\`).
-- [@aisdlc/mcp README](${REPO_URL}/blob/main/packages/mcp/README.md): Native MCP server tools and resources.
+- [Architecture Specification (arc42 + NAF v4)](${REPO_URL}/blob/main/process/05_architecture_arc42_nafv4.md): 13 closed arc42 schemas, mandatory \`verification[]\`, executable \`CMP-*\` \`architecture-boundaries\`, and Gate 15.
+- [Agent Protocols](${REPO_URL}/blob/main/process/09_agent_protocols.md): 10 specialist agent roles, clean context isolation, 5-IDE parity, and handoff rules.
+- [Quality Management & Release Gates](${REPO_URL}/blob/main/process/10_quality_management_and_release_gates.md): All 15 deterministic verification gates.
+- [ADR-098 (v6 to v7 Migration Guide)](${REPO_URL}/blob/main/specs/architecture/ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS.md): Dedicated Gate 15, strict v7 arc42 closed schemas, B6-R2 evidence contract, and manual v6->v7 migration steps.
+- [@aisdlc/core README](${REPO_URL}/blob/main/packages/core/README.md): Core domain verification (\`verifyArchitectureCoverage\`), compliance, and reporting engine.
+- [@aisdlc/cli README](${REPO_URL}/blob/main/packages/cli/README.md): CLI commands (\`aisdlc check\`, \`aisdlc verify architecture\`, \`aisdlc verify all\`, \`aisdlc context pack\`).
+- [@aisdlc/mcp README](${REPO_URL}/blob/main/packages/mcp/README.md): Native MCP server (34 tools including \`verify_architecture\`, 6 resources).
 `;
 }
 

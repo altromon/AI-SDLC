@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS
 /**
  * Core Unit Tests for Agent Templates, Skill References & Testing Rules Alignment (RED Phase)
  * Cites: FR-080-ALIGN-SKILLS-AGENT-TEMPLATES-PROSE-DIGESTS-001, TSK-080-02

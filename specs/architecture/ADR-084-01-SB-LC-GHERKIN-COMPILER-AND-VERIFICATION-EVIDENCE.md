@@ -15,6 +15,12 @@ affects-components:
   - CMP-083-PDAC-V03-ENGINE
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-ADR-084-01
+    kind: contract-test
+    rule: "SB/LC Gherkin compiler and verification evidence runner emit deterministic BDD attestation."
+    verified-by-tests:
+      - packages/core/tests/bdd-runner.spec.ts
 ---
 
 

@@ -220,6 +220,40 @@
         "string",
         "null"
       ]
+    },
+    "pdac-scope": {
+      "type": "string",
+      "enum": [
+        "cited",
+        "none"
+      ]
+    },
+    "pdac-scope-reason": {
+      "type": "string"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false

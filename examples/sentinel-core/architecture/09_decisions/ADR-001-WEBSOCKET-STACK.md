@@ -13,6 +13,12 @@ affects-components:
   - CMP-TELEMETRY-INGEST
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-ADR-001-WS-01
+    kind: performance
+    rule: "WebSocket telemetry ingestion stack meets p99.9 < 50ms latency benchmark."
+    verified-by-tests:
+      - tests/benchmarks/latency_benchmark.spec.ts
 ---
 
 # ADR-001: Selección de la Pila WebSocket para Ingesta Telemétrica

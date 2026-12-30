@@ -1,3 +1,22 @@
+---
+id: ARCH-CROSS-SENTINEL-001
+type: cross-cutting-concepts
+title: "08. Concepto de Seguridad Transversal de SentinelCore"
+status: accepted
+version: "1.0.0"
+schema-version: "1.0"
+arc42-section: 8
+naf-perspective: "Information & Security"
+security-enclaves:
+  - SEC-ENC-DMZ-INGEST
+verification:
+  - id: ARCH-VER-CROSS-SENTINEL-01
+    kind: contract-test
+    rule: "Zero Trust mTLS peer certificate enforcement rejects unauthorized telemetry frames."
+    verified-by-tests:
+      - tests/unit/telemetry_gateway.spec.ts
+---
+
 # 08. Concepto de Seguridad Transversal (arc42 Sec. 8 / NAF Security)
 
 ## 1. Arquitectura Zero Trust y Modelo de Identidad

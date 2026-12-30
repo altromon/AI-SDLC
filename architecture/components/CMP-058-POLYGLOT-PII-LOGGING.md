@@ -22,6 +22,18 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-058-01
+    kind: contract-test
+    rule: "Polyglot PII logging verifier detects unredacted PII sinks across supported languages."
+    verified-by-tests:
+      - packages/core/tests/privacy-polyglot-logs.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/privacy.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

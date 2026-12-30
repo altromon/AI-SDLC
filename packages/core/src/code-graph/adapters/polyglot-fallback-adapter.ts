@@ -245,6 +245,21 @@ export function mapFnMetricToSymbol(
   return withOptionalLine({ name: fn.functionName, kind: 'function', signature, exported }, fn.line);
 }
 
+export function extractPolyglotFileSync(relativePath: string, content: string): AdapterExtractResult {
+  const ext = path.extname(relativePath).toLowerCase();
+  const boundedLines = content.split('\n').map((l) => (l.length <= MAX_LINE_CHARS ? l : ''));
+  if (ext === '.razor' || ext === '.cshtml') return extractRazorFile(relativePath, boundedLines);
+  const safeContent = boundedLines.join('\n');
+  const fnSymbols = extractFunctionsPolyglot(safeContent, relativePath)
+    .filter((fn) => Boolean(fn.functionName) && fn.functionName !== 'main_module')
+    .map((fn) => mapFnMetricToSymbol(fn, ext, boundedLines));
+  return {
+    symbols: mergePolyglotSymbols(extractTypeSymbols(safeContent, ext), fnSymbols),
+    imports: extractPolyglotImports(content),
+    extractor: 'polyglot-scanner',
+  };
+}
+
 export class PolyglotFallbackAdapter implements LanguageGraphAdapter {
   readonly id = 'polyglot-scanner';
 
@@ -253,17 +268,6 @@ export class PolyglotFallbackAdapter implements LanguageGraphAdapter {
   }
 
   async extract(_repoRoot: string, relativePath: string, content: string): Promise<AdapterExtractResult> {
-    const ext = path.extname(relativePath).toLowerCase();
-    const boundedLines = content.split('\n').map((l) => (l.length <= MAX_LINE_CHARS ? l : ''));
-    if (ext === '.razor' || ext === '.cshtml') return extractRazorFile(relativePath, boundedLines);
-    const safeContent = boundedLines.join('\n');
-    const fnSymbols = extractFunctionsPolyglot(safeContent, relativePath)
-      .filter((fn) => Boolean(fn.functionName) && fn.functionName !== 'main_module')
-      .map((fn) => mapFnMetricToSymbol(fn, ext, boundedLines));
-    return {
-      symbols: mergePolyglotSymbols(extractTypeSymbols(safeContent, ext), fnSymbols),
-      imports: extractPolyglotImports(content),
-      extractor: this.id,
-    };
+    return extractPolyglotFileSync(relativePath, content);
   }
 }

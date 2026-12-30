@@ -1,3 +1,4 @@
+// Architecture Verification: CMP-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
 /**
  * RED Phase Unit & Integration Suite for CHG-097 Code Graph Search Effectiveness (@aisdlc/core)
  * Cites: FR-097-CODE-GRAPH-SEARCH-EFFECTIVENESS-001, SB-097-NOMINAL-CODE-GRAPH-SEARCH-EFFECTIVENESS,

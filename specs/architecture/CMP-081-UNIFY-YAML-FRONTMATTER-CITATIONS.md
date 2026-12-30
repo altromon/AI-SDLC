@@ -28,6 +28,18 @@ citations:
     digest: sha256:4bf9281b79458d680ecf1b01e555fcd013de29160b930c8e3cfec188618c9970
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-081-01
+    kind: contract-test
+    rule: "PDaC graph parses and verifies canonical YAML frontmatter citations without drift."
+    verified-by-tests:
+      - packages/core/tests/yaml-frontmatter-citations.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/pdac-graph.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

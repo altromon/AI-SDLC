@@ -26,6 +26,19 @@ interfaces:
     protocol: CLI
 supersedes: null
 superseded-by: null
+verification:
+  - id: ARCH-VER-CMP-059-01
+    kind: contract-test
+    rule: "Polyglot CLI orchestration coordinates external SAST and SCA scanners safely."
+    verified-by-tests:
+      - packages/cli/tests/verify-cli-orchestration.spec.ts
+architecture-boundaries:
+  source-paths:
+    - packages/core/src/verifiers/sast-orchestrator.ts
+    - packages/core/src/verifiers/tool-installer.ts
+  forbidden-dependencies:
+    - packages/cli/src/**
+    - packages/mcp/src/**
 ---
 
 

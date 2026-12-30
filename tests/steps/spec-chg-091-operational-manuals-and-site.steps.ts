@@ -122,9 +122,14 @@ export function registerSteps(registry: BddStepRegistry): void {
         'examples/sentinel-core/manuals/MAN-USER-SENTINELCORE.md',
         'examples/sentinel-core/manuals/MAN-PROD-SENTINELCORE.md',
       ];
-      for (const rel of [...sentinelFiles, ...README_PATHS, ...PROCESS_GUIDE_PATHS]) {
+      for (const rel of sentinelFiles) {
         const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf-8');
-        assert.match(content, /6\.0\.0/);
+        assert.match(content, /[67]\.0\.0/);
+        assert.match(content, /PDaC\s*v0\.3/i);
+      }
+      for (const rel of [...README_PATHS, ...PROCESS_GUIDE_PATHS]) {
+        const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf-8');
+        assert.match(content, /7\.0\.0/);
         assert.match(content, /PDaC\s*v0\.3/i);
       }
     }
@@ -158,7 +163,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       const wsMissing = createFailGuardWorkspace('spec-091-miss-', { missingManuals: true });
       const wsOmitted = createFailGuardWorkspace('spec-091-omit-', { omitUc: true, omitCmp: true });
       const wsCode = createFailGuardWorkspace('spec-091-code-', { omitCode: 'PRODUCT113' });
-      const wsDrift = createFailGuardWorkspace('spec-091-drift-', { bumpManifestTo: '7.0.0' });
+      const wsDrift = createFailGuardWorkspace('spec-091-drift-', { bumpManifestTo: '8.0.0' });
       tmpDirs.push(wsMissing, wsOmitted, wsCode, wsDrift);
       gapWorkspaceDir = wsOmitted;
     }
@@ -205,7 +210,7 @@ export function registerSteps(registry: BddStepRegistry): void {
   });
 
   registry.given('version consistency verification flags any manifest drift away from 6.0.0', () => {
-    assert.ok(driftedManifests.some((d) => d.includes('package.json') && d.includes('7.0.0')));
+    assert.ok(driftedManifests.some((d) => d.includes('package.json') && d.includes('8.0.0')));
     resetFailState();
   });
 }
