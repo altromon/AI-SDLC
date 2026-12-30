@@ -16,6 +16,11 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createMcpServer } from '../src/server.js';
 import * as toolsMod from '../src/tools/index.js';
 import { registerVerifyArchitectureTool } from '../src/tools/verification.js';
+import {
+  resolveTargetRootForTool,
+  sanitizeToolCatchError,
+  STRICT_CONFINEMENT_REJECTION_MESSAGE,
+} from '../src/tools/security.js';
 
 describe('CHG-098: MCP verify_architecture Tool, Strict Confinement & Composite Gate 15', () => {
   let tmpDir: string;
@@ -119,5 +124,20 @@ describe('CHG-098: MCP verify_architecture Tool, Strict Confinement & Composite 
     } as unknown as Parameters<typeof registerVerifyArchitectureTool>[0];
     registerVerifyArchitectureTool(fakeServer, { rootDir: tmpDir, enableAuditLog: false });
     expect(registered).toEqual(['verify_architecture']);
+  });
+
+  it('@security resolveTargetRootForTool and sanitizeToolCatchError enforce strict confinement and sanitize errors', async () => {
+    const confined = await resolveTargetRootForTool(undefined, tmpDir, { rootDir: tmpDir }, true);
+    expect(confined).toBe(path.resolve(tmpDir));
+    await expect(resolveTargetRootForTool(extDir, tmpDir, { rootDir: tmpDir }, true)).rejects.toThrow(
+      STRICT_CONFINEMENT_REJECTION_MESSAGE
+    );
+    const nonStrict = await resolveTargetRootForTool(extDir, tmpDir, { rootDir: tmpDir, allowExternalRoots: true }, false);
+    expect(nonStrict).toBe(path.resolve(extDir));
+
+    const originalErr = new Error(`sensitive path ${extDir}`);
+    const sanitized = sanitizeToolCatchError(originalErr, true) as Error;
+    expect(sanitized.message).toBe(STRICT_CONFINEMENT_REJECTION_MESSAGE);
+    expect(sanitizeToolCatchError(originalErr, false)).toBe(originalErr);
   });
 });

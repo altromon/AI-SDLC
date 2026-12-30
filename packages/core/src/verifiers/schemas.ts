@@ -489,18 +489,18 @@ function buildEvaluationSuccess(
 
 const ARCH_ROOT_PREFIXES = ['architecture/', 'docs/architecture/', 'specs/architecture/'];
 
-function isArchitectureArtifactPath(relPath: string): boolean {
+export function isArchitectureArtifactPath(relPath: string): boolean {
   if (!relPath.endsWith('.md') || relPath.endsWith('.template.md')) return false;
   if (relPath.includes('/templates/')) return false;
   return ARCH_ROOT_PREFIXES.some((prefix) => relPath.startsWith(prefix));
 }
 
-function normalizeDrivePath(p: string): string {
+export function normalizeDrivePath(p: string): string {
   const norm = path.resolve(p).replace(/\\/g, '/');
   return /^[A-Z]:\//.test(norm) ? norm[0].toLowerCase() + norm.slice(1) : norm;
 }
 
-function hasSymlinkAncestor(rootDir: string, relPath: string): boolean {
+export function hasSymlinkAncestor(rootDir: string, relPath: string): boolean {
   const parts = relPath.split('/').filter(Boolean);
   let cursor = path.resolve(rootDir);
   for (const part of parts) {
@@ -511,7 +511,7 @@ function hasSymlinkAncestor(rootDir: string, relPath: string): boolean {
   return false;
 }
 
-function checkArchitectureFileConfinement(rootDir: string, file: string, relPath: string): string | null {
+export function checkArchitectureFileConfinement(rootDir: string, file: string, relPath: string): string | null {
   try {
     if (hasSymlinkAncestor(rootDir, relPath)) {
       return 'Architecture artifact path contains a disallowed symbolic link';
@@ -532,7 +532,7 @@ function checkArchitectureFileConfinement(rootDir: string, file: string, relPath
   }
 }
 
-function buildSanitizedFailure(
+export function buildSanitizedFailure(
   relPath: string,
   message: string
 ): { result: ArtifactValidationResult; violations: ArtifactSchemaViolation[] } {
@@ -555,7 +555,7 @@ function buildEvaluationFailure(
   };
 }
 
-function validateParsedArchitectureData(
+export function validateParsedArchitectureData(
   data: Record<string, unknown>,
   relPath: string,
   rootDir: string
@@ -571,7 +571,7 @@ function validateParsedArchitectureData(
   return buildEvaluationSuccess(relPath, id, String(data.type || ''), schemaInfo.schemaPath, errors);
 }
 
-function evaluateArchitectureArtifactFile(
+export function evaluateArchitectureArtifactFile(
   file: string,
   relPath: string,
   rootDir: string

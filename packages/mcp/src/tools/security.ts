@@ -438,7 +438,7 @@ export interface ExecuteSecuredToolOptions {
   strictConfinement?: boolean;
 }
 
-async function resolveTargetRootForTool(
+export async function resolveTargetRootForTool(
   requestedRoot: string | undefined,
   baseRoot: string,
   options: RegisterToolsOptions,
@@ -450,7 +450,7 @@ async function resolveTargetRootForTool(
   return resolveEffectiveTargetRoot(requestedRoot, options);
 }
 
-function sanitizeToolCatchError(err: unknown, strictConfinement?: boolean): unknown {
+export function sanitizeToolCatchError(err: unknown, strictConfinement?: boolean): unknown {
   return strictConfinement ? new Error(STRICT_CONFINEMENT_REJECTION_MESSAGE) : err;
 }
 

@@ -31,7 +31,7 @@ export function pushSymbol(
   list.push({ name, kind, signature: headerOnly(signature), exported });
 }
 
-function extractStaticLiteralValue(node: Node | undefined): string | null {
+export function extractStaticLiteralValue(node: Node | undefined): string | null {
   if (!node) return null;
   if (Node.isStringLiteral(node) || Node.isNoSubstitutionTemplateLiteral(node)) {
     const val = node.getLiteralValue();
@@ -40,13 +40,13 @@ function extractStaticLiteralValue(node: Node | undefined): string | null {
   return null;
 }
 
-function isRequireOrDynamicImportCall(call: CallExpression): boolean {
+export function isRequireOrDynamicImportCall(call: CallExpression): boolean {
   const expr = call.getExpression();
   if (expr.getKind() === SyntaxKind.ImportKeyword) return true;
   return Node.isIdentifier(expr) && expr.getText() === 'require';
 }
 
-function collectCallImports(sourceFile: SourceFile, imports: Set<string>): void {
+export function collectCallImports(sourceFile: SourceFile, imports: Set<string>): void {
   for (const call of sourceFile.getDescendantsOfKind(SyntaxKind.CallExpression)) {
     if (!isRequireOrDynamicImportCall(call)) continue;
     const spec = extractStaticLiteralValue(call.getArguments()[0]);
@@ -54,7 +54,7 @@ function collectCallImports(sourceFile: SourceFile, imports: Set<string>): void 
   }
 }
 
-function collectImportEquals(sourceFile: SourceFile, imports: Set<string>): void {
+export function collectImportEquals(sourceFile: SourceFile, imports: Set<string>): void {
   for (const eq of sourceFile.getDescendantsOfKind(SyntaxKind.ImportEqualsDeclaration)) {
     const ref = eq.getModuleReference();
     if (!Node.isExternalModuleReference(ref)) continue;

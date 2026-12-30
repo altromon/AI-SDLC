@@ -144,12 +144,12 @@ export function checkSingleSddConsumer(
   return diags;
 }
 
-function normalizeDriveForConfinement(p: string): string {
+export function normalizeDriveForConfinement(p: string): string {
   const norm = path.resolve(p).replace(/\\/g, '/');
   return /^[A-Z]:\//.test(norm) ? norm[0].toLowerCase() + norm.slice(1) : norm;
 }
 
-function isConfinedCrossLayerFile(rootDir: string, realRootPrefix: string, full: string): boolean {
+export function isConfinedCrossLayerFile(rootDir: string, realRootPrefix: string, full: string): boolean {
   try {
     const rel = path.relative(rootDir, full).replace(/\\/g, '/');
     if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return false;
@@ -166,7 +166,7 @@ function isConfinedCrossLayerFile(rootDir: string, realRootPrefix: string, full:
   }
 }
 
-function indexSingleCrossLayerFile(
+export function indexSingleCrossLayerFile(
   rootDir: string,
   realRootPrefix: string,
   full: string,
@@ -379,13 +379,13 @@ export function parseBoundedEvidenceJson(
   return { data: parsed as Record<string, unknown>, diagnostics: [] };
 }
 
-interface EvidenceTargetBuckets {
+export interface EvidenceTargetBuckets {
   passedSbIds: Set<string>;
   passedTargetIds: Set<string>;
   passedCheckAnchors: Map<string, Set<string>>;
 }
 
-function recordPassedCitationTarget(
+export function recordPassedCitationTarget(
   cit: Record<string, unknown>,
   target: ParsedProductArtifact,
   buckets: EvidenceTargetBuckets
@@ -402,7 +402,7 @@ function recordPassedCitationTarget(
   buckets.passedTargetIds.add(id);
 }
 
-function recordPassedOutcome(
+export function recordPassedOutcome(
   cit: Record<string, unknown>,
   target: ParsedProductArtifact,
   passedSbIds: Set<string>,
@@ -534,14 +534,14 @@ export interface VerificationEvidenceTargetsResult {
   passedCheckAnchors: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
-function createEmptyTargets(): {
+export function createEmptyTargets(): {
   passedTargetIds: Set<string>;
   passedCheckAnchors: Map<string, Set<string>>;
 } {
   return { passedTargetIds: new Set<string>(), passedCheckAnchors: new Map<string, Set<string>>() };
 }
 
-function collectEvidenceBuckets(
+export function collectEvidenceBuckets(
   rootDir: string,
   rel: string,
   data: Record<string, unknown>,

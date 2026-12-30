@@ -123,7 +123,7 @@ export function findPoisonedKeys(
   return diags;
 }
 
-function formatSafeYamlError(err: unknown): { message: string; line?: number } {
+export function formatSafeYamlError(err: unknown): { message: string; line?: number } {
   if (err && typeof err === 'object') {
     const rec = err as { reason?: unknown; mark?: { line?: unknown } };
     const line = typeof rec.mark?.line === 'number' ? rec.mark.line + 1 : undefined;

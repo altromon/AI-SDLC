@@ -59,12 +59,12 @@ export interface OutgoingTargetsResult {
   readonly externalSpecifiers: string[];
 }
 
-function normalizeDrive(p: string): string {
+export function normalizeDrive(p: string): string {
   const norm = path.resolve(p).replace(/\\/g, '/');
   return /^[A-Z]:\//.test(norm) ? norm[0].toLowerCase() + norm.slice(1) : norm;
 }
 
-function isConfinedRegularPath(realRootPrefix: string, fullPath: string): boolean {
+export function isConfinedRegularPath(realRootPrefix: string, fullPath: string): boolean {
   try {
     if (fs.lstatSync(fullPath).isSymbolicLink()) return false;
     const real = normalizeDrive(fs.realpathSync(fullPath));
@@ -75,14 +75,14 @@ function isConfinedRegularPath(realRootPrefix: string, fullPath: string): boolea
   }
 }
 
-function isSupportedSourceName(name: string): boolean {
+export function isSupportedSourceName(name: string): boolean {
   if (name === '.env' || name.startsWith('.env.')) return false;
   const ext = path.extname(name).toLowerCase();
   if (EXCLUDED_EXTS.has(ext)) return false;
   return SUPPORTED_EXTS.has(ext);
 }
 
-function processConfinedEntry(
+export function processConfinedEntry(
   repoRoot: string,
   realRootPrefix: string,
   currentDir: string,
@@ -106,7 +106,7 @@ function processConfinedEntry(
   files.push(path.relative(repoRoot, full).replace(/\\/g, '/'));
 }
 
-function walkConfinedSources(
+export function walkConfinedSources(
   repoRoot: string,
   realRootPrefix: string,
   currentDir: string,
@@ -125,7 +125,7 @@ function walkConfinedSources(
   }
 }
 
-function extractTsFileSync(relPath: string, content: string): AdapterExtractResult {
+export function extractTsFileSync(relPath: string, content: string): AdapterExtractResult {
   const project = getSharedProject();
   const virtualPath = `__cg_sync_${Date.now()}_${path.basename(relPath)}`;
   const sf = project.createSourceFile(virtualPath, content, { overwrite: true });
@@ -142,11 +142,11 @@ function extractTsFileSync(relPath: string, content: string): AdapterExtractResu
   }
 }
 
-function extractNodePayload(relPath: string, ext: string, content: string): AdapterExtractResult {
+export function extractNodePayload(relPath: string, ext: string, content: string): AdapterExtractResult {
   return TS_EXTS.has(ext) ? extractTsFileSync(relPath, content) : extractPolyglotFileSync(relPath, content);
 }
 
-function buildSingleNode(
+export function buildSingleNode(
   repoRoot: string,
   relPath: string,
   sourceIdentifiers: Map<string, ReadonlySet<string>>
@@ -195,7 +195,7 @@ export function buildCodeGraphDocumentSync(repoRoot: string): SyncCodeGraphBuild
   };
 }
 
-function addResolvedSpecifier(
+export function addResolvedSpecifier(
   fromPath: string,
   spec: string,
   doc: CodeGraphDocument,

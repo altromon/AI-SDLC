@@ -66,12 +66,12 @@ export interface ConfinedPathCheck {
   reason?: string;
 }
 
-function normalizeDrivePath(p: string): string {
+export function normalizeDrivePath(p: string): string {
   const norm = path.resolve(p).replace(/\\/g, '/');
   return /^[A-Z]:\//.test(norm) ? norm[0].toLowerCase() + norm.slice(1) : norm;
 }
 
-function hasUnsafeRelPathSyntax(relPath: string): string | null {
+export function hasUnsafeRelPathSyntax(relPath: string): string | null {
   if (!relPath || relPath.length > MAX_GLOB_LENGTH) return 'Path reference is empty or exceeds maximum length';
   if (CONTROL_CHAR_RE.test(relPath) || relPath.includes('\\')) return 'Path reference contains disallowed characters';
   if (relPath.startsWith('/') || /^[A-Za-z]:/.test(relPath)) return 'Path reference must be workspace-relative POSIX';
@@ -80,7 +80,7 @@ function hasUnsafeRelPathSyntax(relPath: string): string | null {
   return null;
 }
 
-function walkAncestorsNoSymlink(rootDir: string, relPath: string): ConfinedPathCheck {
+export function walkAncestorsNoSymlink(rootDir: string, relPath: string): ConfinedPathCheck {
   let cursor = path.resolve(rootDir);
   for (const seg of relPath.split('/').filter(Boolean)) {
     cursor = path.join(cursor, seg);
@@ -109,7 +109,7 @@ export function assertAllAncestorConfinedFile(rootDir: string, relPath: string):
   }
 }
 
-function walkArchDir(rootDir: string, dirPath: string, results: DiscoveredArchFile[]): void {
+export function walkArchDir(rootDir: string, dirPath: string, results: DiscoveredArchFile[]): void {
   if (!fs.existsSync(dirPath)) return;
   let entries: fs.Dirent[];
   try {
@@ -141,7 +141,7 @@ export function discoverArchitectureArtifacts(rootDir: string): DiscoveredArchFi
   return found.sort((a, b) => a.relPath.localeCompare(b.relPath));
 }
 
-function validateGlobSegments(segs: readonly string[]): string | null {
+export function validateGlobSegments(segs: readonly string[]): string | null {
   const globstarCount = segs.filter((s) => s === '**').length;
   if (globstarCount > MAX_GLOBSTAR_SEGMENTS) {
     return `Boundary glob exceeds max ${MAX_GLOBSTAR_SEGMENTS} globstar segments`;
@@ -165,7 +165,7 @@ export function validateBoundaryGlobPattern(pattern: unknown): string | null {
   return validateGlobSegments(pattern.split('/'));
 }
 
-function matchSegmentLinear(pattern: string, text: string): boolean {
+export function matchSegmentLinear(pattern: string, text: string): boolean {
   let p = 0;
   let t = 0;
   let starIdx = -1;
@@ -180,7 +180,7 @@ function matchSegmentLinear(pattern: string, text: string): boolean {
   return p === pattern.length;
 }
 
-function matchSegmentsLinear(pSegs: readonly string[], cSegs: readonly string[]): boolean {
+export function matchSegmentsLinear(pSegs: readonly string[], cSegs: readonly string[]): boolean {
   let pi = 0;
   let ci = 0;
   let starPi = -1;
@@ -217,11 +217,11 @@ export function containsTokenOnBoundary(content: string, token: string): boolean
   return false;
 }
 
-function isDisallowedTestPath(relPosix: string): boolean {
+export function isDisallowedTestPath(relPosix: string): boolean {
   return FORBIDDEN_TEST_PREFIXES.some((prefix) => relPosix.startsWith(prefix));
 }
 
-function processTestScanEntry(
+export function processTestScanEntry(
   rootDir: string,
   currentDir: string,
   entry: fs.Dirent,
@@ -242,7 +242,7 @@ function processTestScanEntry(
   }
 }
 
-function collectTestFilesForScan(
+export function collectTestFilesForScan(
   rootDir: string,
   currentDir: string,
   customTestPatterns: readonly string[] | undefined,
@@ -257,7 +257,7 @@ function collectTestFilesForScan(
   for (const entry of entries) processTestScanEntry(rootDir, currentDir, entry, customTestPatterns, out);
 }
 
-function indexIdsInTestFile(
+export function indexIdsInTestFile(
   rootDir: string,
   rel: string,
   discoveredIds: ReadonlySet<string>,
@@ -293,7 +293,7 @@ export function scanWorkspaceTestsForArchitectureIds(
   return matches;
 }
 
-function makeViolation(
+export function makeViolation(
   code: ArchitectureViolationCode,
   artifactId: string,
   artifactType: string,
@@ -305,7 +305,7 @@ function makeViolation(
   return { code, artifactId, artifactType, file, ruleKind, message, ...extra };
 }
 
-interface VerificationEvalContext {
+export interface VerificationEvalContext {
   rootDir: string;
   artifactId: string;
   artifactType: string;
@@ -317,7 +317,7 @@ interface VerificationEvalContext {
   enforceEvidence: boolean;
 }
 
-function isReferencedTestValid(
+export function isReferencedTestValid(
   rawPath: string,
   fullPath: string,
   checkId: string,
@@ -334,7 +334,7 @@ function isReferencedTestValid(
   return false;
 }
 
-function verifySingleExplicitTestPath(
+export function verifySingleExplicitTestPath(
   rawPath: unknown,
   checkId: string,
   ctx: VerificationEvalContext,
@@ -353,7 +353,7 @@ function verifySingleExplicitTestPath(
   return isReferencedTestValid(rawPath, confined.fullPath, checkId, ctx, violations);
 }
 
-function verifyExplicitTestPaths(
+export function verifyExplicitTestPaths(
   paths: unknown,
   checkId: string,
   ctx: VerificationEvalContext,
@@ -370,7 +370,7 @@ function verifyExplicitTestPaths(
   return linked;
 }
 
-function hasImplicitTestLinkage(checkId: string, ctx: VerificationEvalContext): boolean {
+export function hasImplicitTestLinkage(checkId: string, ctx: VerificationEvalContext): boolean {
   if ((ctx.workspaceTestMatches.get(checkId)?.length ?? 0) > 0) return true;
   if ((ctx.workspaceTestMatches.get(ctx.artifactId)?.length ?? 0) > 0) return true;
   const checkTags = ctx.featureTagMap?.get(checkId);
@@ -378,14 +378,14 @@ function hasImplicitTestLinkage(checkId: string, ctx: VerificationEvalContext): 
   return Boolean((checkTags && checkTags.length > 0) || (artTags && artTags.length > 0));
 }
 
-function hasActiveEvidence(checkId: string, ctx: VerificationEvalContext): boolean {
+export function hasActiveEvidence(checkId: string, ctx: VerificationEvalContext): boolean {
   if (!ctx.enforceEvidence) return true;
   if (!ctx.evidence) return false;
   if (ctx.evidence.passedTargetIds.has(ctx.artifactId)) return true;
   return Boolean(ctx.evidence.passedCheckAnchors.get(ctx.artifactId)?.has(checkId));
 }
 
-function evaluateExecutableEntry(
+export function evaluateExecutableEntry(
   rec: Record<string, unknown>,
   checkId: string,
   ctx: VerificationEvalContext,
@@ -407,7 +407,7 @@ function evaluateExecutableEntry(
   if (linked && evidenced) counts.verified++;
 }
 
-function evaluateNonExecutableEntry(
+export function evaluateNonExecutableEntry(
   rec: Record<string, unknown>,
   checkId: string,
   idx: number,
@@ -422,7 +422,7 @@ function evaluateNonExecutableEntry(
   }
 }
 
-function parseVerificationEntryFields(
+export function parseVerificationEntryFields(
   entry: unknown,
   idx: number
 ): { rec: Record<string, unknown>; checkId: string; kind: string; rule: string } | null {
@@ -437,7 +437,7 @@ function parseVerificationEntryFields(
   };
 }
 
-function evaluateSingleVerificationEntry(
+export function evaluateSingleVerificationEntry(
   entry: unknown,
   idx: number,
   ctx: VerificationEvalContext,
@@ -475,7 +475,7 @@ export function evaluateArchitectureVerificationEntries(
   };
 }
 
-function validateGlobList(
+export function validateGlobList(
   raw: unknown,
   fieldName: string,
   artifactId: string,
@@ -496,7 +496,7 @@ function validateGlobList(
   return valid.length === raw.length ? valid : null;
 }
 
-function checkTargetAgainstBoundaryRules(
+export function checkTargetAgainstBoundaryRules(
   srcFile: string,
   target: string,
   isWorkspaceTarget: boolean,
@@ -516,13 +516,13 @@ function checkTargetAgainstBoundaryRules(
   }
 }
 
-interface ParsedBoundaries {
+export interface ParsedBoundaries {
   sourcePaths: string[];
   allowedDeps: string[] | undefined;
   forbiddenDeps: string[];
 }
 
-function parseValidatedBoundaries(
+export function parseValidatedBoundaries(
   bounds: Record<string, unknown>,
   artifactId: string,
   relPath: string,
@@ -543,7 +543,7 @@ function parseValidatedBoundaries(
   return { sourcePaths, allowedDeps, forbiddenDeps };
 }
 
-function checkMatchedSourcesAgainstGraph(
+export function checkMatchedSourcesAgainstGraph(
   matched: readonly string[],
   parsed: ParsedBoundaries,
   graph: SyncCodeGraphBuildResult,
@@ -558,7 +558,7 @@ function checkMatchedSourcesAgainstGraph(
   }
 }
 
-function enforceGraphBoundaries(
+export function enforceGraphBoundaries(
   parsed: ParsedBoundaries,
   artifactId: string,
   relPath: string,
@@ -579,7 +579,7 @@ function enforceGraphBoundaries(
   return { boundaryRulesChecked: rulesCount, matchedSourceFiles: matched.length };
 }
 
-function checkMissingBoundaries(
+export function checkMissingBoundaries(
   implType: string,
   artifactId: string,
   relPath: string,
@@ -612,14 +612,14 @@ export function evaluateComponentBoundaries(
   return parsed ? enforceGraphBoundaries(parsed, artifactId, relPath, getGraph(), violations) : { boundaryRulesChecked: 0, matchedSourceFiles: 0 };
 }
 
-interface ParsedDiscoveredArtifact {
+export interface ParsedDiscoveredArtifact {
   relPath: string;
   id: string;
   type: string;
   data: Record<string, unknown>;
 }
 
-function makeFailedAuditItem(
+export function makeFailedAuditItem(
   relPath: string,
   code: ArchitectureViolationCode,
   message: string,
@@ -630,7 +630,7 @@ function makeFailedAuditItem(
   return { id, type, file: relPath, executableChecks: 0, verifiedExecutableChecks: 0, nonExecutableChecks: 0, boundaryRulesChecked: 0, matchedSourceFiles: 0, status: 'FAILED', violations: [v] };
 }
 
-function collectExecutableIds(parsedList: readonly ParsedDiscoveredArtifact[]): { ids: Set<string>; hasExecutable: boolean } {
+export function collectExecutableIds(parsedList: readonly ParsedDiscoveredArtifact[]): { ids: Set<string>; hasExecutable: boolean } {
   const ids = new Set<string>();
   let hasExecutable = false;
   for (const item of parsedList) {
@@ -646,7 +646,7 @@ function collectExecutableIds(parsedList: readonly ParsedDiscoveredArtifact[]): 
   return { ids, hasExecutable };
 }
 
-function validateParsedMetadata(relPath: string, data: Record<string, unknown>): { parsed?: ParsedDiscoveredArtifact; failedItem?: ArchitectureArtifactAuditItem } {
+export function validateParsedMetadata(relPath: string, data: Record<string, unknown>): { parsed?: ParsedDiscoveredArtifact; failedItem?: ArchitectureArtifactAuditItem } {
   const id = typeof data.id === 'string' ? data.id.trim() : '';
   const type = typeof data.type === 'string' ? data.type.trim() : '';
   if (!id) return { failedItem: makeFailedAuditItem(relPath, 'INVALID_FRONTMATTER', "Architecture artifact is missing required 'id' field", 'UNKNOWN', type || 'unknown') };
@@ -656,7 +656,7 @@ function validateParsedMetadata(relPath: string, data: Record<string, unknown>):
   return { parsed: { relPath, id, type, data } };
 }
 
-function parseSingleDiscoveredFile(
+export function parseSingleDiscoveredFile(
   rootDir: string,
   disc: DiscoveredArchFile
 ): { parsed?: ParsedDiscoveredArtifact; failedItem?: ArchitectureArtifactAuditItem } {
@@ -674,7 +674,7 @@ function parseSingleDiscoveredFile(
   return validateParsedMetadata(disc.relPath, res.data);
 }
 
-interface SharedRunContext {
+export interface SharedRunContext {
   rootDir: string;
   options: ArchitectureVerificationOptions;
   testMatches: ReadonlyMap<string, string[]>;
@@ -682,7 +682,7 @@ interface SharedRunContext {
   getGraph: () => SyncCodeGraphBuildResult;
 }
 
-function evaluateParsedArtifactItem(
+export function evaluateParsedArtifactItem(
   item: ParsedDiscoveredArtifact,
   run: SharedRunContext
 ): ArchitectureArtifactAuditItem {
@@ -705,7 +705,7 @@ function evaluateParsedArtifactItem(
   return { id: item.id, type: item.type, file: item.relPath, ...verCounts, ...bndCounts, status: itemViolations.length === 0 ? 'COMPLIANT' : 'FAILED', violations: itemViolations };
 }
 
-function buildSharedRunContext(
+export function buildSharedRunContext(
   rootDir: string,
   parsedList: readonly ParsedDiscoveredArtifact[],
   options: ArchitectureVerificationOptions
