@@ -11,7 +11,7 @@ covers-transition:
   transition: TR-099-PASS
 given:
   - "a repository containing meaningful automated tests across any combination of the 6 supported language ecosystems: TypeScript/JavaScript (it, test, it.each, test.each), Python (def test_*), Go (func Test*), Rust (#[test] fn *), C# ([Fact], [Theory], [Test]), and Java (@Test)"
-  - "every test case exercises imported or external SUT symbols, helpers, CLI commands, filesystem state, or runtime calls, includes at least one non-tautological assertion or recognized verification helper (expect, assert*, verify*, should, toThrow, t.Fatal/t.Error/t.Fail, pytest.raises, executeBddFeature), and never swallows exceptions in empty or comment-only catch/except blocks (while optionally performing cleanup inside finally blocks)"
+  - "every test case exercises imported or external SUT symbols, helpers, CLI commands, filesystem state, or runtime calls, includes at least one non-tautological assertion or recognized assertion/test-fail/BDD-runner primitive (expect, assert, assert.*, should, toThrow, t.Fatal/t.Error/t.Fail, pytest.raises, executeBddFeature, runBddScenario, expectError, fail, Assert.*, assert!/assert_eq!/assert_ne!, #[should_panic]) or strictly file-local assert*/expect* helper whose own AST body asserts or throws (never blanket verify*/check*), and never swallows exceptions in empty, comment-only, or no-op catch/except blocks (while optionally performing cleanup inside finally blocks)"
   - "test files may embed vacuous-looking code snippets inside string literals, template literals, or comments as negative test fixtures without contaminating static analysis"
 when: "dedicated Gate 16 (aisdlc verify test-quality, pnpm run verify:test-quality, or MCP verify_test_quality, standalone or orchestrated via aisdlc verify all, aisdlc check, or MCP verify with profile full) is executed against the repository"
 then:
@@ -25,7 +25,7 @@ uses-terms:
 ## Intent
 
 [COVERS: NOMINAL]
-Verifies nominal end-to-end execution of dedicated Quality Gate 16 (`aisdlc verify test-quality` / `pnpm run verify:test-quality` / MCP `verify_test_quality`, standalone and orchestrated inside `aisdlc verify all`, `aisdlc check`, and MCP `verify({ profile: "full" })`) across all 6 language ecosystems (TypeScript/JavaScript via `ts-morph` AST plus Python, Go, Rust, C#, and Java via comment- and string-stripped structural scanners), confirming zero false positives on string/template-literal fixtures, recognized verification helpers, and `finally {}` cleanup blocks, and clean self-dogfooding on AI-SDLC and `examples/sentinel-core`.
+Verifies nominal end-to-end execution of dedicated Quality Gate 16 (`aisdlc verify test-quality` / `pnpm run verify:test-quality` / MCP `verify_test_quality`, standalone and orchestrated inside `aisdlc verify all`, `aisdlc check`, and MCP `verify({ profile: "full" })`) across all 6 language ecosystems (TypeScript/JavaScript via `ts-morph` AST plus Python, Go, Rust, C#, and Java via comment- and string-stripped structural scanners), confirming zero false positives on string/template-literal fixtures, genuine assertion/test-fail/BDD-runner primitives (and file-local asserting `assert*`/`expect*` helpers), and `finally {}` cleanup blocks, and clean self-dogfooding on AI-SDLC and `examples/sentinel-core`.
 
 ## Boundaries
 

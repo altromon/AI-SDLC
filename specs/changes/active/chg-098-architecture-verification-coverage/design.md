@@ -73,7 +73,7 @@ citations:
     digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
     comment: Data minimization, MCP verify_architecture payload minimization, and workspace-relative POSIX path normalization.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:cf078664628b595b16ee6c8eeb8a2a2ba71e8b3c3ff32c967b1db4f135e4d056
+    digest: sha256:cdd603a79bdaffa86d8c3497098b5a89de9cf5d3d144f30359e01a0ba330954d
     comment: Existing Level 2 verifier/schema component extended per YAGNI.
   - id: ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS
     digest: sha256:05a95968a934b4077b1512ce761d42cfe389607b07dbe163b2b447a464759618

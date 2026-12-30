@@ -22,11 +22,11 @@ superseded-by: null
 <!--
 citations:
   - id: UC-099-AST-ANTI-VACUOUS-TEST-GATE
-    digest: sha256:63aee756a5ad3fb00d2bfd2fa60a9844b10ee4c7738918dfbc1f7a0d118679f9
+    digest: sha256:e0e02916ae0e48ec82d1393debc3d82e20e7f7f73469d495c7387e901612ae2b
   - id: LC-099-TEST-QUALITY-VERIFICATION-LIFECYCLE
     digest: sha256:dddf82e4d7325669795215f23b8c1cb8016647dbf575021ad732bfbffc31e792
   - id: FR-099-AST-ANTI-VACUOUS-TEST-GATE-001
-    digest: sha256:992f42eb363a123a1b9cf9462ef941dba0ed2040676092489fdbc266005b6119
+    digest: sha256:57b79047e32c1cb0df733ed022ed5290fbe94db96fea5a658f00039a56a059f2
 -->
 
 # ABUSE-099-01-TEST-QUALITY-PATH-ESCAPE-DOS-AND-EVASION: Test Quality Verifier Path Escape, Resource Exhaustion, and Test-Theater Evasion

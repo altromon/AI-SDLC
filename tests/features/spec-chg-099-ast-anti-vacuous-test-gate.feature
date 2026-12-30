@@ -15,7 +15,7 @@ Feature: Dedicated Gate 16 Polyglot AST Anti-Vacuous Test Quality Verifier
   @nominal
   Scenario: Meaningful polyglot test suites with fixture strings and finally cleanup blocks pass Gate 16 with zero violations
     Given a repository containing meaningful automated tests across TypeScript/JavaScript (it, test, it.each, test.each), Python (def test_*), Go (func Test*), Rust (#[test] fn *), C# ([Fact], [Theory], [Test]), and Java (@Test)
-    And test files exercise imported or external SUT symbols, helpers, CLI commands, filesystem state, or runtime calls with non-tautological assertions or recognized verification helpers, while optionally embedding vacuous snippets inside string/template-literal fixtures and cleanup statements inside finally blocks
+    And test files exercise imported or external SUT symbols, helpers, CLI commands, filesystem state, or runtime calls with non-tautological assertions or recognized assertion/test-fail/BDD-runner primitives (or strictly file-local assert*/expect* helpers whose own AST body asserts or throws; never blanket verify*/check*), while optionally embedding vacuous snippets inside string/template-literal fixtures and cleanup statements inside finally blocks
     When dedicated Gate 16 (aisdlc verify test-quality, pnpm run verify:test-quality, MCP verify_test_quality, aisdlc verify all, aisdlc check, or MCP verify with profile full) executes
     Then Gate 16 analyzes TS/JS via native ts-morph AST and Python/Go/Rust/C#/Java via linear comment- and string-stripped structural scanners with zero false positives and exits 0
 

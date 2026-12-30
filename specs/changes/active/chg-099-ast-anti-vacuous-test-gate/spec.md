@@ -15,25 +15,25 @@ cucumber-tags:
   - "@automated"
 citations:
   - id: UC-099-AST-ANTI-VACUOUS-TEST-GATE
-    digest: sha256:63aee756a5ad3fb00d2bfd2fa60a9844b10ee4c7738918dfbc1f7a0d118679f9
+    digest: sha256:e0e02916ae0e48ec82d1393debc3d82e20e7f7f73469d495c7387e901612ae2b
     comment: Primary use case.
   - id: FR-099-AST-ANTI-VACUOUS-TEST-GATE-001
-    digest: sha256:992f42eb363a123a1b9cf9462ef941dba0ed2040676092489fdbc266005b6119
+    digest: sha256:57b79047e32c1cb0df733ed022ed5290fbe94db96fea5a658f00039a56a059f2
     comment: Functional requirements (cited by ID).
   - id: SB-099-NOMINAL-POLYGLOT-TEST-QUALITY-VERIFICATION
-    digest: sha256:c2a364f2279c59a9928cb17bb6dd241b80e2200953e8884d424df02a38bd6f3e
+    digest: sha256:9a835e41050be79d5149009833352559851f2a4be4a103061913bdc0bc5e2835
     comment: Nominal structured behaviour.
   - id: SB-099-FAIL-VACUOUS-AND-TAUTOLOGICAL-TESTS
-    digest: sha256:450f35ef5a638db3b50a3735bbaa05b9a8a288181efe1bf36df5907b1b33bc39
+    digest: sha256:026e32b2eec114abd995dd4c6467f37203244719fe5d4e32d1ad29f18b24f1d8
     comment: Fail-closed structured behaviour.
   - id: SEC-REQ-099-01-SAFE-TEST-QUALITY-CONFINEMENT-AND-EVASION-RESISTANCE
-    digest: sha256:72c54fda71b3c2bf2e9f318ef92e8e47f895aa6f55b92faaf60c8043757a3292
+    digest: sha256:a1cea10631d2e964dda3d3eff7bdce948d19d010f723c8fc0c92cb476e054941
     comment: Security confinement, bounded linear pure-static analysis, and evasion resistance.
   - id: PRIV-REQ-099-01-TEST-QUALITY-DIAGNOSTIC-MINIMIZATION
-    digest: sha256:58b80bdb97437136e9bec6e446142f1b0a784a1694e6611ddcaf84413c129071
+    digest: sha256:acb7cc15f8b83c7e94b660b1f257d42613dea4b43cc23406cb08f6e7cfe27e5b
     comment: Privacy workspace-relative diagnostics and zero raw test source echo.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:cf078664628b595b16ee6c8eeb8a2a2ba71e8b3c3ff32c967b1db4f135e4d056
+    digest: sha256:cdd603a79bdaffa86d8c3497098b5a89de9cf5d3d144f30359e01a0ba330954d
     comment: Implementing architecture component.
 ---
 
@@ -66,7 +66,7 @@ Feature: Dedicated Gate 16 Polyglot AST Anti-Vacuous Test Quality Verifier
   @nominal
   Scenario: Meaningful polyglot test suites with fixture strings and finally cleanup blocks pass Gate 16 with zero violations
     Given a repository containing meaningful automated tests across TypeScript/JavaScript (it, test, it.each, test.each), Python (def test_*), Go (func Test*), Rust (#[test] fn *), C# ([Fact], [Theory], [Test]), and Java (@Test)
-    And test files exercise imported or external SUT symbols, helpers, CLI commands, filesystem state, or runtime calls with non-tautological assertions or recognized verification helpers, while optionally embedding vacuous snippets inside string/template-literal fixtures and cleanup statements inside finally blocks
+    And test files exercise imported or external SUT symbols, helpers, CLI commands, filesystem state, or runtime calls with non-tautological assertions or recognized assertion/test-fail/BDD-runner primitives (or strictly file-local assert*/expect* helpers whose own AST body asserts or throws; never blanket verify*/check*), while optionally embedding vacuous snippets inside string/template-literal fixtures and cleanup statements inside finally blocks
     When dedicated Gate 16 (aisdlc verify test-quality, pnpm run verify:test-quality, MCP verify_test_quality, aisdlc verify all, aisdlc check, or MCP verify with profile full) executes
     Then Gate 16 analyzes TS/JS via native ts-morph AST and Python/Go/Rust/C#/Java via linear comment- and string-stripped structural scanners with zero false positives and exits 0
 
