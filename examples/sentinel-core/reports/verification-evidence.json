@@ -2,7 +2,7 @@
   "format": "pdac-verification-evidence/v1alpha1",
   "provider": "vitest-bdd",
   "run-id": "sentinel-core-bdd",
-  "revision": "e6038d9c91d322cf4641aac03113a9c82e7683c1",
+  "revision": "9b3773b48bc7a74b1d87633ceffcb0b426e6cd0b",
   "results": [
     {
       "test-id": "ARCH-SENTINEL-TELEMETRY-GATEWAY",
