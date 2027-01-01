@@ -113,10 +113,13 @@ verification:
     rule: "PDaC v0.3 engine enforces closed schemas, evidence attestation, and Gate 15 architecture verification."
     verified-by-tests:
       - packages/core/tests/architecture-verification.spec.ts
+      - packages/core/tests/test-quality.spec.ts
 architecture-boundaries:
   source-paths:
     - packages/core/src/pdac/**
     - packages/core/src/verifiers/architecture-verification.ts
+    - packages/core/src/verifiers/test-quality.ts
+    - packages/core/src/verifiers/test-quality-polyglot.ts
   forbidden-dependencies:
     - packages/cli/src/**
     - packages/mcp/src/**

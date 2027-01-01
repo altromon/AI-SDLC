@@ -118,7 +118,7 @@ citations:
     digest: sha256:ace5238f9ccfd407ec7034323fa35af89a6553148982e5598911da14bb4c80ab
     comment: Core engine component owning SDD adapters, dashboard graph, inspector, traceability, context packer, migration, and init templates
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:cdd603a79bdaffa86d8c3497098b5a89de9cf5d3d144f30359e01a0ba330954d
+    digest: sha256:ffb326df57f36d51f9df0414eaee9648e77b550bf06387ced0103028d1485d74
     comment: PDaC v0.3 engine component owning closed v1alpha2 schemas, safe YAML parsing, and bilingual section rules
   - id: CMP-CLI
     digest: sha256:c4489e32cbc5f5421136f3ab3e428f6b11861b4cc80c25aac3a415725c6f5dda

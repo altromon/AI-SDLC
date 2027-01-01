@@ -14,6 +14,7 @@ import {
   parseQualityPolicy,
   resolveMutationEngineReportPath,
   verifyArchitectureCoverage,
+  verifyTestQuality,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -38,6 +39,7 @@ import {
   serializeSarifDocument,
   writeSecuritySarifReport,
   type ArchitectureVerificationResult,
+  type TestQualityVerificationResult,
   type MutationEngineId,
   type MutationGateResult,
   type PolyglotLinterResult,
@@ -1765,6 +1767,7 @@ export function collectSyncNonAsyncGates(options: QualityVerifyOptions, root: st
     friction: { success: runVerifyFriction({ root, silent: isSilent, json: false }) },
     privacy: { success: runVerifyPrivacy({ root, silent: isSilent, json: false }) },
     architecture: { success: runVerifyArchitecture({ root, silent: isSilent, json: false }) },
+    testQuality: { success: runVerifyTestQuality({ root, silent: isSilent, json: false }) },
   };
 }
 
@@ -2047,6 +2050,7 @@ const VERIFY_ALL_GATES_LIST: Array<{ key: string; title: string }> = [
   { key: 'polyglotLinters', title: '  13. Polyglot Linters & Compilers:            ' },
   { key: 'mutation', title: '  14. Mutation Testing Gate (AISDLC007):         ' },
   { key: 'architecture', title: '  15. Architecture Verification & Boundaries:    ' },
+  { key: 'testQuality', title: '  16. Anti-Vacuous Test Quality (AST):         ' },
 ];
 
 export function formatGateStatusLabel(entry?: { success: boolean; state?: string }): string {
@@ -2195,6 +2199,66 @@ export function printArchitectureConsole(result: ArchitectureVerificationResult)
       ? pc.green('\n✔ Architecture Verification & Boundaries COMPLIANT (Gate 15)\n')
       : pc.red('\n✖ Architecture Verification & Boundaries BLOCKED (Gate 15)\n')
   );
+}
+
+export type TestQualityVerifyOptions = VerifyBaseOptions;
+
+export function buildTestQualityViolations(result: TestQualityVerificationResult) {
+  return result.violations.map((v) => ({
+    code: v.code,
+    file: v.file,
+    line: v.line,
+    testName: v.testName,
+    language: v.language,
+    message: v.message,
+  }));
+}
+
+export function emitTestQualityJson(result: TestQualityVerificationResult): void {
+  const payload: VerifyJsonPayload = {
+    gate: 'test-quality',
+    success: result.success,
+    exitCode: result.success ? 0 : 1,
+    summary: {
+      filesScanned: result.filesScanned,
+      testsAnalyzed: result.testsAnalyzed,
+      violationsCount: result.violationsCount,
+    },
+    violations: buildTestQualityViolations(result),
+  };
+  console.log(JSON.stringify(payload, null, 2));
+}
+
+export function printTestQualityConsole(result: TestQualityVerificationResult): void {
+  console.log(`  Test files scanned: ${pc.bold(String(result.filesScanned))}`);
+  console.log(`  Tests analyzed:     ${pc.bold(String(result.testsAnalyzed))}`);
+  console.log(`  Violations:         ${result.violationsCount > 0 ? pc.red(String(result.violationsCount)) : pc.green('0')}`);
+  for (const v of result.violations) {
+    console.log(`    ${pc.red('✖')} [${v.code}] ${v.file}:${v.line} (${v.testName}): ${v.message}`);
+  }
+  console.log(
+    result.success
+      ? pc.green('\n✔ Anti-Vacuous Test Quality COMPLIANT (Gate 16)\n')
+      : pc.red('\n✖ Anti-Vacuous Test Quality BLOCKED (Gate 16)\n')
+  );
+}
+
+export function runVerifyTestQuality(options: TestQualityVerifyOptions = {}): boolean {
+  const rootDir = options.root || process.cwd();
+  const useJson = isJsonOutput(options);
+  const isSilent = Boolean(options.silent || useJson);
+  if (!isSilent) {
+    console.log(pc.bold(pc.cyan('\n🔍 [AI-SDLC] Verifying Anti-Vacuous Test Quality (Gate 16)...')));
+  }
+  const result = verifyTestQuality({ rootDir });
+  if (useJson) {
+    emitTestQualityJson(result);
+    return result.success;
+  }
+  if (!options.silent) {
+    printTestQualityConsole(result);
+  }
+  return result.success;
 }
 
 export function runVerifyArchitecture(options: ArchitectureVerifyOptions = {}): boolean {

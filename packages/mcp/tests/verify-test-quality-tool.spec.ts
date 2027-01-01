@@ -14,6 +14,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createMcpServer } from '../src/server.js';
 import * as toolsMod from '../src/tools/index.js';
+import * as compositeGates from '../src/tools/composite-gates.js';
 import * as verificationTools from '../src/tools/verification.js';
 
 describe('CHG-099: MCP verify_test_quality Tool, Strict Confinement & Composite Gate 16', () => {
@@ -103,16 +104,15 @@ describe('CHG-099: MCP verify_test_quality Tool, Strict Confinement & Composite 
   });
 
   it('@nominal MCP verify({ profile: "full" }) includes Gate 16 (test-quality) in runExtendedGates', () => {
+    const govAndArch = compositeGates.runGovernanceAndArchitectureExtendedGates(tmpDir);
+    expect(govAndArch.map((g) => g.name)).toContain('test-quality');
     const gates = toolsMod.runExtendedGates(tmpDir);
     expect(gates.map((g) => g.name)).toContain('test-quality');
   });
 
   it('@nominal registerVerifyTestQualityTool is exported and registers verify_test_quality', () => {
-    const registerFn = (verificationTools as Record<string, unknown>).registerVerifyTestQualityTool as
-      | ((server: unknown, config: { rootDir: string; enableAuditLog: boolean }) => void)
-      | undefined;
     expect(
-      typeof registerFn,
+      typeof verificationTools.registerVerifyTestQualityTool,
       'registerVerifyTestQualityTool must be exported from packages/mcp/src/tools/verification.ts'
     ).toBe('function');
 
@@ -122,7 +122,7 @@ describe('CHG-099: MCP verify_test_quality Tool, Strict Confinement & Composite 
         registered.push(name);
       },
     };
-    registerFn!(fakeServer, { rootDir: tmpDir, enableAuditLog: false });
+    verificationTools.registerVerifyTestQualityTool(fakeServer as never, { rootDir: tmpDir, enableAuditLog: false });
     expect(registered).toEqual(['verify_test_quality']);
   });
 });

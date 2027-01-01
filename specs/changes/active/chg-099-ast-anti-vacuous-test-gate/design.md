@@ -54,7 +54,7 @@ citations:
     digest: sha256:acb7cc15f8b83c7e94b660b1f257d42613dea4b43cc23406cb08f6e7cfe27e5b
     comment: Workspace-relative POSIX diagnostics, sanitized testName, and zero raw test source echo.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:cdd603a79bdaffa86d8c3497098b5a89de9cf5d3d144f30359e01a0ba330954d
+    digest: sha256:ffb326df57f36d51f9df0414eaee9648e77b550bf06387ced0103028d1485d74
     comment: Existing Level 2 verifier engine extended per YAGNI.
 ---
 

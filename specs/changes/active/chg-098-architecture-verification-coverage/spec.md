@@ -33,7 +33,7 @@ citations:
     digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
     comment: Privacy workspace-relative diagnostics, MCP minimization, and evidence minimization requirement.
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:cdd603a79bdaffa86d8c3497098b5a89de9cf5d3d144f30359e01a0ba330954d
+    digest: sha256:ffb326df57f36d51f9df0414eaee9648e77b550bf06387ced0103028d1485d74
     comment: Implementing architecture component.
   - id: ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS
     digest: sha256:05a95968a934b4077b1512ce761d42cfe389607b07dbe163b2b447a464759618

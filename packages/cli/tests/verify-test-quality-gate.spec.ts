@@ -120,14 +120,42 @@ describe('CHG-099: CLI Dedicated Gate 16 (verify test-quality, verify all, check
     expect(asyncStr).toMatch(/test-quality|testQuality/);
 
     // 3. aisdlc check exports auditTestQualityGate
-    const auditTestQualityGate = (checkCmd as Record<string, unknown>).auditTestQualityGate as
-      | AuditTestQualityGateFn
-      | undefined;
-    expect(
-      typeof auditTestQualityGate,
-      'auditTestQualityGate must be exported from packages/cli/src/commands/check.ts'
-    ).toBe('function');
-    const checkSummary = auditTestQualityGate!(tmpDir);
+    const checkSummary = checkCmd.auditTestQualityGate(tmpDir);
     expect(checkSummary.name.toLowerCase()).toContain('test quality');
+  });
+
+  it('@nominal directly exercises buildTestQualityViolations, emitTestQualityJson, and printTestQualityConsole', () => {
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const sampleResult = {
+      success: false,
+      filesScanned: 1,
+      testsAnalyzed: 2,
+      violationsCount: 1,
+      violations: [
+        {
+          code: 'TAUTOLOGICAL_ASSERTION' as const,
+          file: 'tests/sample.spec.ts',
+          line: 4,
+          testName: 'always true',
+          language: 'typescript' as const,
+          message: 'Assertion always passes.',
+        },
+      ],
+    };
+
+    const mapped = verifyCmd.buildTestQualityViolations(sampleResult);
+    expect(mapped).toHaveLength(1);
+    expect(mapped[0]?.code).toBe('TAUTOLOGICAL_ASSERTION');
+
+    verifyCmd.emitTestQualityJson(sampleResult);
+    const jsonOut = JSON.parse(String(logSpy.mock.calls.at(-1)?.[0])) as { gate: string; exitCode: number };
+    expect(jsonOut.gate).toBe('test-quality');
+    expect(jsonOut.exitCode).toBe(1);
+
+    logSpy.mockClear();
+    verifyCmd.printTestQualityConsole(sampleResult);
+    const consoleOut = logSpy.mock.calls.map((c) => String(c[0])).join('\n');
+    expect(consoleOut).toContain('TAUTOLOGICAL_ASSERTION');
+    expect(consoleOut).toContain('tests/sample.spec.ts:4');
   });
 });
