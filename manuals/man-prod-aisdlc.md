@@ -96,8 +96,8 @@ pnpm run typecheck
 # 4. Run full automated unit, integration, and BDD suites
 pnpm test && pnpm run test:bdd
 
-# 5. Execute all 15 Quality Gates (including PDaC v0.3, Manuals, Mutation Ratchet, and Gate 15 Architecture Verification)
-pnpm run verify:architecture && pnpm run verify:all
+# 5. Execute all 16 Quality Gates (including PDaC v0.3, Manuals, Mutation Ratchet, Gate 15 Architecture Verification, and Gate 16 Anti-Vacuous Test Quality)
+pnpm run verify:architecture && pnpm run verify:test-quality && pnpm run verify:all
 ```
 
 ---

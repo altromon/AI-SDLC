@@ -92,7 +92,7 @@ describe('CHG-099: Dedicated Gate 16 Polyglot AST Anti-Vacuous Test Quality Veri
       const verifyTestQuality = getVerifyTestQuality();
       const dir = makeTmpDir('aisdlc-tq-ts-nom-');
 
-      writeRel('src/sut.ts' ? dir : dir, 'src/sut.ts', 'export const compute = (n: number): number => n * 2;\n');
+      writeRel(dir, 'src/sut.ts', 'export const compute = (n: number): number => n * 2;\n');
       writeRel(
         dir,
         'tests/nominal.spec.ts',

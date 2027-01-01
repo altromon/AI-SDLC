@@ -219,14 +219,14 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc search <query>` | - | **Spec & Symbol Search** | Searches across product, security, privacy, architecture, and SDD specifications |
 | `npx aisdlc graph query <target>` | - | **Code Graph (k-hop)** | Queries bounded k-hop import/symbol subgraph (`query_code_graph` MCP tool) for Read-First architecture & impact analysis |
 | `npx aisdlc context pack <TSK-ID>` | - | **Task Context Packer** | Packs minimal cited spec summaries and k-hop code subgraph (`get_task_context` MCP tool) for QA/Dev Read-First execution |
-| `npx aisdlc mcp` / `npx @aisdlc/mcp` | `pnpm run mcp` | **Native MCP Server** | Launches Model Context Protocol server over `stdio` with 34 typed tools (including `new`, `migrate`, `verify`, `verify_architecture`, `verify_privacy`, `report`) and 6 canonical resources |
+| `npx aisdlc mcp` / `npx @aisdlc/mcp` | `pnpm run mcp` | **Native MCP Server** | Launches Model Context Protocol server over `stdio` with 35 typed tools (including `new`, `migrate`, `verify`, `verify_architecture`, `verify_test_quality`, `verify_privacy`, `report`) and 6 canonical resources |
 | `npx aisdlc change new <name>` | `pnpm run change:new -- <name>` | **SDD Scaffolding** | Generates `proposal.md`, `spec.md`, `design.md`, `tasks.md`, and `handoff.yaml` sidecar (`HOF-*`) with SHA-256 digests |
 | `npx aisdlc verify duplicates [--json]` | - | **Anti-Redundancy** | Audits lexical collisions and requirement overlaps before coding (`--json`) |
 | `npx aisdlc verify friction [change]` | - | **Progressive Friction** | Validates Anti-Bypass rules and thresholds according to risk profile (`patch`/`standard`/`critical`, `--json`) |
 | `npx aisdlc git plan` | `pnpm run git:plan` | **Git Planning** | Renders visual branch hierarchy tree before starting work |
 | `npx aisdlc git checkout <TSK-ID> [--streamlined]` | `pnpm run git:checkout <TSK-ID>` | **Git Branching** | Resolves version and switches to feature branch (`feat/CHG-*`) by default, or cascade-creates 4-tier hierarchy |
 | `npx aisdlc git validate <branch>` | `pnpm run git:validate <branch>` | **Git Governance** | Validates strict naming rules for any branch according to its Tier (1 to 4) |
-| `npx aisdlc check [--fix]` | `pnpm run check` / `check:fix` | **Unified Pre-Flight** | Syncs Gherkin to `.feature`, updates PDaC SHA-256 digests, audits security & privacy, and checks all 15 Quality Gates |
+| `npx aisdlc check [--fix]` | `pnpm run check` / `check:fix` | **Unified Pre-Flight** | Syncs Gherkin to `.feature`, updates PDaC SHA-256 digests, audits security & privacy, and checks all 16 Quality Gates |
 | `npx aisdlc pdac recite` | - | **PDaC v0.3 Recitation** | Compiles and recites the `UC -> TERM -> LC -> SB` graph and emits `reports/verification-evidence.json` |
 | `npx aisdlc pr sync` | - | **Living PR Tracker** | Synchronizes Section 0 (`<!-- AI-SDLC-LIFECYCLE-START -->`) of Draft PRs/MRs (`--stdin` or `--update-file`) preserving Sections 1–8 |
 | `npx aisdlc verify schemas [--json]` | `pnpm run verify:schemas` | **Structural Compliance** | Validates Markdown artifacts and `handoff.yaml` sidecars against canonical JSON schemas (Draft 2020-12, `--json`) |
@@ -234,6 +234,7 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc report dashboard` | - | **Operational Manuals** | Invokes `verifyManuals` (`@aisdlc/core`) to audit `MAN-USER-*` (`JRN-*`/`UC-*`) and `MAN-PROD-*` (`CMP-*`/`SEC-ENC-*`) coverage and render the Operational Manuals tab |
 | `npx aisdlc verify mutation [--json]` | `pnpm run verify:mutation` | **Mutation Gate (Gate 14)** | Evaluates mutation testing score (`AISDLC007`) across TypeScript/JS, .NET, Python, and Go |
 | `npx aisdlc verify architecture [--json]` | `pnpm run verify:architecture` | **Architecture Verification (Gate 15)** | Audits instantiated arc42/NAF v4 artifacts (`verification[]` coverage, anchored `B6-R2` passing evidence, and fresh-disk `code-graph` `CMP-*` `architecture-boundaries` fitness) |
+| `npx aisdlc verify test-quality [--json]` | `pnpm run verify:test-quality` | **Anti-Vacuous Test Quality (Gate 16)** | Polyglot AST/structural audit across TS/JS, Python, Go, Rust, C#, and Java blocking tautological assertions, assertionless tests, swallowed exceptions, empty tests, and uncoupled tests |
 | `npx aisdlc verify quality [--json]` | `pnpm run verify:quality` | **Code Release Gate** | Evaluates Cyclomatic Complexity ($\le 10$), Cognitive ($\le 15$), and Maintainability ($\ge 50$) with `--json` |
 | `npx aisdlc verify gherkin [--json]` | - | **BDD Synchronization** | Verifies `.feature` files match specification Gherkin scenarios with identical hashes (`--json`) |
 | `npx aisdlc verify security [options]` | `pnpm run verify:security` | **Shift-Left Security (Gate 11)** | Unified secret verification (Gitleaks) and deterministic SAST (OWASP Top 10, `--json`, exit code 4 on leaks) |
@@ -245,7 +246,7 @@ npx aisdlc sdd integrate --auto
 | `npx aisdlc verify governance [--json]` | `pnpm run verify:governance` | **Task Governance** | Audits task autonomy modes (`AUTONOMOUS`, `HUMAN_REVIEW_PLAN`, etc., supports `--json`) |
 | `npx aisdlc verify licenses [options]` | `pnpm run verify:licenses` | **IP / OSS Governance & SCA** | Dynamic dependency scan, CycloneDX 1.5 SBOM, vulnerability threshold audit (`--vuln`), and legal attribution against `license-policy.yaml` (`--json`) |
 | `npx aisdlc sdd verify` | - | **SDD Compliance** | Audits active changes for specification compliance and valid sidecars |
-| `npx aisdlc verify all [--json]` | `pnpm run verify:all` | **Consolidated CI/CD Suite** | Evaluates all 15 Quality Gates (supports deterministic `--json` without ANSI for autonomous agents) |
+| `npx aisdlc verify all [--json]` | `pnpm run verify:all` | **Consolidated CI/CD Suite** | Evaluates all 16 Quality Gates (supports deterministic `--json` without ANSI for autonomous agents) |
 | `npx tsx scripts/verify-checkpoint-1.ts [--with-licenses]` | `pnpm run verify:checkpoint-1` | **Checkpoint 1 Pre-Code Gates** | Runs shift-left deterministic gates before coding: `schemas` (8), `duplicates` (9), `gherkin` (4), `pdac` (7), `governance` (3), `friction` (10), `privacy` (12), `secrets` (11), and optional `licenses` (6) |
 | `npx aisdlc kpi pr [options]` | `pnpm run kpi:pr` | **Pull Request Metrics** | Computes aggregated KPI table (time, tokens, authorship, and task-level rework & churn breakdown) for PRs (supports `--json`) |
 | `npx aisdlc sdd integrate [--auto]` | - | **Baseline Promotion** | Promotes requirements to `active`, links architecture, marks proposal `applied`, and archives change |
@@ -574,12 +575,12 @@ Verify code meets quality thresholds in `quality-policy.yaml`:
    - **Architecture (Midstream)**: arc42 / NAF v4 views (`CMP-*`, `ADR-*`, `SEC-ENC-*`).
    - **Testing (Downstream)**: BDD/Gherkin suites (`.feature`) and unit tests.
 
-2. **Consolidated CI/CD Suite Execution (All 15 Quality Gates)**:
+2. **Consolidated CI/CD Suite Execution (All 16 Quality Gates)**:
    ```bash
    pnpm run verify:all
    # or: npx aisdlc verify all
    ```
-   *Gates evaluated*: 1) Quality Gate (AST Complexity & Cleanliness), 2) 360° Traceability (RTM), 3) Task Governance & Autonomy, 4) Test Coverage (Reqs & Tasks), 5) BDD Gherkin Synchronization, 6) Open Source Licenses & SCA, 7) PDaC Cryptographic Integrity & Drift, 8) JSON Schemas Compliance (55 schemas incl. 13 closed arc42 & `handoff.yaml`), 9) Duplicate Check (Shift-Left Gate), 10) Progressive Friction (Risk Profile Gates), 11) Shift-Left Security (Secret Scanning & SAST), 12) Data Protection & Privacy (GDPR/PII-SAST), 13) Polyglot Linters & Compilers, 14) Mutation Testing Gate (`AISDLC007`), 15) Architecture Verification & Boundaries (`verify architecture` — mandatory `verification[]`, anchored `B6-R2` evidence, and fresh-disk `code-graph` `CMP-*` boundaries).
+   *Gates evaluated*: 1) Quality Gate (AST Complexity & Cleanliness), 2) 360° Traceability (RTM), 3) Task Governance & Autonomy, 4) Test Coverage (Reqs & Tasks), 5) BDD Gherkin Synchronization, 6) Open Source Licenses & SCA, 7) PDaC Cryptographic Integrity & Drift, 8) JSON Schemas Compliance (55 schemas incl. 13 closed arc42 & `handoff.yaml`), 9) Duplicate Check (Shift-Left Gate), 10) Progressive Friction (Risk Profile Gates), 11) Shift-Left Security (Secret Scanning & SAST), 12) Data Protection & Privacy (GDPR/PII-SAST), 13) Polyglot Linters & Compilers, 14) Mutation Testing Gate (`AISDLC007`), 15) Architecture Verification & Boundaries (`verify architecture`), 16) Anti-Vacuous Test Quality (`verify test-quality` — polyglot AST/structural gate across TS/JS, Python, Go, Rust, C#, and Java).
 
 3. **Pull Request and Human Approval**:
    - PR is opened from task branch to feature branch, and onward to release branch.
@@ -803,13 +804,13 @@ AI-SDLC bundles an official **Model Context Protocol (MCP)** server in `@aisdlc/
 
 ### 1. High-Level Workflows
 - **`new`**: Initializes a project or adopts AI-SDLC in an existing repo, configuring folders, schemas, policies (`quality-policy.yaml`, `license-policy.yaml`, `privacy-policy.yaml`), and CI templates (`github`, `gitlab`, `azure`, `bitbucket`).
-- **`verify`**: Runs all 15 deterministic Quality Gates simultaneously (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `polyglotLinters`, `architecture`, and conditional `mutation`).
+- **`verify`**: Runs all 16 deterministic Quality Gates simultaneously (`quality`, `traceability`, `governance`, `testing`, `gherkin`, `licenses`, `pdac`, `schemas`, `duplicates`, `friction`, `security`, `privacy`, `polyglotLinters`, `architecture`, `test-quality`, and conditional `mutation`).
 - **`report`**: Concurrently generates interactive HTML dashboard (`reports/dashboard.html`) and Markdown quality report (`reports/QUALITY_REPORT.md`).
 
-### 2. Complete Tools (34 Tools) and Resources (6 Resources)
+### 2. Complete Tools (35 Tools) and Resources (6 Resources)
 - **Lifecycle & SDD**: `new`, `migrate`, `verify`, `report`, `sdd_change_new`, `sdd_check_fix`, `sdd_deposit`, `sdd_integrate`, `get_active_handoff`, `review_submit`.
 - **Inspection & Context**: `inspect_element`, `search_specs`, `query_code_graph`, `get_task_context`, `doctor`.
-- **Individual Quality Gates**: `verify_quality`, `verify_traceability`, `verify_governance`, `verify_skills`, `verify_licenses`, `verify_schemas`, `verify_duplicates`, `verify_friction`, `verify_security`, `verify_privacy`, `verify_testing`, `verify_gherkin`, `verify_pdac`, `verify_architecture`.
+- **Individual Quality Gates**: `verify_quality`, `verify_traceability`, `verify_governance`, `verify_skills`, `verify_licenses`, `verify_schemas`, `verify_duplicates`, `verify_friction`, `verify_security`, `verify_privacy`, `verify_testing`, `verify_gherkin`, `verify_pdac`, `verify_architecture`, `verify_test_quality`.
 - **Reports & KPIs**: `report_quality`, `report_dashboard`, `kpi_pr`, `kpi_release`, `git_detect_author`.
 - **Canonical Resources (`aisdlc://`)**: `aisdlc://policies/quality`, `aisdlc://policies/licenses`, `aisdlc://policies/privacy`, `aisdlc://changes/active`, `aisdlc://changes/completed`, `aisdlc://status/summary`.
 
