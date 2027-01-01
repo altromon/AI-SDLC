@@ -17,6 +17,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { compileTestPatterns } from '../src/verifiers/test-discovery.js';
 import * as tq from '../src/verifiers/test-quality.js';
 import * as poly from '../src/verifiers/test-quality-polyglot.js';
+import { SPECIALIZED_AGENT_TEMPLATES, injectMissingScripts } from '../src/init/index.js';
 
 describe('CHG-099: Direct Unit Tests for test-quality.ts Helpers', () => {
   const tmpDirs: string[] = [];
@@ -348,5 +349,17 @@ describe('CHG-099: Direct Unit Tests for test-quality-polyglot.ts Helpers', () =
     const full = poly.analyzePolyglotTestSource(javaSrc, 'java');
     expect(full.testsAnalyzed).toBe(1);
     expect(full.findings.length).toBeGreaterThan(0);
+  });
+
+  it('registers verify:test-quality in STANDARD_AISDLC_SCRIPTS and mandates Gate 16 in SPECIALIZED_AGENT_TEMPLATES (TSK-099-04)', () => {
+    const scripts: Record<string, string> = {};
+    expect(injectMissingScripts(scripts)).toBe(true);
+    expect(scripts['verify:test-quality']).toBe('aisdlc verify test-quality');
+    for (const id of ['agent-qa-engineer', 'agent-developer', 'agent-auditor', 'agent-adversary']) {
+      const tpl = SPECIALIZED_AGENT_TEMPLATES.find((a) => a.id === id);
+      expect(tpl, `Missing template ${id}`).toBeDefined();
+      expect(tpl!.body).toContain('verify test-quality');
+      expect(tpl!.body).toContain('verify_test_quality');
+    }
   });
 });

@@ -241,7 +241,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       assert.equal(coreRes.violationsCount, 0);
       assert.equal(coreRes.violations.length, 0);
       assert.equal(cliOk, true);
-      assert.equal(checkStatus, 'PASS');
+      assert.equal(checkStatus, 'PASSED');
       assert.equal(mcpIsError, false);
       assert.ok(mcpParsed);
       assert.equal(mcpParsed.success, true);

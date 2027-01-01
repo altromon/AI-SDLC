@@ -130,9 +130,10 @@ export function registerSteps(registry: BddStepRegistry): void {
       assert.ok(coreRes);
       assert.equal(coreRes.success, false);
       assert.equal(cliOk, false);
-      assert.equal(coreRes.violations[0]?.code, 'TAUTOLOGICAL_ASSERTION');
-      assert.equal(coreRes.violations[0]?.file, 'tests/bad.spec.ts');
-      assert.ok((coreRes.violations[0]?.line ?? 0) >= 1);
+      const tautology = coreRes.violations.find((v) => v.code === 'TAUTOLOGICAL_ASSERTION');
+      assert.ok(tautology, `Expected TAUTOLOGICAL_ASSERTION in ${JSON.stringify(coreRes.violations)}`);
+      assert.equal(tautology.file, 'tests/bad.spec.ts');
+      assert.ok(tautology.line >= 1);
       fs.rmSync(repoRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
       repoRoot = '';
     }

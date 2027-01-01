@@ -20,6 +20,7 @@ const coreMocks = vi.hoisted(() => ({
   verifyProgressiveFriction: vi.fn(),
   verifyPrivacy: vi.fn(),
   verifyArchitectureCoverage: vi.fn(),
+  verifyTestQuality: vi.fn(),
 }));
 
 vi.mock('@aisdlc/core', () => coreMocks);
@@ -48,6 +49,7 @@ function seedPassingCoreVerifiers() {
   coreMocks.verifyProgressiveFriction.mockReturnValue({ success: true, profile: 'standard', bypassedRules: [] });
   coreMocks.verifyPrivacy.mockReturnValue({ success: true, dataAssetsCount: 1, ropaRecordsCount: 1, violationsCount: 0 });
   coreMocks.verifyArchitectureCoverage.mockReturnValue({ success: true, evaluatedArtifacts: 5, compliantArtifacts: 5, failedArtifacts: 0, artifacts: [], violations: [] });
+  coreMocks.verifyTestQuality.mockReturnValue({ success: true, filesScanned: 2, testsAnalyzed: 4, violationsCount: 0, violations: [] });
 }
 
 describe('MCP Composite Gate Runners', () => {
@@ -72,7 +74,7 @@ describe('MCP Composite Gate Runners', () => {
     expect(sastFail.find((g) => g.name === 'security')?.summary).toBe('0 secrets, 2 SAST');
   });
 
-  it('runExtendedGates runs 8 extended gates and propagates failures cleanly', () => {
+  it('runExtendedGates runs 9 extended gates and propagates failures cleanly', () => {
     coreMocks.checkGherkinInSync.mockReturnValueOnce({ inSync: false, totalFeatures: 1 });
     coreMocks.verifyPrivacy.mockReturnValueOnce({
       success: false,
@@ -90,14 +92,15 @@ describe('MCP Composite Gate Runners', () => {
       'friction',
       'privacy',
       'architecture',
+      'test-quality',
     ]);
     expect(gates.find((g) => g.name === 'gherkin')?.success).toBe(false);
     expect(gates.find((g) => g.name === 'privacy')?.success).toBe(false);
   });
 
-  it('runFullGates returns 13 gates and runLiteGates returns 3 essential gates', () => {
+  it('runFullGates returns 14 gates and runLiteGates returns 3 essential gates', () => {
     const full = runFullGates('/proj', false);
-    expect(full).toHaveLength(13);
+    expect(full).toHaveLength(14);
 
     coreMocks.verifySecrets.mockReturnValueOnce({ success: false, findingsCount: 1 });
     const lite = runLiteGates('/proj', true);
@@ -130,8 +133,8 @@ describe('MCP Composite Gate Runners', () => {
       success: true,
       profile: 'full',
       exitCode: 0,
-      totalGates: 13,
-      passedGates: 13,
+      totalGates: 14,
+      passedGates: 14,
       failedGates: 0,
     });
 
@@ -146,7 +149,7 @@ describe('MCP Composite Gate Runners', () => {
       success: false,
       profile: 'full',
       exitCode: 5,
-      passedGates: 12,
+      passedGates: 13,
       failedGates: 1,
     });
 

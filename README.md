@@ -1,6 +1,6 @@
-# AI-SDLC v7.0.0: Hybrid Software Development Lifecycle for Humans and AI Agents
+# AI-SDLC v7.1.0: Hybrid Software Development Lifecycle for Humans and AI Agents
 
-> **Next-Generation Software Lifecycle based on Git, "As-Code", PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`), ProductShape, NAF v4, 13 Closed arc42 Schemas & Gate 15 Architecture Verification, End-to-End Cybersecurity, Data Protection & Privacy-by-Design, Operational Manuals (`MAN-USER-*` / `MAN-PROD-*`), and Open Source License Governance.**
+> **Next-Generation Software Lifecycle based on Git, "As-Code", PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`), ProductShape, NAF v4, 13 Closed arc42 Schemas, Gate 15 Architecture Verification & Gate 16 Polyglot AST Anti-Vacuous Test Quality, End-to-End Cybersecurity, Data Protection & Privacy-by-Design, Operational Manuals (`MAN-USER-*` / `MAN-PROD-*`), and Open Source License Governance.**
 
 - **Documentation Portal:** [altromon.github.io/AI-SDLC](https://altromon.github.io/AI-SDLC/)
 - **AI & LLM Index:** [`llms.txt`](https://altromon.github.io/AI-SDLC/llms.txt) · [`llms-full.txt`](https://altromon.github.io/AI-SDLC/llms-full.txt)
@@ -72,7 +72,7 @@ In the age of AI-assisted engineering, the speed of code authoring is no longer 
   ├── Bounded Increments (Changes: Proposal, Spec, Design, Tasks)
   ├── Gherkin Acceptance Criteria & Cucumber BDD Tests
   ├── AI Agent Authoring + Unit & Mitigation Tests
-  └── Deterministic CI/CD Gates: 15 Quality Gates (AST, RTM, Gherkin, SAST, PII-SAST, SCA, SBOM, Linters, Mutation AISDLC007, Gate 15 Architecture Verification)
+  └── Deterministic CI/CD Gates: 16 Quality Gates (AST, RTM, Gherkin, SAST, PII-SAST, SCA, SBOM, Linters, Mutation AISDLC007, Gate 15 Architecture Verification, Gate 16 Anti-Vacuous Test Quality)
 ```
 
 ---
@@ -92,7 +92,7 @@ AI-SDLC/
 │   └── cli/                                  # @aisdlc/cli: Binary CLI executable (npx aisdlc)
 │
 ├── process/                                  # Normative Process Specification
-│   ├── README.md                             # Process index, 10 agents workflow, and 15 Quality Gates
+│   ├── README.md                             # Process index, 10 agents workflow, and 16 Quality Gates
 │   ├── 00_principles_and_manifesto.md        # Manifesto and core principles
 │   ├── 01_governance_and_roles.md            # Human-Agent RACI matrix and authorization levels
 │   ├── 02_product_definition.md              # ProductShape & PDaC v0.3 guide (UC -> TERM -> LC -> SB)
@@ -101,13 +101,13 @@ AI-SDLC/
 │   ├── 04b_data_protection_and_privacy.md    # Privacy-by-Design as Code (LINDDUN, GDPR, DATA-ASSET, PRIV-ROPA, PRIV-REQ)
 │   ├── 05_architecture_arc42_nafv4.md        # arc42 structure augmented with NAF v4 grid
 │   ├── 06_spec_driven_development.md         # SDD delivery lifecycle citing Product and Architecture
-│   ├── 07_security_and_license_validation.md # CI/CD Gates (15 Gates): SAST, Secrets, Privacy PII-SAST, SBOM, Licenses, Linters, Mutation & Architecture Verification
+│   ├── 07_security_and_license_validation.md # CI/CD Gates (16 Gates): SAST, Secrets, Privacy PII-SAST, SBOM, Licenses, Linters, Mutation, Architecture Verification & Anti-Vacuous Test Quality
 │   ├── 08_citation_contract_and_drift.md     # Anti-drift cryptographic citation protocol
 │   ├── 09_agent_protocols.md                 # Prompts, skill contracts, and guardrails for LLMs (10 Agents)
 │   ├── 10_quality_management_and_release_gates.md # Coding rules, Cyclomatic Complexity, Manuals, and Release Gates
 │   └── 11_git_branching_and_lifecycle.md     # Streamlined 2-tier Git branching model, Living PR sync, and optional 4-tier release extension
 
-├── manuals/                                  # Canonical English Operational Manuals (v7.0.0)
+├── manuals/                                  # Canonical English Operational Manuals (v7.1.0)
 │   ├── man-user-aisdlc.md                    # MAN-USER-AISDLC (100% JRN/UC + 58 canonical diagnostic codes)
 │   └── man-prod-aisdlc.md                    # MAN-PROD-AISDLC (100% CMP/SEC-ENC runbooks & release gates)
 │

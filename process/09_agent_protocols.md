@@ -1,8 +1,8 @@
-# 09. AI Agent Protocols, System Prompts, and Guardrails (v7.0.0 / PDaC v0.3)
+# 09. AI Agent Protocols, System Prompts, and Guardrails (v7.1.0 / PDaC v0.3)
 
 ## 1. Operational Principles for AI Agents
 
-AI agents in AI-SDLC v7.0.0 are not simple text auto-completers; they are **specialized workers with assigned roles, inspection tools, input/output contracts, and insurmountable deterministic boundaries** operating over **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)** and **13 closed v7 arc42 schemas enforced by Gate 15 (`aisdlc verify architecture` / MCP `verify_architecture`)**.
+AI agents in AI-SDLC v7.1.0 are not simple text auto-completers; they are **specialized workers with assigned roles, inspection tools, input/output contracts, and insurmountable deterministic boundaries** operating over **PDaC v0.3 (`v1alpha2`, `UC -> TERM -> LC -> SB`)**, **13 closed v7 arc42 schemas enforced by Gate 15 (`aisdlc verify architecture` / MCP `verify_architecture`)**, and **Gate 16 Polyglot AST Anti-Vacuous Test Quality (`aisdlc verify test-quality` / MCP `verify_test_quality`)**.
 
 ---
 

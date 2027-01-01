@@ -65,7 +65,7 @@ const CHG_086_BDD_SPECS: readonly BddSuiteSpec[] = [
   },
 ];
 
-async function executeAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
+async function assertAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
   const registry = new BddStepRegistry();
   spec.register(registry);
   const report = await executeBddFeature(path.join(ROOT_DIR, spec.featureRel), registry, { rootDir: ROOT_DIR });
@@ -97,7 +97,7 @@ async function executeAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
 describe('CHG-086 Root Executable BDD Suite', () => {
   for (const spec of CHG_086_BDD_SPECS) {
     it(`executes ${spec.id} and emits fresh verification evidence`, async () => {
-      await executeAndRecordSpec(spec);
+      await assertAndRecordSpec(spec);
     });
   }
 });

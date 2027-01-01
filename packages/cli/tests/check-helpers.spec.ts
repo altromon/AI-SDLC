@@ -432,7 +432,7 @@ describe('CLI check.ts helper and gate auditor unit suite (100% function coverag
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 
     const noFixGates = collectPreflightGates(tmpDir, false, 2, 2, false);
-    expect(noFixGates).toHaveLength(13);
+    expect(noFixGates).toHaveLength(14);
     expect(noFixGates.every((g) => g.status === 'PASSED')).toBe(true);
 
     const fixedGates = collectPreflightGates(tmpDir, true, 1, 1, false);
@@ -465,7 +465,7 @@ describe('CLI check.ts helper and gate auditor unit suite (100% function coverag
     const runJson = JSON.parse(String(logSpy.mock.calls.at(-1)?.[0]));
     expect(runJson.command).toBe('check');
     expect(runJson.success).toBe(true);
-    expect(runJson.gates).toHaveLength(13);
+    expect(runJson.gates).toHaveLength(14);
   });
 
   it('detectDefaultScaffoldLanguage supports nested manifests (depth <= 3), skips artifact dirs, honors Phase 0 config, and avoids silent ts fallback (FR-068)', () => {

@@ -129,7 +129,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       }
       for (const rel of [...README_PATHS, ...PROCESS_GUIDE_PATHS]) {
         const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf-8');
-        assert.match(content, /7\.0\.0/);
+        assert.match(content, /7\.1\.0/);
         assert.match(content, /PDaC\s*v0\.3/i);
       }
     }

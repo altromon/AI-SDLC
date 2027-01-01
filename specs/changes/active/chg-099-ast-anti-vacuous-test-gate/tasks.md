@@ -36,7 +36,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: "pnpm run typecheck && pnpm test -- packages/core/tests/test-quality.spec.ts"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-099-02
     title: Expose Dedicated Gate 16 Across CLI (verify test-quality, verify all, check), Standard Scripts, and MCP (verify_test_quality, verify full profile)
@@ -62,7 +62,7 @@ tasks:
       method: automated-unit-test
       command-or-criteria: "pnpm run typecheck && pnpm test -- packages/cli/tests/verify-json.spec.ts packages/cli/tests/verify-async-skills-paths.spec.ts packages/cli/tests/check-helpers.spec.ts packages/cli/tests/verify-security-composite-helpers.spec.ts packages/mcp/tests/mcp-server.spec.ts packages/mcp/tests/m2-tools-gates.spec.ts packages/mcp/tests/m2-tools-registrars.spec.ts"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-099-03
     title: Self-Dogfood Gate 16 on AI-SDLC and examples/sentinel-core, Align Impacted Gate/Tool Test Suites, and Bind Root BDD Steps
@@ -86,7 +86,7 @@ tasks:
       method: quality-gate
       command-or-criteria: "pnpm run verify:test-quality && pnpm run test:bdd && pnpm test -- packages/cli/tests/verify-json.spec.ts packages/cli/tests/verify-async-skills-paths.spec.ts packages/cli/tests/check-helpers.spec.ts packages/cli/tests/verify-security-composite-helpers.spec.ts packages/mcp/tests/mcp-server.spec.ts packages/mcp/tests/m2-tools-gates.spec.ts packages/mcp/tests/m2-tools-registrars.spec.ts tests/steps/chg-099-root-bdd.spec.ts && pnpm run verify:example"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 
   - id: TSK-099-04
     title: Synchronize 5-IDE Agent Directives, Deliver Holistic v7.1.0 GitHub Page/Docs/Manuals/Process Updates, and Bump SemVer to 7.1.0
@@ -107,7 +107,7 @@ tasks:
       method: quality-gate
       command-or-criteria: "pnpm run sync:agents && pnpm test -- packages/core/tests/agent-native-configs-drift.spec.ts packages/core/tests/manual-schemas.spec.ts packages/core/tests/chg-091-manuals-and-site.spec.ts && pnpm run site:generate && pnpm run docs:stage && pnpm run check:fix && pnpm run typecheck && pnpm test && pnpm run verify:quality && pnpm run verify:test-quality && pnpm run verify:all"
     assigned-to: agent-developer
-    status: PENDING
+    status: COMPLETED
 supersedes: null
 superseded-by: null
 ---

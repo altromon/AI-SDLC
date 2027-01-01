@@ -1,11 +1,11 @@
 ---
 id: MAN-USER-AISDLC
 type: user-manual
-title: "User Manual: AI-SDLC Framework (v7.0.0)"
+title: "User Manual: AI-SDLC Framework (v7.1.0)"
 status: active
-version: "7.0.0"
+version: "7.1.0"
 schema-version: "1.0"
-applies-to-version: "v7.0.0"
+applies-to-version: "v7.1.0"
 target-audience:
   - ACT-HUMAN-ENGINEER
   - ACT-PRODUCT-OWNER
@@ -77,16 +77,17 @@ use-cases-covered:
   - UC-096-POLYGLOT-INDIRECT-COVERAGE-GATE
   - UC-097-CODE-GRAPH-SEARCH-EFFECTIVENESS
   - UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
+  - UC-099-AST-ANTI-VACUOUS-TEST-GATE
   - UC-OBS-001
 supersedes: null
 superseded-by: null
 ---
 
-# MAN-USER-AISDLC: User Manual - AI-SDLC Framework (v7.0.0)
+# MAN-USER-AISDLC: User Manual - AI-SDLC Framework (v7.1.0)
 
 ## 1. System Purpose and Audience
 
-The **AI-SDLC Framework (`v7.0.0`)** is a deterministic, polyglot **Spec-Driven Development (SDD)** and **Product Definition as Code (PDaC v0.3)** governance platform. It bridges human product owners, software engineers, tech leads, and autonomous AI coding agents through machine-verifiable specifications, 13 closed arc42/NAF v4 architecture schemas with executable component boundaries, cryptographic SHA-256 citation digests, deterministic Gherkin BDD compilation, and 15 automated Quality Gates.
+The **AI-SDLC Framework (`v7.1.0`)** is a deterministic, polyglot **Spec-Driven Development (SDD)** and **Product Definition as Code (PDaC v0.3)** governance platform. It bridges human product owners, software engineers, tech leads, and autonomous AI coding agents through machine-verifiable specifications, 13 closed arc42/NAF v4 architecture schemas with executable component boundaries, polyglot AST anti-vacuous test verification, cryptographic SHA-256 citation digests, deterministic Gherkin BDD compilation, and 16 automated Quality Gates.
 
 - **Application / System**: AI-SDLC Framework (`@aisdlc/core`, `@aisdlc/cli`, `@aisdlc/mcp`)
 - **Software Version**: `v7.0.0` (PDaC `v0.3` / `v1alpha2` schemas + v7 strict arc42 schemas)
@@ -297,6 +298,8 @@ AI-SDLC `v6.0.0` (`CMP-083-PDAC-V03-ENGINE`) implements **58 canonical diagnosti
   Invoke `query_code_graph` with `target` (exact path, symbol, basename, case-insensitive match, or `>= 3`-char substring), optional `direction` (`'both'` default, `'in'`, or `'out'`), and optional `compact` (`true` default to trim neighbor hashes/non-exported symbols while preserving full hop-0 nodes). Configure the default workspace root via `params.root`, CLI `--root`, `AISDLC_WORKSPACE_ROOT`, or MCP `roots/list` within FS-jail confinement.
 - **How do I use Gate 15 (`aisdlc verify architecture`) and migrate from v6.x to v7.0.0 (`UC-098-ARCHITECTURE-VERIFICATION-COVERAGE`)?**
   In AI-SDLC `v7.0.0`, all 13 closed arc42 schemas (`3 minimal + 10 full`) strictly require `verification[]` (`minItems: 1`, using `kind: non-executable` with a non-blank `rationale` for non-runtime sections) and every executable `CMP-*` (`implementation-type` in `service|dll|function`) requires `architecture-boundaries` (`source-paths` + optional `allowed-dependencies`/`forbidden-dependencies`; `composite` components require `level: 1`). Legacy `type: adr` is rejected in favor of `type: architecture-decision-record`. Run `aisdlc verify architecture` (or MCP `verify_architecture`) to verify test linkage, anchored `B6-R2` evidence in `reports/verification-evidence.json`, and fresh-disk `code-graph` component boundaries. Manual v6→v7 migration steps are documented in `specs/architecture/ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS.md`.
+- **How do I run Gate 16 (`aisdlc verify test-quality` / MCP `verify_test_quality`) to prevent vacuous test theater (`UC-099-AST-ANTI-VACUOUS-TEST-GATE`)?**
+  Run `aisdlc verify test-quality` (`pnpm run verify:test-quality`) or MCP `verify_test_quality` (also orchestrated automatically inside `aisdlc verify all`, `aisdlc check`, and MCP `verify({ profile: "full" })`). Gate 16 statically analyzes TypeScript/JavaScript tests via native `ts-morph` AST and Python, Go, Rust, C#, and Java tests via linear comment- and string-stripped structural scanners, failing closed on all 5 vacuous test classes (`TAUTOLOGICAL_ASSERTION`, `ASSERTIONLESS_TEST`, `SWALLOWED_EXCEPTION`, `TRIVIAL_EMPTY_TEST`, `NO_SUT_COUPLING_TEST`) with strict workspace confinement and privacy-minimized diagnostics.
 
 ---
 
@@ -304,5 +307,6 @@ AI-SDLC `v6.0.0` (`CMP-083-PDAC-V03-ENGINE`) implements **58 canonical diagnosti
 
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **7.1.0** | 2027-01-01 | `agent-developer` | Updated User Manual for AI-SDLC v7.1.0: added `UC-099-AST-ANTI-VACUOUS-TEST-GATE`, dedicated Gate 16 (`aisdlc verify test-quality` / MCP `verify_test_quality`), and polyglot AST anti-vacuous test discipline across 6 language ecosystems. | CHG-099 (TSK-099-04) |
 | **7.0.0** | 2026-12-30 | `agent-developer` | Updated User Manual for AI-SDLC v7.0.0: added `UC-098-ARCHITECTURE-VERIFICATION-COVERAGE`, dedicated Gate 15 (`aisdlc verify architecture` / MCP `verify_architecture`), mandatory `verification[]` & executable `CMP-*` `architecture-boundaries` across all 13 closed arc42 schemas, and v6→v7 migration guide (`ADR-098`). | CHG-098 (TSK-098-06) |
 | **6.0.0** | 2026-12-11 | `agent-developer` | Initial English User Manual for AI-SDLC v6.0.0 covering 100% of `JRN-*`, `UC-*`, and all 58 canonical diagnostic codes (`PRODUCT001`–`113`, `AISDLC001`–`008`). | CHG-091 (TSK-091-01) |

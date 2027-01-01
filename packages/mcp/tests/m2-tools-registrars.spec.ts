@@ -264,7 +264,7 @@ describe('MCP Tool Registrars (All 29 Individual, 3 Groups & registerAllTools)',
       mocks.verifyQualityGate.mockReturnValueOnce({ success: false, passCount: 0, totalFunctions: 1 });
       const fullFail = await h({ profile: 'full' });
       expect(fullFail.isError).toBe(true);
-      expect(parseBody(fullFail).totalGates).toBe(13);
+      expect(parseBody(fullFail).totalGates).toBe(14);
 
       expect((await h({ root: '../../outside' })).isError).toBe(true);
       expect(z.object(tools.get('verify')!.schema).safeParse({ profile: 'invalid' }).success).toBe(false);
@@ -529,14 +529,14 @@ describe('MCP Tool Registrars (All 29 Individual, 3 Groups & registerAllTools)',
   });
 
   describe('Group Registrars & registerAllTools', () => {
-    it('registers exact expected counts per group (10 + 16 + 6 + 2 = 34)', () => {
+    it('registers exact expected counts per group (10 + 17 + 6 + 2 = 35)', () => {
       const lifecycleSpy = createSpyServer();
       registerLifecycleAndSddTools(lifecycleSpy.server, { rootDir: tmpDir });
       expect(lifecycleSpy.tools.size).toBe(10);
 
       const verifySpy = createSpyServer();
       registerVerificationTools(verifySpy.server, { rootDir: tmpDir });
-      expect(verifySpy.tools.size).toBe(16);
+      expect(verifySpy.tools.size).toBe(17);
 
       const reportSpy = createSpyServer();
       registerReportingAndKpiTools(reportSpy.server, { rootDir: tmpDir });
@@ -544,7 +544,7 @@ describe('MCP Tool Registrars (All 29 Individual, 3 Groups & registerAllTools)',
 
       const allSpy = createSpyServer();
       registerAllTools(allSpy.server);
-      expect(allSpy.tools.size).toBe(34);
+      expect(allSpy.tools.size).toBe(35);
     });
   });
 });

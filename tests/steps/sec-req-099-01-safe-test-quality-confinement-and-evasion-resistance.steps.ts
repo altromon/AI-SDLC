@@ -252,7 +252,7 @@ export function registerSteps(registry: BddStepRegistry): void {
       const tqGate = extendedGates.find((g) => g.name === 'test-quality');
       assert.ok(tqGate, 'runExtendedGates must include test-quality gate');
 
-      lastFailed = !standaloneOk && checkGate.status === 'FAIL' && !tqGate.success;
+      lastFailed = !standaloneOk && checkGate.status === 'FAILED' && !tqGate.success;
     }
   );
 

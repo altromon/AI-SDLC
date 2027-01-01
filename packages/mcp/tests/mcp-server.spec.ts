@@ -71,6 +71,7 @@ describe('AI-SDLC Model Context Protocol (MCP) Server Suite', () => {
       expect(toolNames).toContain('verify_pdac');
       expect(toolNames).toContain('verify_privacy');
       expect(toolNames).toContain('verify_architecture');
+      expect(toolNames).toContain('verify_test_quality');
       expect(toolNames).toContain('inspect_element');
 
       expect(response.tools.length).toBeGreaterThanOrEqual(22);
@@ -153,8 +154,8 @@ describe('AI-SDLC Model Context Protocol (MCP) Server Suite', () => {
       }
       expect(content.success).toBe(true);
       expect(content.profile).toBe('full');
-      expect(content.totalGates).toBe(13);
-      expect(content.passedGates).toBe(13);
+      expect(content.totalGates).toBe(14);
+      expect(content.passedGates).toBe(14);
       expect(content.failedGates).toBe(0);
     });
 
