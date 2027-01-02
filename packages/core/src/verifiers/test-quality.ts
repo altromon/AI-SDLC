@@ -14,7 +14,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { Node, Project, SyntaxKind } from 'ts-morph';
-import type { ArrowFunction, CallExpression, FunctionExpression, SourceFile } from 'ts-morph';
+import type { CallExpression, SourceFile } from 'ts-morph';
 import type {
   TestQualityLanguage,
   TestQualityVerificationOptions,
@@ -23,16 +23,30 @@ import type {
   TestQualityViolationCode,
 } from '../types/index.js';
 import { assertAllAncestorConfinedFile } from './architecture-verification.js';
+import { POLYGLOT_EXCLUDED_DIRS } from './polyglot-registry.js';
 import { compileTestPatterns } from './test-discovery.js';
 import type { CompiledTestMatcher } from './test-discovery.js';
+import { analyzePolyglotTestSource, isTruthy } from './test-quality-polyglot.js';
+import type { PolyglotAnalysis, PolyglotLanguage, TestQualityFinding } from './test-quality-polyglot.js';
+import { chainNames, findTautologyLine, foldTsLiteral } from './test-quality-ts-ast.js';
+import type { LocalFnNode } from './test-quality-ts-ast.js';
 import {
-  analyzePolyglotTestSource,
-  evaluateBinaryLiteral,
-  isTruthy,
-} from './test-quality-polyglot.js';
-import type { FoldedLiteral, PolyglotAnalysis, PolyglotLanguage, TestQualityFinding } from './test-quality-polyglot.js';
+  collectAllLocalFunctions,
+  collectAssertingHelpers,
+  collectFrameworkImportNames,
+  collectLocalVarInitializers,
+  collectModuleLiteralBindings,
+  collectModuleMockNames,
+  containsAssertion,
+  findRecursiveHelperDefect,
+  findSwallowedCatchLine,
+  hasNoSutCoupling,
+  nodeHasSutReference,
+} from './test-quality-ts-helpers.js';
+import type { TsAnalysisContext } from './test-quality-ts-helpers.js';
 
-export type TestFunction = ArrowFunction | FunctionExpression;
+export * from './test-quality-ts-ast.js';
+export * from './test-quality-ts-helpers.js';
 
 export interface ConfinedTestFile {
   relPath: string;
@@ -48,16 +62,13 @@ export interface TestDiscoveryResult {
 export interface TsTestCase {
   name: string;
   line: number;
-  fn: TestFunction;
-}
-
-export interface TsAnalysisContext {
-  helpers: ReadonlySet<string>;
-  frameworkNames: ReadonlySet<string>;
+  fn: LocalFnNode;
+  tableExpr?: Node;
 }
 
 interface DiscoveryState {
   rootDir: string;
+  realRoot: string;
   matcher: CompiledTestMatcher;
   files: ConfinedTestFile[];
   violations: TestQualityViolation[];
@@ -69,9 +80,24 @@ const ANONYMOUS_TEST_NAME = '<anonymous>';
 const REDACTED = '[REDACTED]';
 
 export const EXCLUDED_TEST_DIRS: ReadonlySet<string> = new Set([
-  '.git', 'node_modules', '.aisdlc', 'dist', 'build', 'coverage', 'target', '.venv', 'venv', 'bin', 'obj',
-  'site', 'docs', '__pycache__', '.pytest_cache',
+  ...POLYGLOT_EXCLUDED_DIRS,
+  '.aisdlc',
+  'site',
+  'docs',
 ]);
+
+export const EXTRA_TEST_QUALITY_PATTERNS: readonly string[] = [
+  '**/*.spec.mjs',
+  '**/*.test.mjs',
+  '**/*.spec.cjs',
+  '**/*.test.cjs',
+  '**/*.e2e.ts',
+  '**/*.e2e.tsx',
+  '**/*.e2e.js',
+  '**/*.e2e.jsx',
+  '**/*.e2e.mjs',
+  '**/*.e2e.cjs',
+];
 
 export const TEST_QUALITY_MESSAGES: Readonly<Record<TestQualityViolationCode, string>> = {
   TAUTOLOGICAL_ASSERTION: 'Assertion always passes: it compares constant or identical values and cannot detect regressions.',
@@ -89,35 +115,10 @@ const EXTENSION_LANGUAGES: Readonly<Record<string, TestQualityLanguage>> = {
   '.py': 'python', '.go': 'go', '.rs': 'rust', '.cs': 'csharp', '.java': 'java',
 };
 
-const TEST_ROOTS = new Set(['it', 'test']);
-const TEST_MODIFIERS = new Set(['only', 'concurrent', 'sequential', 'each', 'fails']);
-const ASSERT_ROOTS = new Set([
-  'expect', 'assert', 'expectTypeOf', 'assertType', 'fail', 'expectError', 'expectAsync',
-  'executeBddFeature', 'runBddScenario',
+const TEST_ROOTS = new Set(['it', 'test', 'specify']);
+const TEST_MODIFIERS = new Set([
+  'only', 'concurrent', 'sequential', 'each', 'for', 'fails', 'skipIf', 'runIf', 'extend',
 ]);
-const ASSERT_METHODS = new Set(['toThrow', 'toThrowError', 'assert', 'fail', 'expect']);
-const FRAMEWORK_GLOBALS = new Set([
-  'expect', 'assert', 'it', 'test', 'describe', 'vi', 'jest', 'beforeEach', 'afterEach', 'beforeAll',
-  'afterAll', 'undefined', 'NaN', 'Infinity', 'fail', 'should',
-]);
-const FRAMEWORK_MODULES = new Set([
-  'vitest', 'jest', '@jest/globals', 'node:test', 'node:assert', 'node:assert/strict', 'assert',
-  'assert/strict', 'chai', 'mocha',
-]);
-const EXPECT_UNARY_VERDICTS: Readonly<Partial<Record<string, (v: unknown) => boolean>>> = {
-  toBeTruthy: (v) => isTruthy(v),
-  toBeFalsy: (v) => !isTruthy(v),
-  toBeNull: (v) => v === null,
-  toBeUndefined: (v) => v === undefined,
-  toBeDefined: (v) => v !== undefined,
-};
-const EXPECT_EQUALITY_MATCHERS = new Set(['toBe', 'toEqual', 'toStrictEqual']);
-const NODE_ASSERT_KINDS: Readonly<Partial<Record<string, 'true' | 'false' | 'eq'>>> = {
-  ok: 'true', isTrue: 'true', true: 'true', isFalse: 'false',
-  equal: 'eq', strictEqual: 'eq', deepEqual: 'eq', deepStrictEqual: 'eq', equals: 'eq', strict: 'eq', eql: 'eq',
-};
-const ASSIGNMENT_OPERATOR_RE = /^(?:=|[-+*/%&|^]=|\*\*=|<<=|>>>?=|&&=|\|\|=|\?\?=)$/;
-const PLAIN_REFERENCE_RE = /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/;
 
 // ---------------------------------------------------------------------------
 // Privacy-minimized diagnostics
@@ -129,7 +130,8 @@ export function sanitizeTestName(raw: string): string {
     .replace(/[\u0000-\u001f\u007f]/g, '')
     .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, REDACTED)
     .replace(/\b(?:Bearer|Basic|Token)\s+\S+/gi, REDACTED)
-    .replace(/\b[A-Za-z0-9_-]{24,}\b/g, REDACTED)
+    .replace(/\b(?:sk|pk|ghp|gho|ghu|ghs|ghr|glpat|xox[baprs]|AKIA)[A-Za-z0-9_-]{12,}\b/g, REDACTED)
+    .replace(/\b(?=[A-Za-z0-9_-]{24,}\b)(?=[A-Za-z0-9_-]*[A-Za-z])(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_-]+\b/g, REDACTED)
     .replace(/\s+/g, ' ')
     .trim();
   return cleaned.length === 0 ? ANONYMOUS_TEST_NAME : cleaned.slice(0, MAX_TEST_NAME_LENGTH);
@@ -162,6 +164,19 @@ export function toPosixRelative(rootDir: string, fullPath: string): string {
   return path.relative(rootDir, fullPath).replace(/\\/g, '/');
 }
 
+export function normalizeComparePath(p: string): string {
+  const posix = p.replace(/\\/g, '/').replace(/\/+$/, '');
+  return process.platform === 'win32' ? posix.toLowerCase() : posix;
+}
+
+export function safeRealpath(target: string): string | null {
+  try {
+    return normalizeComparePath(fs.realpathSync(target));
+  } catch {
+    return null;
+  }
+}
+
 export function readSortedEntries(dir: string): fs.Dirent[] {
   try {
     return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
@@ -170,26 +185,61 @@ export function readSortedEntries(dir: string): fs.Dirent[] {
   }
 }
 
-export function registerCandidateFile(state: DiscoveryState, rel: string, full: string): void {
+export function safeFileSize(fullPath: string): number | null {
+  try {
+    return fs.statSync(fullPath).size;
+  } catch {
+    return null;
+  }
+}
+
+export function registerCandidateFile(
+  state: Pick<DiscoveryState, 'rootDir' | 'matcher' | 'files' | 'violations'>,
+  rel: string,
+  full: string
+): void {
   const language = languageForPath(rel);
   if (!language || !state.matcher.matches(rel)) return;
   if (!assertAllAncestorConfinedFile(state.rootDir, rel).ok) {
     state.violations.push(buildTestQualityViolation('UNSAFE_TEST_PATH', rel, 1, '<file>', language));
-  } else if (fs.statSync(full).size > MAX_TEST_QUALITY_FILE_BYTES) {
+    return;
+  }
+  const size = safeFileSize(full);
+  if (size === null) {
+    state.violations.push(buildTestQualityViolation('UNSAFE_TEST_PATH', rel, 1, '<file>', language));
+  } else if (size > MAX_TEST_QUALITY_FILE_BYTES) {
     state.violations.push(buildTestQualityViolation('FILE_SIZE_LIMIT_EXCEEDED', rel, 1, '<file>', language));
   } else {
     state.files.push({ relPath: rel, fullPath: full, language });
   }
 }
 
-export function walkTestDirectory(state: DiscoveryState, dir: string): void {
+export function isUnsafeSymlinkEntry(
+  state: Pick<DiscoveryState, 'rootDir' | 'matcher'> & { realRoot?: string },
+  rel: string,
+  full: string
+): boolean {
+  const realTarget = safeRealpath(full);
+  if (!realTarget) return state.matcher.matches(rel);
+  const realRoot = state.realRoot ?? safeRealpath(state.rootDir) ?? normalizeComparePath(state.rootDir);
+  const confined = realTarget === realRoot || realTarget.startsWith(`${realRoot}/`);
+  if (!confined) return true;
+  return state.matcher.matches(rel);
+}
+
+export function walkTestDirectory(
+  state: Pick<DiscoveryState, 'rootDir' | 'matcher' | 'files' | 'violations'> & { realRoot?: string },
+  dir: string
+): void {
   for (const entry of readSortedEntries(dir)) {
     if (EXCLUDED_TEST_DIRS.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     const rel = toPosixRelative(state.rootDir, full);
     if (entry.isSymbolicLink()) {
-      const language = languageForPath(rel) ?? 'typescript';
-      state.violations.push(buildTestQualityViolation('UNSAFE_TEST_PATH', rel, 1, '<file>', language));
+      if (isUnsafeSymlinkEntry(state, rel, full)) {
+        const language = languageForPath(rel) ?? 'typescript';
+        state.violations.push(buildTestQualityViolation('UNSAFE_TEST_PATH', rel, 1, '<file>', language));
+      }
     } else if (entry.isDirectory()) {
       walkTestDirectory(state, full);
     } else if (entry.isFile()) {
@@ -199,9 +249,11 @@ export function walkTestDirectory(state: DiscoveryState, dir: string): void {
 }
 
 export function discoverConfinedTestFiles(rootDir: string): TestDiscoveryResult {
+  const resolved = path.resolve(rootDir);
   const state: DiscoveryState = {
-    rootDir: path.resolve(rootDir),
-    matcher: compileTestPatterns(undefined, false),
+    rootDir: resolved,
+    realRoot: safeRealpath(resolved) ?? normalizeComparePath(resolved),
+    matcher: compileTestPatterns(EXTRA_TEST_QUALITY_PATTERNS, false),
     files: [],
     violations: [],
   };
@@ -210,7 +262,7 @@ export function discoverConfinedTestFiles(rootDir: string): TestDiscoveryResult 
 }
 
 // ---------------------------------------------------------------------------
-// ts-morph AST analyzer (TS / JS)
+// ts-morph AST test case discovery & orchestration (POB-08, POB-09)
 // ---------------------------------------------------------------------------
 
 let sharedTestProject: Project | null = null;
@@ -227,17 +279,68 @@ export function getTestQualityProject(): Project {
   return sharedTestProject;
 }
 
-export function chainNames(node: Node): string[] | null {
-  if (Node.isIdentifier(node)) return [node.getText()];
-  if (Node.isCallExpression(node)) return chainNames(node.getExpression());
-  if (!Node.isPropertyAccessExpression(node)) return null;
-  const base = chainNames(node.getExpression());
-  return base ? [...base, node.getName()] : null;
+export function isExtendedTestInitializer(init: Node | undefined, roots: ReadonlySet<string>): boolean {
+  if (!init || !Node.isCallExpression(init)) return false;
+  const names = chainNames(init.getExpression());
+  return Boolean(names && names.length >= 2 && roots.has(names[0]) && names.includes('extend'));
 }
 
-export function isTestChain(names: readonly string[] | null): boolean {
-  if (!names || !TEST_ROOTS.has(names[0])) return false;
+export function collectExtendedTestNames(sf: SourceFile): Set<string> {
+  const roots = new Set<string>(TEST_ROOTS);
+  const extended = new Set<string>();
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const decl of sf.getDescendantsOfKind(SyntaxKind.VariableDeclaration)) {
+      if (!Node.isIdentifier(decl.getNameNode())) continue;
+      const name = decl.getName();
+      if (!extended.has(name) && isExtendedTestInitializer(decl.getInitializer(), roots)) {
+        extended.add(name);
+        roots.add(name);
+        changed = true;
+      }
+    }
+  }
+  return extended;
+}
+
+export function isTestChain(
+  names: readonly string[] | null,
+  extraRoots: ReadonlySet<string> = new Set()
+): boolean {
+  if (!names || (!TEST_ROOTS.has(names[0]) && !extraRoots.has(names[0]))) return false;
   return names.slice(1).every((n) => TEST_MODIFIERS.has(n));
+}
+
+export function isEnclosingTestParam(call: CallExpression, receiver: string): boolean {
+  for (let cur = call.getParent(); cur; cur = cur.getParent()) {
+    if (Node.isArrowFunction(cur) || Node.isFunctionExpression(cur)) {
+      if (cur.getParameters().some((p) => p.getName() === receiver)) return true;
+    }
+  }
+  return false;
+}
+
+export function isSubtestChain(call: CallExpression, names: readonly string[] | null): boolean {
+  if (!names || names.length < 2 || names[1] !== 'test') return false;
+  if (!names.slice(2).every((n) => TEST_MODIFIERS.has(n))) return false;
+  return isEnclosingTestParam(call, names[0]);
+}
+
+export function isConditionalSkipCall(call: CallExpression): boolean {
+  let expr: Node = call.getExpression();
+  while (Node.isCallExpression(expr)) {
+    const callee = expr.getExpression();
+    if (Node.isPropertyAccessExpression(callee)) {
+      const mod = callee.getName();
+      const arg = expr.getArguments()[0];
+      const folded = arg ? foldTsLiteral(arg, new Map()) : null;
+      if (mod === 'skipIf' && folded && isTruthy(folded.value)) return true;
+      if (mod === 'runIf' && folded && !isTruthy(folded.value)) return true;
+    }
+    expr = callee;
+  }
+  return false;
 }
 
 export function readTestName(call: CallExpression): string {
@@ -246,332 +349,131 @@ export function readTestName(call: CallExpression): string {
   return literal ? first.getLiteralText() : '';
 }
 
-export function toTsTestCase(call: CallExpression): TsTestCase | null {
-  if (!isTestChain(chainNames(call.getExpression()))) return null;
-  const fn = call.getArguments().find((a) => Node.isArrowFunction(a) || Node.isFunctionExpression(a));
-  if (!fn || !(Node.isArrowFunction(fn) || Node.isFunctionExpression(fn))) return null;
-  return { name: readTestName(call), line: call.getStartLineNumber(), fn };
+export function resolveTestCallback(
+  call: CallExpression,
+  localFns: ReadonlyMap<string, LocalFnNode>
+): LocalFnNode | null {
+  const args = call.getArguments();
+  const inline = args.find((a) => Node.isArrowFunction(a) || Node.isFunctionExpression(a));
+  if (inline && (Node.isArrowFunction(inline) || Node.isFunctionExpression(inline))) return inline;
+  for (let i = 1; i < args.length; i += 1) {
+    const arg = args[i];
+    if (Node.isIdentifier(arg)) {
+      const fn = localFns.get(arg.getText());
+      if (fn) return fn;
+    }
+  }
+  return null;
 }
 
-export function collectTestCases(sf: SourceFile): TsTestCase[] {
+export function extractTableExpr(call: CallExpression): Node | undefined {
+  const expr = call.getExpression();
+  if (!Node.isCallExpression(expr)) return undefined;
+  const callee = expr.getExpression();
+  if (!Node.isPropertyAccessExpression(callee)) return undefined;
+  const mod = callee.getName();
+  return mod === 'each' || mod === 'for' ? expr.getArguments()[0] : undefined;
+}
+
+export function toTsTestCase(
+  call: CallExpression,
+  localFns: ReadonlyMap<string, LocalFnNode> = new Map(),
+  extraRoots: ReadonlySet<string> = new Set()
+): TsTestCase | null {
+  const parent = call.getParent();
+  if (parent && Node.isCallExpression(parent) && parent.getExpression() === call) return null;
+  const names = chainNames(call.getExpression());
+  if (!isTestChain(names, extraRoots) && !isSubtestChain(call, names)) return null;
+  if (isConditionalSkipCall(call)) return null;
+  const fn = resolveTestCallback(call, localFns);
+  if (!fn) return null;
+  return { name: readTestName(call), line: call.getStartLineNumber(), fn, tableExpr: extractTableExpr(call) };
+}
+
+export function collectTestCases(
+  sf: SourceFile,
+  localFns: ReadonlyMap<string, LocalFnNode> = collectAllLocalFunctions(sf),
+  extraRoots: ReadonlySet<string> = collectExtendedTestNames(sf)
+): TsTestCase[] {
   const cases: TsTestCase[] = [];
   for (const call of sf.getDescendantsOfKind(SyntaxKind.CallExpression)) {
-    const tc = toTsTestCase(call);
+    const tc = toTsTestCase(call, localFns, extraRoots);
     if (tc) cases.push(tc);
   }
   return cases;
 }
 
-export function isAssertionCall(call: CallExpression, helpers: ReadonlySet<string>): boolean {
-  const names = chainNames(call.getExpression());
-  if (!names) return false;
-  if (names.length === 1 && helpers.has(names[0])) return true;
-  return ASSERT_ROOTS.has(names[0]) || ASSERT_METHODS.has(names[names.length - 1]);
+export function hasSubtestInvocation(fn: LocalFnNode): boolean {
+  const paramNames = new Set(fn.getParameters().map((p) => p.getName()));
+  if (paramNames.size === 0) return false;
+  return fn.getDescendantsOfKind(SyntaxKind.CallExpression).some((c) => {
+    const names = chainNames(c.getExpression());
+    return Boolean(names && names.length >= 2 && paramNames.has(names[0]) && names[1] === 'test');
+  });
 }
 
-export function containsAssertion(node: Node, helpers: ReadonlySet<string>): boolean {
-  if (node.getDescendantsOfKind(SyntaxKind.ThrowStatement).length > 0) return true;
-  return node.getDescendantsOfKind(SyntaxKind.CallExpression).some((c) => isAssertionCall(c, helpers));
-}
-
-export function collectHelperCandidates(sf: SourceFile): Map<string, Node> {
-  const candidates = new Map<string, Node>();
-  for (const fn of sf.getDescendantsOfKind(SyntaxKind.FunctionDeclaration)) {
-    const name = fn.getName();
-    if (name && /^(?:assert|expect)/.test(name)) candidates.set(name, fn);
+export function findEmptySuiteLine(sf: SourceFile): number {
+  for (const call of sf.getDescendantsOfKind(SyntaxKind.CallExpression)) {
+    const names = chainNames(call.getExpression());
+    if (names && (names[0] === 'describe' || TEST_ROOTS.has(names[0]))) return call.getStartLineNumber();
   }
-  for (const decl of sf.getDescendantsOfKind(SyntaxKind.VariableDeclaration)) {
-    const init = decl.getInitializer();
-    const isFn = init !== undefined && (Node.isArrowFunction(init) || Node.isFunctionExpression(init));
-    if (isFn && /^(?:assert|expect)/.test(decl.getName())) candidates.set(decl.getName(), init);
+  return 1;
+}
+
+export function checkTestCaseAssertions(
+  tc: TsTestCase,
+  ctx: TsAnalysisContext,
+  localFns: ReadonlyMap<string, LocalFnNode>,
+  moduleMocks: ReadonlySet<string>
+): [TestQualityViolationCode, number | null] {
+  const hasAssert = containsAssertion(tc.fn, ctx.helpers, ctx.frameworkNames) || hasSubtestInvocation(tc.fn);
+  if (!hasAssert) return ['ASSERTIONLESS_TEST', tc.line];
+  const localVarInits = ctx.localVarInits ?? new Map<string, Node>();
+  const coupledByTable =
+    tc.tableExpr !== undefined &&
+    nodeHasSutReference(tc.tableExpr, ctx.frameworkNames, localFns, localVarInits, moduleMocks);
+  if (!coupledByTable && hasNoSutCoupling(tc.fn, ctx.frameworkNames, localFns, moduleMocks, new Set(), localVarInits)) {
+    return ['NO_SUT_COUPLING_TEST', tc.line];
   }
-  return candidates;
+  return ['ASSERTIONLESS_TEST', null];
 }
-
-export function collectAssertingHelpers(sf: SourceFile): Set<string> {
-  const candidates = collectHelperCandidates(sf);
-  const helpers = new Set<string>();
-  let changed = true;
-  while (changed) {
-    changed = false;
-    for (const [name, node] of candidates) {
-      if (!helpers.has(name) && containsAssertion(node, helpers)) {
-        helpers.add(name);
-        changed = true;
-      }
-    }
-  }
-  return helpers;
-}
-
-export function collectFrameworkImportNames(sf: SourceFile): Set<string> {
-  const names = new Set<string>();
-  for (const imp of sf.getImportDeclarations()) {
-    if (!FRAMEWORK_MODULES.has(imp.getModuleSpecifierValue())) continue;
-    const def = imp.getDefaultImport();
-    const ns = imp.getNamespaceImport();
-    if (def) names.add(def.getText());
-    if (ns) names.add(ns.getText());
-    for (const named of imp.getNamedImports()) names.add((named.getAliasNode() ?? named.getNameNode()).getText());
-  }
-  return names;
-}
-
-// --- literal folding -------------------------------------------------------
-
-export function foldIdentifier(name: string, bindings: ReadonlyMap<string, FoldedLiteral>): FoldedLiteral | null {
-  if (name === 'undefined') return { value: undefined };
-  return bindings.get(name) ?? null;
-}
-
-export function foldTsAtom(node: Node, bindings: ReadonlyMap<string, FoldedLiteral>): FoldedLiteral | null {
-  const kind = node.getKind();
-  if (kind === SyntaxKind.TrueKeyword) return { value: true };
-  if (kind === SyntaxKind.FalseKeyword) return { value: false };
-  if (kind === SyntaxKind.NullKeyword) return { value: null };
-  if (Node.isNumericLiteral(node) || Node.isStringLiteral(node) || Node.isNoSubstitutionTemplateLiteral(node)) {
-    return { value: node.getLiteralValue() };
-  }
-  return Node.isIdentifier(node) ? foldIdentifier(node.getText(), bindings) : null;
-}
-
-export function foldTsPrefix(node: Node, bindings: ReadonlyMap<string, FoldedLiteral>): FoldedLiteral | null {
-  if (!Node.isPrefixUnaryExpression(node)) return null;
-  const operand = foldTsLiteral(node.getOperand(), bindings);
-  if (!operand) return null;
-  const op = node.getOperatorToken();
-  if (op === SyntaxKind.ExclamationToken) return { value: !isTruthy(operand.value) };
-  if (typeof operand.value !== 'number') return null;
-  if (op === SyntaxKind.MinusToken) return { value: -operand.value };
-  return op === SyntaxKind.PlusToken ? { value: operand.value } : null;
-}
-
-export function foldTsBinary(node: Node, bindings: ReadonlyMap<string, FoldedLiteral>): FoldedLiteral | null {
-  if (!Node.isBinaryExpression(node)) return null;
-  const left = foldTsLiteral(node.getLeft(), bindings);
-  const right = foldTsLiteral(node.getRight(), bindings);
-  if (!left || !right) return null;
-  return evaluateBinaryLiteral(node.getOperatorToken().getText(), left.value, right.value);
-}
-
-export function foldTsLiteral(node: Node, bindings: ReadonlyMap<string, FoldedLiteral>): FoldedLiteral | null {
-  const atom = foldTsAtom(node, bindings);
-  if (atom) return atom;
-  if (Node.isParenthesizedExpression(node) || Node.isAsExpression(node) || Node.isNonNullExpression(node)) {
-    return foldTsLiteral(node.getExpression(), bindings);
-  }
-  return foldTsPrefix(node, bindings) ?? foldTsBinary(node, bindings);
-}
-
-export function collectReassignedNames(fn: TestFunction): Set<string> {
-  const names = new Set<string>();
-  for (const bin of fn.getDescendantsOfKind(SyntaxKind.BinaryExpression)) {
-    const left = bin.getLeft();
-    if (Node.isIdentifier(left) && ASSIGNMENT_OPERATOR_RE.test(bin.getOperatorToken().getText())) {
-      names.add(left.getText());
-    }
-  }
-  const updates = [
-    ...fn.getDescendantsOfKind(SyntaxKind.PrefixUnaryExpression),
-    ...fn.getDescendantsOfKind(SyntaxKind.PostfixUnaryExpression),
-  ];
-  for (const unary of updates) {
-    const operand = unary.getOperand();
-    const op = unary.getOperatorToken();
-    if (Node.isIdentifier(operand) && (op === SyntaxKind.PlusPlusToken || op === SyntaxKind.MinusMinusToken)) {
-      names.add(operand.getText());
-    }
-  }
-  return names;
-}
-
-export function collectTsLiteralBindings(fn: TestFunction): Map<string, FoldedLiteral> {
-  const reassigned = collectReassignedNames(fn);
-  const seen = new Set<string>();
-  const duplicated = new Set<string>();
-  const bindings = new Map<string, FoldedLiteral>();
-  for (const decl of fn.getDescendantsOfKind(SyntaxKind.VariableDeclaration)) {
-    const name = decl.getName();
-    if (seen.has(name)) duplicated.add(name);
-    seen.add(name);
-    const init = decl.getInitializer();
-    const folded = init && !reassigned.has(name) ? foldTsLiteral(init, bindings) : null;
-    if (folded) bindings.set(name, folded);
-  }
-  for (const name of duplicated) bindings.delete(name);
-  return bindings;
-}
-
-// --- tautology -------------------------------------------------------------
-
-export function isSelfReference(a: Node | undefined, b: Node | undefined): boolean {
-  if (!a || !b) return false;
-  const text = a.getText();
-  return text === b.getText() && PLAIN_REFERENCE_RE.test(text);
-}
-
-export function parseExpectChain(node: Node): { actual: Node | undefined; negated: boolean } | null {
-  let negated = false;
-  let cur = node;
-  while (Node.isPropertyAccessExpression(cur)) {
-    const name = cur.getName();
-    if (name === 'resolves' || name === 'rejects') return null;
-    if (name === 'not') negated = !negated;
-    cur = cur.getExpression();
-  }
-  if (!Node.isCallExpression(cur) || cur.getExpression().getText() !== 'expect') return null;
-  return { actual: cur.getArguments()[0], negated };
-}
-
-export function equalityVerdict(
-  actual: Node | undefined,
-  expected: Node | undefined,
-  bindings: ReadonlyMap<string, FoldedLiteral>
-): boolean | null {
-  const a = actual ? foldTsLiteral(actual, bindings) : null;
-  const b = expected ? foldTsLiteral(expected, bindings) : null;
-  if (a && b) return a.value === b.value;
-  return isSelfReference(actual, expected) ? true : null;
-}
-
-export function matcherVerdict(
-  matcher: string,
-  actual: Node | undefined,
-  expected: Node | undefined,
-  bindings: ReadonlyMap<string, FoldedLiteral>
-): boolean | null {
-  if (EXPECT_EQUALITY_MATCHERS.has(matcher)) return equalityVerdict(actual, expected, bindings);
-  const verdict = EXPECT_UNARY_VERDICTS[matcher];
-  const folded = actual && verdict ? foldTsLiteral(actual, bindings) : null;
-  return folded && verdict ? verdict(folded.value) : null;
-}
-
-export function isExpectTautology(call: CallExpression, bindings: ReadonlyMap<string, FoldedLiteral>): boolean {
-  const callee = call.getExpression();
-  if (!Node.isPropertyAccessExpression(callee)) return false;
-  const parsed = parseExpectChain(callee.getExpression());
-  if (!parsed) return false;
-  const verdict = matcherVerdict(callee.getName(), parsed.actual, call.getArguments()[0], bindings);
-  return verdict !== null && verdict !== parsed.negated;
-}
-
-export function isNodeAssertTautology(call: CallExpression, bindings: ReadonlyMap<string, FoldedLiteral>): boolean {
-  const names = chainNames(call.getExpression());
-  if (!names || names[0] !== 'assert') return false;
-  const kind = NODE_ASSERT_KINDS[names.length > 1 ? names[names.length - 1] : 'ok'];
-  const args = call.getArguments();
-  if (kind === 'eq') return equalityVerdict(args[0], args[1], bindings) === true;
-  const folded = kind && args[0] ? foldTsLiteral(args[0], bindings) : null;
-  if (!folded) return false;
-  return kind === 'true' ? isTruthy(folded.value) : !isTruthy(folded.value);
-}
-
-export function findTautologyLine(fn: TestFunction): number | null {
-  const bindings = collectTsLiteralBindings(fn);
-  for (const call of fn.getDescendantsOfKind(SyntaxKind.CallExpression)) {
-    if (isExpectTautology(call, bindings) || isNodeAssertTautology(call, bindings)) return call.getStartLineNumber();
-  }
-  return null;
-}
-
-// --- swallowed exceptions --------------------------------------------------
-
-export function isNoopExpression(expr: Node): boolean {
-  if (Node.isVoidExpression(expr) || Node.isIdentifier(expr) || Node.isStringLiteral(expr)) return true;
-  if (!Node.isCallExpression(expr)) return false;
-  return chainNames(expr.getExpression())?.[0] === 'console';
-}
-
-export function isNoopStatementNode(statement: Node): boolean {
-  if (Node.isEmptyStatement(statement)) return true;
-  if (Node.isReturnStatement(statement)) return statement.getExpression() === undefined;
-  return Node.isExpressionStatement(statement) && isNoopExpression(statement.getExpression());
-}
-
-export function isInsideFinallyBlock(node: Node): boolean {
-  for (let cur = node.getParent(); cur; cur = cur.getParent()) {
-    const parent = cur.getParent();
-    if (parent && Node.isTryStatement(parent) && parent.getFinallyBlock() === cur) return true;
-  }
-  return false;
-}
-
-export function findSwallowedCatchLine(fn: TestFunction): number | null {
-  for (const clause of fn.getDescendantsOfKind(SyntaxKind.CatchClause)) {
-    const noop = clause.getBlock().getStatements().every(isNoopStatementNode);
-    if (noop && !isInsideFinallyBlock(clause)) return clause.getStartLineNumber();
-  }
-  return null;
-}
-
-// --- SUT coupling ----------------------------------------------------------
-
-export function collectDeclaredNames(fn: TestFunction): Set<string> {
-  const names = new Set<string>();
-  for (const param of fn.getParameters()) {
-    for (const id of param.getNameNode().getDescendantsOfKind(SyntaxKind.Identifier)) names.add(id.getText());
-    names.add(param.getName());
-  }
-  for (const decl of fn.getDescendantsOfKind(SyntaxKind.VariableDeclaration)) {
-    for (const id of decl.getNameNode().getDescendantsOfKind(SyntaxKind.Identifier)) names.add(id.getText());
-    names.add(decl.getName());
-  }
-  for (const decl of fn.getDescendantsOfKind(SyntaxKind.FunctionDeclaration)) names.add(decl.getName() ?? '');
-  return names;
-}
-
-export function isReferenceIdentifier(id: Node, boundary: Node): boolean {
-  const parent = id.getParent();
-  if (parent && Node.isPropertyAccessExpression(parent) && parent.getNameNode() === id) return false;
-  if (parent && Node.isPropertyAssignment(parent) && parent.getNameNode() === id) return false;
-  for (let cur: Node | undefined = id; cur && cur !== boundary; cur = cur.getParent()) {
-    if (Node.isTypeNode(cur)) return false;
-  }
-  return true;
-}
-
-export function hasDynamicImport(fn: TestFunction): boolean {
-  return fn
-    .getDescendantsOfKind(SyntaxKind.CallExpression)
-    .some((c) => c.getExpression().getKind() === SyntaxKind.ImportKeyword);
-}
-
-export function hasNoSutCoupling(fn: TestFunction, frameworkNames: ReadonlySet<string>): boolean {
-  if (hasDynamicImport(fn)) return false;
-  const declared = collectDeclaredNames(fn);
-  for (const id of fn.getDescendantsOfKind(SyntaxKind.Identifier)) {
-    const name = id.getText();
-    const known = declared.has(name) || FRAMEWORK_GLOBALS.has(name) || frameworkNames.has(name);
-    if (!known && isReferenceIdentifier(id, fn)) return false;
-  }
-  return true;
-}
-
-// --- per-test orchestration -----------------------------------------------
 
 export function analyzeTestCase(tc: TsTestCase, ctx: TsAnalysisContext): TestQualityFinding[] {
   const body = tc.fn.getBody();
-  const fail = (code: TestQualityViolationCode, line: number): TestQualityFinding => ({
-    code,
-    line,
-    testName: tc.name,
-  });
-  if (Node.isBlock(body) && body.getStatements().length === 0) return [fail('TRIVIAL_EMPTY_TEST', tc.line)];
+  if (body && Node.isBlock(body) && body.getStatements().length === 0) {
+    return [{ code: 'TRIVIAL_EMPTY_TEST', line: tc.line, testName: tc.name }];
+  }
+  const localFns = ctx.localFns ?? new Map<string, LocalFnNode>();
+  const moduleMocks = ctx.moduleMocks ?? new Set<string>();
+  const moduleBindings = ctx.moduleBindings ?? new Map();
   const checks: Array<[TestQualityViolationCode, number | null]> = [
-    ['SWALLOWED_EXCEPTION', findSwallowedCatchLine(tc.fn)],
-    ['TAUTOLOGICAL_ASSERTION', findTautologyLine(tc.fn)],
+    ['SWALLOWED_EXCEPTION', findSwallowedCatchLine(tc.fn, ctx.helpers) ?? findRecursiveHelperDefect(tc.fn, localFns, ctx.helpers, 'swallow')],
+    ['TAUTOLOGICAL_ASSERTION', findTautologyLine(tc.fn, moduleBindings) ?? findRecursiveHelperDefect(tc.fn, localFns, ctx.helpers, 'tautology', new Set(), moduleBindings)],
+    checkTestCaseAssertions(tc, ctx, localFns, moduleMocks),
   ];
-  if (!containsAssertion(tc.fn, ctx.helpers)) checks.push(['ASSERTIONLESS_TEST', tc.line]);
-  else if (hasNoSutCoupling(tc.fn, ctx.frameworkNames)) checks.push(['NO_SUT_COUPLING_TEST', tc.line]);
-  return checks.flatMap(([code, line]) => (line === null ? [] : [fail(code, line)]));
+  return checks.flatMap(([code, line]) => (line === null ? [] : [{ code, line, testName: tc.name }]));
 }
 
 export function analyzeTestSourceFile(sf: SourceFile): PolyglotAnalysis {
+  const frameworkNames = collectFrameworkImportNames(sf);
+  const extendedTests = collectExtendedTestNames(sf);
+  for (const name of extendedTests) frameworkNames.add(name);
+  const localFns = collectAllLocalFunctions(sf);
   const ctx: TsAnalysisContext = {
-    helpers: collectAssertingHelpers(sf),
-    frameworkNames: collectFrameworkImportNames(sf),
+    helpers: collectAssertingHelpers(sf, frameworkNames),
+    frameworkNames,
+    localFns,
+    localVarInits: collectLocalVarInitializers(sf),
+    moduleBindings: collectModuleLiteralBindings(sf),
+    moduleMocks: collectModuleMockNames(sf),
   };
-  const cases = collectTestCases(sf);
+  const cases = collectTestCases(sf, localFns, extendedTests);
+  if (cases.length === 0) {
+    return {
+      testsAnalyzed: 0,
+      findings: [{ code: 'TRIVIAL_EMPTY_TEST', line: findEmptySuiteLine(sf), testName: '<suite>' }],
+    };
+  }
   return { testsAnalyzed: cases.length, findings: cases.flatMap((tc) => analyzeTestCase(tc, ctx)) };
 }
 

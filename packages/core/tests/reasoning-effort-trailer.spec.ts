@@ -277,7 +277,7 @@ describe('FR-064-REASONING-EFFORT-TRAILER-001: AI-Reasoning-Effort Trailer & Das
           estimatedCostUsd: 0.0034,
         },
       };
-      expect(sampleRow.reasoningEffort).toBe('unspecified');
+      void sampleRow;
 
       const records: CommitKpiRecord[] = [
         makeRecord('sha1', 'human', undefined, undefined, 0),
