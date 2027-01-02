@@ -1,9 +1,9 @@
-# AI-SDLC (v7.0.0)
+# AI-SDLC (v7.1.0)
 
 > Deterministic, spec-driven development and governance framework for AI-assisted engineering
 
-- **Version:** 7.0.0
-- **Updated:** 2026-12-30
+- **Version:** 7.1.0
+- **Updated:** 2027-01-02
 - **Canonical Portal:** https://altromon.github.io/AI-SDLC/
 - **Documentation Site (Zensical):** https://altromon.github.io/AI-SDLC/docs/
 - **Full Documentation (Markdown):** https://altromon.github.io/AI-SDLC/llms-full.txt
@@ -13,18 +13,18 @@
 
 ## Active Packages
 
-- [@aisdlc/core](https://www.npmjs.com/package/@aisdlc/core) (v7.0.0): Deterministic domain verification, compliance, and reporting engine for AI-SDLC
-- [@aisdlc/cli](https://www.npmjs.com/package/@aisdlc/cli) (v7.0.0): Command line interface for AI-SDLC quality gates, governance, and scaffolding
-- [@aisdlc/mcp](https://www.npmjs.com/package/@aisdlc/mcp) (v7.0.0): Model Context Protocol (MCP) native server for AI-SDLC tools, resources, and governance
+- [@aisdlc/core](https://www.npmjs.com/package/@aisdlc/core) (v7.1.0): Deterministic domain verification, compliance, and reporting engine for AI-SDLC
+- [@aisdlc/cli](https://www.npmjs.com/package/@aisdlc/cli) (v7.1.0): Command line interface for AI-SDLC quality gates, governance, and scaffolding
+- [@aisdlc/mcp](https://www.npmjs.com/package/@aisdlc/mcp) (v7.1.0): Model Context Protocol (MCP) native server for AI-SDLC tools, resources, and governance
 
 ## Core Documentation
 
-- [Main Overview (README)](https://github.com/altromon/AI-SDLC/blob/main/README.md): Vision, 7 Pillars, PDaC v0.3 (UC -> TERM -> LC -> SB), 13 closed arc42/NAF v4 schemas, CLI, 34 MCP tools, and 15 Quality Gates (including Gate 15 Architecture Verification & Component Boundaries).
+- [Main Overview (README)](https://github.com/altromon/AI-SDLC/blob/main/README.md): Vision, 7 Pillars, PDaC v0.3 (UC -> TERM -> LC -> SB), 13 closed arc42/NAF v4 schemas, CLI, 35 MCP tools, and 16 Quality Gates (including Gate 15 Architecture Verification & Component Boundaries and Gate 16 Polyglot AST Anti-Vacuous Test Quality).
 - [Process Index](https://github.com/altromon/AI-SDLC/blob/main/process/README.md): Normative specifications (00 Principles through 11 Git Branching & Lifecycle).
 - [Architecture Specification (arc42 + NAF v4)](https://github.com/altromon/AI-SDLC/blob/main/process/05_architecture_arc42_nafv4.md): 13 closed arc42 schemas, mandatory `verification[]`, executable `CMP-*` `architecture-boundaries`, and Gate 15.
 - [Agent Protocols](https://github.com/altromon/AI-SDLC/blob/main/process/09_agent_protocols.md): 10 specialist agent roles, clean context isolation, 5-IDE parity, and handoff rules.
-- [Quality Management & Release Gates](https://github.com/altromon/AI-SDLC/blob/main/process/10_quality_management_and_release_gates.md): All 15 deterministic verification gates.
+- [Quality Management & Release Gates](https://github.com/altromon/AI-SDLC/blob/main/process/10_quality_management_and_release_gates.md): All 16 deterministic verification gates (including Gate 16 Polyglot AST Anti-Vacuous Test Quality).
 - [ADR-098 (v6 to v7 Migration Guide)](https://github.com/altromon/AI-SDLC/blob/main/specs/architecture/ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS.md): Dedicated Gate 15, strict v7 arc42 closed schemas, B6-R2 evidence contract, and manual v6->v7 migration steps.
-- [@aisdlc/core README](https://github.com/altromon/AI-SDLC/blob/main/packages/core/README.md): Core domain verification (`verifyArchitectureCoverage`), compliance, and reporting engine.
-- [@aisdlc/cli README](https://github.com/altromon/AI-SDLC/blob/main/packages/cli/README.md): CLI commands (`aisdlc check`, `aisdlc verify architecture`, `aisdlc verify all`, `aisdlc context pack`).
-- [@aisdlc/mcp README](https://github.com/altromon/AI-SDLC/blob/main/packages/mcp/README.md): Native MCP server (34 tools including `verify_architecture`, 6 resources).
+- [@aisdlc/core README](https://github.com/altromon/AI-SDLC/blob/main/packages/core/README.md): Core domain verification (`verifyArchitectureCoverage`, `verifyTestQuality`), compliance, and reporting engine.
+- [@aisdlc/cli README](https://github.com/altromon/AI-SDLC/blob/main/packages/cli/README.md): CLI commands (`aisdlc check`, `aisdlc verify architecture`, `aisdlc verify test-quality`, `aisdlc verify all`, `aisdlc context pack`).
+- [@aisdlc/mcp README](https://github.com/altromon/AI-SDLC/blob/main/packages/mcp/README.md): Native MCP server (35 tools including `verify_architecture` and `verify_test_quality`, 6 resources).

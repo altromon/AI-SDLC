@@ -33,6 +33,7 @@ import {
   isJsonOutput,
   runVerifyAllAsync,
   runVerifyArchitecture,
+  runVerifyTestQuality,
   runVerifyDuplicates,
   runVerifyFriction,
   runVerifyGherkin,
@@ -233,6 +234,18 @@ verifyCommand
   .option('--silent', 'Suppress standard output')
   .action((opts) => {
     const passed = runVerifyArchitecture({ root: opts.root, json: opts.json, format: opts.format, silent: opts.silent });
+    process.exit(passed ? 0 : 1);
+  });
+
+verifyCommand
+  .command('test-quality')
+  .description('Audit anti-vacuous test quality across TS/JS, Python, Go, Rust, C# and Java tests (Gate 16)')
+  .option('-r, --root <path>', 'Project root directory')
+  .option('--json', 'Emit verification results in structured JSON format')
+  .option('-F, --format <format>', 'Output format: text or json')
+  .option('--silent', 'Suppress standard output')
+  .action((opts) => {
+    const passed = runVerifyTestQuality({ root: opts.root, json: opts.json, format: opts.format, silent: opts.silent });
     process.exit(passed ? 0 : 1);
   });
 

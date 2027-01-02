@@ -191,8 +191,8 @@ describe('@FR-070-BDD-STEP-LANGUAGE-SYNC-001: resolveFeatureTargetLanguages & ch
       fs.writeFileSync(extFile, '// FR-070-EXCLUSIONS-001\n', 'utf-8');
       try {
         fs.symlinkSync(extFile, path.join(srcDir, 'linked.rs'));
-      } catch {
-        // Ignore symlink permission errors on unprivileged Windows environments
+      } catch (err) {
+        expect(['EPERM', 'EACCES', 'ENOTSUP']).toContain((err as NodeJS.ErrnoException).code);
       }
 
       const langs = resolveFeatureTargetLanguages(tmpDir, 'tests/features/fr-070-exclusions-001.feature');

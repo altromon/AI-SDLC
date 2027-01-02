@@ -30,6 +30,7 @@ import {
   scaffoldLanguageMismatches,
   scaffoldMissingStepFiles,
   verifyArchitectureCoverage,
+  verifyTestQuality,
   verifyArtifactDuplicates,
   verifyArtifactsSchemas,
   verifyLicenses,
@@ -450,6 +451,25 @@ export function auditArchitectureGate(rootDir: string): PreflightGateSummary {
   };
 }
 
+export function auditTestQualityGate(rootDir: string): PreflightGateSummary {
+  const res = verifyTestQuality({ rootDir });
+  if (res.success) {
+    return {
+      name: 'Anti-Vacuous Test Quality (Gate 16)',
+      status: 'PASSED',
+      message: `${res.testsAnalyzed} tests analyzed across ${res.filesScanned} files (0 violations)`,
+    };
+  }
+  const first = res.violations[0];
+  const detail = first ? ` (e.g. ${first.code} in ${first.file})` : '';
+  return {
+    name: 'Anti-Vacuous Test Quality (Gate 16)',
+    status: 'FAILED',
+    message: `${res.violationsCount} vacuous test violation(s) detected${detail}`,
+    remediation: "Run 'aisdlc verify test-quality' and replace tautological, empty or assertionless tests with real assertions.",
+  };
+}
+
 export function renderGateBadge(status: string): string {
   if (status === 'PASSED') return pc.green('✔ PASSED    ');
   if (status === 'FIXED') return pc.cyan('🔧 AUTO-FIX ');
@@ -529,6 +549,7 @@ export function collectPreflightGates(
     auditSecurityGate(rootDir),
     auditPrivacyGate(rootDir),
     auditArchitectureGate(rootDir),
+    auditTestQualityGate(rootDir),
   ];
 }
 

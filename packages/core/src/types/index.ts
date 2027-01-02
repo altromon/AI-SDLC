@@ -1991,6 +1991,38 @@ export interface ArchitectureVerificationResult {
   violations: ArchitectureVerificationViolation[];
 }
 
+export type TestQualityLanguage = 'typescript' | 'javascript' | 'python' | 'go' | 'rust' | 'csharp' | 'java';
+
+export type TestQualityViolationCode =
+  | 'TAUTOLOGICAL_ASSERTION'
+  | 'ASSERTIONLESS_TEST'
+  | 'SWALLOWED_EXCEPTION'
+  | 'TRIVIAL_EMPTY_TEST'
+  | 'NO_SUT_COUPLING_TEST'
+  | 'FILE_SIZE_LIMIT_EXCEEDED'
+  | 'UNSAFE_TEST_PATH';
+
+export interface TestQualityViolation {
+  code: TestQualityViolationCode;
+  file: string;
+  line: number;
+  testName: string;
+  language: TestQualityLanguage;
+  message: string;
+}
+
+export interface TestQualityVerificationOptions {
+  rootDir: string;
+}
+
+export interface TestQualityVerificationResult {
+  success: boolean;
+  filesScanned: number;
+  testsAnalyzed: number;
+  violationsCount: number;
+  violations: TestQualityViolation[];
+}
+
 export * from './regulatory-compliance.js';
 export * from './doctor.js';
 export * from './migrate.js';

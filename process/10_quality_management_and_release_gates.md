@@ -1,10 +1,10 @@
-# 10. Quality Management, Coding Rules, and Release Gates (v7.0.0 / PDaC v0.3)
+# 10. Quality Management, Coding Rules, and Release Gates (v7.1.0 / PDaC v0.3)
 
 ## 1. Quality Management in AI-SDLC: Software Quality as Code
 
 The exponential speed with which AI agents generate code introduces severe risks of rapid structural degradation unless strict controls are enforced.
 
-**In the AI-SDLC v7.0.0 framework, software quality is not a subjective aspiration; it is an auditable, declarative policy enforced through deterministic tooling (`quality-policy.yaml`), 15 deterministic Quality Gates (including Gate 15 Architecture Verification & Component Boundaries), and PDaC v0.3 (`v1alpha2`) verification evidence (`reports/verification-evidence.json`)**.
+**In the AI-SDLC v7.1.0 framework, software quality is not a subjective aspiration; it is an auditable, declarative policy enforced through deterministic tooling (`quality-policy.yaml`), 16 deterministic Quality Gates (including Gate 15 Architecture Verification & Component Boundaries and Gate 16 Polyglot AST Anti-Vacuous Test Quality), and PDaC v0.3 (`v1alpha2`) verification evidence (`reports/verification-evidence.json`)**.
 
 The quality model is structured into **three lines of defense**:
 1. **Coding Rules**: Prevention at design and authoring time.

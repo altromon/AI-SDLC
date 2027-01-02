@@ -88,10 +88,10 @@ describe('CHG-091 Operational Manuals, Documentation Alignment & Site Dashboard'
     expect(findMissingDiagnosticCodes(userManual, extracted)).toEqual([]);
   });
 
-  it('aligns all 5 README.md files and process/09..11 with v7.0.0 and PDaC v0.3', () => {
+  it('aligns all 5 README.md files and process/09..11 with v7.1.0 and PDaC v0.3', () => {
     for (const rel of [...README_PATHS, ...PROCESS_GUIDE_PATHS]) {
       const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf-8');
-      expect(content, `${rel} should reference 7.0.0`).toMatch(/7\.0\.0/);
+      expect(content, `${rel} should reference 7.1.0`).toMatch(/7\.1\.0/);
       expect(content, `${rel} should reference PDaC v0.3`).toMatch(/PDaC\s*v0\.3/i);
     }
   });
@@ -99,9 +99,9 @@ describe('CHG-091 Operational Manuals, Documentation Alignment & Site Dashboard'
   it('updates site/index.html and site/dashboard.html with PDaC v0.3 nodes and 100% Operational Manuals coverage', () => {
     const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'site', 'index.html'), 'utf-8');
     expect(indexHtml).toMatch(/PDaC\s*v0\.3/i);
-    expect(indexHtml).toMatch(/7\.0\.0/);
+    expect(indexHtml).toMatch(/7\.1\.0/);
     expect(indexHtml).not.toMatch(/<title>AI-SDLC v5\.0/i);
-    expect(indexHtml).not.toMatch(/What's New in v[67]\.0\.0/i);
+    expect(indexHtml).not.toMatch(/What's New in v[67]\.[01]\.0/i);
 
     const dashHtml = fs.readFileSync(path.join(ROOT_DIR, 'site', 'dashboard.html'), 'utf-8');
     expect(dashHtml).toContain('domain-term');
@@ -113,7 +113,7 @@ describe('CHG-091 Operational Manuals, Documentation Alignment & Site Dashboard'
     expect(dashHtml).toMatch(/100%/);
   });
 
-  it('enforces the 7.0.0 version consistency across all package manifests and .aisdlc.json', () => {
+  it('enforces the 7.1.0 version consistency across all package manifests and .aisdlc.json', () => {
     expect(findVersionDriftManifests(ROOT_DIR)).toEqual([]);
   });
 

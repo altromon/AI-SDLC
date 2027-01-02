@@ -99,7 +99,7 @@ citations:
     digest: sha256:5cd9ad7f81110fe1706a25b51f40e97eb145eaba4fba4ac9d2343e210ea12474
     comment: Privacy control for POSIX-relative paths, zero err.data scalar echo, and gitignored backups
   - id: CMP-083-PDAC-V03-ENGINE
-    digest: sha256:9fcd0a1bea6838882d870d3d3e52e33f4c90fa78a1ef6def6d00c8cff583debd
+    digest: sha256:ffb326df57f36d51f9df0414eaee9648e77b550bf06387ced0103028d1485d74
     comment: Architecture component for PDaC v0.3 Domain and Validation Core
   - id: CMP-053-MIGRATE-ENGINE
     digest: sha256:aecfe0f55da17086dad25153b5a817a4e93ecd2e861c28117c104ad0dd1ade85

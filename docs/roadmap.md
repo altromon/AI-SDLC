@@ -7,7 +7,7 @@ This roadmap records delivered capabilities across recent releases and the proje
 ## What is available
 
 - **Stable (`@aisdlc/core`, `@aisdlc/cli`, `@aisdlc/mcp`)**: Published on npm and GitHub Releases from `main` via Changesets.
-- **On `main`**: Integrated development work validated by all 15 deterministic Quality Gates (including Gate 15 Architecture Verification & Component Boundaries), BDD suites, and strict TypeScript checks.
+- **On `main`**: Integrated development work validated by all 16 deterministic Quality Gates (including Gate 15 Architecture Verification & Component Boundaries and Gate 16 Polyglot AST Anti-Vacuous Test Quality), BDD suites, and strict TypeScript checks.
 
 ---
 
@@ -15,6 +15,7 @@ This roadmap records delivered capabilities across recent releases and the proje
 
 | Stable release | Published | Delivered capabilities |
 | :--- | :--- | :--- |
+| **[v7.1.0](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@7.1.0)** | January 2027 | Dedicated **Quality Gate 16** (`aisdlc verify test-quality` + MCP `verify_test_quality`, 35 MCP tools): polyglot AST anti-vacuous test verifier (`ts-morph` for TS/JS + linear comment-/string-stripped scanners for Python, Go, Rust, C#, and Java) blocking tautological assertions, assertionless tests, swallowed exceptions, trivial empty tests, and SUT-decoupled test theater with strict root confinement and privacy-minimized diagnostics. |
 | **[v7.0.0](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@7.0.0)** | December 2026 | Breaking major release: all 13 closed Draft 2020-12 arc42/NAF v4 schemas (`minimal` + `full`) with mandatory `verification[]` and executable `CMP-*` `architecture-boundaries`, dedicated **Quality Gate 15** (`aisdlc verify architecture` + MCP `verify_architecture`, 34 MCP tools) with fresh-disk `code-graph` boundary fitness, `B6-R2` anchored evidence anti-masking, and manual v6→v7 migration guide (`ADR-098`). |
 | **[v6.3.2](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@6.3.2)** | December 2026 | Pinned root ESLint configuration with polyglot ignore boundaries (`templates/`, `bin/`, `obj/`). |
 | **[v6.3.1](https://github.com/altromon/AI-SDLC/releases/tag/@aisdlc/cli@6.3.1)** | December 2026 | Windows command spawn quoting hardening and direct unit test coverage for clean-CI Gate 1. |

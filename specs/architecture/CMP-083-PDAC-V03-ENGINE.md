@@ -16,6 +16,7 @@ implements-use-cases:
   - UC-085-SDD-GRAPH-MCP-MIGRATE-AGENTS
   - UC-091-OPERATIONAL-MANUALS-AND-SITE
   - UC-098-ARCHITECTURE-VERIFICATION-COVERAGE
+  - UC-099-AST-ANTI-VACUOUS-TEST-GATE
 satisfies-requirements:
   - FR-083-01-CLOSED-SCHEMAS-AND-QR-PARITY
   - FR-083-02-RAW-LF-DIGEST-AND-PDAC-RECITE
@@ -44,6 +45,9 @@ satisfies-requirements:
   - FR-098-ARCHITECTURE-VERIFICATION-COVERAGE-001
   - SEC-REQ-098-01-SAFE-ARCH-VERIFICATION-CONFINEMENT-AND-BOUNDARY-INTEGRITY
   - PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
+  - FR-099-AST-ANTI-VACUOUS-TEST-GATE-001
+  - SEC-REQ-099-01-SAFE-TEST-QUALITY-CONFINEMENT-AND-EVASION-RESISTANCE
+  - PRIV-REQ-099-01-TEST-QUALITY-DIAGNOSTIC-MINIMIZATION
 interfaces:
   - name: PDaC v0.3 Schema Registry & 50 Non-OpenSpec PRODUCT* Diagnostic Validation API
     protocol: In-Process API
@@ -57,6 +61,9 @@ interfaces:
   - name: Architecture Verification Coverage & Code-Graph Boundary Fitness API
     protocol: In-Process API
     contract-spec: specs/changes/active/chg-098-architecture-verification-coverage/design.md
+  - name: Polyglot AST Anti-Vacuous Test Quality Verifier API (Gate 16)
+    protocol: In-Process API
+    contract-spec: specs/changes/active/chg-099-ast-anti-vacuous-test-gate/design.md
 supersedes: null
 superseded-by: null
 citations:
@@ -92,16 +99,27 @@ citations:
     digest: sha256:3dfe6c7d274812c412e7e742cafd19f1998b39e2e4e643818d50236af976ea44
   - id: PRIV-REQ-098-01-ARCH-VERIFICATION-DIAGNOSTIC-AND-EVIDENCE-MINIMIZATION
     digest: sha256:31a82e0c07ad9d6edce249eb9aaa1ff7ee5afb53e5d9bb5668a4512225956bd0
+  - id: UC-099-AST-ANTI-VACUOUS-TEST-GATE
+    digest: sha256:e0e02916ae0e48ec82d1393debc3d82e20e7f7f73469d495c7387e901612ae2b
+  - id: FR-099-AST-ANTI-VACUOUS-TEST-GATE-001
+    digest: sha256:57b79047e32c1cb0df733ed022ed5290fbe94db96fea5a658f00039a56a059f2
+  - id: SEC-REQ-099-01-SAFE-TEST-QUALITY-CONFINEMENT-AND-EVASION-RESISTANCE
+    digest: sha256:a1cea10631d2e964dda3d3eff7bdce948d19d010f723c8fc0c92cb476e054941
+  - id: PRIV-REQ-099-01-TEST-QUALITY-DIAGNOSTIC-MINIMIZATION
+    digest: sha256:acb7cc15f8b83c7e94b660b1f257d42613dea4b43cc23406cb08f6e7cfe27e5b
 verification:
   - id: ARCH-VER-CMP-083-01
     kind: contract-test
     rule: "PDaC v0.3 engine enforces closed schemas, evidence attestation, and Gate 15 architecture verification."
     verified-by-tests:
       - packages/core/tests/architecture-verification.spec.ts
+      - packages/core/tests/test-quality.spec.ts
 architecture-boundaries:
   source-paths:
     - packages/core/src/pdac/**
     - packages/core/src/verifiers/architecture-verification.ts
+    - packages/core/src/verifiers/test-quality.ts
+    - packages/core/src/verifiers/test-quality-polyglot.ts
   forbidden-dependencies:
     - packages/cli/src/**
     - packages/mcp/src/**
@@ -165,6 +183,7 @@ flowchart TD
 
 | Versión | Fecha | Autor / Agente | Descripción del Cambio | Referencia de Cambio (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **0.1.0** | 2026-12-30 | agent-system-architect | Map UC-099 / FR-099-001 / SEC-REQ-099-01 / PRIV-REQ-099-01 polyglot AST anti-vacuous test quality verifier (Gate 16) interface | chg-099-ast-anti-vacuous-test-gate |
 | **0.1.0** | 2026-12-30 | agent-system-architect | Map UC-098 / FR-098-001 / SEC-REQ-098-01 / PRIV-REQ-098-01 architecture verification coverage and code-graph boundary fitness interface | chg-098-architecture-verification-coverage |
 | **0.1.0** | 2026-12-11 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-091-operational-manuals-and-site | chg-091-operational-manuals-and-site |
 | **0.1.0** | 2026-12-08 | AI-SDLC Integration Engine | Integración de incremento de entrega chg-085-sdd-graph-mcp-migrate-agents | chg-085-sdd-graph-mcp-migrate-agents |

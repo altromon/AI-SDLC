@@ -1,9 +1,9 @@
-# AI-SDLC v7.0.0 Documentation
+# AI-SDLC v7.1.0 Documentation
 
-**AI-SDLC v7.0.0** is a deterministic, spec-driven polyglot development and governance framework (11 stacks, **PDaC v0.3**, **13 closed arc42/NAF v4 schemas**, **34 MCP tools**, **5-IDE parity**) where humans and **10 specialized AI agents** collaborate on a single, cryptographically traceable source of truth.
+**AI-SDLC v7.1.0** is a deterministic, spec-driven polyglot development and governance framework (11 stacks, **PDaC v0.3**, **13 closed arc42/NAF v4 schemas**, **35 MCP tools**, **5-IDE parity**) where humans and **10 specialized AI agents** collaborate on a single, cryptographically traceable source of truth.
 
 !!! tip "Looking for the overview landing page or interactive graph?"
-    - **[Project Landing Page](../)** — High-level visual overview of the 7 pillars, 2 checkpoints, and 15 quality gates.
+    - **[Project Landing Page](../)** — High-level visual overview of the 7 pillars, 2 checkpoints, and 16 quality gates.
     - **[Live Graph Dashboard](../dashboard.html)** — Interactive traceability graph and verification dashboard.
 
 ---
@@ -26,11 +26,12 @@ npx aisdlc doctor
 
 Verifies your toolchain, Git hooks, security scanners, and polyglot linters across your repository.
 
-### 3. Verify all 15 Quality Gates
+### 3. Verify all 16 Quality Gates
 
 ```bash
 npx aisdlc check --fix
 npx aisdlc verify architecture
+npx aisdlc verify test-quality
 npx aisdlc verify all
 ```
 

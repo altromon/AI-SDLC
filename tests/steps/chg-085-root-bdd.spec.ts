@@ -42,7 +42,7 @@ const CHG_085_BDD_SPECS: readonly BddSuiteSpec[] = [
   { id: 'SPEC-CHG-085-SDD-GRAPH-MCP-MIGRATE-AGENTS', featureRel: 'tests/features/spec-chg-085-sdd-graph-mcp-migrate-agents.feature', register: registerSpec085 },
 ];
 
-async function executeAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
+async function assertAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
   const registry = new BddStepRegistry();
   spec.register(registry);
   const report = await executeBddFeature(path.join(ROOT_DIR, spec.featureRel), registry, { rootDir: ROOT_DIR });
@@ -74,7 +74,7 @@ async function executeAndRecordSpec(spec: BddSuiteSpec): Promise<void> {
 describe('CHG-085 Root Executable BDD Suite', () => {
   for (const spec of CHG_085_BDD_SPECS) {
     it(`executes ${spec.id} and emits fresh verification evidence`, async () => {
-      await executeAndRecordSpec(spec);
+      await assertAndRecordSpec(spec);
     });
   }
 });

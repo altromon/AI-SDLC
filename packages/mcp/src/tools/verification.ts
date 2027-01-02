@@ -25,6 +25,7 @@ import {
   verifySkillExecutionEvidence,
   verifySkillsIntegrity,
   verifyTasksGovernance,
+  verifyTestQuality,
   verifyTestingCoverage,
   verifyTraceability,
 } from '@aisdlc/core';
@@ -322,6 +323,29 @@ export function registerVerifyArchitectureTool(server: McpServer, options: Regis
   );
 }
 
+const VERIFY_TEST_QUALITY_SCHEMA = {
+  root: z.string().optional().describe('Confined workspace root directory'),
+};
+
+export function registerVerifyTestQualityTool(server: McpServer, options: RegisterToolsOptions): void {
+  server.tool(
+    'verify_test_quality',
+    'Verifies Gate 16 anti-vacuous test quality: tautological, assertionless, empty, swallowed-exception and SUT-decoupled tests across TS/JS, Python, Go, Rust, C# and Java.',
+    VERIFY_TEST_QUALITY_SCHEMA,
+    async (params) =>
+      executeSecuredTool(
+        'verify_test_quality',
+        params,
+        options,
+        (root) => {
+          const result = verifyTestQuality({ rootDir: root });
+          return { data: result, isError: !result.success, root };
+        },
+        { strictConfinement: true }
+      )
+  );
+}
+
 export function registerVerificationTools(server: McpServer, options: RegisterToolsOptions): void {
   registerInspectElementTool(server, options);
   registerSearchSpecsTool(server, options);
@@ -339,4 +363,5 @@ export function registerVerificationTools(server: McpServer, options: RegisterTo
   registerVerifyPrivacyTool(server, options);
   registerVerifyGherkinTool(server, options);
   registerVerifyArchitectureTool(server, options);
+  registerVerifyTestQualityTool(server, options);
 }

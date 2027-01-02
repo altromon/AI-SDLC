@@ -85,8 +85,8 @@ describe('Doctor Engine Unit Tests (CMP-052-DOCTOR-ENGINE)', () => {
 
       try {
         fs.symlinkSync(targetPreCommit, hookPath);
-      } catch {
-        // In case OS requires special privileges for symlinks, skip if unsupported
+      } catch (err) {
+        expect(['EPERM', 'EACCES', 'ENOTSUP']).toContain((err as NodeJS.ErrnoException).code);
         return;
       }
 

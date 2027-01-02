@@ -1,11 +1,11 @@
 ---
 id: MAN-PROD-AISDLC
 type: production-manual
-title: "Production & Operations Manual: AI-SDLC Framework (v7.0.0)"
+title: "Production & Operations Manual: AI-SDLC Framework (v7.1.0)"
 status: active
-version: "7.0.0"
+version: "7.1.0"
 schema-version: "1.0"
-applies-to-version: "v7.0.0"
+applies-to-version: "v7.1.0"
 target-audience:
   - devops-engineer
   - sre-engineer
@@ -50,21 +50,21 @@ supersedes: null
 superseded-by: null
 ---
 
-# MAN-PROD-AISDLC: Production & Operations Manual - AI-SDLC Framework (v7.0.0)
+# MAN-PROD-AISDLC: Production & Operations Manual - AI-SDLC Framework (v7.1.0)
 
 ## 1. Deterministic Release Regeneration (Reproducible Builds)
 
-This manual specifies the operational procedures required to deterministically build, verify, package, and release the **AI-SDLC Framework (`v7.0.0`)** monorepo (`@aisdlc/core`, `@aisdlc/cli`, `@aisdlc/mcp`).
+This manual specifies the operational procedures required to deterministically build, verify, package, and release the **AI-SDLC Framework (`v7.1.0`)** monorepo (`@aisdlc/core`, `@aisdlc/cli`, `@aisdlc/mcp`).
 
 ### 1.1 Source Code Baseline
 
 - **Canonical Repository**: `https://github.com/altromon/AI-SDLC.git`
-- **Release Version**: `v7.0.0` (pinned across root `package.json`, `packages/*/package.json`, and `.aisdlc.json`)
+- **Release Version**: `v7.1.0` (pinned across root `package.json`, `packages/*/package.json`, and `.aisdlc.json`)
 - **Clean Checkout Command**:
   ```bash
   git clone https://github.com/altromon/AI-SDLC.git
   cd AI-SDLC
-  git checkout tags/v7.0.0
+  git checkout tags/v7.1.0
   ```
 
 ### 1.2 Frozen Toolchains and Build Tool Matrix
@@ -96,8 +96,8 @@ pnpm run typecheck
 # 4. Run full automated unit, integration, and BDD suites
 pnpm test && pnpm run test:bdd
 
-# 5. Execute all 15 Quality Gates (including PDaC v0.3, Manuals, Mutation Ratchet, and Gate 15 Architecture Verification)
-pnpm run verify:architecture && pnpm run verify:all
+# 5. Execute all 16 Quality Gates (including PDaC v0.3, Manuals, Mutation Ratchet, Gate 15 Architecture Verification, and Gate 16 Anti-Vacuous Test Quality)
+pnpm run verify:architecture && pnpm run verify:test-quality && pnpm run verify:all
 ```
 
 ---
@@ -218,7 +218,7 @@ GitHub Pages deploys `site/index.html` and `site/dashboard.html` automatically f
 
 ### 4.3 Security, Privacy & Observability Controls
 
-- **MCP Server Hardening (`CMP-MCP-SERVER`, `UC-047`, `UC-098`)**: All file-system, graph, and `verify_architecture` queries enforce strict canonical `baseRoot` / explicit non-empty `allowedRoots` confinement (`resolveStrictConfinedRoot`), fixed sanitized rejection messages leaking zero raw host paths or internal `err.message` strings in responses or audit logs (`PRIV-REQ-098-01`), prototype-pollution key rejection (`__proto__`, `constructor`, `prototype`), and bounded payload sizes (5 MiB max for `verification-evidence.json`).
+- **MCP Server Hardening (`CMP-MCP-SERVER`, `UC-047`, `UC-098`, `UC-099`)**: All file-system, graph, `verify_architecture`, and `verify_test_quality` queries enforce strict canonical `baseRoot` / explicit non-empty `allowedRoots` confinement (`resolveStrictConfinedRoot`), fixed sanitized rejection messages leaking zero raw host paths or internal `err.message` strings in responses or audit logs (`PRIV-REQ-098-01`, `PRIV-REQ-099-01`), prototype-pollution key rejection (`__proto__`, `constructor`, `prototype`), and bounded payload sizes (5 MiB max for `verification-evidence.json`, 2 MiB max per test file in Gate 16).
 - **Observability (`CMP-OBSERVABILITY`, `UC-OBS-001`)**: Persistent telemetry sinks write to `OBS_STORAGE_PATH` (default `.observability/`) with automatic PII redaction (`[REDACTED]`) and deterministic shutdown `flush()`.
 - **Git Hooks**: `pre-commit` blocks commits on `main`, `master`, and `release/*`; `prepare-commit-msg` injects `Task-ID`, `Parent-Ref`, `Author-Type`, `AI-Model`, and `AI-Reasoning-Effort` trailers.
 
@@ -256,6 +256,11 @@ GitHub Pages deploys `site/index.html` and `site/dashboard.html` automatically f
 - **Root Cause**: An instantiated architecture artifact under `architecture/`, `docs/architecture/`, or `specs/architecture/` lacks `verification[]`, uses legacy `type: adr`, references an unverified/spoofed test path, lacks fresh passing `reports/verification-evidence.json` (unanchored or matching `anchor: <check-id>`), or an executable `CMP-*` (`service|dll|function`) omits `architecture-boundaries` or has an unallowed/forbidden cross-component import in the fresh-disk `code-graph`.
 - **Mitigation**: Follow `specs/architecture/ADR-098-ARCHITECTURE-VERIFICATION-GATE-AND-STRICT-ARC42-SCHEMAS.md` Section 3.4, update `verification[]` / `architecture-boundaries`, re-run tests to refresh `reports/verification-evidence.json`, and re-verify with `pnpm run verify:schemas && pnpm run verify:architecture`.
 
+#### Incident 6: Gate 16 Anti-Vacuous Test Quality Failure (`aisdlc verify test-quality`)
+- **Symptom**: `aisdlc verify test-quality` (or `aisdlc verify all` / `aisdlc check` / MCP `verify_test_quality`) exits with code `1` reporting `TAUTOLOGICAL_ASSERTION`, `ASSERTIONLESS_TEST`, `SWALLOWED_EXCEPTION`, `TRIVIAL_EMPTY_TEST`, `NO_SUT_COUPLING_TEST`, `FILE_SIZE_LIMIT_EXCEEDED`, or `UNSAFE_TEST_PATH`.
+- **Root Cause**: A test file contains constant-folded/self-comparison assertions, lacks genuine assertions, swallows exceptions in a non-`finally` `catch`/`except` block, has an empty body, never references the system under test, exceeds the 2 MiB file size cap, or resolves through a symlink/path outside canonical `repoRoot`.
+- **Mitigation**: Replace vacuous test logic with genuine assertions against the SUT, assert expected error codes in `catch` blocks (or move cleanup to `finally`), remove symlinks outside `repoRoot`, and re-verify with `pnpm run verify:test-quality`.
+
 #### Component Note: `CMP-095-OUTPUT-TOKEN-OPTIMIZATION`
 - **Targeted Quality Verification**: `aisdlc verify quality --files <paths...>` runs workspace-confined AST analysis (`resolveTargetedQualityFiles`) on modified files only, while full CI `verify:all` continues to run unscoped workspace verification.
 
@@ -279,5 +284,6 @@ GitHub Pages deploys `site/index.html` and `site/dashboard.html` automatically f
 
 | Version | Date | Author / Agent | Change Description | Change Reference (Change/PR) |
 | :--- | :--- | :--- | :--- | :--- |
+| **7.1.0** | 2027-01-01 | `agent-developer` | Updated Production & Operations Manual for AI-SDLC v7.1.0: documented Gate 16 (`aisdlc verify test-quality` / MCP `verify_test_quality`) operations, strict MCP root confinement (`PRIV-REQ-099-01`), 2 MiB file cap, and Incident 6 runbook. | CHG-099 (TSK-099-04) |
 | **7.0.0** | 2026-12-30 | `agent-developer` | Updated Production & Operations Manual for AI-SDLC v7.0.0: added Gate 15 (`aisdlc verify architecture` / MCP `verify_architecture`) operational contract, exit codes, strict MCP root confinement, and Incident 5 runbook. | CHG-098 (TSK-098-06) |
 | **6.0.0** | 2026-12-11 | `agent-developer` | Initial English Production & Operations Manual for AI-SDLC v6.0.0 covering all 30 active `CMP-*` components. | CHG-091 (TSK-091-01) |

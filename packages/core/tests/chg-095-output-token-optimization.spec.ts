@@ -95,18 +95,12 @@ afterEach(() => {
 
 describe('CHG-095 TSK-095-01: Rules, Multi-IDE Templates, Surgical Edits & Compact Audits', () => {
   it.each([
-    {
-      label: '.agent/rules/ai-sdlc-testing.md',
-      content: () => fs.readFileSync(path.join(ROOT_DIR, '.agent/rules/ai-sdlc-testing.md'), 'utf-8'),
-    },
-    {
-      label: '.cursor/rules/ai-sdlc-testing.mdc',
-      content: () => fs.readFileSync(path.join(ROOT_DIR, '.cursor/rules/ai-sdlc-testing.mdc'), 'utf-8'),
-    },
-    { label: 'STARTER_ANTIGRAVITY_TESTING_RULES', content: () => STARTER_ANTIGRAVITY_TESTING_RULES },
-    { label: 'STARTER_CURSOR_TESTING_RULES', content: () => STARTER_CURSOR_TESTING_RULES },
-  ])('$label enforces QA/Dev test boundary and parameterized test matrices', ({ content }) => {
-    const text = content();
+    { label: '.agent/rules/ai-sdlc-testing.md', relPath: '.agent/rules/ai-sdlc-testing.md', raw: null },
+    { label: '.cursor/rules/ai-sdlc-testing.mdc', relPath: '.cursor/rules/ai-sdlc-testing.mdc', raw: null },
+    { label: 'STARTER_ANTIGRAVITY_TESTING_RULES', relPath: null, raw: STARTER_ANTIGRAVITY_TESTING_RULES },
+    { label: 'STARTER_CURSOR_TESTING_RULES', relPath: null, raw: STARTER_CURSOR_TESTING_RULES },
+  ])('$label enforces QA/Dev test boundary and parameterized test matrices', ({ relPath, raw }) => {
+    const text = relPath ? fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf-8') : (raw ?? '');
     expect(text).toMatch(/it\.each|test\.each|\[Theory\]|pytest\.mark\.parametrize/);
     expect(text).toMatch(/require_function_unit_tests|non-overlapping|ownership/i);
     expect(text).toMatch(/aisdlc gherkin extract/);

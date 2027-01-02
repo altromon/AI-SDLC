@@ -594,8 +594,8 @@ describe('PR Lifecycle Core Reporter (CHG-089)', () => {
         try {
           fs.symlinkSync(outsideFile, leafLink, 'file');
           leafCreated = true;
-        } catch {
-          // Non-elevated Windows without Developer Mode may disallow file symlinks
+        } catch (err) {
+          expect(['EPERM', 'EACCES', 'ENOTSUP']).toContain((err as NodeJS.ErrnoException).code);
         }
 
         if (leafCreated) {

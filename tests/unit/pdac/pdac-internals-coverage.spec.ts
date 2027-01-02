@@ -216,8 +216,8 @@ describe('PDaC v0.3 & Migration 1:1 Internal Helpers', () => {
     try {
       fs.symlinkSync(path.join(tmpDir, 'nonexistent-outside'), danglingLink);
       symlinkCreated = true;
-    } catch {
-      // Symlink creation may require elevated privileges on some Windows setups
+    } catch (err) {
+      expect(['EPERM', 'EACCES', 'ENOTSUP']).toContain((err as NodeJS.ErrnoException).code);
     }
     if (symlinkCreated) {
       expect(() => pdacGraph.resolveJailedReciteTarget(jailDir, 'dangling-out')).toThrow(/ERR_SYMLINK_ESCAPE_DETECTED/);

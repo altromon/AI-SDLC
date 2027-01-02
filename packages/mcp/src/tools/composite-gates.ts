@@ -16,6 +16,7 @@ import {
   verifySast,
   verifySecrets,
   verifyTasksGovernance,
+  verifyTestQuality,
   verifyTestingCoverage,
   verifyTraceability,
 } from '@aisdlc/core';
@@ -53,15 +54,26 @@ export function runCoreGates(root: string, requireCoverageReport?: boolean): Gat
   ];
 }
 
+export function runGovernanceAndArchitectureExtendedGates(root: string): GateSummaryItem[] {
+  const fr = verifyProgressiveFriction({ rootDir: root });
+  const pv = verifyPrivacy({ rootDir: root });
+  const ar = verifyArchitectureCoverage({ rootDir: root });
+  const tq = verifyTestQuality({ rootDir: root });
+
+  return [
+    { name: 'friction', success: fr.success, summary: `profile: ${fr.profile}, ${fr.bypassedRules.length} violations` },
+    { name: 'privacy', success: pv.success, summary: `${pv.dataAssetsCount} assets, ${pv.ropaRecordsCount} ROPA, ${pv.violationsCount} violations` },
+    { name: 'architecture', success: ar.success, summary: `${ar.compliantArtifacts}/${ar.evaluatedArtifacts} compliant architecture artifacts (${ar.violations.length} violations)` },
+    { name: 'test-quality', success: tq.success, summary: `${tq.testsAnalyzed} tests in ${tq.filesScanned} files (${tq.violationsCount} violations)` },
+  ];
+}
+
 export function runExtendedGates(root: string): GateSummaryItem[] {
   const tc = verifyTestingCoverage({ rootDir: root });
   const gh = checkGherkinInSync({ rootDir: root });
   const pd = verifyPdacGraph({ rootDir: root });
   const sc = verifyArtifactsSchemas({ rootDir: root });
   const dp = verifyArtifactDuplicates({ rootDir: root });
-  const fr = verifyProgressiveFriction({ rootDir: root });
-  const pv = verifyPrivacy({ rootDir: root });
-  const ar = verifyArchitectureCoverage({ rootDir: root });
 
   return [
     { name: 'testing', success: tc.success, summary: `${tc.passedRequirements}/${tc.totalRequirements} covered requirements` },
@@ -69,9 +81,7 @@ export function runExtendedGates(root: string): GateSummaryItem[] {
     { name: 'pdac', success: pd.success, summary: `${pd.totalNodes} aligned nodes` },
     { name: 'schemas', success: sc.success, summary: `${sc.validCount}/${sc.totalEvaluated} valid artifacts` },
     { name: 'duplicates', success: dp.success, summary: `${dp.errorCount} errors, ${dp.warningCount} warnings` },
-    { name: 'friction', success: fr.success, summary: `profile: ${fr.profile}, ${fr.bypassedRules.length} violations` },
-    { name: 'privacy', success: pv.success, summary: `${pv.dataAssetsCount} assets, ${pv.ropaRecordsCount} ROPA, ${pv.violationsCount} violations` },
-    { name: 'architecture', success: ar.success, summary: `${ar.compliantArtifacts}/${ar.evaluatedArtifacts} compliant architecture artifacts (${ar.violations.length} violations)` },
+    ...runGovernanceAndArchitectureExtendedGates(root),
   ];
 }
 

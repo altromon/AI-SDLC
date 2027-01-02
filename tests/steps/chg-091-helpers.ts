@@ -214,7 +214,7 @@ export function createFailGuardWorkspace(
   for (const rel of VERSION_MANIFEST_PATHS) {
     const abs = path.join(tmpDir, rel);
     fs.mkdirSync(path.dirname(abs), { recursive: true });
-    const ver = rel === 'package.json' && opts.bumpManifestTo ? opts.bumpManifestTo : '7.0.0';
+    const ver = rel === 'package.json' && opts.bumpManifestTo ? opts.bumpManifestTo : '7.1.0';
     fs.writeFileSync(abs, JSON.stringify({ name: 'test-pkg', version: ver }, null, 2), 'utf-8');
   }
 
