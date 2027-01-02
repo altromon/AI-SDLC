@@ -419,7 +419,8 @@ describe('CHG-099: Direct Unit Tests for test-quality-polyglot.ts Helpers', () =
   });
 
   it('directly tests hardened TS/JS AST, helper auditing, and discovery helpers', () => {
-    expect(tq.normalizeComparePath('C:\\Foo\\Bar\\')).toContain('foo/bar');
+    const expectedNorm = process.platform === 'win32' ? 'c:/foo/bar' : 'C:/Foo/Bar';
+    expect(tq.normalizeComparePath('C:\\Foo\\Bar\\')).toBe(expectedNorm);
     expect(tq.safeFileSize(path.join(os.tmpdir(), 'definitely-missing-file-099'))).toBeNull();
 
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aisdlc-tq-hard-helpers-'));
