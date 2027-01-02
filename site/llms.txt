@@ -3,7 +3,7 @@
 > Deterministic, spec-driven development and governance framework for AI-assisted engineering
 
 - **Version:** 7.1.0
-- **Updated:** 2027-01-01
+- **Updated:** 2027-01-02
 - **Canonical Portal:** https://altromon.github.io/AI-SDLC/
 - **Documentation Site (Zensical):** https://altromon.github.io/AI-SDLC/docs/
 - **Full Documentation (Markdown):** https://altromon.github.io/AI-SDLC/llms-full.txt

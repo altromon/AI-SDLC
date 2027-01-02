@@ -748,7 +748,7 @@ Every formal handoff adopts the structure in [`templates/workflow/agent-handoff.
           │
           ▼
   7. Deterministic Pre-Flight Gate (CLI)
-     └── Runs 'aisdlc verify all' confirming 100% pass across all 14 Quality Gates (including Gate 14 Mutation AISDLC007) and 'aisdlc pr sync'.
+     └── Runs 'aisdlc verify all' confirming 100% pass across all 16 Quality Gates (including Gate 14 Mutation AISDLC007, Gate 15 Architecture Verification & Boundaries, and Gate 16 Polyglot AST Anti-Vacuous Test Quality) and 'aisdlc pr sync'.
           │
           ▼
  ═════════════════════════════════════════════════════════════════════════

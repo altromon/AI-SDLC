@@ -194,7 +194,7 @@ pnpm run git:checkout TSK-001 --streamlined
 pnpm run check:fix
 # or via npx: npx aisdlc check --fix
 
-# 6. Execute consolidated CI/CD suite (all 15 quality and governance gates)
+# 6. Execute consolidated CI/CD suite (all 16 quality and governance gates)
 pnpm run verify:all
 # or via npx: npx aisdlc verify all
 # or with structured JSON output for AI agents / CI pipelines: npx aisdlc verify all --json

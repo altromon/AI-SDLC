@@ -191,7 +191,7 @@ aisdlc git checkout TSK-001
 # 4. Run pre-flight check with auto-fix (syncs Gherkin and digests)
 aisdlc check --fix
 
-# 5. Run the consolidated CI/CD verification suite (all 15 gates)
+# 5. Run the consolidated CI/CD verification suite (all 16 gates)
 aisdlc verify all
 
 # 6. Generate the interactive web dashboard and open it in the browser
